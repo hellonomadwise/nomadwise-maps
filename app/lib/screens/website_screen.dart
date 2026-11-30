@@ -9034,6 +9034,27 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                             fontSize: 12, color: Brand.inkMuted)),
                   ]),
             ),
+            // Jonathan, 30 Nov: "i want to be able to copy the name of
+            // the space so i can google it". Copy puts the name on the
+            // clipboard; the search button opens Google with the name
+            // and place already typed.
+            IconButton(
+              tooltip: 'Copy name',
+              icon: const Icon(Icons.copy, size: 18, color: Brand.inkMuted),
+              onPressed: () => _copy('${v['name'] ?? ''}', 'Name copied'),
+            ),
+            IconButton(
+              tooltip: 'Search Google',
+              icon: const Icon(Icons.search, size: 20, color: Brand.inkMuted),
+              onPressed: () => launchUrl(
+                  Uri.https('www.google.com', '/search', {
+                    'q': [
+                      '${v['name'] ?? ''}',
+                      _placeLine(v),
+                    ].where((s) => s.trim().isNotEmpty).join(' '),
+                  }),
+                  mode: LaunchMode.externalApplication),
+            ),
             const Icon(Icons.chevron_right, color: Brand.inkMuted),
           ]),
         ),

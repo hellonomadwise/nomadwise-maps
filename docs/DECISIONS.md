@@ -7337,3 +7337,6 @@ Jonathan: "I'd not like this modelling showing on the main dashboard screen, but
 ## 28 Nov 2026: cafes on the "What 10,000 could mean" screen (migration 371)
 
 Jonathan asked how cafes could make money, saw a mockup, and said "Okay go on cafes". The model screen (not Home) now ends with "What cafés could add": café pages live, café views by month as bars, and three ideas with today (EUR 0) and a month: stay and eSIM links on café pages (views x EUR 0.01, a tenth of an eSIM article), featured cafés (one EUR 10 a month spot per city with 10+ cafés), café Premium (claimed cafés x 10% x EUR 4). About EUR 190 a month at 28 Nov traffic; almost all of it is featured spots. The app cannot read PostHog, so views live in sync_settings 'listings_goal' -> 'cafes' -> 'months', written by a weekly scheduled task that reads PostHog (project 99075) for the live café pages. The rates are guesses in the same place.
+
+## 30 Nov 2026: copy and Google buttons on every Pages card
+Jonathan: "i want to be able to copy the name of the space so i can google it". Each card header in Pages now has a copy button (puts the name on the clipboard) and a search button (opens Google with the name and place typed in). Shared header, so it shows on every tab.
