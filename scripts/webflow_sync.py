@@ -777,7 +777,9 @@ def word(flag, label):
     return label if flag else 'No'
 
 
-MIN_PHOTOS = 3
+# One is enough (Jonathan, 30 Nov 2026: some spaces do not have five;
+# the page lays out one, two or three photos by itself, app/web/prices.js).
+MIN_PHOTOS = 1
 
 
 def page_photos(v, limit=5):
@@ -1161,7 +1163,7 @@ if PUSH_ONLY:
 # The formality the founder used to do by eye in Webflow: for every
 # draft, read the listing and its Images entry back and confirm they
 # point at each other, the slug is the approved one, Region and
-# Country are set and at least three photos took. The verdict sits on
+# Country are set and at least one photo took. The verdict sits on
 # the card. "Publish" in the app sets website_publish_requested_at;
 # a run re-checks, stages both items and publishes them live through
 # the API, so the founder never has to open Webflow for a clean draft.
@@ -3304,7 +3306,7 @@ if queued:
                                           'needed before the page is '
                                           'created.'))
                 report['needs_location'].append(
-                    {'name': v['name'], 'why': 'fewer than 3 photos'})
+                    {'name': v['name'], 'why': 'no photos'})
                 continue
             # A space that already has an owner (it was claimed before
             # it had a page) is made with the owner's mark on it, so the

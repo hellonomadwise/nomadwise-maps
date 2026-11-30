@@ -148,7 +148,10 @@ class _ChatThreadState extends State<ChatThread> {
     _looking = true;
     final sends = _sends;
     try {
-      final rows = await widget.load();
+      // A reading that hangs (the database busy, 30 Nov 2026) no longer
+      // leaves the chat on a spinner: after 15 seconds it says so, and
+      // the next look, eight seconds on, tries again.
+      final rows = await widget.load().timeout(const Duration(seconds: 15));
       if (!mounted) return;
       // a message was sent meanwhile: this picture is the older one
       if (sends != _sends || _sending) return;
@@ -164,11 +167,13 @@ class _ChatThreadState extends State<ChatThread> {
       if (!mounted) return;
       // A look that fails in the background says nothing: the next
       // one is seconds away. Only the first is worth a word.
-      if (first) {
+      if (first || (_loading && e is TimeoutException)) {
         setState(() {
           _loading = false;
           _lookFailed = true;
-          _error = _plain(e);
+          _error = e is TimeoutException
+              ? 'This is taking longer than usual. Trying again…'
+              : _plain(e);
         });
       }
     } finally {

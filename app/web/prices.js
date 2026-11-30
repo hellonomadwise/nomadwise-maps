@@ -2311,6 +2311,21 @@
       // Photos
       '.nwv2-all-ph{position:absolute;right:12px;bottom:12px;z-index:3;min-height:40px;margin:0;padding:6px 14px;border:1px solid #2C2C2C;border-radius:8px;background:#fff;font:500 14px/1.2 Roboto,sans-serif;color:#2C2C2C;cursor:pointer}',
       '.nwv2-ph{display:none}',
+      // Computer, fewer than five photos. Webflow shows its five-photo
+      // grid only when the fifth photo is set, and otherwise a narrow
+      // slider with an empty space beside it. A grid like the five-photo
+      // one is drawn in its place: one large photo and two beside it,
+      // two side by side, or one across (Jonathan, 30 Nov 2026).
+      '.nwv2-dg{display:none}',
+      '@media (min-width:768px){' +
+        '.nwv2-hasdg .div-block-212>.w-slider{display:none !important}' +
+        '.nwv2-dg{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%;height:clamp(320px,min(36vw,50vh),520px)}' +
+        '.nwv2-dg button.t{margin:0;padding:0;border:0;border-radius:8px;background:#E9ECEF center/cover no-repeat;cursor:pointer;min-width:0}' +
+        '.nwv2-dg button.t:first-child{grid-row:1/3}' +
+        '.nwv2-dg.n2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}' +
+        '.nwv2-dg.n1{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}' +
+        '.nwv2-dg.n1 button.t:first-child,.nwv2-dg.n2 button.t:first-child{grid-row:auto}' +
+      '}',
       '.nwv2-view{position:fixed;inset:0;z-index:2147483000;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Roboto,sans-serif}',
       '.nwv2-view-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}',
       '.nwv2-view-top b{font-size:15px;font-weight:700;color:#2C2C2C;min-width:0;overflow-wrap:anywhere}',
@@ -2336,6 +2351,12 @@
       '.nwv2-ph{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:4px;height:238px;margin:8px 12px 0;border-radius:8px;overflow:hidden;contain:inline-size}' +
       '.nwv2-ph button.t{margin:0;padding:0;border:0;background:#E9ECEF center/cover no-repeat;cursor:pointer;min-width:0}' +
       '.nwv2-ph button.t:first-child{grid-row:1/3}' +
+      // Fewer than three photos (Jonathan, 30 Nov 2026: a space can be
+      // listed with fewer, "the listing page just needs to still look
+      // ok"): two side by side, or one across the width.
+      '.nwv2-ph.n2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr}' +
+      '.nwv2-ph.n1{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr}' +
+      '.nwv2-ph.n1 button.t:first-child,.nwv2-ph.n2 button.t:first-child{grid-row:auto}' +
       '.nwv2-all-ph{right:8px;bottom:8px}' +
       '}',
       // Computer: two columns, the box on the right stays in view.
@@ -2898,7 +2919,7 @@
   }
 
   function v2Photos(space) {
-    if (document.querySelector('.nwv2-all-ph')) return;
+    if (document.querySelector('.nwv2-all-ph, .nwv2-ph, .nwv2-dg')) return;
     var list = [], seen = {};
     [].slice.call(document.querySelectorAll('.gallery__component img.gallery__image, .image-div-mobile .w-slide img')).forEach(function (im) {
       var s = im.getAttribute('src') || '';
@@ -2907,7 +2928,8 @@
       seen[s] = 1;
       list.push(s);
     });
-    if (list.length < 2) return;
+    if (!list.length) return;
+    var n = Math.min(list.length, 3);
     var name = space || 'this space';
     var view = null, last = null;
     var shut = function () {
@@ -2951,7 +2973,7 @@
     var label = 'Show all ' + list.length + ' photos';
     // Computer: the page's own grid, with the button on it.
     var grid = document.querySelector('.gallery__component');
-    if (grid) {
+    if (grid && list.length > 1) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'nwv2-all-ph';
@@ -2967,17 +2989,37 @@
         open(at < 0 ? 0 : at, 'grid');
       }, true);
     }
+    // Computer, when Webflow's grid is not shown (fewer than five
+    // photos): our own grid over the slider's place.
+    var host = (grid && grid.parentElement) || document.querySelector('.div-block-212');
+    var gridOff = !grid || grid.classList.contains('w-condition-invisible');
+    if (host && gridOff && host.querySelector('.w-slider')) {
+      var dg = document.createElement('div');
+      dg.className = 'nwv2-dg n' + n;
+      var dh = '';
+      for (var j = 0; j < n; j++) {
+        dh += '<button type="button" class="t" data-i="' + j + '" aria-label="' + esc(name) + ', photo ' + (j + 1) + ' of ' + list.length +
+          '" style="background-image:url(&quot;' + esc(list[j]) + '&quot;)"></button>';
+      }
+      dg.innerHTML = dh + (list.length > 1 ? '<button type="button" class="nwv2-all-ph" data-i="0">' + label + '</button>' : '');
+      dg.addEventListener('click', function (e) {
+        var t = e.target.closest && e.target.closest('button');
+        if (t) open(Number(t.getAttribute('data-i')) || 0, 'grid');
+      });
+      host.insertBefore(dg, host.firstChild);
+      document.body.classList.add('nwv2-hasdg');
+    }
     // Phone: one large photo and two small ones instead of the slider.
     var mob = document.querySelector('.image-div-mobile');
-    if (mob && list.length >= 3) {
+    if (mob) {
       var g = document.createElement('div');
-      g.className = 'nwv2-ph';
+      g.className = 'nwv2-ph n' + n;
       var hh = '';
-      for (var i = 0; i < 3; i++) {
+      for (var i = 0; i < n; i++) {
         hh += '<button type="button" class="t" data-i="' + i + '" aria-label="' + esc(name) + ', photo ' + (i + 1) + ' of ' + list.length +
           '" style="background-image:url(&quot;' + esc(list[i]) + '&quot;)"></button>';
       }
-      g.innerHTML = hh + '<button type="button" class="nwv2-all-ph" data-i="0">' + label + '</button>';
+      g.innerHTML = hh + (list.length > 1 ? '<button type="button" class="nwv2-all-ph" data-i="0">' + label + '</button>' : '');
       g.addEventListener('click', function (e) {
         var t = e.target.closest && e.target.closest('button');
         if (t) open(Number(t.getAttribute('data-i')) || 0, 'phone');

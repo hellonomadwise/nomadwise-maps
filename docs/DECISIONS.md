@@ -7340,3 +7340,9 @@ Jonathan asked how cafes could make money, saw a mockup, and said "Okay go on ca
 
 ## 30 Nov 2026: copy and Google buttons on every Pages card
 Jonathan: "i want to be able to copy the name of the space so i can google it". Each card header in Pages now has a copy button (puts the name on the clipboard) and a search button (opens Google with the name and place typed in). Shared header, so it shows on every tab.
+
+## 30 Nov 2026: one photo is enough to approve; the page handles fewer than five
+Jonathan: "it should be possible for me to list this space with less than 5 photos. some spaces dont happen to have that many. bubt the listing page just needs to still look ok". Approve now needs one photo (app and sync, MIN_PHOTOS = 1). Five still fill the page, and Approve all green still needs five, so short pages are always looked at by hand. On the live page, Webflow only shows its photo grid when the fifth photo is set; with fewer it showed a narrow slider with an empty space beside it (already the case for the four live pages with three or four photos). prices.js now draws a grid in its place on computers (one large and two beside it, two side by side, or one across), and the phone grid does the same for one or two photos.
+
+## 30 Nov 2026: chats no longer sit on a spinner; lighter reloads while photos are found
+Jonathan: "why is this taking so long to load" (the Splendorflex chat). Between 14:41 and 14:53 UTC the database was cancelling queries for taking too long; the chat's reading never came back, so it span. A chat reading now gives up after 15 seconds with "This is taking longer than usual. Trying again…", and tries again eight seconds later. The Pages screen's 20-second reload while photos are being found now reads only the lists (not Next up, Claude's Location picks or the website and photo checks), and skips while the page is out of sight; Next up alone took about 3.7 seconds a reading and was the database's biggest cost.

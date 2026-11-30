@@ -391,11 +391,18 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     super.dispose();
   }
 
-  Future<void> _load() async {
+  /// [light]: the 20-second reload while photos are being found. It
+  /// reads the lists only, not the slower extras (Claude's Location
+  /// picks, the website and photo checks, "Next up"), which a full
+  /// reload or a decision reads again. On 30 Nov 2026 the database was
+  /// slowed by these reloads repeating, and a chat would not open.
+  Future<void> _load({bool light = false}) async {
     final firstLoad = _inbox == null;
-    _loadClaudeLoc();
-    _loadSiteChecks();
-    _loadPhotoChecks();
+    if (!light || firstLoad) {
+      _loadClaudeLoc();
+      _loadSiteChecks();
+      _loadPhotoChecks();
+    }
     try {
       final passOnF = _supabase.enquiriesToPassOn();
       final heldEnqF = _supabase.enquiriesHeld();
@@ -526,7 +533,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       // Pages being built or going live are watched until they arrive.
       _watchPages();
       // The first reading was started with the page (initState).
-      if (!firstLoad) _loadNextUp();
+      if (!firstLoad && !light) _loadNextUp();
       // Live pages without a Location (migration 173): their own
       // reading, so the rest never waits for it or fails with it.
       _supabase.liveWithoutLocation().then((r) {
@@ -672,7 +679,14 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         _photoWait = null;
         return;
       }
-      _load();
+      // Not while the page is out of sight (another tab, the screen
+      // locked): nobody is looking, and the reads still cost.
+      final life = WidgetsBinding.instance.lifecycleState;
+      if (life == AppLifecycleState.hidden ||
+          life == AppLifecycleState.paused) {
+        return;
+      }
+      _load(light: true);
     });
   }
 
@@ -968,7 +982,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     }
     if (_photoCount(v) < minPhotos) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Add at least $minPhotos photos first.')));
+          content: Text('Add at least one photo first.')));
       return;
     }
     // Jonathan, 11 Nov 2026: "usually im just waiting for it to be
@@ -6304,7 +6318,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                     icon: const Icon(Icons.check, size: 18),
                     label: Text(_photoCount(v) >= minPhotos
                         ? 'Approve slug and create'
-                        : (_findingPhotos(v) ? 'Finding photos…' : 'Add $minPhotos photos to approve'))),
+                        : (_findingPhotos(v) ? 'Finding photos…' : 'Add a photo to approve'))),
             ]),
       ]),
     );
@@ -8755,9 +8769,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     return null;
   }
 
-  // Five, not three (Jonathan, 28 Nov 2026: "minimise the risk that
-  // ... a space doesn't have enough photos").
-  static const minPhotos = 5;
+  // One photo is enough to approve by hand (Jonathan, 30 Nov 2026: "it
+  // should be possible for me to list this space with less than 5
+  // photos. some spaces dont happen to have that many"); the listing
+  // page lays out one, two or three photos on its own. Five fill the
+  // page, and only a page with five can go with Approve all green
+  // (28 Nov 2026: "minimise the risk that ... a space doesn't have
+  // enough photos").
+  static const minPhotos = 1;
+  static const fullPhotos = 5;
 
   /// Links the founder pasted for the page.
   static List<String> _pasted(Map<String, dynamic> v) =>
@@ -8845,7 +8865,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   Widget _photosRow(Map<String, dynamic> v, {bool fresh = false}) {
     final urls = _pasted(v);
     final count = _photoCount(v);
-    final enough = count >= minPhotos;
+    final enough = count >= fullPhotos;
     final auto = !fresh && v['website_photos_auto'] == true;
     if (!fresh && _findingPhotos(v)) {
       // keep reloading until the suggestions are in
@@ -8887,8 +8907,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                     'and suggested photos appear on its card.'
                 : enough
                     ? '${urls.length} photos chosen for the page'
-                    : '${urls.length} of $minPhotos photos chosen '
-                        '($minPhotos needed before Approve)')
+                    : '${urls.length} of $fullPhotos photos chosen. One is '
+                        'enough to approve; five fill the page')
             : auto
             ? (weak > 0
                 ? '$count suggested, $weak weak (few clear shots on '
@@ -8897,7 +8917,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                     'Swap any, or Approve to keep them')
             : enough
                 ? '$count photo${count == 1 ? '' : 's'} ready for the page'
-                : '$count of $minPhotos photos needed before Approve',
+                : count == 0
+                    ? 'No photos yet. Add at least one to approve'
+                    : '$count photo${count == 1 ? '' : 's'}. Enough to approve: '
+                        'the page shows a smaller gallery. Add more if you find them',
         style: TextStyle(
             fontSize: 12.5,
             color: fresh && urls.isEmpty
@@ -9575,7 +9598,11 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
 
   (String, String) _checkPhotos(Map<String, dynamic> v) {
     final n = _photoCount(v);
-    if (n < minPhotos) return ('warn', 'Photos: $n of $minPhotos');
+    if (n < fullPhotos) {
+      return ('warn', n == 0
+          ? 'Photos: none yet'
+          : 'Photos: only $n, fine to approve by hand');
+    }
     final c = _photoChecks['${v['id']}'];
     final dups = (c?['dups'] as List?) ?? const [];
     if (dups.isNotEmpty) {
@@ -9879,7 +9906,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               icon: const Icon(Icons.check, size: 18),
               label: Text(_photoCount(v) >= minPhotos
                   ? 'Approve'
-                  : (_findingPhotos(v) ? 'Finding photos…' : 'Add $minPhotos photos to approve'))),
+                  : (_findingPhotos(v) ? 'Finding photos…' : 'Add a photo to approve'))),
         ]),
       ]),
     );
@@ -11582,13 +11609,15 @@ class _PhotosPageState extends State<_PhotosPage> {
                     ? (n >= 5
                         ? 'Five photos. The page is full.'
                         : '$n of 5. You can save now and add the rest later.')
-                    : n >= _WebsiteScreenState.minPhotos
+                    : n >= _WebsiteScreenState.fullPhotos
                         ? '$n photos. Enough to approve.'
-                        : '$n of ${_WebsiteScreenState.minPhotos} needed.',
+                        : n >= _WebsiteScreenState.minPhotos
+                            ? '$n of 5. Enough to approve; five fill the page.'
+                            : 'Add at least one photo.',
                 style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: n >= (widget.livePage ? 5 : _WebsiteScreenState.minPhotos)
+                    color: n >= (widget.livePage ? 5 : _WebsiteScreenState.fullPhotos)
                         ? Brand.success
                         : Brand.goldTextDark)),
             const SizedBox(height: 10),
