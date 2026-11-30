@@ -631,6 +631,14 @@ def run():
             r['error'] = str(err)[:300]
             report['errors'].append(r['error'])
         report['pages'].append(r)
+    # Read the settings again before saving, so pages added while this
+    # run was going are kept (29 Nov 2026: two Ancoats pages added
+    # mid-run were written over by the run's older copy).
+    try:
+        fresh = sb('sync_settings?key=eq.area_pages&select=value') or []
+        cfg = (fresh[0]['value'] if fresh else None) or cfg
+    except Exception:  # noqa: BLE001
+        pass
     cfg['last_run'] = now().isoformat()
     cfg['photos'] = photos
     cfg['last_report'] = report['pages']
