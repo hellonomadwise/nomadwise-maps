@@ -7346,3 +7346,6 @@ Jonathan: "it should be possible for me to list this space with less than 5 phot
 
 ## 30 Nov 2026: chats no longer sit on a spinner; lighter reloads while photos are found
 Jonathan: "why is this taking so long to load" (the Splendorflex chat). Between 14:41 and 14:53 UTC the database was cancelling queries for taking too long; the chat's reading never came back, so it span. A chat reading now gives up after 15 seconds with "This is taking longer than usual. Trying again…", and tries again eight seconds later. The Pages screen's 20-second reload while photos are being found now reads only the lists (not Next up, Claude's Location picks or the website and photo checks), and skips while the page is out of sight; Next up alone took about 3.7 seconds a reading and was the database's biggest cost.
+
+## 30 Nov 2026: Sitemap first in the Pages row
+Jonathan: "in the filter options, Sitemap is always cut off the list, but this is actually the one I most like to see". The Sitemap chip now comes first, before Candidates.

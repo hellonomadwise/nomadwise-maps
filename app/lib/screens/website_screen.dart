@@ -5270,6 +5270,22 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             'unusual: then they wait here too.',
         empty: 'No owner changes waiting.'
       ),
+      // First in the row (Jonathan, 30 Nov 2026: "Sitemap is always cut
+      // off the list, but this is actually the one I most like to see").
+      (
+        key: 'sitemap',
+        label: 'Sitemap',
+        count: _sitemap.length +
+            _sitemapRegions.length +
+            _sitemapLocations.length +
+            _sitemapCountries.length,
+        color: Brand.goldTextDark,
+        hint: 'Released listings needing a sitemap entry, plus a log of '
+            'every region, location and country page set up since the log '
+            'began. The directory pages matter most: one of them carries a '
+            'whole city.',
+        empty: 'Sitemap is up to date.'
+      ),
       // Before New spaces: places the nightly job found, not spaces yet.
       // A backlog to work through, so it is not counted in To do.
       (
@@ -5331,20 +5347,6 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         hint: 'Approved. The draft and its Images entry are created within '
             'minutes, then it is yours to finish in Webflow: words, publish.',
         empty: 'No drafts waiting in Webflow.'
-      ),
-      (
-        key: 'sitemap',
-        label: 'Sitemap',
-        count: _sitemap.length +
-            _sitemapRegions.length +
-            _sitemapLocations.length +
-            _sitemapCountries.length,
-        color: Brand.goldTextDark,
-        hint: 'Released listings needing a sitemap entry, plus a log of '
-            'every region, location and country page set up since the log '
-            'began. The directory pages matter most: one of them carries a '
-            'whole city.',
-        empty: 'Sitemap is up to date.'
       ),
       (
         key: 'closed',
