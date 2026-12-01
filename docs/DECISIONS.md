@@ -7352,3 +7352,6 @@ Jonathan: "in the filter options, Sitemap is always cut off the list, but this i
 
 ## 1 Dec 2026: Claude model moved to claude-sonnet-5-5
 claude-sonnet-4-5 was retired by Anthropic on 30 Nov 2026, so every Claude call made from the database (Ask Claude for Locations and Regions, the website check, price reading, the site chat on nomadwise.io, admin reads) answered 404. The Vault secret anthropic_model was set to claude-sonnet-5-5, which every one of those functions reads first; that fixed them at once. Migration 372 changes the name written in each function as a fallback too. Only two asks had failed (Industrious Brickell's Location, Cubo Soho's website check); both were asked again.
+
+## 1 Dec 2026: Claude answers without thinking first
+Jonathan, Ask Claude on YourOffice Denver: "says your answer could not be read." claude-sonnet-5-5 thinks before answering unless told not to, and the thinking used up the whole answer length, so no answer was written. Every Claude request from the database now sends "thinking": {"type": "between_tools"}, this model's way of turning it off (migration 373; applied by hand first so it took effect at once, and safe to run again). Two Location asks that had failed this way (YourOffice Denver, Industrious Brickell) were asked again and answered.
