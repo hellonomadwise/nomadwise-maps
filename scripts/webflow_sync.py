@@ -3001,10 +3001,21 @@ if queued:
         want_l = (v.get('website_new_location') or '').strip()
         if want_l and not chosen_loc:
             hit = None
+            # 1 Dec 2026: with no Region picked, a typed Location name
+            # matched the first Location of that name anywhere ("Old
+            # Town" filed an Edinburgh space under Dubrovnik, "West End"
+            # a Glasgow one under Vancouver). Now only a Location whose
+            # Region the space can be in counts.
+            fit_names = [n for n in [v.get('neighbourhood'), v.get('city')]
+                         + google_names(v) if n]
             for loc in locations:
                 lf = loc.get('fieldData') or {}
-                same_region = (not chosen) or chosen in (
-                    lf.get('region-3'), *(lf.get('region-2') or []))
+                if chosen:
+                    same_region = chosen in (
+                        lf.get('region-3'), *(lf.get('region-2') or []))
+                else:
+                    reg_ = region_of_loc(loc)
+                    same_region = bool(reg_) and region_fits(v, reg_, fit_names)
                 if (not loc.get('isArchived') and not loc.get('isDraft')
                         and same_region
                         and _norm(lf.get('name-label')) == _norm(want_l)):
@@ -3028,8 +3039,16 @@ if queued:
             region = (region_by_id.get(chosen) if chosen else None) or \
                 region_by_id.get(lf.get('region-3')) or \
                 region_by_id.get((lf.get('region-2') or [None])[0])
-            if region:
+            fit_names = [n for n in [v.get('neighbourhood'), v.get('city')]
+                         + google_names(v) if n]
+            if region and (chosen or region_fits(v, region, fit_names)):
                 return region, loc
+            if region:
+                # A Location in a Region the space cannot be in (Kuala
+                # Lumpur's City Centre on a Manchester space): ignored.
+                report.setdefault('warnings', []).append(
+                    f"{v.get('name')}: Location {lf.get('name-label')} is "
+                    f"in another city; ignored")
         no_location = chosen_loc == 'none'
         # The app's own names first, then Google's English names
         # (the app may hold a local-language city like Kobenhavn).
