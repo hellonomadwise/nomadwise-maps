@@ -55,6 +55,9 @@ class HomeView extends StatefulWidget {
   /// and the switch above the chart ('' all, 'listed', 'new').
   final void Function(DateTime week, String who)? onOutreachWeek;
 
+  /// A bar of "New pages live each day" tapped: its day.
+  final void Function(DateTime day)? onPagesDay;
+
   /// admin_listings_goal() (migration 367): pages live against the
   /// goal, new pages each day, the streak. Null until read.
   final Map<String, dynamic>? listings;
@@ -66,6 +69,7 @@ class HomeView extends StatefulWidget {
     this.error,
     this.actions = const [],
     this.onOutreachWeek,
+    this.onPagesDay,
     this.listings,
   });
 
@@ -301,8 +305,11 @@ class _HomeViewState extends State<HomeView> {
                 ? '${_monthName(r['month'])} so far'
                 : _monthName(r['month']),
             [(_num(r['n']), r['so_far'] == true ? const Color(0xFFA7D7B3) : Brand.success)],
+            title: '${_monthFull(r['month'])}${r['so_far'] == true ? ' so far' : ''}',
           ),
       ],
+      unit: 'claims',
+      compare: true,
     );
   }
 
@@ -311,10 +318,19 @@ class _HomeViewState extends State<HomeView> {
     return d == null ? '' : DateFormat('MMM').format(d);
   }
 
+  static String _monthFull(Object? m) {
+    final d = _date(m);
+    return d == null ? '' : DateFormat('MMMM y').format(d);
+  }
+
   Widget _monthsChart(String key) => HomeBarChart(
         columns: [
-          for (final r in _list(key)) BarColumn(_monthName(r['month']), [(_num(r['n']), _blue)]),
+          for (final r in _list(key))
+            BarColumn(_monthName(r['month']), [(_num(r['n']), _blue)],
+                title: _monthFull(r['month'])),
         ],
+        unit: key == 'google' ? 'times shown' : '',
+        compare: true,
       );
 
   /// Page views stacked: older pages in blue, pages new since Sep 2026 in
@@ -325,8 +341,15 @@ class _HomeViewState extends State<HomeView> {
             BarColumn(_monthName(r['month']), [
               (math.max(0.0, _num(r['n']) - _num(r['new'])), _blue),
               (_num(r['new']), Brand.success),
-            ]),
+            ],
+                title: _monthFull(r['month']),
+                split: [
+                  ('Older pages', math.max(0.0, _num(r['n']) - _num(r['new'])), _blue),
+                  ('New since Sep', _num(r['new']), Brand.success),
+                ]),
         ],
+        unit: 'views',
+        compare: true,
       );
 
   /// "1.7k in November · older 92% · new 8% (139)": share of the last
@@ -552,6 +575,8 @@ class _HomeViewState extends State<HomeView> {
           totals: true,
           height: phone ? 90 : 110,
           compactLabels: phone,
+          unit: 'sent',
+          tapHint: 'Tap to see who',
           onTap: widget.onOutreachWeek == null
               ? null
               : (i) {
@@ -741,11 +766,32 @@ class _HomeViewState extends State<HomeView> {
             columns: [
               for (final (i, d) in days.indexed)
                 BarColumn(label(i),
-                    [(_num(d['n']), _num(d['n']) >= daily ? met : under)]),
+                    [(_num(d['n']), _num(d['n']) >= daily ? met : under)],
+                    title: _date(d['day']) == null
+                        ? null
+                        : DateFormat('EEEE d MMM').format(_date(d['day'])!),
+                    split: d['coworking'] == null
+                        ? const []
+                        : [
+                            ('Coworking', _num(d['coworking']), met),
+                            ('Cafes',
+                                math.max(0.0, _num(d['n']) - _num(d['coworking'])),
+                                Brand.gold),
+                          ]),
             ],
             height: phone ? 90 : 110,
             barGap: phone ? 1 : 3,
             compactLabels: phone,
+            unit: 'pages',
+            tapHint: 'Tap to see them',
+            onTap: widget.onPagesDay == null
+                ? null
+                : (i) {
+                    final day = _date(days[i]['day']);
+                    if (day != null && _num(days[i]['n']) > 0) {
+                      widget.onPagesDay!(day);
+                    }
+                  },
           ),
         // The money model lives on its own screen (Jonathan, 28 Nov
         // 2026: "I'd not like this modelling showing on the main
@@ -1246,8 +1292,12 @@ class _HomeViewState extends State<HomeView> {
         HomeBarChart(
           columns: [
             for (final (i, d) in days.indexed)
-              BarColumn(last ? label(i) : '', [(_num(d[r.$1]), r.$3)]),
+              BarColumn(last ? label(i) : '', [(_num(d[r.$1]), r.$3)],
+                  title: _date(d['day']) == null
+                      ? null
+                      : '${r.$2} · ${DateFormat('EEE d MMM').format(_date(d['day'])!)}'),
           ],
+          tapHint: 'Tap for the day',
           height: phone ? 44 : 52,
           barGap: phone ? 1 : 3,
           compactLabels: phone,
@@ -1549,10 +1599,17 @@ class _Segmented extends StatelessWidget {
 // ------------------------------------------------------------- chart
 
 /// One bar: its label under it and its parts, bottom first.
+/// [title] heads the box shown on hover (the label when null), and
+/// [split] lists what the bar is made of, named, for that box
+/// (Jonathan, 1 Dec 2026: "can these charts be clickable. with hover
+/// over with split").
 class BarColumn {
   final String label;
   final List<(double, Color)> parts;
-  const BarColumn(this.label, this.parts);
+  final String? title;
+  final List<(String, double, Color)> split;
+  const BarColumn(this.label, this.parts,
+      {this.title, this.split = const []});
   double get total => parts.fold(0.0, (s, p) => s + p.$1);
 }
 
@@ -1577,6 +1634,15 @@ class HomeBarChart extends StatelessWidget {
   /// Space either side of each bar; null picks it from the number of
   /// bars (a chart of 30 days needs thin gaps).
   final double? barGap;
+
+  /// What a bar counts ("pages", "claims"), for the hover box.
+  final String unit;
+
+  /// The hover box says how the bar compares with the one before.
+  final bool compare;
+
+  /// A line at the foot of the hover box, such as "Tap to see them".
+  final String? tapHint;
   const HomeBarChart({
     super.key,
     required this.columns,
@@ -1586,7 +1652,80 @@ class HomeBarChart extends StatelessWidget {
     this.compactLabels = false,
     this.onTap,
     this.barGap,
+    this.unit = '',
+    this.compare = false,
+    this.tapHint,
   });
+
+  static final _n = NumberFormat.decimalPattern('en_GB');
+
+  /// The box shown on hover (a long press on a phone): the bar's day or
+  /// month, its total, what it is made of, and how it compares.
+  InlineSpan _tip(int i) {
+    final c = columns[i];
+    final total = c.total;
+    String fmt(double v) => _n.format(v.round());
+    final head = (c.title ?? c.label).trim();
+    final spans = <InlineSpan>[
+      if (head.isNotEmpty)
+        TextSpan(
+            text: '$head\n',
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: Brand.ink)),
+      TextSpan(
+          text: '${fmt(total)}${unit.isEmpty ? '' : ' $unit'}',
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: Brand.ink)),
+    ];
+    if (target != null && target! > 0) {
+      spans.add(TextSpan(
+          text: total >= target! ? '  · target met' : '  · target ${fmt(target!)}',
+          style: const TextStyle(fontSize: 12, color: Brand.inkSecondary)));
+    }
+    for (final p in c.split) {
+      final share = total > 0 ? ' (${(p.$2 / total * 100).round()}%)' : '';
+      spans.add(TextSpan(children: [
+        const TextSpan(text: '\n'),
+        TextSpan(text: '●  ', style: TextStyle(color: p.$3, fontSize: 12)),
+        TextSpan(
+            text: '${p.$1}: ${fmt(p.$2)}$share',
+            style: const TextStyle(fontSize: 12.5, color: Brand.ink)),
+      ]));
+    }
+    if (compare && i > 0) {
+      final before = columns[i - 1].total;
+      if (before > 0) {
+        final ch = ((total - before) / before * 100).round();
+        spans.add(TextSpan(
+            text: '\n${ch >= 0 ? '+' : ''}$ch% on ${columns[i - 1].title ?? columns[i - 1].label}',
+            style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: ch >= 0 ? Brand.success : Brand.accent)));
+      }
+    }
+    if (tapHint != null && onTap != null) {
+      spans.add(TextSpan(
+          text: '\n$tapHint',
+          style: const TextStyle(fontSize: 11.5, color: Brand.inkMuted)));
+    }
+    return TextSpan(children: spans, style: const TextStyle(height: 1.5));
+  }
+
+  Widget _hover(int i, Widget child) => Tooltip(
+        richMessage: _tip(i),
+        waitDuration: Duration.zero,
+        showDuration: const Duration(seconds: 4),
+        preferBelow: false,
+        verticalOffset: 12,
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Brand.border),
+            boxShadow: const [
+              BoxShadow(color: Color(0x22142032), blurRadius: 12, offset: Offset(0, 3)),
+            ]),
+        child: child,
+      );
 
   Widget _tappable(int i, Widget child) => onTap == null
       ? child
@@ -1665,7 +1804,7 @@ class HomeBarChart extends StatelessWidget {
                 child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   for (final (i, c) in columns.indexed)
                     Expanded(
-                      child: _tappable(i, Padding(
+                      child: _hover(i, _tappable(i, Padding(
                         padding: EdgeInsets.symmetric(
                             horizontal: barGap ??
                                 (columns.length > 4 ? (compactLabels ? 4 : 8) : 6)),
@@ -1696,7 +1835,7 @@ class HomeBarChart extends StatelessWidget {
                                       fontSize: 11, fontWeight: FontWeight.w700, color: Brand.ink)),
                             ),
                         ]),
-                      )),
+                      ))),
                     ),
                 ]),
               ),
@@ -1740,6 +1879,120 @@ class _Dashes extends CustomPainter {
   bool shouldRepaint(_Dashes old) => old.color != color;
 }
 
+
+// ------------------------------------------------- one day's new pages
+
+/// The pages behind one bar of "New pages live each day": coworking
+/// first, then cafes, each with its city. A box in the middle on a
+/// computer, a sheet from the bottom on a phone; tapping a space opens
+/// its overview (Jonathan, 1 Dec 2026: "can these charts be
+/// clickable").
+Future<void> showPagesDay(
+  BuildContext context, {
+  required DateTime day,
+  required Future<List<Map<String, dynamic>>> Function() load,
+  required void Function(String venueId, String name) openSpace,
+}) {
+  final wide = MediaQuery.sizeOf(context).width >= 700;
+  Widget body(BuildContext ctx) => FutureBuilder<List<Map<String, dynamic>>>(
+        future: load(),
+        builder: (ctx, snap) {
+          final title = DateFormat('EEEE d MMMM').format(day);
+          if (snap.connectionState != ConnectionState.done) {
+            return const Padding(
+                padding: EdgeInsets.all(40),
+                child: Center(child: CircularProgressIndicator(color: Brand.red)));
+          }
+          if (snap.hasError) {
+            return Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text('Could not read that day: ${snap.error}',
+                    style: const TextStyle(color: Brand.red)));
+          }
+          final rows = snap.data ?? const [];
+          final cowork = rows.where((r) => r['type'] == 'coworking').toList();
+          final cafes = rows.where((r) => r['type'] != 'coworking').toList();
+          Widget group(String name, List<Map<String, dynamic>> list) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
+                    child: Text('$name · ${list.length}',
+                        style: const TextStyle(
+                            fontSize: 12,
+                            letterSpacing: .6,
+                            fontWeight: FontWeight.w800,
+                            color: Brand.inkMuted)),
+                  ),
+                  for (final r in list)
+                    ListTile(
+                      dense: true,
+                      title: Text('${r['name'] ?? ''}',
+                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                      subtitle: Text(
+                          [r['city'], r['country']]
+                              .where((x) => '${x ?? ''}'.trim().isNotEmpty)
+                              .join(', '),
+                          style: const TextStyle(fontSize: 12.5)),
+                      trailing: const Icon(Icons.chevron_right, size: 18),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        openSpace('${r['id']}', '${r['name'] ?? ''}');
+                      },
+                    ),
+                ],
+              );
+          return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 8, 4),
+              child: Row(children: [
+                Expanded(
+                  child: Text('$title: ${rows.length} new page${rows.length == 1 ? '' : 's'}',
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                ),
+                IconButton(
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    icon: const Icon(Icons.close)),
+              ]),
+            ),
+            Flexible(
+              child: ListView(shrinkWrap: true, padding: const EdgeInsets.only(bottom: 16), children: [
+                if (cowork.isNotEmpty) group('COWORKING', cowork),
+                if (cafes.isNotEmpty) group('CAFES', cafes),
+              ]),
+            ),
+          ]);
+        },
+      );
+  if (wide) {
+    return showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        insetPadding: const EdgeInsets.all(24),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        clipBehavior: Clip.antiAlias,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+              maxWidth: 560, maxHeight: MediaQuery.sizeOf(ctx).height * .8),
+          child: body(ctx),
+        ),
+      ),
+    );
+  }
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    backgroundColor: Colors.white,
+    shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+    builder: (ctx) => ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * .85),
+      child: body(ctx),
+    ),
+  );
+}
 
 // ----------------------------------------------------- one week's outreach
 

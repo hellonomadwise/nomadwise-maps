@@ -3223,6 +3223,16 @@ class SupabaseService {
 
   /// Home: every message we sent in the week starting [week] (a
   /// Monday), with the space and where things stand (migration 291).
+  /// The pages that went live on one London day (migration 376).
+  Future<List<Map<String, dynamic>>> adminPagesLiveOn(DateTime day) async {
+    final d = '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+    final res = await _db.rpc('admin_pages_live_on', params: {'p_day': d});
+    return [
+      for (final x in (res is List ? res : const []))
+        if (x is Map) Map<String, dynamic>.from(x)
+    ];
+  }
+
   Future<List<Map<String, dynamic>>> adminOutreachWeek(DateTime week) async {
     final d = '${week.year}-${week.month.toString().padLeft(2, '0')}-${week.day.toString().padLeft(2, '0')}';
     final res = await _db.rpc('admin_outreach_week', params: {'p_week': d});

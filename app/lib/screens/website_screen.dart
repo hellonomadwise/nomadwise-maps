@@ -4187,6 +4187,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       onRefresh: () async {
         await Future.wait([_loadHome(), _loadNextUp(), _load()]);
       },
+      onPagesDay: (day) => showPagesDay(context,
+          day: day,
+          load: () => _supabase.adminPagesLiveOn(day),
+          openSpace: (id, name) => openSpaceProfile(context, id, name)),
       onOutreachWeek: (week, who) => showOutreachWeek(context,
           week: week,
           who: who,

@@ -7364,3 +7364,6 @@ Jonathan: "all im doing is looking to see whether a location has been assigned, 
 
 ## 1 Dec 2026: a new Location's name on the site and label can be written
 Jonathan: "it should be possible to update the label and name on the site, in addition to the slug being editable". The New Location page has two more fields, Name on the site and Label, filled with the usual pattern ("Area, City" and "Cafes & Coworking Spaces in Area, City") and following the area name until written over, with a button back to the usual. Only a written-over value is sent (taxonomy_requests.site_name and .label, migration 374); the sync uses it in place of the pattern.
+
+## 1 Dec 2026: Home charts show a box on hover, and the new pages chart opens a day
+Jonathan: "can these charts be clickable. with hover over with split". Every bar on Home now shows a box on hover (a long press on a phone): the day or month in full, the total, what it is made of with shares (new pages: coworking and cafes; page views: older pages and new since Sep), against the target where there is one, and the change on the bar before for the monthly charts. A bar of "New pages live each day" opens the pages that went live that day, coworking then cafes, each opening its space (admin_pages_live_on, migration 376). Outreach and owner activity bars still open their own lists, now with "Tap to ..." in the box.
