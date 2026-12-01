@@ -7349,3 +7349,6 @@ Jonathan: "why is this taking so long to load" (the Splendorflex chat). Between 
 
 ## 30 Nov 2026: Sitemap first in the Pages row
 Jonathan: "in the filter options, Sitemap is always cut off the list, but this is actually the one I most like to see". The Sitemap chip now comes first, before Candidates.
+
+## 1 Dec 2026: Claude model moved to claude-sonnet-5-5
+claude-sonnet-4-5 was retired by Anthropic on 30 Nov 2026, so every Claude call made from the database (Ask Claude for Locations and Regions, the website check, price reading, the site chat on nomadwise.io, admin reads) answered 404. The Vault secret anthropic_model was set to claude-sonnet-5-5, which every one of those functions reads first; that fixed them at once. Migration 372 changes the name written in each function as a fallback too. Only two asks had failed (Industrious Brickell's Location, Cubo Soho's website check); both were asked again.
