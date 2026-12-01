@@ -378,7 +378,7 @@
 
   var CSS = [
     'html.nwl-on [data-nwl-old]{display:none!important}',
-    '.nwl{--r:#FF444F;--d:#2C2C2C;--g:#5B6470;--b:#E3E5E8;font-family:Roboto,system-ui,sans-serif;color:var(--d);max-width:var(--nwl-w,980px);margin:0 auto;padding:0 0 40px;box-sizing:border-box;text-align:left}',
+    '.nwl{--r:#FF444F;--d:#2C2C2C;--g:#5B6470;--b:#E3E5E8;font-family:Roboto,system-ui,sans-serif;color:var(--d);width:100%;min-width:0;max-width:var(--nwl-w,980px);margin:0 auto;padding:0 0 40px;box-sizing:border-box;text-align:left}',
     '.nwl *,.nwl-sheet *{box-sizing:border-box}',
     '.nwl [hidden],.nwl-sheet[hidden],.nwl-sheet [hidden],.nwl-fab[hidden]{display:none!important}',
     '.nwl-i{width:16px;height:16px;flex:none}',
@@ -474,7 +474,7 @@
     '.nwl-strip .nwl-mini{flex:none;scroll-snap-align:center;box-shadow:0 2px 10px rgba(31,35,40,.22);border:1px solid transparent}',
     '.nwl-strip .nwl-mini.hot{border-color:var(--r)}',
     '@media (max-width:991px){',
-    ' .nwl{max-width:none;padding:0 16px 88px}',
+    ' .nwl{max-width:100vw;padding:0 16px 88px}',
     ' .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
     ' .nwl-chips::-webkit-scrollbar{display:none}',
     ' .nwl-qw{flex:1 1 100%;order:3}.nwl-q{width:100%;font-size:16px}',
@@ -486,6 +486,9 @@
     // screens keep the site's own width. The heading, breadcrumb and
     // cards line up with the logo, as they do there.
     '@media (min-width:1200px) and (max-width:1919px){html.nwl-on .hero_container,html.nwl-on .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px))!important;width:100%}}',
+    // The heading and its line sit on the left, above the chips.
+    'html.nwl-on .hero_section [class*="max-width"],html.nwl-on .hero_section [class*="margin-bottom"]{max-width:none!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}',
+    'html.nwl-on .hero_section h1,html.nwl-on .hero_section p{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important}',
     '@media (min-width:992px){',
     ' html.nwl-on .hero_section .page-padding-4{padding-left:0!important;padding-right:0!important}',
     ' .nwl-fab{display:none!important}',
@@ -561,9 +564,23 @@
     var pts = shown().map(pos).filter(Boolean);
     if (!pts.length) pts = CARDS.map(pos).filter(Boolean);
     if (!pts.length) return;
+    pts = core(pts);
     autoUntil = Date.now() + 900;
     if (pts.length === 1) map.setView(pts[0], 15, { animate: !!anim });
     else map.fitBounds(pts, { padding: [36, 36], maxZoom: 16, animate: !!anim });
+  }
+  // One space placed far from the rest (a wrong position in the data)
+  // must not zoom the whole map out: the opening view covers the main
+  // group, and the stray pin is still there when the map is moved.
+  function core(pts) {
+    if (pts.length < 4) return pts;
+    function med(a) { a = a.slice().sort(function (x, y) { return x - y; }); return a[Math.floor(a.length / 2)]; }
+    var la = med(pts.map(function (p) { return p[0]; })), lo = med(pts.map(function (p) { return p[1]; }));
+    var k = Math.cos(la * Math.PI / 180);
+    var d = pts.map(function (p) { var y = p[0] - la, x = (p[1] - lo) * k; return Math.sqrt(x * x + y * y); });
+    var lim = Math.max(4 * med(d), 0.03);
+    var keep = pts.filter(function (p, i) { return d[i] <= lim; });
+    return keep.length >= 3 ? keep : pts;
   }
   function showAreaBtn() {
     var b = mapBox.querySelector('.nwl-area');
