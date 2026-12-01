@@ -1578,8 +1578,13 @@ def create_location(req):
     cname = (country or {}).get('fieldData', {}).get('name') or ''
     rlabel = rf.get('name-label') or rf.get('name')
     name = req['name'].strip()
+    # Written on the New Location page, or the usual pattern
+    # (migration 374, 1 Dec 2026).
+    site_name = (req.get('site_name') or '').strip() or f'{name}, {rlabel}'
+    label = ((req.get('label') or '').strip()
+             or f'Cafes & Coworking Spaces in {name}, {rlabel}')
     fields = {
-        'name': f'{name}, {rlabel}',
+        'name': site_name,
         'slug': unique_slug(
             slugify(req.get('slug') or '')
             or f'{slugify(cname)}-{slugify(rlabel)}-{slugify(name)}'.strip('-'),
@@ -1589,7 +1594,7 @@ def create_location(req):
         'region-3': region['id'],
         'region-2': [region['id']],
         'location-id': f'filter-{slugify(name)}',
-        'category-label': f'Cafes & Coworking Spaces in {name}, {rlabel}',
+        'category-label': label,
         'h2-header': f'A little bit about {name}',
         'h2-description': rich(req.get('description')),
         'turned-on': True,

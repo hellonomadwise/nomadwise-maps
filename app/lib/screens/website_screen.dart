@@ -13349,6 +13349,13 @@ class _NewLocationPageState extends State<_NewLocationPage> {
   final _desc = TextEditingController();
   final _slugCtl = TextEditingController();
   bool _slugTouched = false;
+  // The name on the site and the label follow the area name and Region
+  // until written over (Jonathan, 1 Dec 2026: "it should be possible to
+  // update the label and name on the site, in addition to the slug").
+  final _siteNameCtl = TextEditingController();
+  final _labelCtl = TextEditingController();
+  bool _siteNameTouched = false;
+  bool _labelTouched = false;
   Map<String, dynamic>? _region;
   bool _busy = false;
 
@@ -13359,7 +13366,21 @@ class _NewLocationPageState extends State<_NewLocationPage> {
         .where((r) => r['id'] == widget.initialRegionId)
         .firstOrNull;
     _slugCtl.text = _slugSuggestion;
+    _siteNameCtl.text = _siteNameSuggestion;
+    _labelCtl.text = _labelSuggestion;
   }
+
+  String get _areaAndCity {
+    final n = _name.text.trim();
+    final r = _region;
+    if (n.isEmpty) return '';
+    return r == null ? n : '$n, ${r['name']}';
+  }
+
+  String get _siteNameSuggestion => _areaAndCity;
+
+  String get _labelSuggestion =>
+      _areaAndCity.isEmpty ? '' : 'Cafes & Coworking Spaces in $_areaAndCity';
 
   static String _slug(String x) => _WebsiteScreenState._slugify(x);
 
@@ -13386,6 +13407,8 @@ class _NewLocationPageState extends State<_NewLocationPage> {
 
   void _refreshSlug() {
     if (!_slugTouched) _slugCtl.text = _slugSuggestion;
+    if (!_siteNameTouched) _siteNameCtl.text = _siteNameSuggestion;
+    if (!_labelTouched) _labelCtl.text = _labelSuggestion;
     setState(() {});
   }
 
@@ -13542,6 +13565,11 @@ class _NewLocationPageState extends State<_NewLocationPage> {
         'slug': _slugPreview,
         'description': _desc.text.trim().isEmpty ? null : _desc.text.trim(),
         'venue_id': widget.venueId,
+        // Only when written over; otherwise the sync's usual pattern.
+        if (_siteNameTouched && _siteNameCtl.text.trim().isNotEmpty)
+          'site_name': _siteNameCtl.text.trim(),
+        if (_labelTouched && _labelCtl.text.trim().isNotEmpty)
+          'label': _labelCtl.text.trim(),
       });
       if (mounted) Navigator.pop(context, name);
     } catch (e) {
@@ -13618,6 +13646,38 @@ class _NewLocationPageState extends State<_NewLocationPage> {
                         : null)),
             const SizedBox(height: 12),
             TextField(
+                controller: _siteNameCtl,
+                onChanged: (_) => setState(() => _siteNameTouched = true),
+                decoration: InputDecoration(
+                    labelText: 'Name on the site',
+                    helperText: 'Usually "Area, City"',
+                    suffixIcon: _siteNameTouched
+                        ? IconButton(
+                            tooltip: 'Back to the usual',
+                            icon: const Icon(Icons.refresh, size: 18),
+                            onPressed: () {
+                              _siteNameTouched = false;
+                              _refreshSlug();
+                            })
+                        : null)),
+            const SizedBox(height: 12),
+            TextField(
+                controller: _labelCtl,
+                onChanged: (_) => setState(() => _labelTouched = true),
+                decoration: InputDecoration(
+                    labelText: 'Label (the heading on the page)',
+                    helperText: 'Usually "Cafes & Coworking Spaces in Area, City"',
+                    suffixIcon: _labelTouched
+                        ? IconButton(
+                            tooltip: 'Back to the usual',
+                            icon: const Icon(Icons.refresh, size: 18),
+                            onPressed: () {
+                              _labelTouched = false;
+                              _refreshSlug();
+                            })
+                        : null)),
+            const SizedBox(height: 12),
+            TextField(
                 controller: _desc,
                 minLines: 3,
                 maxLines: 8,
@@ -13651,8 +13711,8 @@ class _NewLocationPageState extends State<_NewLocationPage> {
                   color: Brand.field, borderRadius: BorderRadius.circular(12)),
               child: Text(
                   'Page: /locations/${_slugPreview.isEmpty ? '...' : _slugPreview}\n'
-                  'Name on the site: $nameText$regionText\n'
-                  'Label: Cafes & Coworking Spaces in $nameText$regionText',
+                  'Name on the site: ${_siteNameCtl.text.trim().isEmpty ? '$nameText$regionText' : _siteNameCtl.text.trim()}\n'
+                  'Label: ${_labelCtl.text.trim().isEmpty ? 'Cafes & Coworking Spaces in $nameText$regionText' : _labelCtl.text.trim()}',
                   style: const TextStyle(fontSize: 12.5, height: 1.5)),
             ),
             const SizedBox(height: 16),
