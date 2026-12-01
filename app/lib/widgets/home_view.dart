@@ -407,10 +407,9 @@ class _HomeViewState extends State<HomeView> {
       _Card(
           child: _Titled(
               title: 'Page views',
-              // From 6 Nov 2026 our own counter replaced PostHog and counted
-              // automated visits too; from 2 Dec only people are counted
-              // (Jonathan, 1 Dec 2026). So 6 Nov to 1 Dec reads high.
-              sub: 'Nov includes bots',
+              // People only. 6 to 30 Nov 2026 was replaced with PostHog's
+              // people-only figures (the counter had counted bots); from
+              // 1 Dec the counter itself leaves bots out (Jonathan, 1 Dec 2026).
               foot: _lastMonth('views'),
               child: _monthsChart('views'))),
     ];
