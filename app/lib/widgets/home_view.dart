@@ -317,6 +317,26 @@ class _HomeViewState extends State<HomeView> {
         ],
       );
 
+  /// Page views stacked: older pages in blue, pages new since Sep 2026 in
+  /// green on top (Jonathan, 1 Dec 2026: split older and newer URLs).
+  Widget _viewsChart() => HomeBarChart(
+        columns: [
+          for (final r in _list('views'))
+            BarColumn(_monthName(r['month']), [
+              (math.max(0.0, _num(r['n']) - _num(r['new'])), _blue),
+              (_num(r['new']), Brand.success),
+            ]),
+        ],
+      );
+
+  /// "1.7k in November · 139 on new pages".
+  String _viewsFoot() {
+    final rows = _list('views');
+    if (rows.isEmpty) return '';
+    final nw = _num(rows.last['new']).round();
+    return '${_lastMonth('views')} · ${_whole(nw)} on new pages';
+  }
+
   /// "115k in October": the last full month.
   String _lastMonth(String key) {
     final rows = _list(key);
@@ -410,8 +430,10 @@ class _HomeViewState extends State<HomeView> {
               // People only. 6 to 30 Nov 2026 was replaced with PostHog's
               // people-only figures (the counter had counted bots); from
               // 1 Dec the counter itself leaves bots out (Jonathan, 1 Dec 2026).
-              foot: _lastMonth('views'),
-              child: _monthsChart('views'))),
+              // Green: pages new since Sep 2026 (listing_new_pages, migration 375).
+              sub: 'green = new since Sep',
+              foot: _viewsFoot(),
+              child: _viewsChart())),
     ];
     const gap = 14.0;
     final across = inner >= 980 ? 4 : 2;
