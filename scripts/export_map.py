@@ -131,6 +131,39 @@ def site_was_built(web_dir, url, key):
     return False
 
 
+def export_spaces(web_dir, url, key):
+    """The spaces behind the location pages on nomadwise.io
+    (web/locations.js, migration 377): where each one is, its rating,
+    WiFi speed, day pass price and features, as one file served with
+    the site (data/spaces.json). If anything looks wrong no file is
+    written and the page draws its cards without prices or a map."""
+    out = os.path.join(web_dir, 'data', 'spaces.json')
+    try:
+        if not url or not key:
+            raise RuntimeError('SUPABASE_URL or SUPABASE_ANON_KEY missing')
+        req = urllib.request.Request(
+            f'{url}/rest/v1/rpc/location_spaces',
+            data=b'{}', method='POST',
+            headers={
+                'apikey': key,
+                'Authorization': f'Bearer {key}',
+                'Content-Type': 'application/json',
+            })
+        with urllib.request.urlopen(req, timeout=120) as r:
+            rows = json.loads(r.read().decode('utf-8'))
+        if not isinstance(rows, list):
+            raise RuntimeError('answer is not a list')
+        if len(rows) < MIN_SPACES:
+            raise RuntimeError(f'only {len(rows)} spaces, expected at least {MIN_SPACES}')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        text = json.dumps({'spaces': rows}, separators=(',', ':'), ensure_ascii=False)
+        with open(out, 'w', encoding='utf-8') as f:
+            f.write(text)
+        print(f'spaces file: {len(rows)} spaces, {len(text.encode("utf-8"))} bytes -> {out}')
+    except (urllib.error.URLError, RuntimeError, ValueError, OSError) as e:
+        print(f'spaces file not written: {e} (location pages show no prices or map)')
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else 'app/build/web/data/map.json'
     url = os.environ.get('SUPABASE_URL', '').rstrip('/')
@@ -139,6 +172,7 @@ def main():
     if not site_was_built(web_dir, url, key):
         sys.exit(1)
     fill_chat_box(web_dir, url, key)
+    export_spaces(web_dir, url, key)
     report = {'at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'written': False}
     try:

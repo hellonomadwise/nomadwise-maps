@@ -1,0 +1,947 @@
+/* The new location page on nomadwise.io (/locations/<slug>): design
+ * "D, directory with map", picked by Jonathan on 1 Dec 2026
+ * (listings/2026-12-01-location-pages-option-d-directory-with-map.md).
+ *
+ * PREVIEW ONLY for now. crumb.js loads this file on a location page
+ * only when the address has ?preview=1 (remembered for that browser
+ * tab; ?preview=0 turns it off again). Every other visitor gets the
+ * page exactly as it was, and this file is never even fetched.
+ *
+ * What it does: reads the Webflow cards already in the page (each one
+ * holds its photo, rating, WiFi speed, cafe or coworking, and every
+ * filter field), hides the old chips, sort, list and banner column,
+ * and draws in their place:
+ *   - the same filter chips, Sort and Search
+ *   - a grid of photo cards with rating, WiFi, a price line and two
+ *     feature tags, the whole card a link to the space
+ *   - a map of our own (Leaflet + OpenStreetMap, no Google) in three
+ *     sizes on a computer: normal, expanded, hidden; remembered
+ *   - on a phone, two cards across and a red Map button that opens a
+ *     full-screen map with the chips and cards to swipe
+ * The old page stays in the HTML underneath. If anything here fails,
+ * off() puts the page back as it was.
+ *
+ * Positions, prices and the spaces outside this area come from
+ * /data/spaces.json, written by the build (scripts/export_map.py,
+ * migration 377). Without that file the cards still draw, with no
+ * prices and no map.
+ */
+(function () {
+  'use strict';
+  if (window.__nwLoc) return;
+  var pm = /^\/locations\/([a-z0-9-]+)\/?$/i.exec(location.pathname || '');
+  if (!pm) return;
+  var ON = false;
+  try {
+    var pv = /[?&]preview=([01])(&|$)/.exec(location.search || '');
+    if (pv) {
+      if (pv[1] === '1') sessionStorage.setItem('nwl_preview', '1');
+      else sessionStorage.removeItem('nwl_preview');
+    }
+    ON = sessionStorage.getItem('nwl_preview') === '1';
+  } catch (e) { ON = /[?&]preview=1(&|$)/.test(location.search || ''); }
+  if (!ON) return;
+  window.__nwLoc = true;
+
+  var LOC = pm[1].toLowerCase();
+  var BASE = 'https://nomadmaps.io/';
+  try {
+    var cs = document.currentScript;
+    if (cs && cs.src && /locations\.js/.test(cs.src)) BASE = cs.src.replace(/locations\.js.*$/, '');
+  } catch (e) {}
+  var LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
+  // The map background. One line to change when a quieter style is chosen.
+  var TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+  var TILES_BY = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  var WIDE = 1320;
+
+  // ---------------------------------------------------------------- helpers
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
+  function track(ev, props) {
+    try {
+      if (window.posthog && window.posthog.capture) {
+        props = props || {}; props.location = LOC; props.preview = true;
+        window.posthog.capture(ev, props);
+      }
+    } catch (e) {}
+  }
+  function ico(d, cls, fill) {
+    return '<svg class="nwl-i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="' + (fill ? 'currentColor' : 'none') +
+      '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+  var I = {
+    star: 'M12 17.75l-6.172 3.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z',
+    wifi: 'M12 18l.01 0M9.172 15.172a4 4 0 0 1 5.656 0M6.343 12.343a8 8 0 0 1 11.314 0M3.515 9.515c4.686-4.687 12.284-4.687 17 0',
+    check: 'M5 12l5 5l10-10',
+    map: 'M3 7l6-3l6 3l6-3v13l-6 3l-6-3l-6 3v-13M9 4v13M15 7v13',
+    x: 'M18 6l-12 12M6 6l12 12',
+    grow: 'M16 4l4 0l0 4M14 10l6-6M8 20l-4 0l0-4M4 20l6-6',
+    shrink: 'M5 9l4 0l0-4M3 3l6 6M19 15l-4 0l0 4M21 21l-6-6',
+    search: 'M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-6-6',
+    clock: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 3',
+    snow: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9',
+    quiet: 'M15 8a5 5 0 0 1 0 8M6 15h-2a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2l3.5-4.5a.8.8 0 0 1 1.5.5v14a.8.8 0 0 1-1.5.5l-3.5-4.5',
+    phone: 'M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5-2.5l5 2v4a2 2 0 0 1-2 2a16 16 0 0 1-15-15a2 2 0 0 1 2-2',
+    plug: 'M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1-8.215-8.215l2.054-2.054zM4 20l3.5-3.5M15 4l-3.5 3.5M20 9l-3.5 3.5',
+    screen: 'M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1zM7 20h10M9 16v4M15 16v4',
+    chair: 'M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2M5 11v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M6 19v2M18 19v2'
+  };
+  var TAG_ICON = {
+    '24 hour access': I.clock, 'aircon': I.snow, 'quiet space': I.quiet, 'good for calls': I.phone,
+    'skype room': I.phone, 'enough plug sockets': I.plug, 'monitor available': I.screen,
+    'office chairs': I.chair, 'comfortable seating': I.chair
+  };
+  // Which two features a card shows, most useful for choosing first.
+  var TAG_ORDER = ['24 hour access', 'quiet space', 'good for calls', 'skype room', 'monitor available',
+    'office chairs', 'aircon', 'enough plug sockets', 'comfortable seating', 'no traffic noise',
+    'low background music', 'free drinking water', 'vegan friendly', 'cozy', 'rice field view',
+    'instagramable', 'bean bags', 'nomadwise offers'];
+  // The features in spaces.json, one letter each (migration 377).
+  var LETTER = { q: 'quiet space', a: 'aircon', h: '24 hour access', s: 'comfortable seating', z: 'cozy',
+    t: 'no traffic noise', p: 'enough plug sockets', m: 'low background music', i: 'instagramable',
+    r: 'skype room', c: 'good for calls', v: 'vegan friendly', o: 'office chairs', n: 'monitor available' };
+  var TYPES = { 'cafe': 1, 'coworking space': 1 };
+  function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function mbps(w) { return w >= 10 ? String(Math.round(w)) : String(Math.round(w * 10) / 10); }
+
+  // ------------------------------------------------------------------ state
+  var CARDS = [];        // the spaces of this page, from the Webflow cards
+  var BY = {};           // slug -> card
+  var CHIPS = [];        // {name, key}
+  var DATA = null;       // slug -> row of spaces.json, once loaded
+  var ROWS = [];         // every row with a position
+  var OUT = {};          // slug -> a card made from a row outside this area
+  var PHOTO = {};        // slug -> photo address found on the space's own page
+  var S = { chips: {}, sort: '', q: '', map: 'normal', area: null, sheet: false };
+  var root, grid, mapEl, mapBox, sheet, strip, fab, aboutHome = null, oldNodes = [], heroFix = [];
+  var adTall = null, adSquare = null, placeName = '';
+  var map = null, pinLayer = null, PINS = {}, mapWanted = false, mapLoading = false;
+  var autoUntil = 0, userMoved = false, hot = null, popup = null;
+  try { var sm = localStorage.getItem('nwl_map'); if (sm === 'big' || sm === 'off' || sm === 'normal') S.map = sm; } catch (e) {}
+
+  function wide() { return window.innerWidth >= 992; }
+
+  // ------------------------------------------------------- read the old page
+  function readCards() {
+    var out = [], seen = {};
+    [].forEach.call(document.querySelectorAll('.w-dyn-item'), function (it, idx) {
+      if (it.closest('#nwl')) return;
+      var a = it.querySelector('a.card-wrapper[href*="/coworking/"]') || it.querySelector('a[href*="/coworking/"]');
+      if (!a || !it.querySelector('[fs-cmsfilter-field="name"]')) return;
+      var slug = (a.getAttribute('href') || '').split('?')[0].replace(/\/$/, '').split('/').pop().toLowerCase();
+      if (!slug || seen[slug]) return;
+      seen[slug] = 1;
+      var feat = {}, typeName = '';
+      [].forEach.call(it.querySelectorAll('[fs-cmsfilter-field]'), function (f) {
+        var k = clean(f.getAttribute('fs-cmsfilter-field')).toLowerCase(), t = clean(f.textContent).toLowerCase();
+        if (TYPES[k]) { if (TYPES[t]) typeName = t; return; }
+        if (k && t === k) feat[k] = 1;
+      });
+      if (typeName) feat[typeName] = 1;
+      var img = it.querySelector('img.directory_listing_image') || it.querySelector('.blog38_image-wrapper img:not([src$=".svg"])');
+      var wf = it.querySelector('[fs-cmssort-field="WiFi Rating"]:not(.premium-tag-text)');
+      var rt = it.querySelector('[fs-cmssort-field="Review Rating"]'), rv = it.querySelector('[fs-cmssort-field="googlereviews"]');
+      var pt = it.querySelector('.premium-tag');
+      var nm = clean(it.querySelector('[fs-cmsfilter-field="name"]').textContent);
+      var ln = it.querySelector('.location-name');
+      if (!placeName && ln) placeName = clean(ln.textContent);
+      out.push({
+        slug: slug, name: nm, cafe: typeName === 'cafe', feat: feat, idx: idx,
+        img: img ? (img.getAttribute('src') || '') : '', srcset: img ? (img.getAttribute('srcset') || '') : '',
+        wifi: wf ? parseFloat(clean(wf.textContent)) || 0 : 0,
+        rating: rt ? parseFloat(clean(rt.textContent)) || 0 : 0,
+        reviews: rv ? parseInt(clean(rv.textContent).replace(/[^\d]/g, ''), 10) || 0 : 0,
+        premium: !!(pt && !pt.classList.contains('w-condition-invisible'))
+      });
+    });
+    return out;
+  }
+  function readChips() {
+    var out = [], seen = {};
+    [].forEach.call(document.querySelectorAll('.filters_container label'), function (l) {
+      var f = l.querySelector('[fs-cmsfilter-field]');
+      var name = clean(f ? f.getAttribute('fs-cmsfilter-field') : '');
+      var key = name.toLowerCase();
+      if (!name || seen[key] || !l.querySelector('input[type=checkbox]')) return;
+      seen[key] = 1;
+      out.push({ name: name, key: key });
+    });
+    return out;
+  }
+  // A space outside this area, as a card: from its row in spaces.json.
+  function outCard(r) {
+    if (OUT[r.s]) return OUT[r.s];
+    var feat = {};
+    (r.k || '').split('').forEach(function (c) { if (LETTER[c]) feat[LETTER[c]] = 1; });
+    if (r.q === 1) feat['pass required'] = 1;
+    feat[r.t === 'f' ? 'cafe' : 'coworking space'] = 1;
+    return (OUT[r.s] = {
+      slug: r.s, name: r.n, cafe: r.t === 'f', feat: feat, idx: 9999, img: '', srcset: '',
+      wifi: r.w || 0, rating: r.r || 0, reviews: r.v || 0, premium: r.m === 1, out: true
+    });
+  }
+
+  // --------------------------------------------------------------- the data
+  function loadData() {
+    fetch(BASE + 'data/spaces.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var rows = j && j.spaces;
+      if (!Array.isArray(rows) || !rows.length) return;
+      DATA = {}; ROWS = [];
+      rows.forEach(function (r) {
+        if (!r || !r.s || DATA[r.s]) return;
+        DATA[r.s] = r;
+        if (typeof r.a === 'number' && typeof r.o === 'number') ROWS.push(r);
+      });
+      render();
+      if (hasPins()) { root.classList.remove('nwl-nomap'); fab.hidden = false; wantMap(); }
+    }).catch(function () {});
+  }
+  function hasPins() { return CARDS.some(function (c) { return pos(c); }); }
+  function pos(c) { var r = DATA && DATA[c.slug]; return r && typeof r.a === 'number' && typeof r.o === 'number' ? [r.a, r.o] : null; }
+
+  // ---------------------------------------------------------------- filters
+  function match(c) {
+    if (S.q && c.name.toLowerCase().indexOf(S.q) < 0) return false;
+    var types = [], ok = true;
+    Object.keys(S.chips).forEach(function (k) {
+      if (TYPES[k]) types.push(k);
+      else if (!c.feat[k]) ok = false;
+    });
+    if (!ok) return false;
+    if (types.length && !types.some(function (t) { return c.feat[t]; })) return false;
+    return true;
+  }
+  function sorted(list) {
+    var s = S.sort, l = list.slice();
+    function by(f, dir) { l.sort(function (a, b) { return dir * (f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0) || a.idx - b.idx; }); }
+    if (s === 'wifi') by(function (c) { return c.wifi; }, -1);
+    else if (s === 'rating') by(function (c) { return c.rating; }, -1);
+    else if (s === 'reviews') by(function (c) { return c.reviews; }, -1);
+    else if (s === 'az') by(function (c) { return c.name.toLowerCase(); }, 1);
+    else if (s === 'za') by(function (c) { return c.name.toLowerCase(); }, -1);
+    else l.sort(function (a, b) { return a.idx - b.idx; });
+    return l;
+  }
+  // The cards on show: this area's, or after "Search this area" every
+  // space inside that part of the map.
+  function shown() {
+    var list = CARDS;
+    if (S.area) {
+      var b = S.area;
+      list = CARDS.filter(function (c) { var p = pos(c); return p && inBox(p, b); });
+      ROWS.forEach(function (r) { if (!BY[r.s] && inBox([r.a, r.o], b)) list.push(outCard(r)); });
+    }
+    return sorted(list.filter(match));
+  }
+  function inBox(p, b) { return p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3]; }
+
+  // ------------------------------------------------------------------ cards
+  function priceLine(c) {
+    var r = DATA && DATA[c.slug];
+    if (c.cafe) {
+      if (r ? r.q === 0 : !c.feat['pass required']) return 'No pass needed';
+      if (r ? r.q === 1 : c.feat['pass required']) return 'Pass required';
+      return '';
+    }
+    if (!DATA) return '';
+    if (r && r.p) {
+      var lab = clean(r.p), from = r.pf === 1, m = /^from\s+(.+)$/i.exec(lab);
+      if (m) { from = true; lab = m[1]; }
+      return 'Day pass ' + (from ? 'from ' : '') + '<b>' + esc(lab) + '</b>';
+    }
+    return 'Price on request';
+  }
+  function facts(c) {
+    var h = '';
+    if (c.rating) h += '<span class="nwl-f">' + ico(I.star, 'nwl-star', true) + '<b>' + c.rating.toFixed(1) + '</b>' +
+      (c.reviews ? '<i>(' + num(c.reviews) + ')</i>' : '') + '</span>';
+    if (c.wifi) h += '<span class="nwl-f">' + ico(I.wifi) + mbps(c.wifi) + ' Mbps</span>';
+    return h;
+  }
+  function tags(c) {
+    var keys = [];
+    Object.keys(S.chips).forEach(function (k) { if (!TYPES[k] && k !== 'pass required' && c.feat[k]) keys.push(k); });
+    TAG_ORDER.forEach(function (k) { if (c.feat[k] && keys.indexOf(k) < 0) keys.push(k); });
+    return keys.slice(0, 2).map(function (k) {
+      var nm = k;
+      CHIPS.forEach(function (ch) { if (ch.key === k) nm = ch.name; });
+      if (nm === k) nm = k.charAt(0).toUpperCase() + k.slice(1);
+      return '<span class="nwl-tag">' + ico(TAG_ICON[k] || I.check) + esc(nm) + '</span>';
+    }).join('');
+  }
+  function photoTag(c, eager) {
+    var src = c.img || PHOTO[c.slug] || '';
+    if (!src) return '<span class="nwl-noph" data-ph="' + esc(c.slug) + '"></span>';
+    return '<img src="' + esc(src) + '"' + (c.srcset ? ' srcset="' + esc(c.srcset) + '" sizes="(max-width: 600px) 46vw, 300px"' : '') +
+      ' alt="' + esc(c.name) + '" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async">';
+  }
+  function cardHtml(c, i) {
+    var pl = priceLine(c);
+    return '<a class="nwl-card" href="/coworking/' + esc(c.slug) + '" data-s="' + esc(c.slug) + '" data-n="' + i + '">' +
+      '<div class="nwl-ph">' + photoTag(c, i < 6) + (c.premium ? '<span class="nwl-feat">Featured</span>' : '') + '</div>' +
+      '<div class="nwl-type">' + (c.cafe ? 'Cafe' : 'Coworking space') + '</div>' +
+      '<h3 class="nwl-name">' + esc(c.name) + '</h3>' +
+      '<div class="nwl-facts">' + facts(c) + '</div>' +
+      '<div class="nwl-price">' + (pl || '&nbsp;') + '</div>' +
+      '<div class="nwl-tags">' + tags(c) + '</div></a>';
+  }
+  function miniHtml(c, cls) {
+    var pl = priceLine(c);
+    return '<a class="nwl-mini' + (cls ? ' ' + cls : '') + '" href="/coworking/' + esc(c.slug) + '" data-s="' + esc(c.slug) + '">' +
+      '<div class="nwl-mph">' + photoTag(c, true) + '</div><div class="nwl-mt">' +
+      '<div class="nwl-type">' + (c.cafe ? 'Cafe' : 'Coworking space') + '</div>' +
+      '<div class="nwl-mn">' + esc(c.name) + '</div>' +
+      '<div class="nwl-facts">' + facts(c) + '</div>' +
+      (pl ? '<div class="nwl-price">' + pl + '</div>' : '') + '</div></a>';
+  }
+  // A space outside this area has no photo in the page: its own page
+  // names one. Asked for only when its card comes into view.
+  var phWatch = null;
+  function wantPhotos(scope) {
+    var els = scope.querySelectorAll('.nwl-noph[data-ph]');
+    if (!els.length) return;
+    if (!phWatch && 'IntersectionObserver' in window) {
+      phWatch = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { phWatch.unobserve(e.target); getPhoto(e.target); } });
+      }, { rootMargin: '200px' });
+    }
+    [].forEach.call(els, function (el) { if (phWatch) phWatch.observe(el); else getPhoto(el); });
+  }
+  function getPhoto(el) {
+    var slug = el.getAttribute('data-ph');
+    function put(src) {
+      if (!src || !el.parentNode) return;
+      var im = document.createElement('img');
+      im.src = src; im.alt = ''; im.decoding = 'async';
+      el.parentNode.replaceChild(im, el);
+    }
+    if (PHOTO[slug]) return put(PHOTO[slug]);
+    if (PHOTO[slug] === '') return;
+    PHOTO[slug] = '';
+    fetch('/coworking/' + slug).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var m = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(t) ||
+        /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i.exec(t);
+      if (m) { PHOTO[slug] = m[1].replace(/&amp;/g, '&'); put(PHOTO[slug]); }
+    }).catch(function () {});
+  }
+
+  // ----------------------------------------------------------------- render
+  function chipsHtml() {
+    var live = CHIPS.filter(function (ch) {
+      var n = 0;
+      CARDS.forEach(function (c) { if (c.feat[ch.key]) n++; });
+      // A chip that fits no space here is left out; so is "Cafe" on a
+      // page of cafes only, where it would change nothing.
+      if (!n) return false;
+      if (TYPES[ch.key] && n === CARDS.length) return false;
+      return true;
+    });
+    return live.map(function (ch) {
+      var on = !!S.chips[ch.key];
+      return '<button type="button" class="nwl-chip' + (on ? ' on' : '') + '" data-k="' + esc(ch.key) + '" aria-pressed="' + on + '">' +
+        (on ? ico(I.check) : '') + esc(ch.name) + '</button>';
+    }).join('');
+  }
+  function render() {
+    if (!root) return;
+    var list = shown(), few = CARDS.length < 2;
+    var ch = chipsHtml();
+    [].forEach.call(document.querySelectorAll('.nwl-chips'), function (el) { el.innerHTML = ch; el.hidden = !ch || few; });
+    root.querySelector('.nwl-bar').classList.toggle('nwl-few', few);
+    var cnt = root.querySelector('.nwl-count');
+    var total = S.area ? list.length : CARDS.length;
+    cnt.innerHTML = S.area
+      ? '<b>' + list.length + '</b> ' + (list.length === 1 ? 'space' : 'spaces') + ' in this part of the map <button type="button" class="nwl-back">Back to ' + esc(placeName || 'this area') + '</button>'
+      : (list.length === total ? '<b>' + total + '</b> ' + (total === 1 ? 'space' : 'spaces')
+        : '<b>' + list.length + '</b> of ' + total + ' spaces' + ' <button type="button" class="nwl-clear">Clear filters</button>');
+    if (!list.length) {
+      grid.innerHTML = '<div class="nwl-none">No spaces match. <button type="button" class="nwl-clear">Clear filters</button></div>';
+    } else {
+      grid.innerHTML = list.map(cardHtml).join('');
+      // Banners sit in the grid as tiles: Ubigi after the fourth card,
+      // SafetyWing lower down.
+      var kids = grid.children;
+      if (adSquare) grid.insertBefore(adSquare, kids[Math.min(10, kids.length)] || null);
+      if (adTall) grid.insertBefore(adTall, grid.children[Math.min(4, list.length)] || null);
+    }
+    wantPhotos(grid);
+    if (strip) {
+      strip.innerHTML = list.filter(function (c) { return pos(c); }).map(function (c) { return miniHtml(c); }).join('');
+      wantPhotos(strip);
+    }
+    drawPins(true);
+  }
+
+  var CSS = [
+    'html.nwl-on [data-nwl-old]{display:none!important}',
+    '.nwl{--r:#FF444F;--d:#2C2C2C;--g:#5B6470;--b:#E3E5E8;font-family:Roboto,system-ui,sans-serif;color:var(--d);max-width:' + WIDE + 'px;margin:0 auto;padding:0 20px 40px;box-sizing:border-box;text-align:left}',
+    '.nwl *,.nwl-sheet *{box-sizing:border-box}',
+    '.nwl [hidden],.nwl-sheet[hidden],.nwl-sheet [hidden],.nwl-fab[hidden]{display:none!important}',
+    '.nwl-i{width:16px;height:16px;flex:none}',
+    '.nwl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}',
+    '.nwl-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
+    '.nwl-chip:hover{border-color:#C9CED4}',
+    '.nwl-chip.on{background:#FFF1F2;border-color:var(--r)}',
+    '.nwl-chip.on .nwl-i{color:var(--r);width:14px;height:14px}',
+    '.nwl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 16px;min-height:40px}',
+    '.nwl-count{font-size:14px;color:var(--g);margin-right:auto}',
+    '.nwl-count b{color:var(--d);font-weight:500}',
+    '.nwl-clear,.nwl-back{border:0;background:none;padding:0 0 0 8px;font:500 14px Roboto,system-ui,sans-serif;color:var(--d);cursor:pointer}',
+    '.nwl-clear:hover,.nwl-back:hover{color:var(--r)}',
+    '.nwl-sort,.nwl-q{height:40px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:400 14px Roboto,system-ui,sans-serif;margin:0}',
+    '.nwl-sort{padding:0 32px 0 12px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%235B6470\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M6 9l6 6l6-6\'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}',
+    '.nwl-qw{position:relative;display:flex}',
+    '.nwl-qw .nwl-i{position:absolute;left:11px;top:12px;color:var(--g);pointer-events:none}',
+    '.nwl-q{width:200px;padding:0 12px 0 34px}',
+    '.nwl-sort:focus,.nwl-q:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px #EEF0F2}',
+    '.nwl-few .nwl-sort,.nwl-few .nwl-qw{display:none}',
+    '.nwl-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--r);color:#fff;font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;margin:0}',
+    '.nwl-btn:hover{background:#E63B45}',
+    '.nwl-show{display:none}',
+    '.nwl-body{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}',
+    '.nwl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;align-content:start}',
+    '.nwl-card{display:block;color:var(--d);text-decoration:none;min-width:0;border-radius:8px}',
+    '.nwl-ph{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#EEF0F2}',
+    '.nwl-ph img,.nwl-mph img{width:100%;height:100%;object-fit:cover;display:block;max-width:none}',
+    '.nwl-noph{display:block;width:100%;height:100%;background:#EEF0F2}',
+    '.nwl-card:hover .nwl-ph img{transform:scale(1.03)}',
+    '.nwl-ph img{transition:transform .25s ease}',
+    '.nwl-feat{position:absolute;left:8px;top:8px;background:var(--r);color:#fff;font:500 12px/1 Roboto,system-ui,sans-serif;padding:6px 8px;border-radius:8px}',
+    '.nwl-type{font-size:12px;color:var(--g);margin:10px 0 2px;letter-spacing:.01em}',
+    '.nwl-name{font:500 16px/1.3 Roboto,system-ui,sans-serif;color:var(--d);margin:0 0 6px;overflow-wrap:anywhere}',
+    '.nwl-card:hover .nwl-name,.nwl-card.hot .nwl-name,.nwl-mini:hover .nwl-mn{color:var(--r)}',
+    '.nwl-facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--d);min-height:18px}',
+    '.nwl-f{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}',
+    '.nwl-f b{font-weight:500}.nwl-f i{font-style:normal;color:var(--g)}',
+    '.nwl-f .nwl-i{color:var(--g);width:15px;height:15px}.nwl-f .nwl-star{color:#F5B400;stroke-width:0}',
+    '.nwl-price{font-size:13px;color:var(--g);margin:6px 0 0;min-height:18px}',
+    '.nwl-price b{color:var(--d);font-weight:500}',
+    '.nwl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}',
+    '.nwl-tag{display:inline-flex;align-items:center;gap:5px;background:#FFF1F2;color:var(--d);font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;white-space:nowrap}',
+    '.nwl-tag .nwl-i{color:var(--r);width:13px;height:13px}',
+    '.nwl-none{grid-column:1/-1;padding:32px 0;color:var(--g);font-size:15px}',
+    '.nwl-ad{position:relative;display:block!important;border-radius:8px;min-width:0;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important}',
+    '.nwl-ad img{display:block;border-radius:8px;max-width:100%!important;margin:0!important}',
+    '.nwl-ad-sq img{width:100%!important;height:auto!important}',
+    '.nwl-ad-tall{grid-row:span 2;min-height:300px}',
+    '.nwl-ad-tall img{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%!important;width:auto!important;max-height:100%;object-fit:contain;object-position:top}',
+    '.nwl-mapcol{display:none}',
+    '.nwl-mapbox{position:relative;z-index:0;isolation:isolate;height:100%;border-radius:8px;overflow:hidden;border:1px solid var(--b);background:#EEF0F2}',
+    '.nwl-map{position:absolute;inset:0;font-family:Roboto,system-ui,sans-serif}',
+    '.nwl-mbtns{position:absolute;z-index:1000;top:10px;right:10px;display:flex;gap:8px}',
+    '.nwl-mb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 13px/1 Roboto,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(31,35,40,.12);margin:0}',
+    '.nwl-mb:hover{border-color:#C9CED4;color:var(--r)}',
+    '.nwl-area{position:absolute;z-index:1000;top:56px;left:50%;transform:translateX(-50%);box-shadow:0 2px 8px rgba(31,35,40,.2)}',
+    '.nwl-key{position:absolute;z-index:1000;left:10px;bottom:10px;display:flex;gap:12px;background:#fff;border:1px solid var(--b);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--d)}',
+    '.nwl-key span{display:inline-flex;align-items:center;gap:6px}',
+    '.nwl-key i{width:10px;height:10px;border-radius:50%;background:var(--r);display:block}.nwl-key i.f{background:var(--d)}',
+    '.nwl-pin{background:none;border:0}',
+    '.nwl-pin i{display:block;width:22px;height:22px;border-radius:50%;background:#FF444F;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .12s ease}',
+    '.nwl-pin-f i{background:#2C2C2C}',
+    '.nwl-pin-out i{width:14px;height:14px;margin:4px;opacity:.75;border-width:2px}',
+    '.nwl-pin.hot{z-index:9000!important}',
+    '.nwl-pin.hot i,.nwl-pin:hover i{transform:scale(1.4);opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}',
+    '.nwl-clu{background:none;border:0}',
+    '.nwl-clu b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #2C2C2C;color:#2C2C2C;font:500 13px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}',
+    '.nwl-clu.hot b{border-color:#FF444F;box-shadow:0 0 0 4px rgba(255,68,79,.28)}',
+    '.nwl-pop .leaflet-popup-content-wrapper{border-radius:8px;padding:0;box-shadow:0 8px 24px rgba(31,35,40,.2)}',
+    '.nwl-pop .leaflet-popup-content{margin:0;width:auto!important;font-family:Roboto,system-ui,sans-serif}',
+    '.nwl-mini{display:flex;gap:10px;align-items:stretch;background:#fff;border-radius:8px;color:#2C2C2C;text-decoration:none;padding:8px;width:280px;max-width:78vw}',
+    '.nwl-mini .nwl-mph{flex:none;width:84px;height:84px;border-radius:8px;overflow:hidden;background:#EEF0F2}',
+    '.nwl-mini .nwl-mt{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center}',
+    '.nwl-mini .nwl-type{margin:0 0 2px;font-size:12px;color:#5B6470}',
+    '.nwl-mini .nwl-mn{font:500 15px/1.25 Roboto,system-ui,sans-serif;margin:0 0 4px;color:#2C2C2C;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}',
+    '.nwl-mini .nwl-price{margin:3px 0 0}',
+    '.nwl-pop a.nwl-mini{color:#2C2C2C}',
+    '.nwl-about{margin:40px 0 0;max-width:820px}',
+    '.nwl-fab{position:fixed;z-index:900;left:50%;bottom:20px;transform:translateX(-50%);height:44px;padding:0 18px;box-shadow:0 4px 14px rgba(31,35,40,.3);font-size:15px}',
+    '.nwl-sheet{position:fixed;inset:0;z-index:2147483000;background:#fff;display:flex;flex-direction:column;font-family:Roboto,system-ui,sans-serif;color:#2C2C2C;--r:#FF444F;--d:#2C2C2C;--g:#5B6470;--b:#E3E5E8}',
+    '.nwl-sh-top{display:flex;align-items:center;gap:8px;padding:10px 0 10px 12px;border-bottom:1px solid var(--b);flex:none}',
+    '.nwl-x{flex:none;width:40px;height:40px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0}',
+    '.nwl-x .nwl-i{width:20px;height:20px}',
+    '.nwl-sheet .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0;padding:0 12px 0 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
+    '.nwl-sheet .nwl-chips::-webkit-scrollbar{display:none}',
+    '.nwl-sh-map{position:relative;flex:1;min-height:0}',
+    '.nwl-sh-map .nwl-mapbox{border:0;border-radius:0;position:absolute;inset:0;height:auto}',
+    '.nwl-sh-map .nwl-mbtns{display:none}',
+    '.nwl-sh-map .nwl-key{bottom:auto;top:10px;left:auto;right:10px}',
+    '.nwl-strip{position:absolute;z-index:1001;left:0;right:0;bottom:0;display:flex;gap:10px;overflow-x:auto;padding:10px 12px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
+    '.nwl-strip::-webkit-scrollbar{display:none}',
+    '.nwl-strip .nwl-mini{flex:none;scroll-snap-align:center;box-shadow:0 2px 10px rgba(31,35,40,.22);border:1px solid transparent}',
+    '.nwl-strip .nwl-mini.hot{border-color:var(--r)}',
+    '@media (max-width:991px){',
+    ' .nwl{padding:0 16px 88px}',
+    ' .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
+    ' .nwl-chips::-webkit-scrollbar{display:none}',
+    ' .nwl-qw{flex:1 1 100%;order:3}.nwl-q{width:100%;font-size:16px}',
+    ' .nwl-name{font-size:15px}',
+    '}',
+    '@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}}',
+    '@media (min-width:992px){',
+    ' .nwl-fab{display:none!important}',
+    ' .nwl-grid{gap:28px 20px}',
+    ' .nwl-m-normal .nwl-body{grid-template-columns:minmax(0,1fr) 36%}',
+    ' .nwl-m-normal .nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}',
+    ' .nwl-m-big .nwl-body{grid-template-columns:320px minmax(0,1fr)}',
+    ' .nwl-m-big .nwl-grid{grid-template-columns:minmax(0,1fr)}',
+    ' .nwl-m-big .nwl-ad-tall{grid-row:auto;min-height:0;height:420px!important}',
+    ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}',
+    ' .nwl-m-off .nwl-body,.nwl-nomap .nwl-body{grid-template-columns:minmax(0,1fr)!important}',
+    ' .nwl-m-normal .nwl-mapcol,.nwl-m-big .nwl-mapcol{display:block;position:sticky;top:var(--nwl-top,76px);height:calc(100vh - var(--nwl-top,76px) - 16px);min-height:360px}',
+    ' .nwl-nomap .nwl-mapcol{display:none!important}',
+    ' .nwl-m-off:not(.nwl-nomap) .nwl-show{display:inline-flex}',
+    '}',
+    '@media (min-width:1200px){',
+    ' .nwl-m-normal .nwl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}',
+    ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}',
+    '}'
+  ].join('\n');
+
+  // ---------------------------------------------------------------- the map
+  function wantMap() {
+    if (map || mapLoading || !DATA || !hasPins()) return;
+    if (wide() ? S.map === 'off' : !S.sheet) return;
+    if (!mapWanted && wide() && 'IntersectionObserver' in window) {
+      // On a computer the map loads when its box comes on screen.
+      mapWanted = true;
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadLeaflet(); }
+      });
+      io.observe(root.querySelector('.nwl-mapcol'));
+      return;
+    }
+    if (!wide() || !('IntersectionObserver' in window)) loadLeaflet();
+  }
+  function loadLeaflet() {
+    if (map || mapLoading) return;
+    mapLoading = true;
+    if (window.L && window.L.map) return initMap();
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = LEAFLET + '.css';
+    l.onload = function () { if (map) map.invalidateSize(); };
+    document.head.appendChild(l);
+    var s = document.createElement('script');
+    s.src = LEAFLET + '.js';
+    s.onload = function () { try { initMap(); } catch (e) { mapLoading = false; } };
+    s.onerror = function () { mapLoading = false; root.classList.add('nwl-nomap'); fab.hidden = true; };
+    document.head.appendChild(s);
+  }
+  function homeMap() {
+    var home = (!wide() && S.sheet) ? sheet.querySelector('.nwl-sh-map') : root.querySelector('.nwl-mapcol');
+    if (mapBox.parentNode !== home) home.insertBefore(mapBox, home.firstChild);
+    if (map) setTimeout(function () { map.invalidateSize(); }, 30);
+  }
+  function initMap() {
+    var L = window.L;
+    homeMap();
+    map = L.map(mapEl, { zoomControl: true, attributionControl: true, scrollWheelZoom: true });
+    L.tileLayer(TILES, { maxZoom: 19, attribution: TILES_BY }).addTo(map);
+    pinLayer = L.layerGroup().addTo(map);
+    fit(false);
+    map.on('moveend', function () {
+      if (Date.now() > autoUntil) userMoved = true;
+      drawPins(false);
+      showAreaBtn();
+    });
+    map.on('click', function () { setHot(null); });
+    drawPins(false);
+  }
+  function fit(anim) {
+    if (!map) return;
+    var pts = shown().map(pos).filter(Boolean);
+    if (!pts.length) pts = CARDS.map(pos).filter(Boolean);
+    if (!pts.length) return;
+    autoUntil = Date.now() + 900;
+    if (pts.length === 1) map.setView(pts[0], 15, { animate: !!anim });
+    else map.fitBounds(pts, { padding: [36, 36], maxZoom: 16, animate: !!anim });
+  }
+  function showAreaBtn() {
+    var b = mapBox.querySelector('.nwl-area');
+    b.hidden = !(wide() && S.map === 'big' && userMoved);
+  }
+  // Pins for the cards on show, and for every other space on this part
+  // of the map (smaller). Pins that would overlap become one bubble
+  // with a count; a click on it zooms in.
+  function drawPins(refit) {
+    if (!map || !pinLayer) return;
+    var L = window.L;
+    if (refit && !userMoved && !S.area) fit(true);
+    pinLayer.clearLayers();
+    PINS = {};
+    var list = [], have = {};
+    shown().forEach(function (c) { var p = pos(c); if (p) { list.push({ c: c, p: p, out: !!c.out }); have[c.slug] = 1; } });
+    var b = map.getBounds().pad(0.15);
+    ROWS.forEach(function (r) {
+      if (have[r.s] || BY[r.s]) return;
+      if (!b.contains([r.a, r.o])) return;
+      var c = outCard(r);
+      if (match(c)) list.push({ c: c, p: [r.a, r.o], out: true });
+    });
+    // Pins closer than 38px on screen join one bubble (none at street level).
+    var z = map.getZoom(), near = 38, groups = {}, gl = [];
+    list.forEach(function (it) {
+      var pt = map.project(it.p, z), g = null;
+      if (z < 17) {
+        for (var i = 0; i < gl.length; i++) {
+          var dx = gl[i].x - pt.x, dy = gl[i].y - pt.y;
+          if (dx * dx + dy * dy < near * near) { g = gl[i]; break; }
+        }
+      }
+      if (!g) { g = { x: pt.x, y: pt.y, items: [] }; gl.push(g); groups[gl.length] = g.items; }
+      g.items.push(it);
+    });
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k];
+      if (g.length === 1) {
+        var it = g[0];
+        var mk = L.marker(it.p, {
+          icon: L.divIcon({
+            className: 'nwl-pin ' + (it.c.cafe ? 'nwl-pin-f' : 'nwl-pin-c') + (it.out ? ' nwl-pin-out' : '') + (hot === it.c.slug ? ' hot' : ''),
+            html: '<i></i>', iconSize: [22, 22], iconAnchor: [11, 11]
+          }),
+          title: it.c.name, keyboard: false, zIndexOffset: it.out ? 0 : 500
+        });
+        mk.on('click', function () { pinTap(it.c, it.p); });
+        mk.on('mouseover', function () { if (wide()) lightCard(it.c.slug, true); });
+        mk.on('mouseout', function () { if (wide()) lightCard(it.c.slug, false); });
+        mk.addTo(pinLayer);
+        PINS[it.c.slug] = mk;
+      } else {
+        var la = 0, lo = 0;
+        g.forEach(function (x) { la += x.p[0]; lo += x.p[1]; });
+        var isHot = g.some(function (x) { return x.c.slug === hot; });
+        var cm = L.marker([la / g.length, lo / g.length], {
+          icon: L.divIcon({ className: 'nwl-clu' + (isHot ? ' hot' : ''), html: '<b>' + g.length + '</b>', iconSize: [34, 34], iconAnchor: [17, 17] }),
+          keyboard: false, zIndexOffset: 800
+        });
+        cm.on('click', function () {
+          userMoved = true;
+          map.fitBounds(g.map(function (x) { return x.p; }), { padding: [60, 60], maxZoom: 18 });
+        });
+        cm.addTo(pinLayer);
+        g.forEach(function (x) { PINS[x.c.slug] = cm; });
+      }
+    });
+  }
+  function pinEl(slug) { var m = PINS[slug]; return m && m.getElement ? m.getElement() : null; }
+  function setHot(slug) {
+    if (hot === slug) return;
+    var o = hot && pinEl(hot);
+    if (o) o.classList.remove('hot');
+    hot = slug;
+    var n = slug && pinEl(slug);
+    if (n) n.classList.add('hot');
+  }
+  function lightCard(slug, on) {
+    var el = grid.querySelector('.nwl-card[data-s="' + slug + '"]');
+    if (el) el.classList.toggle('hot', on);
+  }
+  function pinTap(c, p) {
+    track('location_pin_tap', { slug: c.slug, outside: !!c.out, phone: !wide() });
+    setHot(c.slug);
+    if (!wide() && S.sheet) {
+      var el = strip.querySelector('.nwl-mini[data-s="' + c.slug + '"]');
+      if (el) {
+        stripQuiet = Date.now() + 700;
+        [].forEach.call(strip.querySelectorAll('.hot'), function (x) { x.classList.remove('hot'); });
+        el.classList.add('hot');
+        strip.scrollTo({ left: el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+        return;
+      }
+    }
+    var L = window.L;
+    if (popup) map.closePopup(popup);
+    popup = L.popup({ closeButton: false, className: 'nwl-pop', offset: [0, -8], autoPanPadding: [16, 60], minWidth: 100, maxWidth: 320 })
+      .setLatLng(p).setContent(miniHtml(c, 'nwl-popc'));
+    autoUntil = Date.now() + 900;
+    popup.openOn(map);
+    setTimeout(function () { var e = popup.getElement(); if (e) wantPhotos(e); }, 300);
+  }
+
+  // -------------------------------------------------------------- map sizes
+  function setMapSize(to, by) {
+    S.map = to;
+    try { localStorage.setItem('nwl_map', to); } catch (e) {}
+    root.classList.remove('nwl-m-normal', 'nwl-m-big', 'nwl-m-off');
+    root.classList.add('nwl-m-' + to);
+    var g = mapBox.querySelector('.nwl-grow');
+    g.innerHTML = to === 'big' ? ico(I.shrink) + 'Smaller map' : ico(I.grow) + 'Expand map';
+    if (to !== 'big' && S.area) { S.area = null; }
+    if (by) track('location_map_size', { to: to });
+    render();
+    if (to !== 'off') {
+      wantMap();
+      if (map) setTimeout(function () { map.invalidateSize(); if (!userMoved) fit(false); showAreaBtn(); }, 60);
+    }
+  }
+  var stripQuiet = 0, stripT = 0;
+  function openSheet(v) {
+    S.sheet = v;
+    sheet.hidden = !v;
+    fab.hidden = v || !hasPins();
+    document.documentElement.style.overflow = v ? 'hidden' : '';
+    if (v) {
+      track('location_map_open', {});
+      if (map) { homeMap(); setTimeout(function () { map.invalidateSize(); if (!userMoved) fit(false); }, 80); }
+      else homeMapLater();
+    } else if (map && wide()) homeMap();
+  }
+  function homeMapLater() {
+    var home = sheet.querySelector('.nwl-sh-map');
+    if (mapBox.parentNode !== home) home.insertBefore(mapBox, home.firstChild);
+    loadLeaflet();
+  }
+
+  // ------------------------------------------------------------------ build
+  function build() {
+    var filters = document.querySelector('.filters_container');
+    var first = document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]');
+    if (!filters || !first) return false;
+    CARDS = readCards();
+    if (!CARDS.length) return false;
+    CARDS.forEach(function (c) { BY[c.slug] = c; });
+    CHIPS = readChips();
+
+    // The old block that holds the list: the sibling of the chips row
+    // that contains the cards.
+    var block = first;
+    while (block && block.parentNode !== filters.parentNode) block = block.parentNode;
+    if (!block) return false;
+
+    // Banners, as the page shows them today.
+    function ad(host, cls) {
+      var a = [].filter.call(block.querySelectorAll('a[href*="' + host + '"]'), function (x) {
+        return x.querySelector('img') && !x.closest('.w-condition-invisible') && !x.closest('.w-dyn-item .card-wrapper');
+      })[0];
+      if (!a) return null;
+      var n = a.cloneNode(true);
+      n.classList.add('nwl-ad', cls);
+      n.removeAttribute('style');
+      [].forEach.call(n.querySelectorAll('img'), function (im) { im.removeAttribute('style'); im.loading = 'lazy'; });
+      return n;
+    }
+    adTall = ad('ubigi', 'nwl-ad-tall');
+    adSquare = ad('safetywing', 'nwl-ad-sq');
+
+    var st = document.createElement('style');
+    st.id = 'nwl-css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    root = document.createElement('div');
+    root.id = 'nwl';
+    root.className = 'nwl nwl-nomap nwl-m-' + S.map;
+    root.innerHTML =
+      '<div class="nwl-chips" role="group" aria-label="Filters"></div>' +
+      '<div class="nwl-bar"><div class="nwl-count"></div>' +
+      '<select class="nwl-sort" aria-label="Sort by"><option value="">Sort by</option><option value="wifi">WiFi (Highest)</option>' +
+      '<option value="rating">Rating (Highest)</option><option value="reviews">Reviews (Highest)</option>' +
+      '<option value="az">Name (A/Z)</option><option value="za">Name (Z/A)</option></select>' +
+      '<div class="nwl-qw">' + ico(I.search) + '<input class="nwl-q" type="search" placeholder="Search..." aria-label="Search" autocomplete="off"></div>' +
+      '<button type="button" class="nwl-btn nwl-show">' + ico(I.map) + 'Show map</button></div>' +
+      '<div class="nwl-body"><div class="nwl-grid"></div><aside class="nwl-mapcol" aria-label="Map"></aside></div>' +
+      '<div class="nwl-about"></div>';
+    grid = root.querySelector('.nwl-grid');
+
+    mapBox = document.createElement('div');
+    mapBox.className = 'nwl-mapbox';
+    mapBox.innerHTML = '<div class="nwl-map"></div>' +
+      '<div class="nwl-mbtns"><button type="button" class="nwl-mb nwl-grow"></button>' +
+      '<button type="button" class="nwl-mb nwl-hide">' + ico(I.x) + 'Hide map</button></div>' +
+      '<button type="button" class="nwl-btn nwl-area" hidden>' + ico(I.search) + 'Search this area</button>' +
+      '<div class="nwl-key"><span><i></i>Coworking space</span><span><i class="f"></i>Cafe</span></div>';
+    mapEl = mapBox.querySelector('.nwl-map');
+    root.querySelector('.nwl-mapcol').appendChild(mapBox);
+
+    fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'nwl-btn nwl-fab';
+    fab.hidden = true;
+    fab.innerHTML = ico(I.map) + 'Map';
+
+    sheet = document.createElement('div');
+    sheet.className = 'nwl-sheet';
+    sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-label', 'Map');
+    sheet.innerHTML = '<div class="nwl-sh-top"><button type="button" class="nwl-x" aria-label="Close map">' + ico(I.x) + '</button>' +
+      '<div class="nwl-chips" role="group" aria-label="Filters"></div></div>' +
+      '<div class="nwl-sh-map"><div class="nwl-strip"></div></div>';
+    strip = sheet.querySelector('.nwl-strip');
+
+    // In: our page before the old chips row; the old rows hidden.
+    filters.parentNode.insertBefore(root, filters);
+    oldNodes = [filters, block].concat([].slice.call(document.querySelectorAll('.sort_wrapper-container')));
+    oldNodes.forEach(function (n) { n.setAttribute('data-nwl-old', '1'); });
+    document.body.appendChild(fab);
+    document.body.appendChild(sheet);
+
+    // "A little bit about <place>" moves under the grid, words untouched.
+    var h2 = block.querySelector('h2.h2_header_description') || block.querySelector('h2');
+    var about = h2 ? (h2.closest('.div-block-182') || h2.parentNode) : null;
+    if (about && about !== block && block.contains(about)) {
+      aboutHome = { el: about, parent: about.parentNode, next: about.nextSibling };
+      root.querySelector('.nwl-about').appendChild(about);
+    }
+
+    // The heading lines up with the wider page on a computer.
+    widen();
+    var nav = document.querySelector('.navbar-2,.w-nav');
+    if (nav && /fixed|sticky/.test(getComputedStyle(nav).position)) root.style.setProperty('--nwl-top', (nav.offsetHeight + 16) + 'px');
+
+    document.documentElement.classList.add('nwl-on');
+    wire();
+    setMapSize(S.map, false);
+    return true;
+  }
+  function widen() {
+    heroFix.forEach(function (f) { f.el.style.maxWidth = f.was; });
+    heroFix = [];
+    if (!wide()) return;
+    var h1 = document.querySelector('.hero_section h1') || document.querySelector('h1');
+    var e = h1 && h1.parentNode;
+    while (e && e !== document.body && e.tagName !== 'HEADER' && !e.classList.contains('hero_section')) {
+      var mw = parseFloat(getComputedStyle(e).maxWidth);
+      if (mw && mw < WIDE && mw > 600) { heroFix.push({ el: e, was: e.style.maxWidth }); e.style.maxWidth = WIDE + 'px'; }
+      e = e.parentNode;
+    }
+  }
+
+  function wire() {
+    function chipClick(e) {
+      var b = e.target.closest('.nwl-chip');
+      if (!b) return;
+      var k = b.getAttribute('data-k');
+      if (S.chips[k]) delete S.chips[k]; else S.chips[k] = 1;
+      track('location_filter', { chip: k, on: !!S.chips[k], in_map: !!b.closest('.nwl-sheet') });
+      var sl = b.parentNode.scrollLeft, par = b.parentNode;
+      render();
+      par.scrollLeft = sl;
+    }
+    root.addEventListener('click', function (e) {
+      chipClick(e);
+      if (e.target.closest('.nwl-clear')) { S.chips = {}; S.q = ''; root.querySelector('.nwl-q').value = ''; render(); }
+      if (e.target.closest('.nwl-back')) { S.area = null; userMoved = false; render(); }
+      if (e.target.closest('.nwl-show')) setMapSize('normal', true);
+      var card = e.target.closest('.nwl-card');
+      if (card) track('location_card_click', { slug: card.getAttribute('data-s'), position: +card.getAttribute('data-n') + 1, from: 'grid', map: wide() ? S.map : 'phone' });
+    });
+    sheet.addEventListener('click', function (e) {
+      chipClick(e);
+      if (e.target.closest('.nwl-x')) openSheet(false);
+      var mini = e.target.closest('.nwl-strip .nwl-mini');
+      if (mini) track('location_card_click', { slug: mini.getAttribute('data-s'), from: 'phone-map' });
+    });
+    mapBox.addEventListener('click', function (e) {
+      if (e.target.closest('.nwl-grow')) setMapSize(S.map === 'big' ? 'normal' : 'big', true);
+      else if (e.target.closest('.nwl-hide')) setMapSize('off', true);
+      else if (e.target.closest('.nwl-area')) {
+        var b = map.getBounds();
+        S.area = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()];
+        track('location_search_area', {});
+        render();
+        mapBox.querySelector('.nwl-area').hidden = true;
+        window.scrollTo({ top: Math.max(0, root.getBoundingClientRect().top + window.pageYOffset - 80), behavior: 'smooth' });
+      }
+      var pc = e.target.closest('.nwl-popc');
+      if (pc) track('location_card_click', { slug: pc.getAttribute('data-s'), from: 'map' });
+    });
+    fab.addEventListener('click', function () { openSheet(true); });
+    root.querySelector('.nwl-sort').addEventListener('change', function () { S.sort = this.value; track('location_sort', { by: S.sort }); render(); });
+    var q = root.querySelector('.nwl-q'), qt = 0;
+    q.addEventListener('input', function () {
+      clearTimeout(qt);
+      qt = setTimeout(function () { S.q = clean(q.value).toLowerCase(); render(); }, 120);
+    });
+    // The whole page sits inside a Webflow form: Enter must not send it.
+    q.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+    // Hover a card: its pin lights.
+    grid.addEventListener('mouseover', function (e) { var c = e.target.closest('.nwl-card'); if (c) setHot(c.getAttribute('data-s')); });
+    grid.addEventListener('mouseleave', function () { setHot(null); });
+    // Swipe the cards on the phone map: the map follows.
+    strip.addEventListener('scroll', function () {
+      clearTimeout(stripT);
+      stripT = setTimeout(function () {
+        if (Date.now() < stripQuiet || !map) return;
+        var mid = strip.scrollLeft + strip.clientWidth / 2, best = null, bd = 1e9;
+        [].forEach.call(strip.children, function (el) {
+          var d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid);
+          if (d < bd) { bd = d; best = el; }
+        });
+        if (!best) return;
+        [].forEach.call(strip.querySelectorAll('.hot'), function (x) { x.classList.remove('hot'); });
+        best.classList.add('hot');
+        var slug = best.getAttribute('data-s'), c = BY[slug] || OUT[slug], p = c && pos(c);
+        if (p) { autoUntil = Date.now() + 900; map.panTo(p, { animate: true }); setTimeout(function () { setHot(slug); }, 320); }
+      }, 140);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.sheet) openSheet(false); });
+    var rt = 0, was = wide();
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        var now = wide();
+        if (now !== was) {
+          was = now;
+          widen();
+          if (now && S.sheet) openSheet(false);
+          if (map) homeMap();
+          wantMap();
+        }
+        if (map) map.invalidateSize();
+      }, 150);
+    });
+    // Webflow loads long lists in parts: when more cards arrive, read again.
+    var list = oldNodes[1], mt = 0;
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        clearTimeout(mt);
+        mt = setTimeout(function () {
+          var again = readCards();
+          if (again.length <= CARDS.length) return;
+          CARDS = again; BY = {};
+          CARDS.forEach(function (c) { BY[c.slug] = c; });
+          render();
+        }, 400);
+      }).observe(list, { childList: true, subtree: true });
+    }
+  }
+
+  // Everything back as it was.
+  function off() {
+    try {
+      document.documentElement.classList.remove('nwl-on');
+      document.documentElement.style.overflow = '';
+      oldNodes.forEach(function (n) { n.removeAttribute('data-nwl-old'); });
+      if (aboutHome) aboutHome.parent.insertBefore(aboutHome.el, aboutHome.next);
+      heroFix.forEach(function (f) { f.el.style.maxWidth = f.was; });
+      [root, fab, sheet].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    } catch (e) {}
+  }
+
+  function start() {
+    try {
+      if (!build()) return;
+      loadData();
+      track('location_preview_view', { spaces: CARDS.length, phone: !wide() });
+    } catch (e) {
+      off();
+      try { console.error('[nwl]', e); } catch (x) {}
+    }
+  }
+  // The cards are drawn by Webflow's own scripts; give them a moment.
+  function ready() {
+    var tries = 0;
+    (function wait() {
+      if (document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') || tries++ > 40) start();
+      else setTimeout(wait, 100);
+    })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  else ready();
+})();

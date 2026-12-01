@@ -12,6 +12,29 @@
 // uses them breaks; if anything here fails they simply stay visible.
 // Adds BreadcrumbList data for Google.
 (function () {
+  // The new location page (web/locations.js, design D, 1 Dec 2026) is a
+  // preview for now: it is fetched only on /locations/ pages opened with
+  // ?preview=1 (remembered for that browser tab; ?preview=0 ends it).
+  // Every other visit skips this block, and if it fails the page stays
+  // exactly as it is.
+  try {
+    if (/^\/locations\/[a-z0-9-]+\/?$/i.test(location.pathname || '')) {
+      var pvw = /[?&]preview=([01])(&|$)/.exec(location.search || '');
+      if (pvw) {
+        if (pvw[1] === '1') sessionStorage.setItem('nwl_preview', '1');
+        else sessionStorage.removeItem('nwl_preview');
+      }
+      if (sessionStorage.getItem('nwl_preview') === '1') {
+        var me = document.currentScript;
+        var from = me && me.src && /crumb\.js/.test(me.src) ? me.src.replace(/crumb\.js.*$/, '') : 'https://nomadmaps.io/';
+        var ls = document.createElement('script');
+        ls.src = from + 'locations.js';
+        ls.async = true;
+        document.head.appendChild(ls);
+      }
+    }
+  } catch (e) {}
+
   var URL_ = '__NW_SUPABASE_URL__';
   var KEY = '__NW_SUPABASE_KEY__';
   var CSS = [
