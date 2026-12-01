@@ -487,7 +487,7 @@
     // cards line up with the logo, as they do there.
     '@media (min-width:1200px) and (max-width:1919px){html.nwl-on .hero_container,html.nwl-on .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px))!important;width:100%}}',
     // The heading and its line sit on the left, above the chips.
-    'html.nwl-on .hero_section [class*="max-width"],html.nwl-on .hero_section [class*="margin-bottom"]{max-width:none!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}',
+    'html.nwl-on .hero_section [class*="max-width"],html.nwl-on .hero_section [class*="margin-bottom"]{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}',
     'html.nwl-on .hero_section h1,html.nwl-on .hero_section p{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important}',
     '@media (min-width:992px){',
     ' html.nwl-on .hero_section .page-padding-4{padding-left:0!important;padding-right:0!important}',
@@ -567,7 +567,17 @@
     pts = core(pts);
     autoUntil = Date.now() + 900;
     if (pts.length === 1) map.setView(pts[0], 15, { animate: !!anim });
-    else map.fitBounds(pts, { padding: [36, 36], maxZoom: 16, animate: !!anim });
+    else {
+      // When the page opens, the foot of the map is below the screen:
+      // the spaces are fitted into the part that can be seen.
+      var below = 0;
+      try {
+        var mr = mapEl.getBoundingClientRect();
+        below = Math.max(0, Math.round(mr.bottom - window.innerHeight));
+        if (below > mr.height - 200) below = 0;
+      } catch (e) {}
+      map.fitBounds(pts, { paddingTopLeft: [36, 36], paddingBottomRight: [36, 36 + below], maxZoom: 16, animate: !!anim });
+    }
   }
   // One space placed far from the rest (a wrong position in the data)
   // must not zoom the whole map out: the opening view covers the main
