@@ -53,7 +53,6 @@
   // The map background. One line to change when a quieter style is chosen.
   var TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
   var TILES_BY = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
-  var WIDE = 1320;
 
   // ---------------------------------------------------------------- helpers
   function esc(t) {
@@ -118,7 +117,7 @@
   var OUT = {};          // slug -> a card made from a row outside this area
   var PHOTO = {};        // slug -> photo address found on the space's own page
   var S = { chips: {}, sort: '', q: '', map: 'normal', area: null, sheet: false };
-  var root, grid, mapEl, mapBox, sheet, strip, fab, aboutHome = null, oldNodes = [], heroFix = [];
+  var root, grid, mapEl, mapBox, sheet, strip, fab, aboutHome = null, oldNodes = [];
   var adTall = null, adSquare = null, placeName = '';
   var map = null, pinLayer = null, PINS = {}, mapWanted = false, mapLoading = false;
   var autoUntil = 0, userMoved = false, hot = null, popup = null;
@@ -379,7 +378,7 @@
 
   var CSS = [
     'html.nwl-on [data-nwl-old]{display:none!important}',
-    '.nwl{--r:#FF444F;--d:#2C2C2C;--g:#5B6470;--b:#E3E5E8;font-family:Roboto,system-ui,sans-serif;color:var(--d);max-width:' + WIDE + 'px;margin:0 auto;padding:0 20px 40px;box-sizing:border-box;text-align:left}',
+    '.nwl{--r:#FF444F;--d:#2C2C2C;--g:#5B6470;--b:#E3E5E8;font-family:Roboto,system-ui,sans-serif;color:var(--d);max-width:var(--nwl-w,980px);margin:0 auto;padding:0 0 40px;box-sizing:border-box;text-align:left}',
     '.nwl *,.nwl-sheet *{box-sizing:border-box}',
     '.nwl [hidden],.nwl-sheet[hidden],.nwl-sheet [hidden],.nwl-fab[hidden]{display:none!important}',
     '.nwl-i{width:16px;height:16px;flex:none}',
@@ -475,14 +474,20 @@
     '.nwl-strip .nwl-mini{flex:none;scroll-snap-align:center;box-shadow:0 2px 10px rgba(31,35,40,.22);border:1px solid transparent}',
     '.nwl-strip .nwl-mini.hot{border-color:var(--r)}',
     '@media (max-width:991px){',
-    ' .nwl{padding:0 16px 88px}',
+    ' .nwl{max-width:none;padding:0 16px 88px}',
     ' .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
     ' .nwl-chips::-webkit-scrollbar{display:none}',
     ' .nwl-qw{flex:1 1 100%;order:3}.nwl-q{width:100%;font-size:16px}',
     ' .nwl-name{font-size:15px}',
     '}',
     '@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}}',
+    // The same width as the listing pages (/coworking/, prices.js): on a
+    // laptop the page, its heading and the menu open up to 1320px; other
+    // screens keep the site's own width. The heading, breadcrumb and
+    // cards line up with the logo, as they do there.
+    '@media (min-width:1200px) and (max-width:1919px){html.nwl-on .hero_container,html.nwl-on .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px))!important;width:100%}}',
     '@media (min-width:992px){',
+    ' html.nwl-on .hero_section .page-padding-4{padding-left:0!important;padding-right:0!important}',
     ' .nwl-fab{display:none!important}',
     ' .nwl-grid{gap:28px 20px}',
     ' .nwl-m-normal .nwl-body{grid-template-columns:minmax(0,1fr) 36%}',
@@ -790,26 +795,21 @@
     }
 
     // The heading lines up with the wider page on a computer.
-    widen();
     var nav = document.querySelector('.navbar-2,.w-nav');
     if (nav && /fixed|sticky/.test(getComputedStyle(nav).position)) root.style.setProperty('--nwl-top', (nav.offsetHeight + 16) + 'px');
 
     document.documentElement.classList.add('nwl-on');
+    widen();
     wire();
     setMapSize(S.map, false);
     return true;
   }
+  // Our page takes the exact width of the heading's box above it.
   function widen() {
-    heroFix.forEach(function (f) { f.el.style.maxWidth = f.was; });
-    heroFix = [];
-    if (!wide()) return;
     var h1 = document.querySelector('.hero_section h1') || document.querySelector('h1');
-    var e = h1 && h1.parentNode;
-    while (e && e !== document.body && e.tagName !== 'HEADER' && !e.classList.contains('hero_section')) {
-      var mw = parseFloat(getComputedStyle(e).maxWidth);
-      if (mw && mw < WIDE && mw > 600) { heroFix.push({ el: e, was: e.style.maxWidth }); e.style.maxWidth = WIDE + 'px'; }
-      e = e.parentNode;
-    }
+    var box = document.querySelector('.hero_container') || (h1 && h1.closest('[class*="container"]'));
+    var w = box ? Math.round(box.getBoundingClientRect().width) : 0;
+    if (w > 600) root.style.setProperty('--nwl-w', w + 'px');
   }
 
   function wire() {
@@ -886,9 +886,9 @@
       clearTimeout(rt);
       rt = setTimeout(function () {
         var now = wide();
+        widen();
         if (now !== was) {
           was = now;
-          widen();
           if (now && S.sheet) openSheet(false);
           if (map) homeMap();
           wantMap();
@@ -919,7 +919,6 @@
       document.documentElement.style.overflow = '';
       oldNodes.forEach(function (n) { n.removeAttribute('data-nwl-old'); });
       if (aboutHome) aboutHome.parent.insertBefore(aboutHome.el, aboutHome.next);
-      heroFix.forEach(function (f) { f.el.style.maxWidth = f.was; });
       [root, fab, sheet].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
     } catch (e) {}
   }
