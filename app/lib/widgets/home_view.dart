@@ -329,12 +329,18 @@ class _HomeViewState extends State<HomeView> {
         ],
       );
 
-  /// "1.7k in November · 139 on new pages".
+  /// "1.7k in November · older 92% · new 8% (139)": share of the last
+  /// month's views on older pages and on pages new since Sep 2026
+  /// (Jonathan, 1 Dec 2026: "% of total views for each older and new").
   String _viewsFoot() {
     final rows = _list('views');
     if (rows.isEmpty) return '';
-    final nw = _num(rows.last['new']).round();
-    return '${_lastMonth('views')} · ${_whole(nw)} on new pages';
+    final all = _num(rows.last['n']);
+    final nw = _num(rows.last['new']);
+    if (all <= 0) return _lastMonth('views');
+    final newPct = (nw * 100 / all).round();
+    return '${_lastMonth('views')} · older ${100 - newPct}% · '
+        'new $newPct% (${_whole(nw.round())})';
   }
 
   /// "115k in October": the last full month.
