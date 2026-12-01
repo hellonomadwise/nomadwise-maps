@@ -1740,6 +1740,39 @@
       }).catch(function () {});
     } catch (e) {}
   }
+  // A page view only counts for a person, not an automated browser
+  // (Jonathan, 1 Dec 2026: from 6 Nov the counter ran about 3 times
+  // PostHog's people-only figure, mostly crawlers loading many pages
+  // once). Skipped: browsers that say they are automated, headless or
+  // bot user agents, and Chrome, Firefox or Edge 100 to 125 (old builds
+  // crawlers pose as). Counted once the page has been in view for 5
+  // seconds, so a bot that loads and leaves is not counted.
+  var BOT_UA = /(headless|phantom|curl|python|bot|spider|crawler|lighthouse|(Chrome|Firefox|Edg)\/1(0[0-9]|1[0-9]|2[0-5])\.)/i;
+  function looksAutomated() {
+    try {
+      if (navigator.webdriver) return true;
+      if (BOT_UA.test(navigator.userAgent || '')) return true;
+      if (!navigator.languages || !navigator.languages.length) return true;
+    } catch (e) { return true; }
+    return false;
+  }
+  function realView() {
+    if (looksAutomated()) return;
+    var seen = 0, last = 0, done = false, timer = null;
+    function tick() {
+      if (done) return;
+      if (document.visibilityState === 'visible') {
+        var now = Date.now();
+        if (last) seen += now - last;
+        last = now;
+        if (seen >= 5000) { done = true; clearInterval(timer); hit('view'); }
+      } else {
+        last = 0;
+      }
+    }
+    last = document.visibilityState === 'visible' ? Date.now() : 0;
+    timer = setInterval(tick, 1000);
+  }
   var MAPS = /(google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.apple\.com)/i;
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
@@ -3382,7 +3415,7 @@
     if (AREA || FRAMED) return;
     ratingLabel();
     tidyTags();
-    hit('view');
+    realView();
     fetch(URL_ + '/rest/v1/rpc/page_prices', {
       method: 'POST',
       headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },

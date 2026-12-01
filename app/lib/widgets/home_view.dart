@@ -406,7 +406,13 @@ class _HomeViewState extends State<HomeView> {
               child: _monthsChart('google'))),
       _Card(
           child: _Titled(
-              title: 'Page views', foot: _lastMonth('views'), child: _monthsChart('views'))),
+              title: 'Page views',
+              // From 6 Nov 2026 our own counter replaced PostHog and counted
+              // automated visits too; from 2 Dec only people are counted
+              // (Jonathan, 1 Dec 2026). So 6 Nov to 1 Dec reads high.
+              sub: 'Nov includes bots',
+              foot: _lastMonth('views'),
+              child: _monthsChart('views'))),
     ];
     const gap = 14.0;
     final across = inner >= 980 ? 4 : 2;
