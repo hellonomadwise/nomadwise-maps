@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../services/google_meter.dart';
@@ -1112,12 +1113,18 @@ class _NearbyMiniMapState extends State<NearbyMiniMap> {
           ]''',
         ),
         // Over the map, so the page still scrolls past it and a tap
-        // opens the full map.
+        // opens the full map. On the web the map is a page element of its
+        // own, and a click on a dialog drawn over it could reach Google's
+        // links underneath: Jonathan, 1 Dec 2026, Google's "Keyboard
+        // shortcuts" box opened while approving ("why is this
+        // appearing"). The interceptor keeps every click off the map.
         Positioned.fill(
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onOpen,
-            child: const SizedBox.expand(),
+          child: PointerInterceptor(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onOpen,
+              child: const SizedBox.expand(),
+            ),
           ),
         ),
         Positioned(

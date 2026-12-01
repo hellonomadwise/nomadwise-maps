@@ -7,6 +7,7 @@ import 'package:flutter/services.dart'
     show Clipboard, ClipboardData, LogicalKeyboardKey;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -12670,7 +12671,8 @@ class _NewRegionPageState extends State<_NewRegionPage> {
         borderRadius: border,
         child: SizedBox(
           height: 260,
-          child: GoogleMap(
+          child: Stack(children: [
+          GoogleMap(
             initialCameraPosition: CameraPosition(target: p, zoom: _zoomValue),
             markers: {
               Marker(markerId: const MarkerId('centre'), position: p),
@@ -12685,6 +12687,13 @@ class _NewRegionPageState extends State<_NewRegionPage> {
                "stylers": [{"visibility": "off"}]}
             ]''',
           ),
+          // While a dialog or menu is open over this page, clicks on it
+          // must not reach the map underneath (on the web the map is a
+          // page element of its own; 1 Dec 2026).
+          if (!(ModalRoute.of(context)?.isCurrent ?? true))
+            Positioned.fill(
+                child: PointerInterceptor(child: const SizedBox.expand())),
+          ]),
         ),
       ),
       const SizedBox(height: 6),

@@ -7355,3 +7355,6 @@ claude-sonnet-4-5 was retired by Anthropic on 30 Nov 2026, so every Claude call 
 
 ## 1 Dec 2026: Claude answers without thinking first
 Jonathan, Ask Claude on YourOffice Denver: "says your answer could not be read." claude-sonnet-5-5 thinks before answering unless told not to, and the thinking used up the whole answer length, so no answer was written. Every Claude request from the database now sends "thinking": {"type": "between_tools"}, this model's way of turning it off (migration 373; applied by hand first so it took effect at once, and safe to run again). Two Location asks that had failed this way (YourOffice Denver, Industrious Brickell) were asked again and answered.
+
+## 1 Dec 2026: clicks no longer reach the maps under dialogs
+Jonathan, a screenshot of Google's "Keyboard shortcuts" box over the Approve dialog: "why is this appearing". On the web a Google map is a page element of its own, so a click on a dialog drawn over a card's map could land on Google's own links at the foot of the map. The small map on each card now has a PointerInterceptor over it all the time (it only ever opens the full map), and the city page map gets one while a dialog or menu is open over the page.
