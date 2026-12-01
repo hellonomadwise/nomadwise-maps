@@ -9640,9 +9640,143 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   bool _allGreen(Map<String, dynamic> v) =>
       _checks(v).every((c) => c.$1 == 'ok');
 
+  /// Website checks opened from the checklist (a fine one is folded).
+  final Set<String> _siteOpen = {};
+
+  bool _siteCheckFine(Map<String, dynamic> v) =>
+      _checkWebsite(v).$1 == 'ok';
+
+  /// Where the page will sit on nomadwise.io, large: Country, Region,
+  /// and the Location in big type with whether it is settled, the map
+  /// of the spaces around it beside that, and the address underneath.
+  Widget _wherePanel(Map<String, dynamic> v, Map<String, dynamic> p) {
+    final loc = '${p['location'] ?? ''}'.trim();
+    final region = '${p['region'] ?? ''}'.trim();
+    final country = '${p['country'] ?? ''}'.trim();
+    final chosen = p['location_chosen'] == true;
+    final check = _checkLocation(v);
+    final ok = check.$1 == 'ok';
+    final ink = ok ? const Color(0xFF1E6B35) : Brand.goldTextDark;
+    final why = check.$2.startsWith('Location: ')
+        ? check.$2.substring('Location: '.length)
+        : check.$2;
+    final crumbs = [country, region].where((x) => x.isNotEmpty).join('  ›  ');
+
+    final info = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Text('WHERE IT GOES',
+          style: TextStyle(
+              fontSize: 11,
+              letterSpacing: .8,
+              fontWeight: FontWeight.w800,
+              color: Brand.inkMuted)),
+      const SizedBox(height: 6),
+      if (crumbs.isNotEmpty)
+        Text(crumbs,
+            style: const TextStyle(
+                fontSize: 14, fontWeight: FontWeight.w600, color: Brand.inkSecondary)),
+      const SizedBox(height: 2),
+      InkWell(
+        onTap: () => _pickLocation(v),
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            Flexible(
+              child: Text(
+                  loc.isNotEmpty
+                      ? loc
+                      : (chosen ? 'Region page only' : 'No Location yet'),
+                  style: TextStyle(
+                      fontSize: 24,
+                      height: 1.2,
+                      fontWeight: FontWeight.w800,
+                      color: loc.isEmpty && !chosen ? Brand.goldTextDark : Brand.ink)),
+            ),
+            const SizedBox(width: 8),
+            const Icon(Icons.edit_outlined, size: 18, color: Brand.inkMuted),
+          ]),
+        ),
+      ),
+      const SizedBox(height: 6),
+      Container(
+        padding: const EdgeInsets.fromLTRB(8, 5, 10, 5),
+        decoration: BoxDecoration(
+            color: ok ? Brand.successTint : Brand.goldTint,
+            borderRadius: BorderRadius.circular(8)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(ok ? Icons.check_circle : Icons.error_outline, size: 16, color: ink),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(why,
+                style: TextStyle(
+                    fontSize: 12.5, fontWeight: FontWeight.w700, height: 1.3, color: ink)),
+          ),
+        ]),
+      ),
+      ..._locationHint(v, p),
+      const SizedBox(height: 4),
+      // The address it will get. Editable until approval.
+      InkWell(
+        onTap: () => _editSlug(v),
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(children: [
+            const Icon(Icons.link, size: 15, color: Brand.inkMuted),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text('/coworking/${p['slug'] ?? ''}',
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 12.5, color: Brand.inkSecondary)),
+            ),
+            const SizedBox(width: 6),
+            const Icon(Icons.edit_outlined, size: 14, color: Brand.inkMuted),
+          ]),
+        ),
+      ),
+      _longSlugNote('${p['slug'] ?? ''}'),
+    ]);
+
+    // The nearby map on the card itself, so the Location can be judged
+    // without opening it (Jonathan, 28 Nov 2026).
+    final map = NearbyMiniMap(
+        key: ValueKey('minimap-${v['id']}'),
+        venueId: '${v['id']}',
+        regionId: _regionFor(v)?['id'] as String?,
+        areaNames: _googleAreas(v),
+        onOpen: () => _openNearby(v));
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+          color: Brand.surface,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+              color: ok ? Brand.success.withValues(alpha: .45) : Brand.gold,
+              width: 1.5)),
+      child: LayoutBuilder(builder: (context, box) {
+        if (box.maxWidth < 700) {
+          return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            info,
+            const SizedBox(height: 10),
+            map,
+          ]);
+        }
+        return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(flex: 5, child: info),
+          const SizedBox(width: 16),
+          Expanded(flex: 6, child: map),
+        ]);
+      }),
+    );
+  }
+
   Widget _checklist(Map<String, dynamic> v) {
     final checks = _checks(v);
     final green = checks.every((c) => c.$1 == 'ok');
+    final toLook = checks.where((c) => c.$1 != 'ok').length;
     Color color(String s) => s == 'ok'
         ? Brand.success
         : s == 'bad'
@@ -9661,20 +9795,47 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           color: green ? Brand.successTint : Brand.field,
           borderRadius: BorderRadius.circular(8)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        for (final c in checks)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(icon(c.$1), size: 16, color: color(c.$1)),
-              const SizedBox(width: 6),
-              Expanded(
-                  child: Text(c.$2,
-                      style: TextStyle(
-                          fontSize: 12.5,
-                          height: 1.35,
-                          fontWeight: c.$1 == 'ok' ? FontWeight.w500 : FontWeight.w700,
-                          color: c.$1 == 'ok' ? Brand.ink : color(c.$1)))),
-            ]),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Text(
+              green
+                  ? 'All four checks pass. Ready to go live.'
+                  : '$toLook of 4 check${toLook == 1 ? '' : 's'} to look at',
+              style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: green ? const Color(0xFF1E6B35) : Brand.goldTextDark)),
+        ),
+        for (final (i, c) in checks.indexed)
+          InkWell(
+            // The website line opens the full website check.
+            onTap: i == 0
+                ? () => setState(() {
+                      final id = '${v['id']}';
+                      if (!_siteOpen.remove(id)) _siteOpen.add(id);
+                    })
+                : null,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(icon(c.$1), size: 16, color: color(c.$1)),
+                const SizedBox(width: 6),
+                Expanded(
+                    child: Text(c.$2,
+                        style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.35,
+                            fontWeight: c.$1 == 'ok' ? FontWeight.w500 : FontWeight.w700,
+                            color: c.$1 == 'ok' ? Brand.ink : color(c.$1)))),
+                if (i == 0 && _siteCheck['${v['id']}'] != null && _siteCheckFine(v))
+                  Icon(
+                      _siteOpen.contains('${v['id']}')
+                          ? Icons.expand_less
+                          : Icons.expand_more,
+                      size: 18,
+                      color: Brand.inkMuted),
+              ]),
+            ),
           ),
       ]),
     );
@@ -9797,63 +9958,20 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   Widget _readyCard(Map<String, dynamic> v) {
     final p = _prepared(v);
     final facts = Map<String, dynamic>.from(p['facts'] as Map? ?? {});
-    final place = [p['location'], p['region'], p['country']]
-        .where((x) => x != null)
-        .join(' · ');
     return _card(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _title(v, badge: 'REVIEW'),
         _ownerNote(v),
+        // Jonathan, 1 Dec 2026: "all im doing is looking to see whether a
+        // location has been assigned, but this location part is too
+        // small. can you make this whole area easier to visualise ...
+        // simpler, but still giving me confidence". So: where the page
+        // goes, large, with its map beside it, then the four checks.
+        _wherePanel(v, p),
         _checklist(v),
-        ..._siteCheckBox(v),
-        const SizedBox(height: 10),
-
-        // The address it will get. Editable until approval.
-        InkWell(
-          onTap: () => _editSlug(v),
-          borderRadius: BorderRadius.circular(10),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-                color: Brand.field, borderRadius: BorderRadius.circular(10)),
-            child: Row(children: [
-              const Icon(Icons.link, size: 16, color: Brand.inkSecondary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text('/coworking/${p['slug']}',
-                    style: const TextStyle(
-                        fontSize: 13, fontWeight: FontWeight.w600)),
-              ),
-              const Icon(Icons.edit_outlined, size: 16, color: Brand.inkMuted),
-            ]),
-          ),
-        ),
-        _longSlugNote('${p['slug'] ?? ''}'),
-        const SizedBox(height: 8),
-        _kv(Icons.place_outlined, place),
-        InkWell(
-          onTap: () => _pickLocation(v),
-          borderRadius: BorderRadius.circular(8),
-          child: _kv(
-              Icons.pin_drop_outlined,
-              p['location'] == null
-                  ? 'No Location (neighbourhood page)'
-                      '${p['location_chosen'] == true ? ', your choice' : ''}'
-                      '  ·  tap to pick one'
-                  : 'Location: ${p['location']}'
-                      '${p['location_chosen'] == true ? ' (your choice)' : (p['location_note'] is Map && (p['location_note'] as Map)['verdict'] == 'assign') ? ' (its area\'s name and the places nearby agree)' : ' (guessed, check it)'}'
-                      '  ·  tap to change',
-              muted: p['location'] == null && p['location_chosen'] != true),
-        ),
-        ..._locationHint(v, p),
-        // The nearby map on the card itself, so the Location can be
-        // judged without opening it (Jonathan, 28 Nov 2026).
-        NearbyMiniMap(
-            key: ValueKey('minimap-${v['id']}'),
-            venueId: '${v['id']}',
-            regionId: _regionFor(v)?['id'] as String?,
-            areaNames: _googleAreas(v),
-            onOpen: () => _openNearby(v)),
+        if (_siteOpen.contains('${v['id']}') || !_siteCheckFine(v))
+          ..._siteCheckBox(v),
+        const SizedBox(height: 4),
         _kv(Icons.title, p['h1'] ?? ''),
         // No opening-hours line (change request 6): the hours fill
         // themselves in from Google, so it only added noise here.
