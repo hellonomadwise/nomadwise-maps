@@ -577,8 +577,12 @@
     ' .nwl-m-normal .nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}',
     ' .nwl-m-big .nwl-body{grid-template-columns:320px minmax(0,1fr)}',
     ' .nwl-m-big .nwl-grid{grid-template-columns:minmax(0,1fr)}',
-    ' .nwl-m-big .nwl-ad-tall{grid-row:auto;height:420px!important}',
+    // Expanded map, one column of cards: the tall banner would be three
+    // cards high at full width, so it sits centred in a tile of its own
+    // with the same border as the cards.
+    ' .nwl .nwl-m-big .nwl-ad-tall,.nwl.nwl-m-big .nwl-ad-tall{grid-row:auto;height:440px!important;display:flex!important;justify-content:center;align-self:stretch;padding:12px!important;border:1px solid var(--b);background:#F7F8F9}',
     ' .nwl-m-big .nwl-ad-tall img{height:100%!important;width:auto!important}',
+    ' .nwl.nwl-m-big .nwl-ad-sq{border:1px solid var(--b);padding:12px!important}',
     ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}',
     ' .nwl-m-off .nwl-body,.nwl-nomap .nwl-body{grid-template-columns:minmax(0,1fr)!important}',
     ' .nwl-m-normal .nwl-mapcol,.nwl-m-big .nwl-mapcol{display:block;position:sticky;top:var(--nwl-top,76px);height:calc(100vh - var(--nwl-top,76px) - 16px);min-height:360px}',
