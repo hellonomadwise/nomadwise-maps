@@ -531,16 +531,15 @@
     '.nwl-none-own{margin:22px 0 0!important;padding-top:16px;border-top:1px solid var(--b);font-size:14px}',
     '.nwl-none-own a{color:var(--d);font-weight:500;text-decoration:none}',
     '.nwl-none-own a:hover{color:var(--r)}',
-    // A banner is a tile like the space cards beside it: same border and
-    // corners, the banner inset and centred on light grey, as tall as
-    // its row (Jonathan, 2 Dec 2026: unframed banners looked out of place).
-    '.nwl-ad{position:relative;display:flex!important;align-items:center;justify-content:center;align-self:stretch;box-sizing:border-box;border:1px solid var(--b);border-radius:8px;background:#F7F8F9;min-width:0;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:12px!important}',
+    // A banner is shown as it is, with no box round it (Jonathan, 2 Dec
+    // 2026): one card wide, rounded corners, level with the top of the
+    // cards beside it.
+    '.nwl-ad{position:relative;display:block!important;align-self:start;border-radius:8px;min-width:0;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important}',
     '.nwl-ad img{display:block;border-radius:8px;max-width:100%!important;margin:0!important}',
     '.nwl-ad-sq img{width:100%!important;height:auto!important}',
     // The tall Ubigi banner is always exactly one card wide, at its own
     // shape, starting level with the cards beside it. It takes two rows;
     // with few cards left after filtering it sits under them, flush left.
-    '.nwl-ad:hover{border-color:#C9CED4}',
     '.nwl-ad-tall{grid-row:span 2}',
 
     '.nwl-ad-tall img{width:100%!important;height:auto!important}',
@@ -616,7 +615,9 @@
     // Expanded map, one column of cards: the tall banner would be three
     // cards high at full width, so it sits centred in a tile of its own
     // with the same border as the cards.
-    ' .nwl.nwl-m-big .nwl-ad-tall{grid-row:auto;height:440px!important}',
+    // Expanded map, one column: the tall banner is centred in a light
+    // tile the width of the cards, or it would run three cards high.
+    ' .nwl.nwl-m-big .nwl-ad-tall{grid-row:auto;height:440px!important;display:flex!important;justify-content:center;align-self:stretch;padding:12px!important;border:1px solid var(--b);background:#F7F8F9}',
     ' .nwl-m-big .nwl-ad-tall img{height:100%!important;width:auto!important}',
 
     ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}',
