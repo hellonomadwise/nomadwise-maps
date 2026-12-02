@@ -3411,6 +3411,23 @@
     preShow();
   }
 
+  // The written price list in the description ("Prices at <space>",
+  // then one line per price), kept in the page itself so search
+  // engines and AI tools can read the prices without running this
+  // script (lean prices, 2 Dec 2026). When the price list above is
+  // drawn it says the same, so the written one is hidden.
+  function hideSummary() {
+    var rt = document.querySelector('.modal-more-div .w-richtext');
+    if (!rt) return;
+    var on = false, left = false;
+    [].slice.call(rt.children).forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) on = /^prices at /i.test((el.textContent || '').trim());
+      if (on) el.style.display = 'none';
+      else if ((el.textContent || '').trim()) left = true;
+    });
+    if (!left) rt.style.display = 'none';
+  }
+
   function start() {
     if (AREA || FRAMED) return;
     ratingLabel();
@@ -3427,7 +3444,7 @@
         if (raw && raw.show) {
           SHUT = Array.isArray(raw.closed_days) ? raw.closed_days.map(Number) : [];
           data = shape(raw);
-          if (data.groups.length && mount()) { smallHeading(); jumpLink(); foldHours(); requestBar(); addressLine(raw); fromLink(); sentDemo(); }
+          if (data.groups.length && mount()) { hideSummary(); smallHeading(); jumpLink(); foldHours(); requestBar(); addressLine(raw); fromLink(); sentDemo(); }
         }
         if (PREVIEW) v2(raw || {});
       })
