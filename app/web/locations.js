@@ -313,6 +313,15 @@
       i.min = CAP.lo; i.max = CAP.hi; i.step = CAP.step;
       var e = w.querySelectorAll('.nwl-cape span');
       e[0].textContent = capText(CAP.lo); e[1].textContent = capText(CAP.hi);
+      // The button keeps the width of its longest wording, so turning the
+      // price on or off never moves the slider under the pointer.
+      var b = w.querySelector('.nwl-cap'), wide = 0;
+      b.style.minWidth = '';
+      [CAP.lo, CAP.hi, CAP.hi - CAP.step].forEach(function (v) {
+        b.innerHTML = ico(I.cup) + 'Cappuccino up to ' + esc(capText(v));
+        wide = Math.max(wide, b.offsetWidth);
+      });
+      if (wide) b.style.minWidth = Math.min(wide + 2, w.clientWidth || wide + 2) + 'px';
     }
     showCap();
   }
@@ -1188,7 +1197,6 @@
       chipClick(e);
       var capp = root.querySelector('.nwl-capp');
       if (e.target.closest('.nwl-cap')) capp.hidden = !capp.hidden;
-      else if (capp && !capp.hidden && !e.target.closest('.nwl-capp')) capp.hidden = true;
       if (e.target.closest('.nwl-clear')) {
         S.chips = {}; S.q = ''; S.at = null; S.cap = null; showCap();
         root.querySelector('.nwl-q').value = '';
@@ -1233,17 +1241,21 @@
       if (pc) track('location_card_click', { slug: pc.getAttribute('data-s'), from: 'map' });
     });
     fab.addEventListener('click', function () { openSheet(true); });
-    var capi = root.querySelector('.nwl-capi'), capT = null;
+    var capi = root.querySelector('.nwl-capi'), capT = null, capR = null;
+    capi.addEventListener('change', function () { clearTimeout(capR); render(); });
     capi.addEventListener('input', function () {
       if (!CAP) return;
       var v = Math.round(+this.value * 100) / 100;
-      S.cap = v >= CAP.hi ? null : v;
+      v = v >= CAP.hi ? null : v;
+      if (v === S.cap) return;
+      S.cap = v;
       showCap();
-      render();
+      clearTimeout(capR);
+      capR = setTimeout(render, 140);
       clearTimeout(capT);
       capT = setTimeout(function () { track('location_cappuccino', { max: S.cap === null ? 'any' : S.cap, currency: CAP.cur }); }, 900);
     });
-    document.addEventListener('click', function (e) {
+    document.addEventListener('pointerdown', function (e) {
       var pp = root.querySelector('.nwl-capp');
       if (pp && !pp.hidden && !e.target.closest('.nwl-capw')) pp.hidden = true;
     });
