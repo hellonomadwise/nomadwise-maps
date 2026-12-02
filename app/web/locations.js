@@ -493,8 +493,9 @@
     // has it, then SafetyWing, then "Where to stay".
     // None when nothing matches, so the "no spaces match" note stands alone.
     var show = n > 16 ? 3 : n > 10 ? 2 : n > 0 ? 1 : 0;
-    // A location with a single space carries no partner tile (Jonathan, 2 Dec 2026).
-    if (CARDS.length < 2) show = 0;
+    // A page needs at least four spaces of its own to carry a partner tile
+    // (Jonathan, 2 Dec 2026; the same rule is to apply to region and country pages).
+    if (CARDS.length < 4) show = 0;
     TILE.forEach(function (t, i) {
       if (i >= show) return;
       grid.insertBefore(t, n > 5 ? (cards[4 + i * 6] || null) : null);
