@@ -36,6 +36,7 @@ WEBFLOW_API_TOKEN (CMS read and write).
 Output: printed, and ci-debug/webflow_products_report.json
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -646,6 +647,16 @@ def apply_change(c):
     product_change_done(), or None when it was taken back."""
     action, undo = c.get('action'), c.get('status') == 'undo_requested'
     item_id = (c.get('product') or {}).get('webflow_item_id')
+    if LEAN:
+        # Lean prices (2 Dec 2026): prices live in Nomad Maps only. The
+        # page's written price list is rewritten by lean_run(); an old
+        # Webflow item for this product is deleted.
+        vid = (c.get('venue') or {}).get('id')
+        if vid:
+            _dirty[vid] = True
+        if item_id and (action in ('update', 'remove') or (action == 'add' and undo)):
+            lean_delete_item(item_id)
+        return {}
     if action == 'update':
         target = c.get('before') if undo else c.get('final')
         basis = c.get('final') if undo else c.get('before')
@@ -723,6 +734,160 @@ def write_changes(changes):
                 f"\"{res.get('why')}\"")
 
 
+# ------------------------------------------------- lean prices (2 Dec 2026)
+# Jonathan, 2 Dec 2026: "roll out lean prices". The site has 20,000
+# Webflow items and each price was one of them. Now prices are kept in
+# Nomad Maps only (venue_products): visitors see them drawn by
+# prices.js, and each listing carries them as written text at the end
+# of its description (More Info), "Prices at <space>" then one line per
+# price, so search engines and AI tools read them without the script.
+# prices.js hides the written list when it draws the price list.
+# Switched on by sync_settings 'lean_prices' {"on": true}. While on, the
+# daily copy from Webflow never runs (it would take the deleted items
+# for removed prices).
+LEAN = False
+LEAN_BUDGET = 12      # listings tidied a run: written list, then old items deleted
+BLOCK = re.compile(r'<h3>\s*Prices at\b.*\Z', re.S | re.I)
+GROUPS = [('coworking', 'Coworking'), ('private_office', 'Private offices'),
+          ('meeting_room', 'Meeting rooms'), ('other', 'Other')]
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+          'August', 'September', 'October', 'November', 'December']
+_dirty = {}
+
+
+def lean_settings():
+    rows = sb('sync_settings?key=eq.lean_prices&select=value') or []
+    return (rows[0].get('value') if rows else None) or {}
+
+
+def sb_all(path):
+    out, off = [], 0
+    while True:
+        sep = '&' if '?' in path else '?'
+        rows = sb(f'{path}{sep}limit=1000&offset={off}') or []
+        out.extend(rows)
+        if len(rows) < 1000:
+            return out
+        off += 1000
+
+
+def lean_delete_item(item_id):
+    """Off the live site, then out of Webflow. Gone already is fine."""
+    for path in (f'/v2/collections/{PRODUCTS_ID}/items/{item_id}/live',
+                 f'/v2/collections/{PRODUCTS_ID}/items/{item_id}'):
+        try:
+            wf_write(path, 'DELETE', None)
+        except RuntimeError as e:
+            if getattr(e, 'code', None) not in (404, 409):
+                raise
+        time.sleep(PAUSE)
+
+
+def unit_of(details):
+    for d in (details or [])[:2]:
+        t = re.sub(r'\s+', ' ', str(d or '')).strip().rstrip('.')
+        m = re.match(r'(?:price\s+(?:is\s+)?)?(per\s.+)$', t, re.I)
+        if m and len(m.group(1)) <= 60:
+            return m.group(1)[0].lower() + m.group(1)[1:]
+    return ''
+
+
+def price_words(p):
+    lab = re.sub(r'\s+', ' ', str(p.get('price_label') or '')).strip()
+    if not lab:
+        a = p.get('amount')
+        if a is None:
+            lab = 'Price on request'
+        else:
+            try:
+                f = float(a)
+                n = f'{int(f):,}' if f == int(f) else f'{f:,.2f}'
+            except (TypeError, ValueError):
+                n = str(a)
+            lab = f"{p.get('currency') or ''} {n}".strip()
+    unit = unit_of(p.get('details')) if lab != 'Price on request' else ''
+    return f'{lab}, {unit}' if unit else lab
+
+
+def block_html(name, prods):
+    order = {k: i for i, (k, _) in enumerate(GROUPS)}
+    rows = sorted(prods, key=lambda p: (order.get(p.get('category'), 3),
+                                        p.get('position') or 0, p.get('name') or ''))
+    parts = [f'<h3>Prices at {html.escape(name or "this space", quote=False)}</h3>']
+    for key, label in GROUPS:
+        its = [p for p in rows if (p.get('category') if p.get('category') in order else 'other') == key]
+        if its:
+            parts.append(f'<p><strong>{label}</strong></p><ul>' + ''.join(
+                f"<li>{html.escape(str(p.get('name') or ''), quote=False)}: "
+                f"{html.escape(price_words(p), quote=False)}</li>" for p in its) + '</ul>')
+    days = sorted(str(p.get('checked_at'))[:10] for p in prods if p.get('checked_at'))
+    if days:
+        y, m, d = days[-1].split('-')
+        parts.append(f'<p>Prices as shown on their own website, last checked '
+                     f'{int(d)} {MONTHS[int(m) - 1]} {y}.</p>')
+    else:
+        parts.append('<p>Prices as given by the space.</p>')
+    return ''.join(parts)
+
+
+def lean_run():
+    st = lean_settings()
+    done = dict(st.get('done') or {})
+    cards = sb('sync_settings?key=eq.price_cards&select=value') or []
+    on_cards = set(((cards[0].get('value') or {}).get('slugs') or []) if cards else [])
+    venues = sb_all('venues?select=id,name,webflow_slug,webflow_cms_id'
+                    '&website_status=eq.released&type=eq.coworking&webflow_cms_id=not.is.null')
+    prods = sb_all('venue_products?status=eq.live&select=id,venue_id,name,category,amount,'
+                   'currency,price_label,details,position,checked_at,webflow_item_id')
+    by_v = {}
+    for p in prods:
+        by_v.setdefault(p['venue_id'], []).append(p)
+    work = []
+    for v in venues:
+        ps = by_v.get(v['id']) or []
+        want = block_html(v.get('name'), ps) if (ps and v.get('webflow_slug') in on_cards) else ''
+        h = hashlib.md5(want.encode()).hexdigest()
+        items = [p for p in ps if p.get('webflow_item_id')]
+        # Text to write: a list that changed, or one to take away that
+        # was written before. A page never given one needs nothing.
+        text = done.get(v['id']) != h and (want or v['id'] in done)
+        if text or items:
+            work.append((0 if v['id'] in _dirty else 1, v, want, h, items, text))
+    work.sort(key=lambda w: w[0])
+    out = {'waiting': len(work), 'written': 0, 'items_deleted': 0, 'errors': 0}
+    for _, v, want, h, items, text in work[:LEAN_BUDGET + len(_dirty)]:
+        try:
+            if text:
+                cms = v['webflow_cms_id']
+                item = wf(f'/v2/collections/{SPACES_ID}/items/{cms}') or {}
+                time.sleep(PAUSE)
+                cur = str((item.get('fieldData') or {}).get('more-info-rich-text') or '')
+                new = BLOCK.sub('', cur).rstrip() + want
+                if new != cur:
+                    wf_write(f'/v2/collections/{SPACES_ID}/items/{cms}', 'PATCH',
+                             {'fieldData': {'more-info-rich-text': new or None}})
+                    time.sleep(PAUSE)
+                    if item.get('lastPublished') and not item.get('isDraft') \
+                            and not item.get('isArchived'):
+                        publish(cms, SPACES_ID)
+                done[v['id']] = h
+                out['written'] += 1
+                sb('sync_settings?on_conflict=key', 'POST',
+                   {'key': 'lean_prices', 'value': dict(st, done=done), 'updated_at': now_iso()},
+                   prefer='resolution=merge-duplicates,return=minimal')
+            # The written list is on the page first; then the old items go.
+            for p in items:
+                lean_delete_item(p['webflow_item_id'])
+                sb(f"venue_products?id=eq.{p['id']}", method='PATCH',
+                   body={'webflow_item_id': None}, prefer='return=minimal')
+                out['items_deleted'] += 1
+        except Exception as e:  # noqa: BLE001
+            out['errors'] += 1
+            report['warnings'].append(f"lean prices {v.get('name')}: {str(e)[:200]}")
+    out['left'] = max(0, len(work) - out['written'])
+    report['lean'] = out
+
+
 # ------------------------------------------------------- the daily copy
 def copy_from_webflow():
     items = wf_all(f'/v2/collections/{PRODUCTS_ID}/items')
@@ -779,15 +944,31 @@ def main():
         report['warnings'].append(f'products read: {str(e)[:200]}')
         finish(0)
     report['to_write'] = len(changes)
-    if not changes and not due:
+    global LEAN
+    try:
+        LEAN = bool(lean_settings().get('on'))
+    except Exception as e:  # noqa: BLE001
+        # Unsure whether prices are lean: do nothing this run, so the
+        # daily copy cannot take deleted items for removed prices.
+        report['warnings'].append(f'lean prices setting: {str(e)[:200]}')
+        finish(0)
+    if LEAN:
+        due = False
+    if not changes and not due and not LEAN:
         finish(0)   # the common case
     if changes:
-        try:
-            refs()
-        except Exception as e:  # noqa: BLE001
-            report['errors'].append(f'webflow categories and currencies: {str(e)[:200]}')
-            finish(1)
+        if not LEAN:
+            try:
+                refs()
+            except Exception as e:  # noqa: BLE001
+                report['errors'].append(f'webflow categories and currencies: {str(e)[:200]}')
+                finish(1)
         write_changes(changes)
+    if LEAN:
+        try:
+            lean_run()
+        except Exception as e:  # noqa: BLE001
+            report['warnings'].append(f'lean prices: {str(e)[:200]}')
     if due:
         try:
             copy_from_webflow()

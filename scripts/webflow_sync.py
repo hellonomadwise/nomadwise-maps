@@ -1862,7 +1862,11 @@ ENQUIRIES_LIVE = True   # the form shipped with migration 66
 # Info (older pages carry notes there, "Can get busy on weekends")
 # is left as it is.
 PRICE_LINE = re.compile(
-    r'<p>\s*<strong>\s*(?:Day pass|Week pass|Month pass|Cappuccino)\s*:?\s*</strong>.*?</p>',
+    r'<p>\s*<strong>\s*(?:Day pass|Week pass|Month pass|Cappuccino)\s*:?\s*</strong>.*?</p>'
+    # The written price list at the end (lean prices, 2 Dec 2026,
+    # webflow_products.py): kept apart from the description like the
+    # lines above, and kept when the description is rewritten.
+    r'|<h3>\s*Prices at\b.*\Z',
     re.I | re.S)
 
 
@@ -1929,7 +1933,9 @@ def owner_fields(v, item=None):
         kept = PRICE_LINE.sub('', str(existing)).strip()
         if re.sub(r'<[^>]+>|\s|&nbsp;', '', kept) == '':
             kept = ''
-    more = kept + ''.join(lines)
+    block = ''.join(m.group(0) for m in PRICE_LINE.finditer(str(existing))
+                    if m.group(0).lower().startswith('<h3'))
+    more = kept + ''.join(lines) + block
     if more != str(existing):
         out['more-info-rich-text'] = more
     coffee = (prices.get('coffee') or '').strip()
