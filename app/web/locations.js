@@ -487,7 +487,12 @@
     stayTile();
     TILE.forEach(function (t) { if (t.parentNode) t.parentNode.removeChild(t); });
     var cards = grid.querySelectorAll('.nwl-card');
+    // About one partner tile for every six spaces: one up to 10 spaces,
+    // two up to 16, all three above that. Ubigi comes first where the page
+    // has it, then SafetyWing, then "Where to stay".
+    var show = n > 16 ? 3 : n > 10 ? 2 : 1;
     TILE.forEach(function (t, i) {
+      if (i >= show) return;
       grid.insertBefore(t, n > 5 ? (cards[4 + i * 6] || null) : null);
     });
   }
