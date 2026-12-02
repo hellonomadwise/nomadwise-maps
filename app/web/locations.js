@@ -367,7 +367,6 @@
     else if (s === 'az') by(function (c) { return c.name.toLowerCase(); }, 1);
     else if (s === 'za') by(function (c) { return c.name.toLowerCase(); }, -1);
     else if (s === 'cheap') by(function (c) { var k = coffee(c); return k && CAP && k.cur === CAP.cur ? k.n : Infinity; }, 1);
-    else if (S.cap !== null) l.sort(function (a, b) { return (b.cafe ? 1 : 0) - (a.cafe ? 1 : 0) || a.idx - b.idx; });
     else l.sort(function (a, b) { return a.idx - b.idx; });
     return l;
   }
@@ -575,7 +574,22 @@
         : '<button type="button" class="nwl-btn nwl-back">Back to ' + esc(placeName || 'this area') + '</button>') +
       '<p class="nwl-none-own">Run a cafe or coworking space here? <a href="https://nomadmaps.io/" target="_blank" rel="noopener">List it on Nomadwise</a></p></div>';
   }
-  function render() {
+  // A card already drawn is kept and moved, not rebuilt, so its photo does
+  // not load again when a filter changes.
+  var CEL = {};
+  function cardEl(c, i) {
+    var key = cardHtml(c, 99), had = CEL[c.slug];
+    if (had && had.key === key) {
+      had.el.setAttribute('data-n', i);
+      had.el.classList.remove('hot');
+      return had.el;
+    }
+    var d = document.createElement('div');
+    d.innerHTML = cardHtml(c, i);
+    CEL[c.slug] = { key: key, el: d.firstChild };
+    return d.firstChild;
+  }
+  function render(keepMap) {
     if (!root) return;
     var list = shown(), few = CARDS.length < 2;
     var ch = chipsHtml();
@@ -591,7 +605,10 @@
       grid.innerHTML = noneHtml();
       placeTiles(0);
     } else {
-      grid.innerHTML = list.map(cardHtml).join('');
+      var els = list.map(cardEl);
+      [].slice.call(grid.children).forEach(function (el) { if (els.indexOf(el) < 0) grid.removeChild(el); });
+      // Only cards out of place are moved.
+      els.forEach(function (el, i) { if (grid.children[i] !== el) grid.insertBefore(el, grid.children[i] || null); });
       placeTiles(list.length);
     }
     wantPhotos(grid);
@@ -599,7 +616,7 @@
       strip.innerHTML = list.filter(function (c) { return pos(c); }).map(function (c) { return miniHtml(c); }).join('');
       wantPhotos(strip);
     }
-    drawPins(true);
+    drawPins(keepMap !== true);
   }
 
   var CSS = [
@@ -1094,7 +1111,7 @@
       '<div class="nwl-capp" hidden><div class="nwl-capr"><span>Cappuccino up to</span><b class="nwl-capv"></b></div>' +
       '<input type="range" class="nwl-capi" aria-label="Highest cappuccino price">' +
       '<div class="nwl-cape"><span></span><span></span></div>' +
-      '<p>Prices are for a cappuccino, before tax, as each cafe lists it. Coworking spaces stay in the list, after the cafes.</p></div></div>' +
+      '<p>Prices are for a cappuccino, before tax, as each cafe lists it. Coworking spaces stay in the list.</p></div></div>' +
       '<select class="nwl-sort nwl-at" aria-label="Opening times" hidden><option value="">Opening times</option><optgroup label="Early"><option value="f300">Open from 5am</option><option value="f360">Open from 6am</option><option value="f420">Open from 7am</option><option value="f480">Open from 8am</option><option value="f540">Open from 9am</option><option value="f600">Open from 10am</option></optgroup><optgroup label="Late"><option value="u1200">Open until 8pm</option><option value="u1260">Open until 9pm</option><option value="u1320">Open until 10pm</option><option value="u1380">Open until 11pm</option><option value="u1440">Open until midnight</option></optgroup></select>' +
       '<select class="nwl-sort nwl-by" aria-label="Sort by"><option value="">Sort by</option><option value="wifi">WiFi (Highest)</option>' +
       '<option value="rating">Rating (Highest)</option><option value="reviews">Reviews (Highest)</option>' +
@@ -1248,7 +1265,7 @@
     });
     fab.addEventListener('click', function () { openSheet(true); });
     var capi = root.querySelector('.nwl-capi'), capT = null, capR = null;
-    capi.addEventListener('change', function () { clearTimeout(capR); render(); });
+    capi.addEventListener('change', function () { clearTimeout(capR); render(true); });
     capi.addEventListener('input', function () {
       if (!CAP) return;
       var v = Math.round(+this.value * 100) / 100;
@@ -1257,7 +1274,7 @@
       S.cap = v;
       showCap();
       clearTimeout(capR);
-      capR = setTimeout(render, 140);
+      capR = setTimeout(function () { render(true); }, 140);
       clearTimeout(capT);
       capT = setTimeout(function () { track('location_cappuccino', { max: S.cap === null ? 'any' : S.cap, currency: CAP.cur }); }, 900);
     });
