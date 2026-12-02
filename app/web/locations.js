@@ -111,6 +111,7 @@
 
   // ------------------------------------------------------------------ state
   var CARDS = [];        // the spaces of this page, from the Webflow cards
+  var FEW = false;       // true on a page with one to three spaces
   var BY = {};           // slug -> card
   var CHIPS = [];        // {name, key}
   var DATA = null;       // slug -> row of spaces.json, once loaded
@@ -1035,7 +1036,7 @@
   // -------------------------------------------------------------- map sizes
   function setMapSize(to, by) {
     S.map = to;
-    try { localStorage.setItem('nwl_map', to); } catch (e) {}
+    try { localStorage.setItem(FEW ? 'nwl_map_few' : 'nwl_map', to); } catch (e) {}
     root.classList.remove('nwl-m-normal', 'nwl-m-big', 'nwl-m-off');
     root.classList.add('nwl-m-' + to);
     var g = mapBox.querySelector('.nwl-grow');
@@ -1072,6 +1073,14 @@
     var first = document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]');
     if (!filters || !first) return false;
     CARDS = readCards();
+    // A page with one, two or three spaces opens with the expanded map, so the
+    // map and the nearby pins fill the page (Jonathan, 2 Dec 2026). A visitor's
+    // own choice on these small pages is remembered apart from the big pages.
+    FEW = CARDS.length > 0 && CARDS.length < 4;
+    if (FEW) {
+      S.map = 'big';
+      try { var sf = localStorage.getItem('nwl_map_few'); if (sf === 'big' || sf === 'off' || sf === 'normal') S.map = sf; } catch (e) {}
+    }
     if (!CARDS.length) return false;
     CARDS.forEach(function (c) { BY[c.slug] = c; });
     CHIPS = readChips();
