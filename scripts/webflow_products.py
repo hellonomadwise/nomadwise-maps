@@ -746,7 +746,9 @@ def write_changes(changes):
 # daily copy from Webflow never runs (it would take the deleted items
 # for removed prices).
 LEAN = False
-LEAN_BUDGET = 12      # listings tidied a run: written list, then old items deleted
+LEAN_BUDGET = 1080    # seconds a run spends tidying listings (written list, then old items
+                      # deleted). GitHub runs this workflow only every few hours, so each
+                      # run does as much as fits in 18 minutes.
 BLOCK = re.compile(r'<h3>\s*Prices at\b.*\Z', re.S | re.I)
 GROUPS = [('coworking', 'Coworking'), ('private_office', 'Private offices'),
           ('meeting_room', 'Meeting rooms'), ('other', 'Other')]
@@ -855,7 +857,10 @@ def lean_run():
             work.append((0 if v['id'] in _dirty else 1, v, want, h, items, text))
     work.sort(key=lambda w: w[0])
     out = {'waiting': len(work), 'written': 0, 'items_deleted': 0, 'errors': 0}
-    for _, v, want, h, items, text in work[:LEAN_BUDGET + len(_dirty)]:
+    t0 = time.time()
+    for _, v, want, h, items, text in work:
+        if time.time() - t0 > LEAN_BUDGET:
+            break
         try:
             if text:
                 cms = v['webflow_cms_id']
@@ -885,6 +890,7 @@ def lean_run():
             out['errors'] += 1
             report['warnings'].append(f"lean prices {v.get('name')}: {str(e)[:200]}")
     out['left'] = max(0, len(work) - out['written'])
+    out['seconds'] = int(time.time() - t0)
     report['lean'] = out
 
 
