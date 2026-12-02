@@ -239,7 +239,7 @@
     var h = hours(c);
     if (!h) return '';
     var t = h.k === 'a' ? 'Open 24 hours' : h.k === 'c' ? 'Closed today' : h.k === 't' ? 'Temporarily closed'
-      : h.r.map(function (x) { return clock(x[0]) + ' \u2013 ' + clock(x[1]); }).join(', ') + ' <i>today</i>';
+      : h.r.map(function (x) { return clock(x[0]) + ' - ' + clock(x[1]); }).join(', ') + ' <i>today</i>';
     return '<span class="nwl-f">' + ico(I.clock) + t + '</span>';
   }
   // The opening times picker. "Open from 7am": its doors are open at
