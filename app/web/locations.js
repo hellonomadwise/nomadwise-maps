@@ -232,6 +232,7 @@
   }
   function clock(min) {
     min = min % 1440;
+    if (min === 0) return 'midnight';
     var h = Math.floor(min / 60), m = min % 60, h12 = h % 12 || 12;
     return h12 + (m ? ':' + (m < 10 ? '0' : '') + m : '') + (h < 12 ? 'am' : 'pm');
   }
@@ -856,7 +857,7 @@
     root.innerHTML =
       '<div class="nwl-chips" role="group" aria-label="Filters"></div>' +
       '<div class="nwl-bar"><div class="nwl-count"></div>' +
-      '<select class="nwl-sort nwl-at" aria-label="Opening times" hidden><option value="">Opening times</option><optgroup label="Early"><option value="f300">Open from 5am</option><option value="f360">Open from 6am</option><option value="f420">Open from 7am</option><option value="f480">Open from 8am</option><option value="f540">Open from 9am</option><option value="f600">Open from 10am</option></optgroup><optgroup label="Late"><option value="u1080">Open until 6pm</option><option value="u1140">Open until 7pm</option><option value="u1200">Open until 8pm</option><option value="u1260">Open until 9pm</option><option value="u1320">Open until 10pm</option><option value="u1380">Open until 11pm</option><option value="u1440">Open until 12am</option></optgroup></select>' +
+      '<select class="nwl-sort nwl-at" aria-label="Opening times" hidden><option value="">Opening times</option><optgroup label="Early"><option value="f300">Open from 5am</option><option value="f360">Open from 6am</option><option value="f420">Open from 7am</option><option value="f480">Open from 8am</option><option value="f540">Open from 9am</option><option value="f600">Open from 10am</option></optgroup><optgroup label="Late"><option value="u1080">Open until 6pm</option><option value="u1140">Open until 7pm</option><option value="u1200">Open until 8pm</option><option value="u1260">Open until 9pm</option><option value="u1320">Open until 10pm</option><option value="u1380">Open until 11pm</option><option value="u1440">Open until midnight</option></optgroup></select>' +
       '<select class="nwl-sort nwl-by" aria-label="Sort by"><option value="">Sort by</option><option value="wifi">WiFi (Highest)</option>' +
       '<option value="rating">Rating (Highest)</option><option value="reviews">Reviews (Highest)</option>' +
       '<option value="early">Opens earliest</option><option value="late">Closes latest</option>' +
