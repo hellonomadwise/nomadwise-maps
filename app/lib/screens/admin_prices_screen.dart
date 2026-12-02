@@ -1871,15 +1871,16 @@ class _PriceSpacePageState extends State<_PriceSpacePage> {
   }
 
   /// A product whose price is a discount agreed with the space: the
-  /// original price and the saving shown beside it live in Webflow.
+  /// original price shown beside it is kept with the price in Nomad
+  /// Maps (lean prices, 2 Dec 2026), no longer in Webflow.
   Widget _discountNote(Map<String, dynamic> p) {
     if (p['discount'] != true) return const SizedBox.shrink();
     return const Padding(
       padding: EdgeInsets.only(top: 8),
       child: Text(
           'This price is a Nomadwise discount. A new price here replaces '
-          'the discounted price only; the original price and the saving '
-          'shown beside it are changed in Webflow.',
+          'the discounted price only; the usual price shown beside it '
+          'stays as it is.',
           style: TextStyle(
               fontSize: 12.5, height: 1.4, color: Brand.goldTextDark)),
     );
