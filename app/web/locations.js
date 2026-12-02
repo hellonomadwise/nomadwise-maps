@@ -276,7 +276,8 @@
     var raw = /^\d{1,3}(,\d{3})+$/.test(m[2]) ? m[2].replace(/,/g, '') : m[2].replace(',', '.');
     var n = parseFloat(raw) * (m[3] ? 1000 : 1);
     if (!(n > 0)) return null;
-    return { t: t, n: n, cur: cur, s: (m[1] || '') + m[2] + (m[3] || '') };
+    // "BHT" is a common slip for Thai baht: shown as THB, the amount untouched.
+    return { t: t.replace(/BHT$/i, 'THB'), n: n, cur: cur, s: (m[1] || '') + m[2] + (m[3] || '') };
   }
   function capInfo() {
     var by = {};
@@ -490,7 +491,8 @@
     // About one partner tile for every six spaces: one up to 10 spaces,
     // two up to 16, all three above that. Ubigi comes first where the page
     // has it, then SafetyWing, then "Where to stay".
-    var show = n > 16 ? 3 : n > 10 ? 2 : 1;
+    // None when nothing matches, so the "no spaces match" note stands alone.
+    var show = n > 16 ? 3 : n > 10 ? 2 : n > 0 ? 1 : 0;
     TILE.forEach(function (t, i) {
       if (i >= show) return;
       grid.insertBefore(t, n > 5 ? (cards[4 + i * 6] || null) : null);
