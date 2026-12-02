@@ -77,6 +77,7 @@
     star: 'M12 17.75l-6.172 3.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z',
     wifi: 'M12 18l.01 0M9.172 15.172a4 4 0 0 1 5.656 0M6.343 12.343a8 8 0 0 1 11.314 0M3.515 9.515c4.686-4.687 12.284-4.687 17 0',
     check: 'M5 12l5 5l10-10',
+    cup: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2',
     map: 'M3 7l6-3l6 3l6-3v13l-6 3l-6-3l-6 3v-13M9 4v13M15 7v13',
     x: 'M18 6l-12 12M6 6l12 12',
     grow: 'M16 4l4 0l0 4M14 10l6-6M8 20l-4 0l0-4M4 20l6-6',
@@ -116,7 +117,8 @@
   var ROWS = [];         // every row with a position
   var OUT = {};          // slug -> a card made from a row outside this area
   var PHOTO = {};        // slug -> photo address found on the space's own page
-  var S = { chips: {}, sort: '', q: '', at: null, map: 'normal', area: null, sheet: false };
+  var S = { chips: {}, sort: '', q: '', at: null, cap: null, pin: 'wifi', map: 'normal', area: null, sheet: false };
+  try { if (sessionStorage.getItem('nwl_pin') === 'cap') S.pin = 'cap'; } catch (e) {}
   // Opening hours go by today's day of the week (monday is 0).
   var DAY = (new Date().getDay() + 6) % 7, HRS = {};
   var root, grid, mapEl, mapBox, sheet, strip, fab, aboutHome = null, oldNodes = [];
@@ -199,6 +201,7 @@
         if (typeof r.a === 'number' && typeof r.o === 'number') ROWS.push(r);
       });
       HRS = {};
+      setCap();
       var at = root.querySelector('.nwl-at');
       if (at) at.hidden = !rows.some(function (r) { return r.h; });
       render();
@@ -256,10 +259,84 @@
   function opens(c) { var h = hours(c); return !h ? 9999 : h.k === 'a' ? 0 : h.k ? 9999 : h.r[0][0]; }
   function closes(c) { var h = hours(c); return !h ? -1 : h.k === 'a' ? 9999 : h.k ? -1 : h.r[h.r.length - 1][1]; }
 
+  // ------------------------------------------------------ cappuccino price
+  // What a cafe charges for a cappuccino, as typed on its page in
+  // Webflow ("35k IDR", "€3.50", "70 THB"), before tax. Shown as typed,
+  // never changed into another currency (Jonathan, 2 Dec 2026). The
+  // slider and the sort work in the currency most cafes on the page use.
+  var CUR = { BHT: 'THB', FT: 'HUF', '€': 'EUR', '£': 'GBP', '$': 'USD' };
+  var CAP = null;
+  function coffee(c) {
+    if (!c.cafe) return null;
+    var r = DATA && DATA[c.slug], t = r && r.cp ? clean(r.cp) : '';
+    var m = /^([€£$])?\s*(\d[\d.,]*)\s*(k)?\s*([A-Za-z]{2,4})?$/.exec(t);
+    if (!m || !(m[1] || m[4])) return null;
+    var cur = (m[1] || m[4]).toUpperCase();
+    cur = CUR[cur] || cur;
+    var raw = /^\d{1,3}(,\d{3})+$/.test(m[2]) ? m[2].replace(/,/g, '') : m[2].replace(',', '.');
+    var n = parseFloat(raw) * (m[3] ? 1000 : 1);
+    if (!(n > 0)) return null;
+    return { t: t, n: n, cur: cur, s: (m[1] || '') + m[2] + (m[3] || '') };
+  }
+  function capInfo() {
+    var by = {};
+    CARDS.forEach(function (c) { var k = coffee(c); if (k) (by[k.cur] = by[k.cur] || []).push(k.n); });
+    var cur = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length; })[0];
+    if (!cur) return null;
+    var v = by[cur], lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+    var step = hi >= 10000 ? 1000 : hi >= 100 ? 5 : hi >= 20 ? 1 : 0.1;
+    function r2(x) { return Math.round(x * 100) / 100; }
+    return { cur: cur, n: v.length, lo: r2(Math.floor(lo / step + 1e-9) * step), hi: r2(Math.ceil(hi / step - 1e-9) * step), step: step };
+  }
+  function capText(n) {
+    var num = n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : (CAP.step < 1 ? n.toFixed(2) : String(n));
+    return CAP.cur === 'EUR' ? '€' + num : CAP.cur === 'GBP' ? '£' + num : CAP.cur === 'USD' ? '$' + num : num + ' ' + CAP.cur;
+  }
+  // The slider shows only where at least two cafes have a price and the
+  // prices differ. Pushed fully to the right it is off.
+  function setCap() {
+    CAP = capInfo();
+    var w = root.querySelector('.nwl-capw'), ok = !!(CAP && CAP.n >= 2 && CAP.hi > CAP.lo);
+    if (w) w.hidden = !ok;
+    if (!ok) S.cap = null;
+    var by = root.querySelector('.nwl-by');
+    if (by && CAP && !by.querySelector('option[value="cheap"]')) {
+      var o = document.createElement('option');
+      o.value = 'cheap'; o.textContent = 'Cheapest cappuccino';
+      by.insertBefore(o, by.querySelector('option[value="az"]'));
+    }
+    var ps = mapBox && mapBox.querySelector('.nwl-psw');
+    if (ps) ps.hidden = !CAP;
+    if (!CAP) S.pin = 'wifi';
+    if (ok) {
+      var i = w.querySelector('.nwl-capi');
+      i.min = CAP.lo; i.max = CAP.hi; i.step = CAP.step;
+      var e = w.querySelectorAll('.nwl-cape span');
+      e[0].textContent = capText(CAP.lo); e[1].textContent = capText(CAP.hi);
+    }
+    showCap();
+  }
+  function showCap() {
+    var w = root.querySelector('.nwl-capw');
+    if (!w || !CAP) return;
+    var b = w.querySelector('.nwl-cap'), on = S.cap !== null;
+    b.classList.toggle('on', on);
+    b.innerHTML = ico(I.cup) + (on ? 'Cappuccino up to ' + esc(capText(S.cap)) : 'Cappuccino price');
+    w.querySelector('.nwl-capi').value = on ? S.cap : CAP.hi;
+    w.querySelector('.nwl-capv').textContent = on ? capText(S.cap) : 'Any price';
+    if (mapBox) [].forEach.call(mapBox.querySelectorAll('.nwl-psw button'), function (x) { x.classList.toggle('on', x.getAttribute('data-p') === S.pin); });
+  }
+
   // ---------------------------------------------------------------- filters
   function match(c) {
     if (S.q && c.name.toLowerCase().indexOf(S.q) < 0) return false;
     if (S.at !== null && !openAt(c, S.at)) return false;
+    // The cappuccino slider is about cafes: one over the price, or with
+    // no price, drops out. Coworking spaces stay, after the cafes.
+    if (S.cap !== null && CAP && c.cafe) {
+      var k = coffee(c);
+      if (!k || k.cur !== CAP.cur || k.n > S.cap + 1e-9) return false;
+    }
     var types = [], ok = true;
     Object.keys(S.chips).forEach(function (k) {
       if (TYPES[k]) types.push(k);
@@ -279,6 +356,8 @@
     else if (s === 'late') by(closes, -1);
     else if (s === 'az') by(function (c) { return c.name.toLowerCase(); }, 1);
     else if (s === 'za') by(function (c) { return c.name.toLowerCase(); }, -1);
+    else if (s === 'cheap') by(function (c) { var k = coffee(c); return k && CAP && k.cur === CAP.cur ? k.n : Infinity; }, 1);
+    else if (S.cap !== null) l.sort(function (a, b) { return (b.cafe ? 1 : 0) - (a.cafe ? 1 : 0) || a.idx - b.idx; });
     else l.sort(function (a, b) { return a.idx - b.idx; });
     return l;
   }
@@ -299,9 +378,10 @@
   function priceLine(c) {
     var r = DATA && DATA[c.slug];
     if (c.cafe) {
-      if (r ? r.q === 0 : !c.feat['pass required']) return 'No pass needed';
-      if (r ? r.q === 1 : c.feat['pass required']) return 'Pass required';
-      return '';
+      var pass = (r ? r.q === 0 : !c.feat['pass required']) ? 'No pass needed'
+        : (r ? r.q === 1 : c.feat['pass required']) ? 'Pass required' : '';
+      var k = coffee(c);
+      return k ? 'Cappuccino <b>' + esc(k.t) + '</b>' + (pass ? '<span class="nwl-pn">' + pass + '</span>' : '') : pass;
     }
     if (!DATA) return '';
     if (r && r.p) {
@@ -456,6 +536,7 @@
       if (S.chips[ch.key]) on.push('<button type="button" class="nwl-chip on nwl-rm" data-rm="chip" data-k="' + esc(ch.key) + '">' + esc(ch.name) + x + '</button>');
     });
     if (S.q) on.push('<button type="button" class="nwl-chip on nwl-rm" data-rm="q">Search: ' + esc(S.q) + x + '</button>');
+    if (S.cap !== null && CAP) on.push('<button type="button" class="nwl-chip on nwl-rm" data-rm="cap">Cappuccino up to ' + esc(capText(S.cap)) + x + '</button>');
     var filtered = on.length > 0;
     return '<div class="nwl-none"><div class="nwl-none-h">' + (filtered ? 'No spaces match those filters.' : 'No spaces in this part of the map.') + '</div>' +
       '<p>' + (filtered ? 'Try removing a filter to see more spaces in this area.' : 'Move the map, or go back to see every space in ' + esc(placeName || 'this area') + '.') + '</p>' +
@@ -512,7 +593,20 @@
     '.nwl-qw .nwl-i{position:absolute;left:11px;top:12px;color:var(--g);pointer-events:none}',
     '.nwl-q{width:200px;padding:0 12px 0 34px}',
     '.nwl-sort:focus,.nwl-q:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px #EEF0F2}',
-    '.nwl-few .nwl-sort,.nwl-few .nwl-qw{display:none}',
+    '.nwl-few .nwl-sort,.nwl-few .nwl-qw,.nwl-few .nwl-capw{display:none}',
+    '.nwl-pn{margin-left:12px}',
+    '.nwl-capw{position:relative}',
+    '.nwl-cap{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:400 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
+    '.nwl-cap.on{border-color:var(--r);background:#FFF1F2;font-weight:500}',
+    '.nwl-capp{position:absolute;z-index:1200;top:46px;left:0;width:300px;background:#fff;border:1px solid var(--b);border-radius:8px;box-shadow:0 8px 24px rgba(31,35,40,.14);padding:16px;font-size:13px;line-height:1.4;color:var(--d)}',
+    '.nwl-capr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.nwl-capr b{font-size:16px;font-weight:500}',
+    '.nwl-capi{display:block;width:100%;margin:0;accent-color:#FF444F;cursor:pointer}',
+    '.nwl-cape{display:flex;justify-content:space-between;color:var(--g);font-size:12px;margin-top:8px}',
+    '.nwl-capp p{color:var(--g);font-size:12px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--b)}',
+    '.nwl-psw{position:absolute;z-index:1000;left:10px;bottom:52px;display:flex;background:#fff;border:1px solid var(--b);border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(31,35,40,.12)}',
+    '.nwl-psw button{border:0;background:#fff;color:var(--d);font:500 12px/1 Roboto,system-ui,sans-serif;padding:9px 10px;margin:0;cursor:pointer}',
+    '.nwl-psw button.on{background:var(--d);color:#fff}',
+    '.nwl-sh-map .nwl-psw{bottom:auto;top:52px;left:auto;right:10px}',
     '.nwl-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--r);color:#fff;font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;margin:0}',
     '.nwl-btn:hover{background:#E63B45}',
     '.nwl-show{display:none}',
@@ -598,8 +692,16 @@
     '.nwl-lab.nwl-pin-f b{background:#2C2C2C}',
     '.nwl-lab.nwl-pin-out b{opacity:.8}',
     '.nwl-lab.hot b,.nwl-lab:hover b{opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}',
-    // The map is grey so the pins stand out (Jonathan, 2 Dec 2026).
-    '.nwl-mapbox .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.9)}',
+    // Map colour. Grey made the pins stand out but Jonathan was unsure of
+    // a black and white map (2 Dec 2026), so the map opens in soft colour
+    // (sea stays blue, land pale) and a "Preview only" picker lets him
+    // compare. Remove the picker and the looks not chosen once he picks.
+    '.nwl-mapbox .leaflet-tile-pane{filter:saturate(.45) brightness(1.04) contrast(.95)}',
+    '.nwl-mapbox[data-look="std"] .leaflet-tile-pane{filter:none}',
+    '.nwl-mapbox[data-look="grey"] .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.9)}',
+    '.nwl-lookw{position:absolute;z-index:1000;left:10px;bottom:94px;background:#fff;border:1px dashed #9AA3AE;border-radius:8px;padding:6px 8px;font-size:11px;color:#5B6470;display:flex;align-items:center;gap:6px}',
+    '.nwl-lookw select{height:26px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 12px/1 Roboto,system-ui,sans-serif;padding:0 4px;margin:0;cursor:pointer}',
+    '.nwl-sh-map .nwl-lookw{bottom:auto;top:94px;left:auto;right:10px}',
     '.nwl-pin.hot i,.nwl-pin:hover i{transform:scale(1.4);opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}',
     '.nwl-clu{background:none;border:0}',
     '.nwl-clu b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #2C2C2C;color:#2C2C2C;font:500 13px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}',
@@ -635,6 +737,7 @@
     ' .nwl-chips::-webkit-scrollbar{display:none}',
     ' .nwl-qw{flex:1 1 100%;order:3}.nwl-q{width:100%;font-size:16px}',
     ' .nwl-count{flex:1 1 100%}.nwl-sort{flex:1 1 0;min-width:0}',
+    ' .nwl-capw{flex:1 1 100%}.nwl-cap{width:100%}.nwl-capp{width:auto;right:0}',
     '}',
     '@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}',
     // The same width as the listing pages (/coworking/, prices.js): on a
@@ -763,7 +866,12 @@
   // with a count; a click on it zooms in.
   // A pin says the space's Wi-Fi speed, the thing only Nomadwise has
   // (Jonathan, 2 Dec 2026). A space without one keeps its plain dot.
-  function pinLabel(c) { return c.wifi ? mbps(c.wifi) + ' Mbps' : ''; }
+  // Where cafes have cappuccino prices a switch on the map lets the
+  // pins say those instead; a coworking space then keeps a dot.
+  function pinLabel(c) {
+    if (S.pin === 'cap') { var k = coffee(c); return k ? esc(k.s) : ''; }
+    return c.wifi ? mbps(c.wifi) + ' Mbps' : '';
+  }
   function drawPins(refit) {
     if (!map || !pinLayer) return;
     var L = window.L;
@@ -935,6 +1043,11 @@
     root.innerHTML =
       '<div class="nwl-chips" role="group" aria-label="Filters"></div>' +
       '<div class="nwl-bar"><div class="nwl-count"></div>' +
+      '<div class="nwl-capw" hidden><button type="button" class="nwl-cap" aria-haspopup="true"></button>' +
+      '<div class="nwl-capp" hidden><div class="nwl-capr"><span>Cappuccino up to</span><b class="nwl-capv"></b></div>' +
+      '<input type="range" class="nwl-capi" aria-label="Highest cappuccino price">' +
+      '<div class="nwl-cape"><span></span><span></span></div>' +
+      '<p>Prices are for a cappuccino, before tax, as each cafe lists it. Coworking spaces stay in the list, after the cafes.</p></div></div>' +
       '<select class="nwl-sort nwl-at" aria-label="Opening times" hidden><option value="">Opening times</option><optgroup label="Early"><option value="f300">Open from 5am</option><option value="f360">Open from 6am</option><option value="f420">Open from 7am</option><option value="f480">Open from 8am</option><option value="f540">Open from 9am</option><option value="f600">Open from 10am</option></optgroup><optgroup label="Late"><option value="u1200">Open until 8pm</option><option value="u1260">Open until 9pm</option><option value="u1320">Open until 10pm</option><option value="u1380">Open until 11pm</option><option value="u1440">Open until midnight</option></optgroup></select>' +
       '<select class="nwl-sort nwl-by" aria-label="Sort by"><option value="">Sort by</option><option value="wifi">WiFi (Highest)</option>' +
       '<option value="rating">Rating (Highest)</option><option value="reviews">Reviews (Highest)</option>' +
@@ -952,7 +1065,19 @@
       '<div class="nwl-mbtns"><button type="button" class="nwl-mb nwl-grow"></button>' +
       '<button type="button" class="nwl-mb nwl-hide">' + ico(I.x) + 'Hide map</button></div>' +
       '<button type="button" class="nwl-btn nwl-area" hidden>' + ico(I.search) + 'Search this area</button>' +
-      '<div class="nwl-key"><span><i></i>Coworking space</span><span><i class="f"></i>Cafe</span></div>';
+      '<div class="nwl-key"><span><i></i>Coworking space</span><span><i class="f"></i>Cafe</span></div>' +
+      '<div class="nwl-psw" hidden role="group" aria-label="What the pins show"><button type="button" data-p="wifi" class="on">Wi-Fi speed</button><button type="button" data-p="cap">Cappuccino</button></div>' +
+      '<div class="nwl-lookw"><span>Preview only</span><select class="nwl-look" aria-label="Map colour"><option value="">Soft colour</option><option value="std">Full colour</option><option value="grey">Grey</option></select></div>';
+    var look0 = '';
+    try { look0 = sessionStorage.getItem('nwl_look') || ''; } catch (e) {}
+    mapBox.setAttribute('data-look', look0);
+    mapBox.querySelector('.nwl-look').value = look0;
+    mapBox.addEventListener('change', function (e) {
+      if (!e.target.classList || !e.target.classList.contains('nwl-look')) return;
+      mapBox.setAttribute('data-look', e.target.value);
+      try { sessionStorage.setItem('nwl_look', e.target.value); } catch (x) {}
+      track('location_look', { map: e.target.value || 'soft' });
+    });
     mapEl = mapBox.querySelector('.nwl-map');
     root.querySelector('.nwl-mapcol').appendChild(mapBox);
 
@@ -1023,13 +1148,17 @@
         if (what === 'chip') delete S.chips[rm.getAttribute('data-k')];
         else if (what === 'q') { S.q = ''; root.querySelector('.nwl-q').value = ''; }
         else if (what === 'at') { S.at = null; var a0 = root.querySelector('.nwl-at'); a0.value = ''; a0.classList.remove('on'); }
+        else if (what === 'cap') { S.cap = null; showCap(); }
         track('location_filter_removed', { what: what });
         render();
         return;
       }
       chipClick(e);
+      var capp = root.querySelector('.nwl-capp');
+      if (e.target.closest('.nwl-cap')) capp.hidden = !capp.hidden;
+      else if (capp && !capp.hidden && !e.target.closest('.nwl-capp')) capp.hidden = true;
       if (e.target.closest('.nwl-clear')) {
-        S.chips = {}; S.q = ''; S.at = null;
+        S.chips = {}; S.q = ''; S.at = null; S.cap = null; showCap();
         root.querySelector('.nwl-q').value = '';
         var at = root.querySelector('.nwl-at');
         at.value = ''; at.classList.remove('on');
@@ -1049,6 +1178,15 @@
       if (mini) track('location_card_click', { slug: mini.getAttribute('data-s'), from: 'phone-map' });
     });
     mapBox.addEventListener('click', function (e) {
+      var pb = e.target.closest('.nwl-psw button');
+      if (pb) {
+        S.pin = pb.getAttribute('data-p') === 'cap' ? 'cap' : 'wifi';
+        try { sessionStorage.setItem('nwl_pin', S.pin); } catch (x) {}
+        showCap();
+        drawPins(false);
+        track('location_pins', { show: S.pin });
+        return;
+      }
       if (e.target.closest('.nwl-grow')) setMapSize(S.map === 'big' ? 'normal' : 'big', true);
       else if (e.target.closest('.nwl-hide')) setMapSize('off', true);
       else if (e.target.closest('.nwl-area')) {
@@ -1063,6 +1201,20 @@
       if (pc) track('location_card_click', { slug: pc.getAttribute('data-s'), from: 'map' });
     });
     fab.addEventListener('click', function () { openSheet(true); });
+    var capi = root.querySelector('.nwl-capi'), capT = null;
+    capi.addEventListener('input', function () {
+      if (!CAP) return;
+      var v = Math.round(+this.value * 100) / 100;
+      S.cap = v >= CAP.hi ? null : v;
+      showCap();
+      render();
+      clearTimeout(capT);
+      capT = setTimeout(function () { track('location_cappuccino', { max: S.cap === null ? 'any' : S.cap, currency: CAP.cur }); }, 900);
+    });
+    document.addEventListener('click', function (e) {
+      var pp = root.querySelector('.nwl-capp');
+      if (pp && !pp.hidden && !e.target.closest('.nwl-capw')) pp.hidden = true;
+    });
     root.querySelector('.nwl-by').addEventListener('change', function () { S.sort = this.value; track('location_sort', { by: S.sort }); render(); });
     root.querySelector('.nwl-at').addEventListener('change', function () {
       var v = this.value;

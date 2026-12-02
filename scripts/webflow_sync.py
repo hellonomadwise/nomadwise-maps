@@ -2566,6 +2566,11 @@ def page_facts_of(f):
     wifi = num(f.get('average-internet-speed'))
     if wifi and wifi > 0:
         out['wifi'] = wifi
+    # The cappuccino price as typed on the page ("35k IDR"): the
+    # location pages show it and filter by it (migration 380).
+    coffee = str(f.get('price-of-coffee') or '').strip()
+    if coffee:
+        out['coffee'] = coffee[:60]
     if PRICE_LINE.search(more) or f.get('product-category-2') \
             or str(f.get('price-of-coffee') or '').strip():
         out['prices'] = True
