@@ -404,6 +404,25 @@
         (on ? ico(I.check) : '') + esc(ch.name) + '</button>';
     }).join('');
   }
+  // Nothing matches: say so, show every filter that is on with a way to
+  // take each one off, and keep the old page's line for space owners.
+  function noneHtml() {
+    var on = [], x = ico(I.x);
+    if (S.at) {
+      var sel = root.querySelector('.nwl-at'), o = sel && sel.options[sel.selectedIndex];
+      on.push('<button type="button" class="nwl-chip on nwl-rm" data-rm="at">' + esc(o ? o.text : 'Opening times') + x + '</button>');
+    }
+    CHIPS.forEach(function (ch) {
+      if (S.chips[ch.key]) on.push('<button type="button" class="nwl-chip on nwl-rm" data-rm="chip" data-k="' + esc(ch.key) + '">' + esc(ch.name) + x + '</button>');
+    });
+    if (S.q) on.push('<button type="button" class="nwl-chip on nwl-rm" data-rm="q">Search: ' + esc(S.q) + x + '</button>');
+    var filtered = on.length > 0;
+    return '<div class="nwl-none"><div class="nwl-none-h">' + (filtered ? 'No spaces match those filters.' : 'No spaces in this part of the map.') + '</div>' +
+      '<p>' + (filtered ? 'Try removing a filter to see more spaces in this area.' : 'Move the map, or go back to see every space in ' + esc(placeName || 'this area') + '.') + '</p>' +
+      (filtered ? '<div class="nwl-none-on">' + on.join('') + '</div><button type="button" class="nwl-btn nwl-clear">Clear filters</button>'
+        : '<button type="button" class="nwl-btn nwl-back">Back to ' + esc(placeName || 'this area') + '</button>') +
+      '<p class="nwl-none-own">Run a cafe or coworking space here? <a href="https://nomadmaps.io/" target="_blank" rel="noopener">List it on Nomadwise</a></p></div>';
+  }
   function render() {
     if (!root) return;
     var list = shown(), few = CARDS.length < 2;
@@ -417,7 +436,11 @@
       : (list.length === total ? '<b>' + total + '</b> ' + (total === 1 ? 'space' : 'spaces')
         : '<b>' + list.length + '</b> of ' + total + ' spaces' + ' <button type="button" class="nwl-clear">Clear filters</button>');
     if (!list.length) {
-      grid.innerHTML = '<div class="nwl-none">No spaces match. <button type="button" class="nwl-clear">Clear filters</button></div>';
+      grid.innerHTML = noneHtml();
+      // The banners still show, in a row of their own under the message.
+      grid.classList.add('nwl-short');
+      if (adTall) grid.appendChild(adTall);
+      if (adSquare) grid.appendChild(adSquare);
     } else {
       grid.innerHTML = list.map(cardHtml).join('');
       // Banners sit in the grid as tiles: Ubigi after the fourth card,
@@ -498,7 +521,16 @@
     '.nwl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}',
     '.nwl-tag{display:inline-flex;align-items:center;gap:5px;background:#FFF1F2;color:var(--d);font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;white-space:nowrap}',
     '.nwl-tag .nwl-i{color:var(--r);width:13px;height:13px}',
-    '.nwl-none{grid-column:1/-1;padding:32px 0;color:var(--g);font-size:15px}',
+    '.nwl-none{grid-column:1/-1;border:1px solid var(--b);border-radius:8px;padding:28px 24px;color:var(--g);font-size:15px;line-height:1.5}',
+    '.nwl-none-h{font:500 18px/1.3 Roboto,system-ui,sans-serif;color:var(--d);margin:0 0 6px}',
+    '.nwl-none p{margin:0 0 16px}',
+    '.nwl-none-on{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}',
+    '.nwl-none .nwl-rm .nwl-i{color:var(--g);margin-left:2px}',
+    '.nwl-none .nwl-clear,.nwl-none .nwl-back{padding:0 14px;color:#fff;font-size:14px}',
+    '.nwl-none .nwl-clear:hover,.nwl-none .nwl-back:hover{color:#fff}',
+    '.nwl-none-own{margin:22px 0 0!important;padding-top:16px;border-top:1px solid var(--b);font-size:14px}',
+    '.nwl-none-own a{color:var(--d);font-weight:500;text-decoration:none}',
+    '.nwl-none-own a:hover{color:var(--r)}',
     '.nwl-ad{position:relative;display:block!important;border-radius:8px;min-width:0;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important}',
     '.nwl-ad img{display:block;border-radius:8px;max-width:100%!important;margin:0!important}',
     '.nwl-ad-sq img{width:100%!important;height:auto!important}',
@@ -939,6 +971,16 @@
       par.scrollLeft = sl;
     }
     root.addEventListener('click', function (e) {
+      var rm = e.target.closest('.nwl-rm');
+      if (rm) {
+        var what = rm.getAttribute('data-rm');
+        if (what === 'chip') delete S.chips[rm.getAttribute('data-k')];
+        else if (what === 'q') { S.q = ''; root.querySelector('.nwl-q').value = ''; }
+        else if (what === 'at') { S.at = null; var a0 = root.querySelector('.nwl-at'); a0.value = ''; a0.classList.remove('on'); }
+        track('location_filter_removed', { what: what });
+        render();
+        return;
+      }
       chipClick(e);
       if (e.target.closest('.nwl-clear')) {
         S.chips = {}; S.q = ''; S.at = null;
