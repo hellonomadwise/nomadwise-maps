@@ -465,11 +465,13 @@
     '.nwl-show{display:none}',
     '.nwl-body{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}',
     '.nwl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;align-content:start}',
-    // Each space sits in its own bordered card: photo flush to the top,
+    // Each space sits in its own bordered card: photo inset at the top,
     // text padded inside (Jonathan picked this, "A", on 2 Dec 2026).
-    '.nwl-card{display:flex;flex-direction:column;color:var(--d);text-decoration:none;min-width:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .15s ease,border-color .15s ease;--p:14px}',
+    '.nwl-card{display:flex;flex-direction:column;color:var(--d);text-decoration:none;min-width:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .15s ease,border-color .15s ease;--p:12px;--i:12px}',
     '.nwl-card:hover,.nwl-card.hot{border-color:#C9CED4;box-shadow:0 6px 20px rgba(31,35,40,.1)}',
-    '.nwl-card .nwl-ph{border-radius:0}',
+    // The photo sits inside the card with the card's border showing all
+    // round it (Jonathan, 2 Dec 2026), not flush to the top.
+    '.nwl-card .nwl-ph{margin:var(--i) var(--i) 0;border-radius:8px}',
     '.nwl-card .nwl-type{margin:12px var(--p) 2px}',
     '.nwl-card .nwl-name{margin:0 var(--p) 8px;font-size:17px}',
     '.nwl-card .nwl-facts{margin-left:var(--p);margin-right:var(--p)}',
@@ -556,7 +558,7 @@
     ' .nwl-chips::-webkit-scrollbar{display:none}',
     ' .nwl-qw{flex:1 1 100%;order:3}.nwl-q{width:100%;font-size:16px}',
     ' .nwl-count{flex:1 1 100%}.nwl-sort{flex:1 1 0;min-width:0}',
-    ' .nwl-card{--p:10px}.nwl-card .nwl-name{font-size:15px}',
+    ' .nwl-card{--p:8px;--i:8px}.nwl-card .nwl-name{font-size:15px}',
     '}',
     '@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}}',
     // The same width as the listing pages (/coworking/, prices.js): on a
