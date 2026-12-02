@@ -781,7 +781,8 @@
     '.nwl-mini .nwl-price{margin:3px 0 0}',
     '.nwl-pop a.nwl-mini{color:#2C2C2C}',
     '.nwl-about{margin:40px 0 0;max-width:820px}',
-    '.nwl-fab{position:fixed;z-index:900;left:50%;bottom:20px;transform:translateX(-50%);height:44px;padding:0 18px;box-shadow:0 4px 14px rgba(31,35,40,.3);font-size:15px}',
+    '.nwl-fab{position:fixed;z-index:900;left:50%;bottom:20px;transform:translateX(-50%);height:44px;padding:0 18px;box-shadow:0 4px 14px rgba(31,35,40,.3);font-size:15px;background:#FF444F;color:#fff}',
+    '.nwl-fab:hover{background:#E63B45}',
     '.nwl-sheet{position:fixed;inset:0;z-index:2147483000;background:#fff;display:flex;flex-direction:column;font-family:Roboto,system-ui,sans-serif;color:#2C2C2C;--r:#FF444F;--d:#2C2C2C;--g:#5B6470;--b:#E3E5E8}',
     '.nwl-sh-top{display:flex;align-items:center;gap:8px;padding:10px 0 10px 12px;border-bottom:1px solid var(--b);flex:none}',
     '.nwl-x{flex:none;width:40px;height:40px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0}',
@@ -803,6 +804,8 @@
     ' .nwl-qw{flex:1 1 100%;order:3}.nwl-q{width:100%;font-size:16px}',
     ' .nwl-count{flex:1 1 100%}.nwl-sort{flex:1 1 0;min-width:0}',
     ' .nwl-capw{flex:1 1 100%}.nwl-cap{width:100%}.nwl-capp{width:auto;right:0}',
+    ' .nwl-capi{height:36px}',
+    ' .nwl-mini .nwl-pn{display:none}',
     '}',
     '@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}',
     // The same width as the listing pages (/coworking/, prices.js): on a
