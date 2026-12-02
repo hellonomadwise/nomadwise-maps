@@ -760,12 +760,7 @@
     // a black and white map (2 Dec 2026), so the map opens in soft colour
     // (sea stays blue, land pale) and a "Preview only" picker lets him
     // compare. Remove the picker and the looks not chosen once he picks.
-    '.nwl-mapbox .leaflet-tile-pane{filter:saturate(.45) brightness(1.04) contrast(.95)}',
-    '.nwl-mapbox[data-look="std"] .leaflet-tile-pane{filter:none}',
-    '.nwl-mapbox[data-look="grey"] .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.9)}',
-    '.nwl-lookw{position:absolute;z-index:1000;left:10px;bottom:94px;background:#fff;border:1px dashed #9AA3AE;border-radius:8px;padding:6px 8px;font-size:11px;color:#5B6470;display:flex;align-items:center;gap:6px}',
-    '.nwl-lookw select{height:26px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 12px/1 Roboto,system-ui,sans-serif;padding:0 4px;margin:0;cursor:pointer}',
-    '.nwl-sh-map .nwl-lookw{bottom:auto;top:94px;left:auto;right:10px}',
+    // The map shows in full colour (Jonathan, 2 Dec 2026, after trying grey and soft colour).
     '.nwl-pin.hot i,.nwl-pin:hover i{transform:scale(1.4);opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}',
     '.nwl-clu{background:none;border:0}',
     '.nwl-clu b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #2C2C2C;color:#2C2C2C;font:500 13px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}',
@@ -1130,18 +1125,7 @@
       '<button type="button" class="nwl-mb nwl-hide">' + ico(I.x) + 'Hide map</button></div>' +
       '<button type="button" class="nwl-btn nwl-area" hidden>' + ico(I.search) + 'Search this area</button>' +
       '<div class="nwl-key"><span><i></i>Coworking space</span><span><i class="f"></i>Cafe</span></div>' +
-      '<div class="nwl-psw" hidden role="group" aria-label="What the pins show"><button type="button" data-p="wifi" class="on">Wi-Fi speed</button><button type="button" data-p="cap">Cappuccino</button></div>' +
-      '<div class="nwl-lookw"><span>Preview only</span><select class="nwl-look" aria-label="Map colour"><option value="">Soft colour</option><option value="std">Full colour</option><option value="grey">Grey</option></select></div>';
-    var look0 = '';
-    try { look0 = sessionStorage.getItem('nwl_look') || ''; } catch (e) {}
-    mapBox.setAttribute('data-look', look0);
-    mapBox.querySelector('.nwl-look').value = look0;
-    mapBox.addEventListener('change', function (e) {
-      if (!e.target.classList || !e.target.classList.contains('nwl-look')) return;
-      mapBox.setAttribute('data-look', e.target.value);
-      try { sessionStorage.setItem('nwl_look', e.target.value); } catch (x) {}
-      track('location_look', { map: e.target.value || 'soft' });
-    });
+      '<div class="nwl-psw" hidden role="group" aria-label="What the pins show"><button type="button" data-p="wifi" class="on">Wi-Fi speed</button><button type="button" data-p="cap">Cappuccino</button></div>';
     mapEl = mapBox.querySelector('.nwl-map');
     root.querySelector('.nwl-mapcol').appendChild(mapBox);
 
