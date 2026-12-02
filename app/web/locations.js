@@ -116,7 +116,9 @@
   var ROWS = [];         // every row with a position
   var OUT = {};          // slug -> a card made from a row outside this area
   var PHOTO = {};        // slug -> photo address found on the space's own page
-  var S = { chips: {}, sort: '', q: '', map: 'normal', area: null, sheet: false };
+  var S = { chips: {}, sort: '', q: '', at: null, map: 'normal', area: null, sheet: false };
+  // Opening hours go by today's day of the week (monday is 0).
+  var DAY = (new Date().getDay() + 6) % 7, HRS = {};
   var root, grid, mapEl, mapBox, sheet, strip, fab, aboutHome = null, oldNodes = [];
   var adTall = null, adSquare = null, placeName = '';
   var map = null, pinLayer = null, PINS = {}, mapWanted = false, mapLoading = false;
@@ -196,6 +198,9 @@
         DATA[r.s] = r;
         if (typeof r.a === 'number' && typeof r.o === 'number') ROWS.push(r);
       });
+      HRS = {};
+      var at = root.querySelector('.nwl-at');
+      if (at) at.hidden = !rows.some(function (r) { return r.h; });
       render();
       if (hasPins()) { root.classList.remove('nwl-nomap'); fab.hidden = false; wantMap(); }
     }).catch(function () {});
@@ -203,9 +208,55 @@
   function hasPins() { return CARDS.some(function (c) { return pos(c); }); }
   function pos(c) { var r = DATA && DATA[c.slug]; return r && typeof r.a === 'number' && typeof r.o === 'number' ? [r.a, r.o] : null; }
 
+  // ------------------------------------------------------------ opening hours
+  // Today's hours for a space, from spaces.json (packed by the build):
+  // {k:'a'} open all day, {k:'c'} closed, {k:'t'} temporarily closed,
+  // {r:[[open, close], ...]} in minutes after midnight, or null.
+  function hours(c) {
+    if (c.slug in HRS) return HRS[c.slug];
+    var r = DATA && DATA[c.slug], h = r && r.h, out = null;
+    if (!DATA) return null;
+    if (h) {
+      var days = String(h).split('|'), d = days.length === 1 ? days[0] : (days[DAY] || '');
+      if (d === 'a' || d === 'c' || d === 't') out = { k: d };
+      else if (d) {
+        var rs = [];
+        d.split(',').forEach(function (x) {
+          var m = /^(\d+)-(\d+)$/.exec(x);
+          if (m) rs.push([+m[1], +m[2]]);
+        });
+        if (rs.length) out = { r: rs };
+      }
+    }
+    return (HRS[c.slug] = out);
+  }
+  function clock(min) {
+    min = min % 1440;
+    var h = Math.floor(min / 60), m = min % 60, h12 = h % 12 || 12;
+    return h12 + (m ? ':' + (m < 10 ? '0' : '') + m : '') + (h < 12 ? 'am' : 'pm');
+  }
+  function hoursLine(c) {
+    var h = hours(c);
+    if (!h) return '';
+    var t = h.k === 'a' ? 'Open 24 hours' : h.k === 'c' ? 'Closed today' : h.k === 't' ? 'Temporarily closed'
+      : h.r.map(function (x) { return clock(x[0]) + ' \u2013 ' + clock(x[1]); }).join(', ') + ' <i>today</i>';
+    return '<span class="nwl-f">' + ico(I.clock) + t + '</span>';
+  }
+  // Open at a time of day: 9pm keeps a space that shuts at 10pm, not
+  // one that shuts at 9pm on the dot.
+  function openAt(c, t) {
+    var h = hours(c);
+    if (!h) return false;
+    if (h.k) return h.k === 'a';
+    return h.r.some(function (x) { return (x[0] <= t && t < x[1]) || (x[0] <= t + 1440 && t + 1440 < x[1]); });
+  }
+  function opens(c) { var h = hours(c); return !h ? 9999 : h.k === 'a' ? 0 : h.k ? 9999 : h.r[0][0]; }
+  function closes(c) { var h = hours(c); return !h ? -1 : h.k === 'a' ? 9999 : h.k ? -1 : h.r[h.r.length - 1][1]; }
+
   // ---------------------------------------------------------------- filters
   function match(c) {
     if (S.q && c.name.toLowerCase().indexOf(S.q) < 0) return false;
+    if (S.at !== null && !openAt(c, S.at)) return false;
     var types = [], ok = true;
     Object.keys(S.chips).forEach(function (k) {
       if (TYPES[k]) types.push(k);
@@ -221,6 +272,8 @@
     if (s === 'wifi') by(function (c) { return c.wifi; }, -1);
     else if (s === 'rating') by(function (c) { return c.rating; }, -1);
     else if (s === 'reviews') by(function (c) { return c.reviews; }, -1);
+    else if (s === 'early') by(opens, 1);
+    else if (s === 'late') by(closes, -1);
     else if (s === 'az') by(function (c) { return c.name.toLowerCase(); }, 1);
     else if (s === 'za') by(function (c) { return c.name.toLowerCase(); }, -1);
     else l.sort(function (a, b) { return a.idx - b.idx; });
@@ -286,6 +339,7 @@
       '<div class="nwl-type">' + (c.cafe ? 'Cafe' : 'Coworking space') + '</div>' +
       '<h3 class="nwl-name">' + esc(c.name) + '</h3>' +
       '<div class="nwl-facts">' + facts(c) + '</div>' +
+      '<div class="nwl-facts nwl-hrs">' + hoursLine(c) + '</div>' +
       '<div class="nwl-price">' + (pl || '&nbsp;') + '</div>' +
       '<div class="nwl-tags">' + tags(c) + '</div></a>';
   }
@@ -296,6 +350,7 @@
       '<div class="nwl-type">' + (c.cafe ? 'Cafe' : 'Coworking space') + '</div>' +
       '<div class="nwl-mn">' + esc(c.name) + '</div>' +
       '<div class="nwl-facts">' + facts(c) + '</div>' +
+      (hoursLine(c) ? '<div class="nwl-facts nwl-hrs">' + hoursLine(c) + '</div>' : '') +
       (pl ? '<div class="nwl-price">' + pl + '</div>' : '') + '</div></a>';
   }
   // A space outside this area has no photo in the page: its own page
@@ -422,6 +477,8 @@
     '.nwl-f{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}',
     '.nwl-f b{font-weight:500}.nwl-f i{font-style:normal;color:var(--g)}',
     '.nwl-f .nwl-i{color:var(--g);width:15px;height:15px}.nwl-f .nwl-star{color:#F5B400;stroke-width:0}',
+    '.nwl-hrs{margin-top:5px}',
+    '.nwl-at.on{border-color:var(--r);background-color:#FFF1F2}',
     '.nwl-price{font-size:13px;color:var(--g);margin:6px 0 0;min-height:18px}',
     '.nwl-price b{color:var(--d);font-weight:500}',
     '.nwl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}',
@@ -487,6 +544,7 @@
     ' .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
     ' .nwl-chips::-webkit-scrollbar{display:none}',
     ' .nwl-qw{flex:1 1 100%;order:3}.nwl-q{width:100%;font-size:16px}',
+    ' .nwl-count{flex:1 1 100%}.nwl-sort{flex:1 1 0;min-width:0}',
     ' .nwl-name{font-size:15px}',
     '}',
     '@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}}',
@@ -781,8 +839,10 @@
     root.innerHTML =
       '<div class="nwl-chips" role="group" aria-label="Filters"></div>' +
       '<div class="nwl-bar"><div class="nwl-count"></div>' +
-      '<select class="nwl-sort" aria-label="Sort by"><option value="">Sort by</option><option value="wifi">WiFi (Highest)</option>' +
+      '<select class="nwl-sort nwl-at" aria-label="Open at" hidden><option value="">Open at</option><option value="300">Open at 5am</option><option value="360">Open at 6am</option><option value="420">Open at 7am</option><option value="480">Open at 8am</option><option value="540">Open at 9am</option><option value="600">Open at 10am</option><option value="660">Open at 11am</option><option value="720">Open at 12pm</option><option value="780">Open at 1pm</option><option value="840">Open at 2pm</option><option value="900">Open at 3pm</option><option value="960">Open at 4pm</option><option value="1020">Open at 5pm</option><option value="1080">Open at 6pm</option><option value="1140">Open at 7pm</option><option value="1200">Open at 8pm</option><option value="1260">Open at 9pm</option><option value="1320">Open at 10pm</option><option value="1380">Open at 11pm</option><option value="1440">Open at 12am</option></select>' +
+      '<select class="nwl-sort nwl-by" aria-label="Sort by"><option value="">Sort by</option><option value="wifi">WiFi (Highest)</option>' +
       '<option value="rating">Rating (Highest)</option><option value="reviews">Reviews (Highest)</option>' +
+      '<option value="early">Opens earliest</option><option value="late">Closes latest</option>' +
       '<option value="az">Name (A/Z)</option><option value="za">Name (Z/A)</option></select>' +
       '<div class="nwl-qw">' + ico(I.search) + '<input class="nwl-q" type="search" placeholder="Search..." aria-label="Search" autocomplete="off"></div>' +
       '<button type="button" class="nwl-btn nwl-show">' + ico(I.map) + 'Show map</button></div>' +
@@ -862,7 +922,13 @@
     }
     root.addEventListener('click', function (e) {
       chipClick(e);
-      if (e.target.closest('.nwl-clear')) { S.chips = {}; S.q = ''; root.querySelector('.nwl-q').value = ''; render(); }
+      if (e.target.closest('.nwl-clear')) {
+        S.chips = {}; S.q = ''; S.at = null;
+        root.querySelector('.nwl-q').value = '';
+        var at = root.querySelector('.nwl-at');
+        at.value = ''; at.classList.remove('on');
+        render();
+      }
       if (e.target.closest('.nwl-back')) { S.area = null; userMoved = false; render(); }
       if (e.target.closest('.nwl-show')) setMapSize('normal', true);
       var card = e.target.closest('.nwl-card');
@@ -889,7 +955,13 @@
       if (pc) track('location_card_click', { slug: pc.getAttribute('data-s'), from: 'map' });
     });
     fab.addEventListener('click', function () { openSheet(true); });
-    root.querySelector('.nwl-sort').addEventListener('change', function () { S.sort = this.value; track('location_sort', { by: S.sort }); render(); });
+    root.querySelector('.nwl-by').addEventListener('change', function () { S.sort = this.value; track('location_sort', { by: S.sort }); render(); });
+    root.querySelector('.nwl-at').addEventListener('change', function () {
+      S.at = this.value === '' ? null : +this.value;
+      this.classList.toggle('on', S.at !== null);
+      track('location_open_at', { time: S.at === null ? '' : clock(S.at) });
+      render();
+    });
     var q = root.querySelector('.nwl-q'), qt = 0;
     q.addEventListener('input', function () {
       clearTimeout(qt);

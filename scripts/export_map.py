@@ -25,6 +25,7 @@ Report: ci-debug/map_export_report.json
 import datetime
 import json
 import os
+import re
 import shutil
 import sys
 import urllib.error
@@ -131,6 +132,59 @@ def site_was_built(web_dir, url, key):
     return False
 
 
+_DAYS = ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')
+_RANGE = re.compile(
+    r'(\d{1,2})(?::(\d{2}))?\s*([ap])?\.?m?\.?\s*(?:[-\u2013\u2014]|to)\s*'
+    r'(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?', re.I)
+
+
+def _minutes(hour, minute, half):
+    hour = int(hour) % 12
+    if half.lower() == 'p':
+        hour += 12
+    return hour * 60 + int(minute or 0)
+
+
+def pack_day(text):
+    """One day's opening hours as the location page reads them:
+    'a' open all day, 'c' closed, 't' temporarily closed, or the times
+    in minutes after midnight ('420-1320', two ranges joined by a
+    comma; a closing time after midnight runs past 1440). '' when the
+    text cannot be read, so the page shows nothing rather than a guess."""
+    t = (text or '').strip()
+    low = t.lower()
+    if not t:
+        return ''
+    if 'temporarily' in low:
+        return 't'
+    if '24 hours' in low or '24 hrs' in low or low == '24/7':
+        return 'a'
+    if low == 'closed':
+        return 'c'
+    out = []
+    for m in _RANGE.finditer(t):
+        h1, m1, a1, h2, m2, a2 = m.groups()
+        start = _minutes(h1, m1, a1 or a2)
+        end = _minutes(h2, m2, a2)
+        if not a1 and start > end:      # "10:00 - 2:00 PM": the start is a.m.
+            start = _minutes(h1, m1, 'a')
+        if end <= start:
+            end += 1440
+        out.append(f'{start}-{end}')
+    return ','.join(out)
+
+
+def pack_hours(hours):
+    """A week of hours, monday first, days joined by '|'; one entry
+    when every day is the same. None when no day can be read."""
+    if not isinstance(hours, dict):
+        return None
+    days = [pack_day(hours.get(d)) for d in _DAYS]
+    if not any(days):
+        return None
+    return days[0] if len(set(days)) == 1 else '|'.join(days)
+
+
 def export_spaces(web_dir, url, key):
     """The spaces behind the location pages on nomadwise.io
     (web/locations.js, migration 377): where each one is, its rating,
@@ -155,6 +209,10 @@ def export_spaces(web_dir, url, key):
             raise RuntimeError('answer is not a list')
         if len(rows) < MIN_SPACES:
             raise RuntimeError(f'only {len(rows)} spaces, expected at least {MIN_SPACES}')
+        for row in rows:
+            packed = pack_hours(row.pop('h', None)) if isinstance(row, dict) else None
+            if packed:
+                row['h'] = packed
         os.makedirs(os.path.dirname(out), exist_ok=True)
         text = json.dumps({'spaces': rows}, separators=(',', ':'), ensure_ascii=False)
         with open(out, 'w', encoding='utf-8') as f:
