@@ -367,6 +367,10 @@
       var kids = grid.children;
       if (adSquare) grid.insertBefore(adSquare, kids[Math.min(10, kids.length)] || null);
       if (adTall) grid.insertBefore(adTall, grid.children[Math.min(4, list.length)] || null);
+      // A short list (after filtering, or a small area): the banners
+      // start a row of their own under the cards.
+      grid.classList.toggle('nwl-short', list.length <= 5);
+      if (list.length <= 5 && adTall && adSquare) grid.insertBefore(adTall, adSquare);
     }
     wantPhotos(grid);
     if (strip) {
@@ -427,8 +431,13 @@
     '.nwl-ad{position:relative;display:block!important;border-radius:8px;min-width:0;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important}',
     '.nwl-ad img{display:block;border-radius:8px;max-width:100%!important;margin:0!important}',
     '.nwl-ad-sq img{width:100%!important;height:auto!important}',
-    '.nwl-ad-tall{grid-row:span 2;min-height:300px}',
-    '.nwl-ad-tall img{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%!important;width:auto!important;max-height:100%;object-fit:contain;object-position:top}',
+    // The tall Ubigi banner is always exactly one card wide, at its own
+    // shape, starting level with the cards beside it. It takes two rows;
+    // with few cards left after filtering it sits under them, flush left.
+    '.nwl-ad{align-self:start}',
+    '.nwl-ad-tall{grid-row:span 2}',
+    '.nwl-short .nwl-ad-tall{grid-column:1}',
+    '.nwl-ad-tall img{width:100%!important;height:auto!important}',
     '.nwl-mapcol{display:none}',
     '.nwl-mapbox{position:relative;z-index:0;isolation:isolate;height:100%;border-radius:8px;overflow:hidden;border:1px solid var(--b);background:#EEF0F2}',
     '.nwl-map{position:absolute;inset:0;font-family:Roboto,system-ui,sans-serif}',
@@ -497,7 +506,8 @@
     ' .nwl-m-normal .nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}',
     ' .nwl-m-big .nwl-body{grid-template-columns:320px minmax(0,1fr)}',
     ' .nwl-m-big .nwl-grid{grid-template-columns:minmax(0,1fr)}',
-    ' .nwl-m-big .nwl-ad-tall{grid-row:auto;min-height:0;height:420px!important}',
+    ' .nwl-m-big .nwl-ad-tall{grid-row:auto;height:420px!important}',
+    ' .nwl-m-big .nwl-ad-tall img{height:100%!important;width:auto!important}',
     ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}',
     ' .nwl-m-off .nwl-body,.nwl-nomap .nwl-body{grid-template-columns:minmax(0,1fr)!important}',
     ' .nwl-m-normal .nwl-mapcol,.nwl-m-big .nwl-mapcol{display:block;position:sticky;top:var(--nwl-top,76px);height:calc(100vh - var(--nwl-top,76px) - 16px);min-height:360px}',
