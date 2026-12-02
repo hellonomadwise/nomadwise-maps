@@ -53,13 +53,6 @@
   // The map background. One line to change when a quieter style is chosen.
   var TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
   var TILES_BY = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
-  // Preview only: map looks and pin kinds to compare side by side before one
-  // is chosen (Jonathan, 2 Dec 2026). Remove the losers once he has picked.
-  var LOOK = { map: '', pins: '' };
-  try {
-    LOOK.map = sessionStorage.getItem('nwl_look_map') || '';
-    LOOK.pins = sessionStorage.getItem('nwl_look_pins') || '';
-  } catch (e) {}
 
   // ---------------------------------------------------------------- helpers
   function esc(t) {
@@ -127,7 +120,7 @@
   // Opening hours go by today's day of the week (monday is 0).
   var DAY = (new Date().getDay() + 6) % 7, HRS = {};
   var root, grid, mapEl, mapBox, sheet, strip, fab, aboutHome = null, oldNodes = [];
-  var adTall = null, adSquare = null, placeName = '';
+  var TILE = [], placeName = '';
   var map = null, pinLayer = null, PINS = {}, mapWanted = false, mapLoading = false;
   var autoUntil = 0, userMoved = false, hot = null, popup = null;
   try { var sm = localStorage.getItem('nwl_map'); if (sm === 'big' || sm === 'off' || sm === 'normal') S.map = sm; } catch (e) {}
@@ -339,7 +332,7 @@
   function photoTag(c, eager) {
     var src = c.img || PHOTO[c.slug] || '';
     if (!src) return '<span class="nwl-noph" data-ph="' + esc(c.slug) + '"></span>';
-    return '<img src="' + esc(src) + '"' + (c.srcset ? ' srcset="' + esc(c.srcset) + '" sizes="(max-width: 600px) 46vw, 300px"' : '') +
+    return '<img src="' + esc(src) + '"' + (c.srcset ? ' srcset="' + esc(c.srcset) + '" sizes="(max-width: 600px) 92vw, 400px"' : '') +
       ' alt="' + esc(c.name) + '" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async">';
   }
   function cardHtml(c, i) {
@@ -352,6 +345,46 @@
       '<div class="nwl-facts nwl-hrs">' + hoursLine(c) + '</div>' +
       '<div class="nwl-price">' + (pl || '&nbsp;') + '</div>' +
       '<div class="nwl-tags">' + tags(c) + '</div></a>';
+  }
+  // Partner tiles (Jonathan, 2 Dec 2026): each partner sits in the grid
+  // as a tile the size of a space card, in our own look and marked
+  // "Partner", in place of the partner's image banner. The link is the
+  // one the page already carries, untouched. One tile after every six
+  // spaces, the first after the fourth; on a short list they follow the
+  // spaces in a row of their own.
+  var PT = {
+    ubigi: { i: '<path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="9" y="11" width="6" height="6" rx="1"/>', l: 'Mobile data', h: 'Get an eSIM before you land', p: 'Ubigi: affordable mobile data in 200+ destinations.', b: 'See Ubigi eSIMs' },
+    safetywing: { i: '<path d="M12 3l7 3v5c0 4.500-3 8-7 10c-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2l4-4"/>', l: 'Travel insurance', h: 'Planning your next adventure? Worry less.', p: 'SafetyWing: medical coverage for digital nomads and travellers.', b: 'Get covered' },
+    stay: { i: '<path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M7 9V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/>', l: 'Where to stay', h: 'Stay close to where you work', p: 'Compare hotels, hostels and villas nearby, across the big booking sites.', b: 'See places to stay' }
+  };
+  function tile(k, a) {
+    var t = PT[k], n = document.createElement('a');
+    n.href = a.href;
+    if (a.target) n.target = a.target;
+    n.rel = a.rel || 'nofollow sponsored noopener noreferrer';
+    n.className = 'nwl-pt';
+    n.setAttribute('data-pt', k);
+    n.innerHTML = '<span class="nwl-pt-top"><span class="nwl-pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.i + '</svg></span><span class="nwl-pt-tag">Partner</span></span>' +
+      '<span class="nwl-pt-l">' + t.l + '</span><span class="nwl-pt-h">' + t.h + '</span><span class="nwl-pt-p">' + t.p + '</span><span class="nwl-pt-b">' + t.b + '</span>';
+    return n;
+  }
+  // The "Where to stay" link is put on the page by its own script, which
+  // can finish after this one: looked for again each time tiles are placed.
+  function stayTile() {
+    if (TILE.some(function (t) { return t.getAttribute('data-pt') === 'stay'; })) return;
+    var a = document.querySelector('.s22-slot a[href*="stay22.com"]');
+    if (a) TILE.push(tile('stay', a));
+  }
+  var shownN = 0;
+  function placeTiles(n) {
+    if (!grid) return;
+    shownN = n;
+    stayTile();
+    TILE.forEach(function (t) { if (t.parentNode) t.parentNode.removeChild(t); });
+    var cards = grid.querySelectorAll('.nwl-card');
+    TILE.forEach(function (t, i) {
+      grid.insertBefore(t, n > 5 ? (cards[4 + i * 6] || null) : null);
+    });
   }
   function miniHtml(c, cls) {
     var pl = priceLine(c);
@@ -444,21 +477,10 @@
         : '<b>' + list.length + '</b> of ' + total + ' spaces' + ' <button type="button" class="nwl-clear">Clear filters</button>');
     if (!list.length) {
       grid.innerHTML = noneHtml();
-      // The banners still show, in a row of their own under the message.
-      if (adTall) grid.appendChild(adTall);
-      if (adSquare) grid.appendChild(adSquare);
+      placeTiles(0);
     } else {
       grid.innerHTML = list.map(cardHtml).join('');
-      // Banners sit in the grid as tiles: Ubigi after the fourth card,
-      // SafetyWing lower down.
-      var kids = grid.children;
-      if (adSquare) grid.insertBefore(adSquare, kids[Math.min(10, kids.length)] || null);
-      if (adTall) grid.insertBefore(adTall, grid.children[Math.min(4, list.length)] || null);
-      // A short list (after filtering, or a small area): the banners
-      // start a row of their own under the cards.
-      // A short list (after filtering, or a small area): the two banners
-      // follow the last card side by side, with no gap left in the row.
-      if (list.length <= 5 && adTall && adSquare) grid.insertBefore(adTall, adSquare);
+      placeTiles(list.length);
     }
     wantPhotos(grid);
     if (strip) {
@@ -495,7 +517,8 @@
     '.nwl-btn:hover{background:#E63B45}',
     '.nwl-show{display:none}',
     '.nwl-body{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}',
-    '.nwl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;align-content:start}',
+    '.nwl-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}',
+    '@media (max-width:599px){.nwl-card .nwl-ph{aspect-ratio:16/9}}',
     // Each space sits in its own bordered card: photo inset at the top,
     // text padded inside (Jonathan picked this, "A", on 2 Dec 2026).
     '.nwl-card{display:flex;flex-direction:column;color:var(--d);text-decoration:none;min-width:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .15s ease,border-color .15s ease;--p:12px;--i:12px}',
@@ -541,15 +564,10 @@
     // A banner is shown as it is, with no box round it (Jonathan, 2 Dec
     // 2026): one card wide, rounded corners, level with the top of the
     // cards beside it.
-    '.nwl-ad{position:relative;display:block!important;align-self:start;border-radius:8px;min-width:0;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important}',
-    '.nwl-ad img{display:block;border-radius:8px;max-width:100%!important;margin:0!important}',
-    '.nwl-ad-sq img{width:100%!important;height:auto!important}',
     // The tall Ubigi banner is always exactly one card wide, at its own
     // shape, starting level with the cards beside it. It takes two rows;
     // with few cards left after filtering it sits under them, flush left.
-    '.nwl-ad-tall{grid-row:span 2}',
 
-    '.nwl-ad-tall img{width:100%!important;height:auto!important}',
     '.nwl-mapcol{display:none}',
     '.nwl-mapbox{position:relative;z-index:0;isolation:isolate;height:100%;border-radius:8px;overflow:hidden;border:1px solid var(--b);background:#EEF0F2}',
     '.nwl-map{position:absolute;inset:0;font-family:Roboto,system-ui,sans-serif}',
@@ -564,16 +582,24 @@
     '.nwl-pin i{display:block;width:22px;height:22px;border-radius:50%;background:#FF444F;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .12s ease}',
     '.nwl-pin-f i{background:#2C2C2C}',
     '.nwl-pin-out i{width:14px;height:14px;margin:4px;opacity:.75;border-width:2px}',
+    '.nwl-pt{display:flex!important;flex-direction:column;min-width:0;border-radius:8px;padding:18px;background:linear-gradient(160deg,#0B5566,#054a58 55%,#043C47);color:#fff!important;text-decoration:none!important;font-family:Roboto,system-ui,sans-serif}',
+    '.nwl-pt span{display:block}',
+    '.nwl-pt .nwl-pt-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto;padding-bottom:18px}',
+    '.nwl-pt .nwl-pt-ic{width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}',
+    '.nwl-pt-ic svg{width:24px;height:24px}',
+    '.nwl-pt-tag{font-size:11px;line-height:1;padding:5px 7px;border-radius:8px;background:rgba(255,255,255,.14)}',
+    '.nwl-pt-l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:#BFE0E6;margin-bottom:8px}',
+    '.nwl-pt-h{font-size:20px;line-height:1.2;font-weight:700;margin-bottom:8px}',
+    '.nwl-pt-p{font-size:13.5px;line-height:1.45;color:#E3F1F3;margin-bottom:16px}',
+    '.nwl-pt .nwl-pt-b{align-self:flex-start;background:#FF444F;color:#fff;font-weight:500;font-size:14px;line-height:1;padding:12px 14px;border-radius:8px;transition:background .15s}',
+    '.nwl-pt:hover .nwl-pt-b{background:#E63B45}',
     '.nwl-pin.hot{z-index:9000!important}',
     '.nwl-lab b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;background:#FF444F;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:5px 7px;font:500 12px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35)}',
     '.nwl-lab.nwl-pin-f b{background:#2C2C2C}',
     '.nwl-lab.nwl-pin-out b{opacity:.8}',
     '.nwl-lab.hot b,.nwl-lab:hover b{opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}',
-    '.nwl-mapbox[data-look="soft"] .leaflet-tile-pane{filter:saturate(.3) brightness(1.05) contrast(.94)}',
-    '.nwl-mapbox[data-look="grey"] .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.9)}',
-    '.nwl-look{position:absolute;z-index:1000;left:10px;bottom:52px;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px dashed #9AA3AE;border-radius:8px;padding:8px;font-size:11px;color:#5B6470}',
-    '.nwl-look select{height:30px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 12px/1 Roboto,system-ui,sans-serif;padding:0 6px;margin:0;cursor:pointer}',
-    '.nwl-sh-map .nwl-look{bottom:auto;top:52px;left:auto;right:10px}',
+    // The map is grey so the pins stand out (Jonathan, 2 Dec 2026).
+    '.nwl-mapbox .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.9)}',
     '.nwl-pin.hot i,.nwl-pin:hover i{transform:scale(1.4);opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}',
     '.nwl-clu{background:none;border:0}',
     '.nwl-clu b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #2C2C2C;color:#2C2C2C;font:500 13px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}',
@@ -609,9 +635,8 @@
     ' .nwl-chips::-webkit-scrollbar{display:none}',
     ' .nwl-qw{flex:1 1 100%;order:3}.nwl-q{width:100%;font-size:16px}',
     ' .nwl-count{flex:1 1 100%}.nwl-sort{flex:1 1 0;min-width:0}',
-    ' .nwl-card{--p:8px;--i:8px}.nwl-card .nwl-name{font-size:15px}',
     '}',
-    '@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}}',
+    '@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}',
     // The same width as the listing pages (/coworking/, prices.js): on a
     // laptop the page, its heading and the menu open up to 1320px; other
     // screens keep the site's own width. The heading, breadcrumb and
@@ -633,18 +658,17 @@
     // with the same border as the cards.
     // Expanded map, one column: the tall banner is centred in a light
     // tile the width of the cards, or it would run three cards high.
-    ' .nwl.nwl-m-big .nwl-ad-tall{grid-row:auto;height:440px!important;display:flex!important;justify-content:center;align-self:stretch;padding:12px!important;border:1px solid var(--b);background:#F7F8F9}',
-    ' .nwl-m-big .nwl-ad-tall img{height:100%!important;width:auto!important}',
 
-    ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}',
+    ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}',
     ' .nwl-m-off .nwl-body,.nwl-nomap .nwl-body{grid-template-columns:minmax(0,1fr)!important}',
     ' .nwl-m-normal .nwl-mapcol,.nwl-m-big .nwl-mapcol{display:block;position:sticky;top:var(--nwl-top,76px);height:calc(100vh - var(--nwl-top,76px) - 16px);min-height:360px}',
     ' .nwl-nomap .nwl-mapcol{display:none!important}',
     ' .nwl-m-off:not(.nwl-nomap) .nwl-show{display:inline-flex}',
     '}',
     '@media (min-width:1200px){',
-    ' .nwl-m-normal .nwl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}',
-    ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}',
+    // One fewer column than before, so cards are about as wide as on
+    // the old Webflow page (Jonathan, 2 Dec 2026).
+    ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}',
     '}'
   ].join('\n');
 
@@ -737,18 +761,9 @@
   // Pins for the cards on show, and for every other space on this part
   // of the map (smaller). Pins that would overlap become one bubble
   // with a count; a click on it zooms in.
-  // Preview only: what a pin says when a labelled kind is switched on.
-  // A space without that fact keeps its plain dot.
-  function pinLabel(c) {
-    if (LOOK.pins === 'wifi') return c.wifi ? mbps(c.wifi) + ' Mbps' : '';
-    if (LOOK.pins === 'price') {
-      var r = DATA && DATA[c.slug];
-      if (c.cafe || !r || !r.p) return '';
-      var lab = clean(r.p), m = /^from\s+(.+)$/i.exec(lab);
-      return (m || r.pf === 1 ? 'from ' : '') + esc(m ? m[1] : lab);
-    }
-    return '';
-  }
+  // A pin says the space's Wi-Fi speed, the thing only Nomadwise has
+  // (Jonathan, 2 Dec 2026). A space without one keeps its plain dot.
+  function pinLabel(c) { return c.wifi ? mbps(c.wifi) + ' Mbps' : ''; }
   function drawPins(refit) {
     if (!map || !pinLayer) return;
     var L = window.L;
@@ -765,7 +780,7 @@
       if (match(c)) list.push({ c: c, p: [r.a, r.o], out: true });
     });
     // Pins closer than 38px on screen join one bubble (none at street level).
-    var z = map.getZoom(), near = 38, wideLab = !!LOOK.pins, groups = {}, gl = [];
+    var z = map.getZoom(), near = 38, wideLab = true, groups = {}, gl = [];
     list.forEach(function (it) {
       var pt = map.project(it.p, z), g = null;
       if (z < 17) {
@@ -896,19 +911,18 @@
     if (!block) return false;
 
     // Banners, as the page shows them today.
-    function ad(host, cls) {
-      var a = [].filter.call(block.querySelectorAll('a[href*="' + host + '"]'), function (x) {
+    function ad(host) {
+      return [].filter.call(block.querySelectorAll('a[href*="' + host + '"]'), function (x) {
         return x.querySelector('img') && !x.closest('.w-condition-invisible') && !x.closest('.w-dyn-item .card-wrapper');
-      })[0];
-      if (!a) return null;
-      var n = a.cloneNode(true);
-      n.classList.add('nwl-ad', cls);
-      n.removeAttribute('style');
-      [].forEach.call(n.querySelectorAll('img'), function (im) { im.removeAttribute('style'); im.loading = 'lazy'; });
-      return n;
+      })[0] || null;
     }
-    adTall = ad('ubigi', 'nwl-ad-tall');
-    adSquare = ad('safetywing', 'nwl-ad-sq');
+    // Ubigi first (after the fourth space), then SafetyWing, where their
+    // banners sat; "Where to stay" follows.
+    TILE = [];
+    ['ubigi', 'safetywing'].forEach(function (k) { var a = ad(k); if (a) TILE.push(tile(k, a)); });
+    [1500, 4000].forEach(function (ms) {
+      setTimeout(function () { var had = TILE.length; stayTile(); if (TILE.length !== had) placeTiles(shownN); }, ms);
+    });
 
     var st = document.createElement('style');
     st.id = 'nwl-css';
@@ -938,23 +952,7 @@
       '<div class="nwl-mbtns"><button type="button" class="nwl-mb nwl-grow"></button>' +
       '<button type="button" class="nwl-mb nwl-hide">' + ico(I.x) + 'Hide map</button></div>' +
       '<button type="button" class="nwl-btn nwl-area" hidden>' + ico(I.search) + 'Search this area</button>' +
-      '<div class="nwl-key"><span><i></i>Coworking space</span><span><i class="f"></i>Cafe</span></div>' +
-      '<div class="nwl-look"><span>Preview only</span>' +
-      '<select data-k="map" aria-label="Map look"><option value="">Map: standard</option><option value="soft">Map: soft colour</option><option value="grey">Map: grey</option></select>' +
-      '<select data-k="pins" aria-label="Pins"><option value="">Pins: dots</option><option value="wifi">Pins: Wi-Fi speed</option><option value="price">Pins: day pass price</option></select></div>';
-    mapBox.setAttribute('data-look', LOOK.map);
-    mapBox.querySelector('.nwl-look [data-k="map"]').value = LOOK.map;
-    mapBox.querySelector('.nwl-look [data-k="pins"]').value = LOOK.pins;
-    mapBox.addEventListener('change', function (e) {
-      var sel = e.target.closest ? e.target.closest('.nwl-look select') : null;
-      if (!sel) return;
-      var k = sel.getAttribute('data-k');
-      LOOK[k] = sel.value;
-      try { sessionStorage.setItem('nwl_look_' + k, sel.value); } catch (x) {}
-      mapBox.setAttribute('data-look', LOOK.map);
-      drawPins(false);
-      track('location_look', { map: LOOK.map || 'standard', pins: LOOK.pins || 'dots' });
-    });
+      '<div class="nwl-key"><span><i></i>Coworking space</span><span><i class="f"></i>Cafe</span></div>';
     mapEl = mapBox.querySelector('.nwl-map');
     root.querySelector('.nwl-mapcol').appendChild(mapBox);
 
@@ -1040,6 +1038,8 @@
       if (e.target.closest('.nwl-back')) { S.area = null; userMoved = false; render(); }
       if (e.target.closest('.nwl-show')) setMapSize('normal', true);
       var card = e.target.closest('.nwl-card');
+      var pt = e.target.closest ? e.target.closest('.nwl-pt') : null;
+      if (pt) track('location_partner_click', { partner: pt.getAttribute('data-pt') });
       if (card) track('location_card_click', { slug: card.getAttribute('data-s'), position: +card.getAttribute('data-n') + 1, from: 'grid', map: wide() ? S.map : 'phone' });
     });
     sheet.addEventListener('click', function (e) {
