@@ -438,7 +438,6 @@
     if (!list.length) {
       grid.innerHTML = noneHtml();
       // The banners still show, in a row of their own under the message.
-      grid.classList.add('nwl-short');
       if (adTall) grid.appendChild(adTall);
       if (adSquare) grid.appendChild(adSquare);
     } else {
@@ -450,7 +449,8 @@
       if (adTall) grid.insertBefore(adTall, grid.children[Math.min(4, list.length)] || null);
       // A short list (after filtering, or a small area): the banners
       // start a row of their own under the cards.
-      grid.classList.toggle('nwl-short', list.length <= 5);
+      // A short list (after filtering, or a small area): the two banners
+      // follow the last card side by side, with no gap left in the row.
       if (list.length <= 5 && adTall && adSquare) grid.insertBefore(adTall, adSquare);
     }
     wantPhotos(grid);
@@ -531,15 +531,18 @@
     '.nwl-none-own{margin:22px 0 0!important;padding-top:16px;border-top:1px solid var(--b);font-size:14px}',
     '.nwl-none-own a{color:var(--d);font-weight:500;text-decoration:none}',
     '.nwl-none-own a:hover{color:var(--r)}',
-    '.nwl-ad{position:relative;display:block!important;border-radius:8px;min-width:0;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important}',
+    // A banner is a tile like the space cards beside it: same border and
+    // corners, the banner inset and centred on light grey, as tall as
+    // its row (Jonathan, 2 Dec 2026: unframed banners looked out of place).
+    '.nwl-ad{position:relative;display:flex!important;align-items:center;justify-content:center;align-self:stretch;box-sizing:border-box;border:1px solid var(--b);border-radius:8px;background:#F7F8F9;min-width:0;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:12px!important}',
     '.nwl-ad img{display:block;border-radius:8px;max-width:100%!important;margin:0!important}',
     '.nwl-ad-sq img{width:100%!important;height:auto!important}',
     // The tall Ubigi banner is always exactly one card wide, at its own
     // shape, starting level with the cards beside it. It takes two rows;
     // with few cards left after filtering it sits under them, flush left.
-    '.nwl-ad{align-self:start}',
+    '.nwl-ad:hover{border-color:#C9CED4}',
     '.nwl-ad-tall{grid-row:span 2}',
-    '.nwl-short .nwl-ad-tall{grid-column:1}',
+
     '.nwl-ad-tall img{width:100%!important;height:auto!important}',
     '.nwl-mapcol{display:none}',
     '.nwl-mapbox{position:relative;z-index:0;isolation:isolate;height:100%;border-radius:8px;overflow:hidden;border:1px solid var(--b);background:#EEF0F2}',
@@ -613,9 +616,9 @@
     // Expanded map, one column of cards: the tall banner would be three
     // cards high at full width, so it sits centred in a tile of its own
     // with the same border as the cards.
-    ' .nwl .nwl-m-big .nwl-ad-tall,.nwl.nwl-m-big .nwl-ad-tall{grid-row:auto;height:440px!important;display:flex!important;justify-content:center;align-self:stretch;padding:12px!important;border:1px solid var(--b);background:#F7F8F9}',
+    ' .nwl.nwl-m-big .nwl-ad-tall{grid-row:auto;height:440px!important}',
     ' .nwl-m-big .nwl-ad-tall img{height:100%!important;width:auto!important}',
-    ' .nwl.nwl-m-big .nwl-ad-sq{border:1px solid var(--b);padding:12px!important}',
+
     ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}',
     ' .nwl-m-off .nwl-body,.nwl-nomap .nwl-body{grid-template-columns:minmax(0,1fr)!important}',
     ' .nwl-m-normal .nwl-mapcol,.nwl-m-big .nwl-mapcol{display:block;position:sticky;top:var(--nwl-top,76px);height:calc(100vh - var(--nwl-top,76px) - 16px);min-height:360px}',
