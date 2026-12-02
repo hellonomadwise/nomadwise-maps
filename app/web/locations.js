@@ -317,11 +317,12 @@
       // price on or off never moves the slider under the pointer.
       var b = w.querySelector('.nwl-cap'), wide = 0;
       b.style.minWidth = '';
+      b.classList.add('on');
       [CAP.lo, CAP.hi, CAP.hi - CAP.step].forEach(function (v) {
         b.innerHTML = ico(I.cup) + 'Cappuccino up to ' + esc(capText(v));
         wide = Math.max(wide, b.offsetWidth);
       });
-      if (wide) b.style.minWidth = Math.min(wide + 2, w.clientWidth || wide + 2) + 'px';
+      if (wide) b.style.minWidth = Math.min(wide + 1, w.clientWidth || wide + 1) + 'px';
     }
     showCap();
   }
