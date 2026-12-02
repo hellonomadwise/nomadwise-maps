@@ -53,6 +53,13 @@
   // The map background. One line to change when a quieter style is chosen.
   var TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
   var TILES_BY = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  // Preview only: map looks and pin kinds to compare side by side before one
+  // is chosen (Jonathan, 2 Dec 2026). Remove the losers once he has picked.
+  var LOOK = { map: '', pins: '' };
+  try {
+    LOOK.map = sessionStorage.getItem('nwl_look_map') || '';
+    LOOK.pins = sessionStorage.getItem('nwl_look_pins') || '';
+  } catch (e) {}
 
   // ---------------------------------------------------------------- helpers
   function esc(t) {
@@ -558,6 +565,15 @@
     '.nwl-pin-f i{background:#2C2C2C}',
     '.nwl-pin-out i{width:14px;height:14px;margin:4px;opacity:.75;border-width:2px}',
     '.nwl-pin.hot{z-index:9000!important}',
+    '.nwl-lab b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;background:#FF444F;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:5px 7px;font:500 12px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35)}',
+    '.nwl-lab.nwl-pin-f b{background:#2C2C2C}',
+    '.nwl-lab.nwl-pin-out b{opacity:.8}',
+    '.nwl-lab.hot b,.nwl-lab:hover b{opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}',
+    '.nwl-mapbox[data-look="soft"] .leaflet-tile-pane{filter:saturate(.3) brightness(1.05) contrast(.94)}',
+    '.nwl-mapbox[data-look="grey"] .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.9)}',
+    '.nwl-look{position:absolute;z-index:1000;left:10px;bottom:52px;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px dashed #9AA3AE;border-radius:8px;padding:8px;font-size:11px;color:#5B6470}',
+    '.nwl-look select{height:30px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 12px/1 Roboto,system-ui,sans-serif;padding:0 6px;margin:0;cursor:pointer}',
+    '.nwl-sh-map .nwl-look{bottom:auto;top:52px;left:auto;right:10px}',
     '.nwl-pin.hot i,.nwl-pin:hover i{transform:scale(1.4);opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}',
     '.nwl-clu{background:none;border:0}',
     '.nwl-clu b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #2C2C2C;color:#2C2C2C;font:500 13px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}',
@@ -721,6 +737,18 @@
   // Pins for the cards on show, and for every other space on this part
   // of the map (smaller). Pins that would overlap become one bubble
   // with a count; a click on it zooms in.
+  // Preview only: what a pin says when a labelled kind is switched on.
+  // A space without that fact keeps its plain dot.
+  function pinLabel(c) {
+    if (LOOK.pins === 'wifi') return c.wifi ? mbps(c.wifi) + ' Mbps' : '';
+    if (LOOK.pins === 'price') {
+      var r = DATA && DATA[c.slug];
+      if (c.cafe || !r || !r.p) return '';
+      var lab = clean(r.p), m = /^from\s+(.+)$/i.exec(lab);
+      return (m || r.pf === 1 ? 'from ' : '') + esc(m ? m[1] : lab);
+    }
+    return '';
+  }
   function drawPins(refit) {
     if (!map || !pinLayer) return;
     var L = window.L;
@@ -737,13 +765,13 @@
       if (match(c)) list.push({ c: c, p: [r.a, r.o], out: true });
     });
     // Pins closer than 38px on screen join one bubble (none at street level).
-    var z = map.getZoom(), near = 38, groups = {}, gl = [];
+    var z = map.getZoom(), near = 38, wideLab = !!LOOK.pins, groups = {}, gl = [];
     list.forEach(function (it) {
       var pt = map.project(it.p, z), g = null;
       if (z < 17) {
         for (var i = 0; i < gl.length; i++) {
           var dx = gl[i].x - pt.x, dy = gl[i].y - pt.y;
-          if (dx * dx + dy * dy < near * near) { g = gl[i]; break; }
+          if (wideLab ? (Math.abs(dx) < 84 && Math.abs(dy) < 30) : (dx * dx + dy * dy < near * near)) { g = gl[i]; break; }
         }
       }
       if (!g) { g = { x: pt.x, y: pt.y, items: [] }; gl.push(g); groups[gl.length] = g.items; }
@@ -752,11 +780,11 @@
     Object.keys(groups).forEach(function (k) {
       var g = groups[k];
       if (g.length === 1) {
-        var it = g[0];
+        var it = g[0], lab = pinLabel(it.c);
         var mk = L.marker(it.p, {
           icon: L.divIcon({
-            className: 'nwl-pin ' + (it.c.cafe ? 'nwl-pin-f' : 'nwl-pin-c') + (it.out ? ' nwl-pin-out' : '') + (hot === it.c.slug ? ' hot' : ''),
-            html: '<i></i>', iconSize: [22, 22], iconAnchor: [11, 11]
+            className: 'nwl-pin ' + (lab ? 'nwl-lab ' : '') + (it.c.cafe ? 'nwl-pin-f' : 'nwl-pin-c') + (it.out ? ' nwl-pin-out' : '') + (hot === it.c.slug ? ' hot' : ''),
+            html: lab ? '<b>' + lab + '</b>' : '<i></i>', iconSize: lab ? [0, 0] : [22, 22], iconAnchor: lab ? [0, 0] : [11, 11]
           }),
           title: it.c.name, keyboard: false, zIndexOffset: it.out ? 0 : 500
         });
@@ -910,7 +938,23 @@
       '<div class="nwl-mbtns"><button type="button" class="nwl-mb nwl-grow"></button>' +
       '<button type="button" class="nwl-mb nwl-hide">' + ico(I.x) + 'Hide map</button></div>' +
       '<button type="button" class="nwl-btn nwl-area" hidden>' + ico(I.search) + 'Search this area</button>' +
-      '<div class="nwl-key"><span><i></i>Coworking space</span><span><i class="f"></i>Cafe</span></div>';
+      '<div class="nwl-key"><span><i></i>Coworking space</span><span><i class="f"></i>Cafe</span></div>' +
+      '<div class="nwl-look"><span>Preview only</span>' +
+      '<select data-k="map" aria-label="Map look"><option value="">Map: standard</option><option value="soft">Map: soft colour</option><option value="grey">Map: grey</option></select>' +
+      '<select data-k="pins" aria-label="Pins"><option value="">Pins: dots</option><option value="wifi">Pins: Wi-Fi speed</option><option value="price">Pins: day pass price</option></select></div>';
+    mapBox.setAttribute('data-look', LOOK.map);
+    mapBox.querySelector('.nwl-look [data-k="map"]').value = LOOK.map;
+    mapBox.querySelector('.nwl-look [data-k="pins"]').value = LOOK.pins;
+    mapBox.addEventListener('change', function (e) {
+      var sel = e.target.closest ? e.target.closest('.nwl-look select') : null;
+      if (!sel) return;
+      var k = sel.getAttribute('data-k');
+      LOOK[k] = sel.value;
+      try { sessionStorage.setItem('nwl_look_' + k, sel.value); } catch (x) {}
+      mapBox.setAttribute('data-look', LOOK.map);
+      drawPins(false);
+      track('location_look', { map: LOOK.map || 'standard', pins: LOOK.pins || 'dots' });
+    });
     mapEl = mapBox.querySelector('.nwl-map');
     root.querySelector('.nwl-mapcol').appendChild(mapBox);
 
