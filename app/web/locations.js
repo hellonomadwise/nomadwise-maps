@@ -242,13 +242,15 @@
       : h.r.map(function (x) { return clock(x[0]) + ' \u2013 ' + clock(x[1]); }).join(', ') + ' <i>today</i>';
     return '<span class="nwl-f">' + ico(I.clock) + t + '</span>';
   }
-  // Open at a time of day: 9pm keeps a space that shuts at 10pm, not
-  // one that shuts at 9pm on the dot.
-  function openAt(c, t) {
-    var h = hours(c);
+  // The opening times picker. "Open from 7am": its doors are open at
+  // 7am (it opened at 7 or earlier). "Open until 9pm": it is open in
+  // the evening and shuts at 9pm or later.
+  function openAt(c, at) {
+    var h = hours(c), t = at.t;
     if (!h) return false;
     if (h.k) return h.k === 'a';
-    return h.r.some(function (x) { return (x[0] <= t && t < x[1]) || (x[0] <= t + 1440 && t + 1440 < x[1]); });
+    if (at.m === 'f') return h.r.some(function (x) { return x[0] <= t && t < x[1]; });
+    return h.r.some(function (x) { return x[0] < t && x[1] >= t; });
   }
   function opens(c) { var h = hours(c); return !h ? 9999 : h.k === 'a' ? 0 : h.k ? 9999 : h.r[0][0]; }
   function closes(c) { var h = hours(c); return !h ? -1 : h.k === 'a' ? 9999 : h.k ? -1 : h.r[h.r.length - 1][1]; }
@@ -848,7 +850,7 @@
     root.innerHTML =
       '<div class="nwl-chips" role="group" aria-label="Filters"></div>' +
       '<div class="nwl-bar"><div class="nwl-count"></div>' +
-      '<select class="nwl-sort nwl-at" aria-label="Open at" hidden><option value="">Open at</option><option value="300">Open at 5am</option><option value="360">Open at 6am</option><option value="420">Open at 7am</option><option value="480">Open at 8am</option><option value="540">Open at 9am</option><option value="600">Open at 10am</option><option value="660">Open at 11am</option><option value="720">Open at 12pm</option><option value="780">Open at 1pm</option><option value="840">Open at 2pm</option><option value="900">Open at 3pm</option><option value="960">Open at 4pm</option><option value="1020">Open at 5pm</option><option value="1080">Open at 6pm</option><option value="1140">Open at 7pm</option><option value="1200">Open at 8pm</option><option value="1260">Open at 9pm</option><option value="1320">Open at 10pm</option><option value="1380">Open at 11pm</option><option value="1440">Open at 12am</option></select>' +
+      '<select class="nwl-sort nwl-at" aria-label="Opening times" hidden><option value="">Opening times</option><optgroup label="Early"><option value="f300">Open from 5am</option><option value="f360">Open from 6am</option><option value="f420">Open from 7am</option><option value="f480">Open from 8am</option><option value="f540">Open from 9am</option><option value="f600">Open from 10am</option></optgroup><optgroup label="Late"><option value="u1080">Open until 6pm</option><option value="u1140">Open until 7pm</option><option value="u1200">Open until 8pm</option><option value="u1260">Open until 9pm</option><option value="u1320">Open until 10pm</option><option value="u1380">Open until 11pm</option><option value="u1440">Open until 12am</option></optgroup></select>' +
       '<select class="nwl-sort nwl-by" aria-label="Sort by"><option value="">Sort by</option><option value="wifi">WiFi (Highest)</option>' +
       '<option value="rating">Rating (Highest)</option><option value="reviews">Reviews (Highest)</option>' +
       '<option value="early">Opens earliest</option><option value="late">Closes latest</option>' +
@@ -966,9 +968,10 @@
     fab.addEventListener('click', function () { openSheet(true); });
     root.querySelector('.nwl-by').addEventListener('change', function () { S.sort = this.value; track('location_sort', { by: S.sort }); render(); });
     root.querySelector('.nwl-at').addEventListener('change', function () {
-      S.at = this.value === '' ? null : +this.value;
+      var v = this.value;
+      S.at = v === '' ? null : { m: v.charAt(0), t: +v.slice(1) };
       this.classList.toggle('on', S.at !== null);
-      track('location_open_at', { time: S.at === null ? '' : clock(S.at) });
+      track('location_open_at', { time: S.at ? clock(S.at.t) : '', kind: S.at ? (S.at.m === 'f' ? 'from' : 'until') : '' });
       render();
     });
     var q = root.querySelector('.nwl-q'), qt = 0;
