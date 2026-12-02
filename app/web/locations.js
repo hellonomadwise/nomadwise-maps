@@ -433,9 +433,16 @@
   // spaces, the first after the fourth; on a short list they follow the
   // spaces in a row of their own.
   var PT = {
-    ubigi: { i: '<path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="9" y="11" width="6" height="6" rx="1"/>', l: 'Mobile data', h: 'Get an eSIM before you land', p: 'Ubigi: affordable mobile data in 200+ destinations.', b: 'See Ubigi eSIMs' },
-    safetywing: { i: '<path d="M12 3l7 3v5c0 4.500-3 8-7 10c-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2l4-4"/>', l: 'Travel insurance', h: 'Planning your next adventure? Worry less.', p: 'SafetyWing: medical coverage for digital nomads and travellers.', b: 'Get covered' },
-    stay: { i: '<path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M7 9V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/>', l: 'Where to stay', h: 'Stay close to where you work', p: 'Compare hotels, hostels and villas nearby, across the big booking sites.', b: 'See places to stay' }
+    ubigi: { l: 'Mobile data', h: 'Get an eSIM before you land', p: 'Ubigi: affordable mobile data in 200+ destinations.', b: 'See Ubigi eSIMs' },
+    safetywing: { l: 'Travel insurance', h: 'Planning your next adventure? <em>Worry less.</em>', p: 'SafetyWing: medical coverage for digital nomads and travellers.', b: 'Get covered' },
+    stay: { l: 'Where to stay', h: 'Stay close to where you work', p: 'Compare hotels, hostels and villas nearby, across the big booking sites.', b: 'See places to stay' }
+  };
+  // Drawings for the partner tiles. "Where to stay" uses the same map
+  // drawing as the tile on the page today; Ubigi's is our own.
+  var PTART = {
+    stay: '<svg class="nwl-pt-map" viewBox="0 0 380 300" fill="none" aria-hidden="true"><g stroke="#fff" stroke-opacity=".10" stroke-width="3" stroke-linecap="round"><path d="M20 70 C 120 60, 200 110, 370 90"/><path d="M40 170 C 140 150, 230 200, 380 175"/><path d="M110 0 C 120 90, 95 180, 130 300"/><path d="M250 0 C 235 100, 270 190, 245 300"/><path d="M0 250 C 120 235, 260 265, 380 245"/></g><g fill="#7fd3d6" fill-opacity=".55"><path d="M126 95c-11 0-20 9-20 20 0 15 20 33 20 33s20-18 20-33c0-11-9-20-20-20z"/><path d="M318 150c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"/><path d="M62 22c-8 0-14 6-14 14 0 10 14 23 14 23s14-13 14-23c0-8-6-14-14-14z"/></g><path d="M250 40c-30 0-54 24-54 54 0 40 54 88 54 88s54-48 54-88c0-30-24-54-54-54z" fill="#FF444F"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M224 112V76"/><path d="M224 100h52v12"/><path d="M276 100v-8a10 10 0 0 0-10-10h-20v18"/></g><circle cx="234" cy="89" r="6" fill="#fff"/></svg><span class="nwl-pt-fade"></span>',
+    ubigi: '<span class="nwl-pt-sky"><svg viewBox="0 0 360 232" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g fill="#fff" fill-opacity=".7"><ellipse cx="70" cy="64" rx="54" ry="16"/><ellipse cx="104" cy="52" rx="34" ry="14"/><ellipse cx="300" cy="150" rx="60" ry="16"/><ellipse cx="270" cy="138" rx="30" ry="12"/></g><path d="M44 190 C 90 90, 250 40, 318 84" stroke="#0B7F8B" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/><g fill="#0B7F8B"><path d="M44 164c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"/><path d="M318 58c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"/></g><g fill="#fff"><circle cx="44" cy="180" r="5"/><circle cx="318" cy="74" r="5"/></g><rect x="134" y="34" width="92" height="172" rx="14" fill="#0B0B0B"/><rect x="141" y="42" width="78" height="156" rx="8" fill="#fff"/><g fill="#0B7F8B"><rect x="154" y="128" width="10" height="22" rx="2"/><rect x="168" y="114" width="10" height="36" rx="2"/><rect x="182" y="98" width="10" height="52" rx="2"/><rect x="196" y="80" width="10" height="70" rx="2"/></g><rect x="154" y="162" width="52" height="8" rx="4" fill="#CFE3F2"/><rect x="154" y="176" width="34" height="8" rx="4" fill="#CFE3F2"/></svg></span>',
+    safetywing: ''
   };
   function tile(k, a) {
     var t = PT[k], n = document.createElement('a');
@@ -444,8 +451,17 @@
     n.rel = a.rel || 'nofollow sponsored noopener noreferrer';
     n.className = 'nwl-pt';
     n.setAttribute('data-pt', k);
-    n.innerHTML = '<span class="nwl-pt-top"><span class="nwl-pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.i + '</svg></span><span class="nwl-pt-tag">Partner</span></span>' +
-      '<span class="nwl-pt-l">' + t.l + '</span><span class="nwl-pt-h">' + t.h + '</span><span class="nwl-pt-p">' + t.p + '</span><span class="nwl-pt-b">' + t.b + '</span>';
+    // SafetyWing shows the banner already made for the page (Leonie's),
+    // on its own background colour so it fills a card-sized space.
+    var im = k === 'safetywing' ? a.querySelector('img') : null, src = im ? (im.currentSrc || im.src) : '';
+    if (src) {
+      n.className += ' nwl-pt-ban';
+      n.innerHTML = '<span class="nwl-pt-hd"><span class="nwl-pt-tag">Partner</span><span class="nwl-pt-l">' + t.l + '</span></span>' +
+        '<img src="' + esc(src) + '" alt="' + esc(im.alt || 'SafetyWing travel insurance') + '" loading="lazy" decoding="async">';
+      return n;
+    }
+    n.innerHTML = PTART[k] + '<span class="nwl-pt-tag">Partner</span>' +
+      '<span class="nwl-pt-c"><span class="nwl-pt-l">' + t.l + '</span><span class="nwl-pt-h"><b>' + t.h + '</b></span><span class="nwl-pt-p">' + t.p + '</span><span class="nwl-pt-b">' + t.b + '</span></span>';
     return n;
   }
   // The "Where to stay" link is put on the page by its own script, which
@@ -676,17 +692,33 @@
     '.nwl-pin i{display:block;width:22px;height:22px;border-radius:50%;background:#FF444F;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .12s ease}',
     '.nwl-pin-f i{background:#2C2C2C}',
     '.nwl-pin-out i{width:14px;height:14px;margin:4px;opacity:.75;border-width:2px}',
-    '.nwl-pt{display:flex!important;flex-direction:column;min-width:0;border-radius:8px;padding:18px;background:linear-gradient(160deg,#0B5566,#054a58 55%,#043C47);color:#fff!important;text-decoration:none!important;font-family:Roboto,system-ui,sans-serif}',
+    '.nwl-pt{position:relative;overflow:hidden;display:flex!important;flex-direction:column;justify-content:flex-end;min-width:0;min-height:352px;border-radius:8px;color:#fff!important;text-decoration:none!important;font-family:Roboto,system-ui,sans-serif;background:#4B5B68}',
     '.nwl-pt span{display:block}',
-    '.nwl-pt .nwl-pt-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto;padding-bottom:18px}',
-    '.nwl-pt .nwl-pt-ic{width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}',
-    '.nwl-pt-ic svg{width:24px;height:24px}',
-    '.nwl-pt-tag{font-size:11px;line-height:1;padding:5px 7px;border-radius:8px;background:rgba(255,255,255,.14)}',
-    '.nwl-pt-l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:#BFE0E6;margin-bottom:8px}',
-    '.nwl-pt-h{font-size:20px;line-height:1.2;font-weight:700;margin-bottom:8px}',
-    '.nwl-pt-p{font-size:13.5px;line-height:1.45;color:#E3F1F3;margin-bottom:16px}',
-    '.nwl-pt .nwl-pt-b{align-self:flex-start;background:#FF444F;color:#fff;font-weight:500;font-size:14px;line-height:1;padding:12px 14px;border-radius:8px;transition:background .15s}',
+    '.nwl-pt[data-pt=stay]{background:radial-gradient(120% 90% at 100% 0%,#0F7A86 0%,#075664 45%,#043A44 100%)}',
+    '.nwl-pt[data-pt=ubigi]{background:#0B0B0B}',
+    '.nwl-pt .nwl-pt-tag{position:absolute;left:16px;top:16px;z-index:1;font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.16);color:#fff}',
+    '.nwl-pt[data-pt=ubigi] .nwl-pt-tag{background:#0B0B0B}',
+    '.nwl-pt-map{position:absolute;left:0;top:34px;width:100%;height:auto;opacity:.95}',
+    '.nwl-pt .nwl-pt-fade{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,#043A44 62%,rgba(4,58,68,0))}',
+    '.nwl-pt .nwl-pt-sky{position:relative;flex:1 1 auto;min-height:118px;background:linear-gradient(180deg,#B9D9EE,#DCEBF6);overflow:hidden}',
+    '.nwl-pt-sky svg{position:absolute;left:0;top:0;width:100%;height:100%}',
+    '.nwl-pt .nwl-pt-c{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px}',
+    '.nwl-pt-l{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#7FD3D6}',
+    '.nwl-pt[data-pt=ubigi] .nwl-pt-l{color:#8FD6DE}',
+    '.nwl-pt-h{font-size:24px;line-height:1.15;font-weight:700}',
+    '.nwl-pt-h b{font-weight:700}',
+    '.nwl-pt-h em{font-style:normal;color:#8EE0DA}',
+    '.nwl-pt[data-pt=ubigi] .nwl-pt-h{font-size:22px;line-height:1.55}',
+    '.nwl-pt[data-pt=ubigi] .nwl-pt-h b{display:inline;background:#0B7F8B;padding:3px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
+    '.nwl-pt-p{font-size:15px;line-height:1.45;color:#D9E6EA}',
+    '.nwl-pt .nwl-pt-b{align-self:flex-start;margin-top:6px;background:#FF444F;color:#fff;font-weight:500;font-size:15px;line-height:1;padding:15px 16px;border-radius:8px;transition:background .15s}',
     '.nwl-pt:hover .nwl-pt-b{background:#E63B45}',
+    '.nwl-pt-ban{justify-content:space-between;min-height:0}',
+    '.nwl-pt-ban .nwl-pt-hd{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 16px 6px}',
+    '.nwl-pt-ban .nwl-pt-tag{position:static}',
+    '.nwl-pt-ban .nwl-pt-l{color:#8EE0DA}',
+    '.nwl-pt-ban img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}',
+    '@media(max-width:599px){.nwl-pt-map{left:auto;right:-5%;top:-6%;width:56%;opacity:.9}.nwl-pt .nwl-pt-fade{display:none}.nwl-pt-h{font-size:22px}.nwl-pt[data-pt=ubigi] .nwl-pt-h{font-size:20px}.nwl-pt-p{font-size:14px}}',
     '.nwl-pin.hot{z-index:9000!important}',
     '.nwl-lab b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;background:#FF444F;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:5px 7px;font:500 12px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35)}',
     '.nwl-lab.nwl-pin-f b{background:#2C2C2C}',
