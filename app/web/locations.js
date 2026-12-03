@@ -324,16 +324,19 @@
         b.innerHTML = ico(I.cup) + 'Cappuccino up to ' + esc(capText(v));
         wide = Math.max(wide, b.offsetWidth);
       });
-      if (wide) b.style.minWidth = Math.min(wide + 1, w.clientWidth || wide + 1) + 'px';
+      if (wide && !capNarrow()) b.style.minWidth = Math.min(wide + 1, w.clientWidth || wide + 1) + 'px';
     }
     showCap();
   }
+  // On phone and tablet the button shares a row, so its wording is shorter.
+  function capNarrow() { return !!(window.matchMedia && window.matchMedia('(max-width:991px)').matches); }
   function showCap() {
     var w = root.querySelector('.nwl-capw');
     if (!w || !CAP) return;
     var b = w.querySelector('.nwl-cap'), on = S.cap !== null;
     b.classList.toggle('on', on);
-    b.innerHTML = ico(I.cup) + (on ? 'Cappuccino up to ' + esc(capText(S.cap)) : 'Cappuccino price');
+    b.innerHTML = ico(I.cup) + (on ? (capNarrow() ? 'Up to ' : 'Cappuccino up to ') + esc(capText(S.cap)) : 'Cappuccino price');
+    b.setAttribute('aria-label', on ? 'Cappuccino up to ' + capText(S.cap) : 'Cappuccino price');
     w.querySelector('.nwl-capi').value = on ? S.cap : CAP.hi;
     w.querySelector('.nwl-capv').textContent = on ? capText(S.cap) : 'Any price';
     if (mapBox) [].forEach.call(mapBox.querySelectorAll('.nwl-psw button'), function (x) { x.classList.toggle('on', x.getAttribute('data-p') === S.pin); });
@@ -801,9 +804,15 @@
     ' .nwl{max-width:100vw;padding:0 16px 88px}',
     ' .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
     ' .nwl-chips::-webkit-scrollbar{display:none}',
-    ' .nwl-qw{flex:1 1 100%;order:3}.nwl-q{width:100%;font-size:16px}',
-    ' .nwl-count{flex:1 1 100%}.nwl-sort{flex:1 1 0;min-width:0}',
-    ' .nwl-capw{flex:1 1 100%}.nwl-cap{width:100%}.nwl-capp{width:auto;right:0}',
+    // Filter bar in two rows (Jonathan, 3 Dec 2026): Cappuccino price beside
+    // Opening times, then Sort by beside Search. A control missing on a page
+    // lets its neighbour take the row.
+    ' .nwl-count{flex:1 1 100%}',
+    ' .nwl-capw,.nwl-sort,.nwl-qw{flex:1 1 calc(50% - 6px);min-width:0}',
+    ' .nwl-capw,.nwl-at{order:1}.nwl-by,.nwl-qw{order:2}',
+    ' .nwl-q{width:100%;font-size:16px}',
+    ' .nwl-cap{width:100%;min-width:0;overflow:hidden}',
+    ' .nwl-capp{width:calc(100vw - 32px);max-width:360px;right:auto}',
     ' .nwl-capi{height:36px}',
     ' .nwl-mini .nwl-pn{display:none}',
     '}',
