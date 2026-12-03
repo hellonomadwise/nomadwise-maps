@@ -3391,6 +3391,20 @@
       // it says what it is.
       var hh = document.querySelector('.left-column .div-block-77>.heading-14');
       if (hh && /^\s*overview\s*$/i.test(hh.textContent || '')) hh.textContent = 'Opening hours';
+      // A week with no hours in it is not shown as day names with
+      // nothing beside them (Jonathan, 3 Dec 2026, Ellipsis in Chiang
+      // Mai: Google has no hours for some spaces). The computer layout
+      // already leaves it out (Living On Air Kertasari, 26 Nov 2026).
+      try {
+        var wkGrid = document.querySelector('.left-column .div-block-77 .wifi-openinghours-quickstack');
+        if (wkGrid) {
+          var wkCells = wkGrid.querySelectorAll('.w-layout-cell'), wkAny = false;
+          for (var wi = 1; wi < wkCells.length && wi < 14; wi += 2) {
+            if (/\d|closed|open/i.test(wkCells[wi].textContent || '')) wkAny = true;
+          }
+          if (!wkAny) wkGrid.closest('.div-block-77').style.display = 'none';
+        }
+      } catch (e) {}
       v2Facts(raw);
       v2Photos(name);
       v2Picker();
