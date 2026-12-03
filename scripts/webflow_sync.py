@@ -1578,6 +1578,14 @@ def create_location(req):
     cname = (country or {}).get('fieldData', {}).get('name') or ''
     rlabel = rf.get('name-label') or rf.get('name')
     name = req['name'].strip()
+    # Asked for twice (two spaces in the same new area, 1 and 2 Dec
+    # 2026: Wynwood and Udyog Vihar were each made twice): a Location of
+    # this name in this Region already on the site is used, not copied.
+    for loc in locations:
+        lf0 = loc.get('fieldData') or {}
+        if (not loc.get('isArchived') and lf0.get('region-3') == region['id']
+                and _norm(lf0.get('name-label') or '') == _norm(name)):
+            return loc
     # Written on the New Location page, or the usual pattern
     # (migration 374, 1 Dec 2026).
     site_name = (req.get('site_name') or '').strip() or f'{name}, {rlabel}'
