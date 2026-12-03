@@ -2095,11 +2095,45 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
   int _limit = 60;
   final Set<String> _busy = {};
   int _req = 0;
+  // Jonathan, 3 Dec 2026: "filter on how many have only 1 photo, ranked
+  // by average monthly page views". Null is every page short of photos.
+  int? _photos;
+  Map<String, int> _counts = const {};
 
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  Future<void> _loadCounts() async {
+    try {
+      final c = await _supabase.upgradesPhotoGapCounts();
+      if (mounted) setState(() => _counts = c);
+    } catch (_) {}
+  }
+
+  void _filter(int? photos) {
+    if (photos == _photos) return;
+    setState(() {
+      _photos = photos;
+      _limit = 60;
+      _rows = null;
+    });
+    _load();
+  }
+
+  /// The place on Google Maps, to copy the image address of its photos.
+  void _openGoogle(Map<String, dynamic> r) {
+    final q = [r['name'], r['area'], r['region'], r['country']]
+        .where((x) => x != null && '$x'.trim().isNotEmpty)
+        .join(' ');
+    final pid = '${r['place_id'] ?? ''}'.trim();
+    launchUrl(Uri.https('www.google.com', '/maps/search/', {
+      'api': '1',
+      'query': q,
+      if (pid.isNotEmpty) 'query_place_id': pid,
+    }));
   }
 
   @override
@@ -2111,8 +2145,9 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
   Future<void> _load() async {
     final n = ++_req;
     try {
+      _loadCounts();
       final rows = await _supabase.upgradesPhotoGaps(
-          query: _search.text.trim(), limit: _limit);
+          query: _search.text.trim(), limit: _limit, photos: _photos);
       if (!mounted || n != _req) return;
       setState(() {
         _rows = rows;
@@ -2213,6 +2248,12 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
                         fontWeight: FontWeight.w700,
                         color: n <= 1 ? Brand.red : Brand.goldTextDark)),
               ),
+              Text(
+                  '${(r['views_month'] as num?)?.toInt() ?? 0} views a month',
+                  style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: Brand.inkSecondary)),
             ]),
         const SizedBox(height: 3),
         Text(
@@ -2245,6 +2286,10 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
               if (pending == 'undo_requested')
                 const Text('The earlier photos are being put back.',
                     style: TextStyle(fontSize: 13, color: Brand.inkSecondary)),
+              TextButton.icon(
+                  onPressed: () => _openGoogle(r),
+                  icon: const Icon(Icons.travel_explore, size: 16),
+                  label: const Text('Open on Google')),
               if (slug.isNotEmpty)
                 TextButton.icon(
                     onPressed: () => launchUrl(
@@ -2254,6 +2299,36 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
             ]),
       ]),
     );
+  }
+
+  /// All, then 0 to 4 photos, each with how many pages have it.
+  Widget _filters() {
+    Widget chip(String label, int? photos) {
+      final key = photos == null ? 'all' : '$photos';
+      final count = _counts[key];
+      final on = _photos == photos;
+      return ChoiceChip(
+        label: Text(count == null ? label : '$label · $count'),
+        selected: on,
+        onSelected: (_) => _filter(photos),
+        selectedColor: Brand.accentTint,
+        labelStyle: TextStyle(
+            fontSize: 13,
+            fontWeight: on ? FontWeight.w700 : FontWeight.w600,
+            color: on ? Brand.red : Brand.ink),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        showCheckmark: false,
+      );
+    }
+
+    return Wrap(spacing: 8, runSpacing: 8, children: [
+      chip('All', null),
+      if ((_counts['0'] ?? 0) > 0) chip('No photo', 0),
+      chip('1 photo', 1),
+      chip('2 photos', 2),
+      chip('3 photos', 3),
+      chip('4 photos', 4),
+    ]);
   }
 
   @override
@@ -2287,10 +2362,12 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
                       children: [
                         const Text(
                             'Pages with fewer than five photos, the most '
-                            'visited first. Press Add photos, open the place '
+                            'viewed first (average views a month over the '
+                            'last 12 months). Press Add photos, open the place '
                             'on Google, copy the image address of a photo and '
-                            'paste it into a free slot. Saving sends the '
-                            'photos to the page within minutes.',
+                            'paste it into a free slot; drag or use the arrows '
+                            'to change the order. Saving sends the photos to '
+                            'the page within minutes.',
                             style: TextStyle(
                                 fontSize: 13,
                                 height: 1.45,
@@ -2319,6 +2396,8 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
                             isDense: true,
                           ),
                         ),
+                        const SizedBox(height: 10),
+                        _filters(),
                         const SizedBox(height: 12),
                         if (rows == null)
                           const Padding(
@@ -2342,12 +2421,12 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
                           )
                         else ...[
                           for (final r in rows) _card(r),
-                          if (rows.length >= _limit && _limit < 300)
+                          if (rows.length >= _limit && _limit < 2000)
                             Center(
                               child: OutlinedButton(
                                   onPressed: () {
                                     setState(() => _limit =
-                                        _limit + 60 > 300 ? 300 : _limit + 60);
+                                        _limit + 100 > 2000 ? 2000 : _limit + 100);
                                     _load();
                                   },
                                   child: const Text('Show more')),

@@ -2621,13 +2621,28 @@ class SupabaseService {
   /// Live pages with fewer than five photos, highest impact first
   /// (migration 127): the photos on each now ('urls') and whether a
   /// change is already on its way ('pending').
+  /// Live pages with fewer than five photos, most viewed first
+  /// (migration 384). [photos]: only pages with exactly that many.
   Future<List<Map<String, dynamic>>> upgradesPhotoGaps(
-      {String query = '', int limit = 60}) async {
-    final r = await _db.rpc('admin_upgrades_photo_gaps',
-        params: {'p_q': query, 'p_limit': limit});
+      {String query = '', int limit = 60, int? photos}) async {
+    final r = await _db.rpc('admin_upgrades_photo_gaps', params: {
+      'p_q': query,
+      'p_limit': limit,
+      'p_photos': photos,
+    });
     return [
       for (final x in (r as List? ?? const [])) Map<String, dynamic>.from(x as Map)
     ];
+  }
+
+  /// How many pages have 0 to 4 photos, and all of them ('all').
+  Future<Map<String, int>> upgradesPhotoGapCounts() async {
+    final r = await _db.rpc('admin_upgrades_photo_gap_counts');
+    final m = r is Map ? r : const {};
+    return {
+      for (final e in m.entries)
+        '${e.key}': e.value is num ? (e.value as num).toInt() : 0
+    };
   }
 
   /// The photo links for a live page, in page order. Saving is the
