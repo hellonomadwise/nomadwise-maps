@@ -215,7 +215,10 @@ RESOLVE_AT_REFRESH = 0  # plain links made at each refresh. Was 6: about
                         # on the venue for everyone (cache_google_photos),
                         # so only photos people see are paid for.
 MAX_PER_RUN = _a_night(300)   # hard cap per run, bounds worst-case API spend
-FULL_MAX_AGE_DAYS = 42  # Hours and rating are asked for every six weeks
+FULL_MAX_AGE_DAYS = 84  # Every twelve weeks since 4 Dec 2026 (Jonathan:
+                        # "Do both"; closures are still checked every
+                        # three weeks). Was six weeks:
+                        # Hours and rating are asked for every six weeks
                         # (Jonathan, 25 Oct 2026). Asking for them puts the
                         # call on Google's "Place Details Enterprise" line,
                         # which has only 1,000 free a month; at three weeks

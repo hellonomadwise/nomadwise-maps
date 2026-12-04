@@ -861,6 +861,77 @@ FRESH_FIELDS = ','.join([
 ])
 
 
+_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday',
+         'Saturday', 'Sunday']
+
+
+def _clock(t):
+    h, m = int((t or {}).get('hour') or 0), int((t or {}).get('minute') or 0)
+    return f"{(h % 12) or 12}:{m:02d} {'AM' if h < 12 else 'PM'}"
+
+
+def hours_from_periods(periods):
+    """Google's weekday lines ('Monday: 9:00 AM - 5:00 PM') from the
+    opening periods the city sweep stored. None when there are none."""
+    periods = [p for p in (periods or []) if isinstance(p, dict) and p.get('open')]
+    if not periods:
+        return None
+    if len(periods) == 1 and not periods[0].get('close') and \
+            int(periods[0]['open'].get('hour') or 0) == 0 and \
+            int(periods[0]['open'].get('minute') or 0) == 0:
+        return [f'{d}: Open 24 hours' for d in _DAYS]
+    lines = []
+    for i, d in enumerate(_DAYS):
+        gday = (i + 1) % 7   # Google: 0 Sunday, 1 Monday ... 6 Saturday
+        spans = [f"{_clock(p['open'])} - {_clock(p.get('close'))}"
+                 for p in sorted(periods, key=lambda p: (
+                     int(p['open'].get('hour') or 0),
+                     int(p['open'].get('minute') or 0)))
+                 if int(p['open'].get('day', -1)) == gday and p.get('close')]
+        lines.append(f"{d}: {', '.join(spans) if spans else 'Closed'}")
+    return lines
+
+
+def from_sweep(pid):
+    """Rating, review count and opening hours the city sweep already
+    paid for (discovered_places, last 30 days), so a space queued from
+    the sweep needs no second Google call before its page is built
+    (Jonathan, 4 Dec 2026: "Do both")."""
+    try:
+        rows = sb('discovered_places?google_place_id=eq.' + pid +
+                  '&select=rating,user_rating_count,hours,fetched_at,'
+                  'address,primary_type,lat,lng,name&limit=1') or []
+    except Exception:  # noqa: BLE001
+        return None
+    r = rows[0] if rows else None
+    if not r or r.get('rating') is None or not r.get('hours'):
+        return None
+    try:
+        at = datetime.datetime.fromisoformat(
+            str(r.get('fetched_at')).replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    if at < datetime.datetime.now(datetime.timezone.utc) - \
+            datetime.timedelta(days=30):
+        return None
+    lines = hours_from_periods(r.get('hours'))
+    if not lines:
+        return None
+    d = {'rating': float(r['rating']),
+         'userRatingCount': r.get('user_rating_count'),
+         'regularOpeningHours': {'periods': r['hours'],
+                                 'weekdayDescriptions': lines}}
+    if r.get('address'):
+        d['shortFormattedAddress'] = r['address']
+    if r.get('primary_type'):
+        d['primaryType'] = r['primary_type']
+    if r.get('name'):
+        d['displayName'] = {'text': r['name']}
+    if r.get('lat') is not None and r.get('lng') is not None:
+        d['location'] = {'latitude': r['lat'], 'longitude': r['lng']}
+    return d
+
+
 def fresh_google(v):
     """Make sure a space about to get a page carries Google's opening
     hours and rating. A space added in the app and approved the same
@@ -891,10 +962,13 @@ def fresh_google(v):
                 return v
         except ValueError:
             pass
+    d = from_sweep(pid)
+    if d:
+        report.setdefault('google_fresh_from_sweep', []).append(v.get('name'))
     try:
-        d = _call(f'https://places.googleapis.com/v1/places/{pid}',
-                  {'X-Goog-Api-Key': PLACES_KEY,
-                   'X-Goog-FieldMask': FRESH_FIELDS}) or {}
+        d = d or _call(f'https://places.googleapis.com/v1/places/{pid}',
+                       {'X-Goog-Api-Key': PLACES_KEY,
+                        'X-Goog-FieldMask': FRESH_FIELDS}) or {}
     except Exception as e:  # noqa: BLE001
         report.setdefault('google_fresh_errors', []).append(
             f"{v.get('name')}: {str(e)[:120]}")
