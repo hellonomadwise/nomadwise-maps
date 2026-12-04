@@ -20,6 +20,7 @@ import '../services/supabase_service.dart';
 import '../theme.dart';
 import '../widgets/candidates_tab.dart';
 import '../widgets/cleanup_chart.dart';
+import '../widgets/reopen_ask.dart';
 import '../widgets/email_html_stub.dart'
     if (dart.library.html) '../widgets/email_html_web.dart';
 import '../widgets/no_location_tab.dart';
@@ -7193,6 +7194,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               'seen ${_ago(v['closed_seen_at'])}. The page is '
               '${v['website_status'] == 'released' ? 'live and in the sitemap' : 'a draft on the site'}.',
               style: const TextStyle(fontSize: 13, height: 1.4)),
+          if (v['closed_asked_at'] != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                  'Asked if they are opening again ${_ago(v['closed_asked_at'])}, '
+                  'by ${v['closed_asked_via'] ?? 'message'}.',
+                  style: const TextStyle(
+                      fontSize: 12.5, fontWeight: FontWeight.w600, color: Brand.goldTextDark)),
+            ),
           if (url != null)
             InkWell(
               onTap: () => launchUrl(Uri.parse(url),
@@ -7236,6 +7246,23 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                   onPressed: () => _stillOpen(v),
                   icon: const Icon(Icons.storefront_outlined, size: 18),
                   label: const Text('Still open')),
+              // Jonathan, 4 Dec 2026: ask a temporarily closed space if
+              // and when it opens again (migration 385).
+              if (v['business_status'] == 'CLOSED_TEMPORARILY')
+                OutlinedButton.icon(
+                    onPressed: () async {
+                      final sent = await showReopenAsk(context, _supabase,
+                          venueId: '${v['id']}', name: '${v['name'] ?? ''}');
+                      if (sent && mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                            content: Text('Done. The card now says when they were asked.')));
+                        _load();
+                      }
+                    },
+                    icon: const Icon(Icons.mark_email_unread_outlined, size: 18),
+                    label: Text(v['closed_asked_at'] == null
+                        ? 'Ask if reopening'
+                        : 'Ask again')),
             ]),
         ] else ...[
           Text(

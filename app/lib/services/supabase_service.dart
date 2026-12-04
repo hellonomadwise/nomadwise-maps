@@ -2635,6 +2635,32 @@ class SupabaseService {
     ];
   }
 
+  /// The way to ask a closed space if it opens again (migration 385):
+  /// its email, WhatsApp and Instagram, and when it was last asked.
+  Future<Map<String, dynamic>> reopenContact(String venueId) async {
+    final r = await _db.rpc('admin_reopen_contact', params: {'p_venue': venueId});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  Future<void> reopenEmail(String venueId, String subject, String body,
+          {bool force = false}) =>
+      _db.rpc('admin_reopen_email', params: {
+        'p_venue': venueId,
+        'p_subject': subject,
+        'p_body': body,
+        'p_force': force,
+      });
+
+  /// A WhatsApp or Instagram message sent by hand ([channel]).
+  Future<void> reopenSent(String venueId, String channel, String body,
+          {DateTime? at}) =>
+      _db.rpc('admin_reopen_sent', params: {
+        'p_venue': venueId,
+        'p_channel': channel,
+        'p_body': body,
+        if (at != null) 'p_at': at.toUtc().toIso8601String(),
+      });
+
   /// How many pages have 0 to 4 photos, and all of them ('all').
   Future<Map<String, int>> upgradesPhotoGapCounts() async {
     final r = await _db.rpc('admin_upgrades_photo_gap_counts');
@@ -2852,6 +2878,7 @@ class SupabaseService {
       'id, name, type, city, neighbourhood, country, google_place_id, status, '
       'lat, lng, '
       'website_status, webflow_slug, webflow_cms_id, website_synced_at, '
+      'closed_asked_at, closed_asked_via, '
       'website_prepared, website_prepared_at, website_approved_at, '
       'website_dismissed_at, website_dismiss_reason, website_dismiss_note, '
       'website_region_override, website_location_override, '
