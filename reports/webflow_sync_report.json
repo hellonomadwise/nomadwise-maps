@@ -1,0 +1,1123 @@
+{
+  "started": "2026-12-05T13:31:47.939741+00:00",
+  "items_read": 1369,
+  "live_items": 1298,
+  "sitemap_source": "snapshot 2026-09-12",
+  "matched_by_place_id": 1317,
+  "matched_by_cms_id": 15,
+  "inserted": 0,
+  "updated": 1332,
+  "marked_removed": 0,
+  "status_counts": {
+    "released": 1289,
+    "retired": 41,
+    "removed": 2
+  },
+  "no_place_id": [],
+  "inserted_names": [],
+  "skipped_not_live_new": 28,
+  "queued_for_site": 130,
+  "created_on_site": [],
+  "needs_location": [
+    {
+      "name": "WeWork 3300 N Interstate 35",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "Hancock",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "WeWork 33 Arch St",
+      "city": "Boston",
+      "neighbourhood": null,
+      "google_names": [
+        "Downtown",
+        "Boston",
+        "Suffolk County",
+        "Massachusetts",
+        "MA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Industrious Boston Wharf Rd",
+      "city": "Boston",
+      "neighbourhood": null,
+      "google_names": [
+        "Fort Point",
+        "Boston",
+        "Suffolk County",
+        "Massachusetts",
+        "MA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Amerah Hub",
+      "city": "Riyadh",
+      "neighbourhood": null,
+      "google_names": [
+        "Al Mohammadiyyah",
+        "Riyadh",
+        "Riyadh Principality",
+        "Riyadh Province"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Fibercove",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "South Lamar",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Garage Coworking Club House Valencia",
+      "why": "awaiting Location El Carmen"
+    },
+    {
+      "name": "Switchyards Westside",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Midtown",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Industrious 5209 Burnet Rd",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "Brentwood",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Kube Coworking | Lisboa",
+      "why": "awaiting Location Alvalade"
+    },
+    {
+      "name": "WORK&CO. Mursalat",
+      "city": "Riyadh",
+      "neighbourhood": null,
+      "google_names": [
+        "Al Mursilat",
+        "Riyadh",
+        "Riyadh Principality",
+        "Riyadh Province"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Blob CoWorking Space",
+      "city": "Kolkata",
+      "neighbourhood": null,
+      "google_names": [
+        "Dakshindari",
+        "Kolkata",
+        "Rajarhat",
+        "North 24 Parganas",
+        "Presidency Division",
+        "West Bengal",
+        "WB"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Servcorp Laysen Valley",
+      "city": "Riyadh",
+      "neighbourhood": null,
+      "google_names": [
+        "\u0623\u0645 \u0627\u0644\u062d\u0645\u0627\u0645 \u0627\u0644\u063a\u0631\u0628\u064a",
+        "\u0627\u0644\u0631\u064a\u0627\u0636",
+        "\u0627\u0645\u0627\u0631\u0629 \u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0631\u064a\u0627\u0636",
+        "\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0631\u064a\u0627\u0636"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Ideapod",
+      "city": "Kolkata",
+      "neighbourhood": null,
+      "google_names": [
+        "Taltala",
+        "New Market Area",
+        "Dharmatala",
+        "Kolkata",
+        "Presidency Division",
+        "West Bengal",
+        "WB"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Vertical Coworking Firmeza",
+      "why": "awaiting Location Bonfim"
+    },
+    {
+      "name": "CreateATL",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Adair Park",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Industrious 976 Brady Ave",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Home Park",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Switchyards Downtown",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Fairlie-Poplar",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Alkaloid Networks Community Coworking",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Old Fourth Ward",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Industrious Ponce City Market",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Old Fourth Ward",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Industrious 98 San Jacinto Blvd",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "Downtown Austin",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Capital Factory",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "Downtown Austin",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Firmspace Austin",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "Downtown Austin",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Industrious 823 Congress Ave",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "Downtown Austin",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "The Malin East Austin",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "East Cesar Chavez",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Industrious 201 W 5th St",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "Downtown Austin",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "The Lola",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Old Fourth Ward",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Pittsburgh Yards",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Pittsburgh",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Industrious 301 Congress Ave",
+      "city": "Austin",
+      "neighbourhood": null,
+      "google_names": [
+        "Downtown Austin",
+        "Austin",
+        "Travis County",
+        "Texas",
+        "TX"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Constellations",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Hotel District",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "Switchyards Cabbagetown",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Cabbagetown",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    },
+    {
+      "name": "The Bakery CoWork",
+      "city": "Atlanta",
+      "neighbourhood": null,
+      "google_names": [
+        "Hills Park",
+        "Atlanta",
+        "Fulton County",
+        "Georgia",
+        "GA"
+      ],
+      "why": "no Webflow Region or Location matches its city or neighbourhood"
+    }
+  ],
+  "errors": [],
+  "sitemap_entries": 1298,
+  "sitemap_marked": 0,
+  "sitemap_unmarked": 0,
+  "sitemap_region_entries": 181,
+  "sitemap_region_marked": 0,
+  "sitemap_region_unmarked": 0,
+  "sitemap_locations_entries": 405,
+  "sitemap_locations_marked": 0,
+  "sitemap_locations_unmarked": 0,
+  "sitemap_country_entries": 66,
+  "sitemap_country_marked": 0,
+  "sitemap_country_unmarked": 0,
+  "prepared": [
+    {
+      "name": "The Commons Martin Place",
+      "slug": "australia-sydney-the-commons-martin-place",
+      "region": "Sydney"
+    },
+    {
+      "name": "x+why Fivefields",
+      "slug": "england-london-x-why-fivefields",
+      "region": "London"
+    },
+    {
+      "name": "WOTSO Pyrmont",
+      "slug": "australia-sydney-wotso-pyrmont",
+      "region": "Sydney"
+    },
+    {
+      "name": "The Commons Crown Street",
+      "slug": "australia-sydney-the-commons-crown-street",
+      "region": "Sydney"
+    },
+    {
+      "name": "Haymarket HQ",
+      "slug": "australia-sydney-haymarket-hq",
+      "region": "Sydney"
+    },
+    {
+      "name": "Red Coworking Valencia",
+      "slug": "spain-valencia-red-coworking",
+      "region": "Valencia"
+    },
+    {
+      "name": "The Commons Chippendale",
+      "slug": "australia-sydney-the-commons-chippendale",
+      "region": "Sydney"
+    },
+    {
+      "name": "Work Club Barangaroo",
+      "slug": "australia-sydney-work-club-barangaroo",
+      "region": "Sydney"
+    },
+    {
+      "name": "IDEA Spaces - Parque das Na\u00e7\u00f5es",
+      "slug": "portugal-lisbon-idea-spaces",
+      "region": "Lisbon"
+    },
+    {
+      "name": "The Berry Coworks Jhandewalan",
+      "slug": "india-noida-the-berry-coworks-jhandewalan",
+      "region": "Noida"
+    },
+    {
+      "name": "Huckletree Soho",
+      "slug": "england-london-huckletree-soho",
+      "region": "London"
+    },
+    {
+      "name": "WeWork Raheja Woods",
+      "slug": "india-pune-wework-raheja-woods",
+      "region": "Pune"
+    },
+    {
+      "name": "Runway East Bloomsbury",
+      "slug": "england-london-runway-east-bloomsbury",
+      "region": "London"
+    },
+    {
+      "name": "Spaces Victoria",
+      "slug": "england-london-spaces-victoria",
+      "region": "London"
+    },
+    {
+      "name": "Flex by Grosvenor - 25 Eccleston Place",
+      "slug": "england-london-flex-by-grosvenor-2",
+      "region": "London"
+    },
+    {
+      "name": "Level 212 Coworks",
+      "slug": "india-pune-level-212-coworks",
+      "region": "Pune"
+    },
+    {
+      "name": "MyBranch",
+      "slug": "india-pune-mybranch",
+      "region": "Pune"
+    },
+    {
+      "name": "Spaces Covent Garden",
+      "slug": "england-london-spaces-covent-garden",
+      "region": "London"
+    },
+    {
+      "name": "Knotel Old Sessions House",
+      "slug": "england-london-knotel-old-sessions-house",
+      "region": "London"
+    },
+    {
+      "name": "RIVVIA Covent Garden",
+      "slug": "england-london-rivvia-covent-garden",
+      "region": "London"
+    },
+    {
+      "name": "Spaces Oriente",
+      "slug": "portugal-lisbon-spaces-oriente",
+      "region": "Lisbon"
+    },
+    {
+      "name": "Coworking Space M\u00fcnchen | MANA",
+      "slug": "germany-munich-coworking-space-munchen",
+      "region": "Munich"
+    },
+    {
+      "name": "4Seas Nimman Coliving Coworking Space",
+      "slug": "thailand-chiang-mai-4seas-nimman-coliving-coworking-space",
+      "region": "Chiang Mai"
+    },
+    {
+      "name": "One Workspace",
+      "slug": "thailand-chiang-mai-one-workspace",
+      "region": "Chiang Mai"
+    },
+    {
+      "name": "ARC Earlsfield",
+      "slug": "england-london-arc-earlsfield",
+      "region": "London"
+    },
+    {
+      "name": "The Engine Room",
+      "slug": "england-london-the-engine-room",
+      "region": "London"
+    },
+    {
+      "name": "Runway East Shoreditch",
+      "slug": "england-london-runway-east-shoreditch",
+      "region": "London"
+    },
+    {
+      "name": "TownSq Kingston",
+      "slug": "england-london-townsq-kingston",
+      "region": "London"
+    },
+    {
+      "name": "Heden Workspaces - Alvalade",
+      "slug": "portugal-lisbon-heden-workspaces",
+      "region": "Lisbon"
+    },
+    {
+      "name": "Re-work Porto Cowork",
+      "slug": "portugal-porto-re-work-porto-cowork",
+      "region": "Porto"
+    },
+    {
+      "name": "Uncubate CoWorking Space",
+      "slug": "india-ahmedabad-uncubate-coworking-space",
+      "region": "Ahmedabad"
+    },
+    {
+      "name": "Paragraph Coworking",
+      "slug": "india-ahmedabad-paragraph-coworking",
+      "region": "Ahmedabad"
+    },
+    {
+      "name": "BSQUARE Coworking Spaces IIM Road",
+      "slug": "india-ahmedabad-bsquare-coworking-spaces-iim-road",
+      "region": "Ahmedabad"
+    },
+    {
+      "name": "The Address WestGate",
+      "slug": "india-ahmedabad-the-address-westgate",
+      "region": "Ahmedabad"
+    },
+    {
+      "name": "Dafftar",
+      "slug": "india-jaipur-dafftar",
+      "region": "Jaipur"
+    },
+    {
+      "name": "Workspace Coworking",
+      "slug": "india-jaipur-workspace-coworking",
+      "region": "Jaipur"
+    },
+    {
+      "name": "Wish Cowork",
+      "slug": "india-jaipur-wish-cowork",
+      "region": "Jaipur"
+    },
+    {
+      "name": "Best Desk Cove",
+      "slug": "india-jaipur-best-desk-cove",
+      "region": "Jaipur"
+    },
+    {
+      "name": "Urban Excubator",
+      "slug": "india-jaipur-urban-excubator",
+      "region": "Jaipur"
+    },
+    {
+      "name": "RAW Coworking Malviya Nagar",
+      "slug": "india-jaipur-raw-coworking-malviya-nagar",
+      "region": "Jaipur"
+    },
+    {
+      "name": "WeWork Kings Place",
+      "slug": "england-london-wework-kings-place",
+      "region": "London"
+    },
+    {
+      "name": "Station27",
+      "slug": "india-ahmedabad-station27",
+      "region": "Ahmedabad"
+    },
+    {
+      "name": "DevX",
+      "slug": "india-ahmedabad-devx",
+      "region": "Ahmedabad"
+    },
+    {
+      "name": "Connekt",
+      "slug": "india-ahmedabad-connekt",
+      "region": "Ahmedabad"
+    },
+    {
+      "name": "Karma Workspaces",
+      "slug": "india-ahmedabad-karma-workspaces",
+      "region": "Ahmedabad"
+    },
+    {
+      "name": "Avanta Business Centre \u2013 Statesman House, Connaught Place",
+      "slug": "india-noida-avanta-business-centre",
+      "region": "Noida"
+    },
+    {
+      "name": "Warna Coworking Space Bali",
+      "slug": "indonesia-bali-warna-coworking-space",
+      "region": "Bali"
+    },
+    {
+      "name": "Facts Coworking",
+      "slug": "portugal-porto-facts-coworking",
+      "region": "Porto"
+    },
+    {
+      "name": "LACS - Communitivity of Creators Conde d\u2019\u00d3bidos",
+      "slug": "portugal-lisbon-lacs",
+      "region": "Lisbon"
+    },
+    {
+      "name": "Spaces Theobalds Road",
+      "slug": "england-london-spaces-theobalds-road",
+      "region": "London"
+    },
+    {
+      "name": "Oru Space Sutton",
+      "slug": "england-london-oru-space-sutton",
+      "region": "London"
+    },
+    {
+      "name": "WeWork Aviation House",
+      "slug": "england-london-wework-aviation-house",
+      "region": "London"
+    },
+    {
+      "name": "Bigspace Coworking",
+      "slug": "india-chennai-bigspace-coworking",
+      "region": "Chennai"
+    },
+    {
+      "name": "Silver Building",
+      "slug": "england-london-silver-building",
+      "region": "London"
+    },
+    {
+      "name": "Cove Offices",
+      "slug": "india-chennai-cove-offices",
+      "region": "Chennai"
+    },
+    {
+      "name": "Ministry of New",
+      "slug": "india-mumbai-ministry-of-new",
+      "region": "Mumbai"
+    },
+    {
+      "name": "BASE Coworking",
+      "slug": "germany-munich-base-coworking",
+      "region": "Munich"
+    },
+    {
+      "name": "KOCOwork",
+      "slug": "india-hyderabad-kocowork",
+      "region": "Hyderabad"
+    },
+    {
+      "name": "Starthub Cowork",
+      "slug": "india-pune-starthub-cowork",
+      "region": "Pune"
+    },
+    {
+      "name": "Avanta Business Centre \u2013 Ambadeep, Barakhamba Road",
+      "slug": "india-noida-avanta-business-centre-2",
+      "region": "Noida"
+    },
+    {
+      "name": "Lisbon WorkHub",
+      "slug": "portugal-lisbon-lisbon-workhub",
+      "region": "Lisbon"
+    },
+    {
+      "name": "COWRKS Worli, Birla Centurion",
+      "slug": "india-mumbai-cowrks-worli-birla-centurion",
+      "region": "Mumbai"
+    },
+    {
+      "name": "Techspace St Andrew Street",
+      "slug": "england-london-techspace-st-andrew-street",
+      "region": "London"
+    },
+    {
+      "name": "Eureka Coworking - Lisboa",
+      "slug": "portugal-lisbon-eureka-coworking",
+      "region": "Lisbon"
+    },
+    {
+      "name": "Flex by Grosvenor - 22 Grosvenor Gardens",
+      "slug": "england-london-flex-by-grosvenor",
+      "region": "London"
+    },
+    {
+      "name": "Atrium Coworks Anna Salai",
+      "slug": "india-chennai-atrium-coworks-anna-salai",
+      "region": "Chennai"
+    },
+    {
+      "name": "MYO King's Cross",
+      "slug": "england-london-myo-kings-cross",
+      "region": "London"
+    },
+    {
+      "name": "LACS Santos",
+      "slug": "portugal-lisbon-lacs-santos",
+      "region": "Lisbon"
+    },
+    {
+      "name": "S\u00edtio Alto de S\u00e3o Jo\u00e3o Cowork",
+      "slug": "portugal-lisbon-sitio-alto-de-sao-joao-cowork",
+      "region": "Lisbon"
+    },
+    {
+      "name": "Cowork RUZAFA",
+      "slug": "spain-valencia-cowork-ruzafa",
+      "region": "Valencia"
+    },
+    {
+      "name": "Clockwise Bromley",
+      "slug": "england-london-clockwise-bromley",
+      "region": "London"
+    },
+    {
+      "name": "Coworking Tambor\u00ed",
+      "slug": "spain-valencia-coworking-tambori",
+      "region": "Valencia"
+    },
+    {
+      "name": "WeWork Aldwych House",
+      "slug": "england-london-wework-aldwych-house",
+      "region": "London"
+    },
+    {
+      "name": "The Executive Zone",
+      "slug": "india-chennai-the-executive-zone",
+      "region": "Chennai"
+    },
+    {
+      "name": "Clockwise Wood Green",
+      "slug": "england-london-clockwise-wood-green",
+      "region": "London"
+    },
+    {
+      "name": "Spaces Euston Road",
+      "slug": "england-london-spaces-euston-road",
+      "region": "London"
+    },
+    {
+      "name": "Workafella Banjara Hills",
+      "slug": "india-hyderabad-workafella-banjara-hills",
+      "region": "Hyderabad"
+    },
+    {
+      "name": "Spaces Finsbury Park",
+      "slug": "england-london-spaces-finsbury-park",
+      "region": "London"
+    },
+    {
+      "name": "Spaces Fitzrovia",
+      "slug": "england-london-spaces-fitzrovia",
+      "region": "London"
+    },
+    {
+      "name": "Huckletree Liverpool Street",
+      "slug": "england-london-huckletree-liverpool-street",
+      "region": "London"
+    },
+    {
+      "name": "Work Inc",
+      "slug": "australia-sydney-work-inc",
+      "region": "Sydney"
+    },
+    {
+      "name": "Workit Spaces",
+      "slug": "australia-sydney-workit-spaces",
+      "region": "Sydney"
+    },
+    {
+      "name": "Spaces Highbury and Islington",
+      "slug": "england-london-spaces-highbury-and-islington",
+      "region": "London"
+    },
+    {
+      "name": "Covibe Coworking Space",
+      "slug": "india-hyderabad-covibe-coworking-space",
+      "region": "Hyderabad"
+    },
+    {
+      "name": "The Commons George Street",
+      "slug": "australia-sydney-the-commons-george-street",
+      "region": "Sydney"
+    },
+    {
+      "name": "Zeal Spaces",
+      "slug": "australia-sydney-zeal-spaces",
+      "region": "Sydney"
+    },
+    {
+      "name": "The Commons York Street",
+      "slug": "australia-sydney-the-commons-york-street",
+      "region": "Sydney"
+    },
+    {
+      "name": "Sembari coworking & coliving",
+      "slug": "indonesia-bali-sembari-coworking-coliving",
+      "region": "Bali"
+    },
+    {
+      "name": "Workin Coworking Tilak Road",
+      "slug": "india-pune-workin-coworking-tilak-road",
+      "region": "Pune"
+    },
+    {
+      "name": "Desk606",
+      "slug": "united-states-chicago-desk606",
+      "region": "Chicago"
+    },
+    {
+      "name": "Desk Space",
+      "slug": "australia-sydney-desk-space",
+      "region": "Sydney"
+    },
+    {
+      "name": "Makerversity",
+      "slug": "england-london-makerversity",
+      "region": "London"
+    },
+    {
+      "name": "De Beauvoir Block",
+      "slug": "england-london-de-beauvoir-block",
+      "region": "London"
+    },
+    {
+      "name": "Vertical Coworking Bolh\u00e3o",
+      "slug": "portugal-porto-vertical-coworking-bolhao",
+      "region": "Porto"
+    },
+    {
+      "name": "Industrious 15 Fitzroy",
+      "slug": "england-london-industrious-15-fitzroy",
+      "region": "London"
+    },
+    {
+      "name": "V74 coworking space",
+      "slug": "denmark-copenhagen-v74-coworking-space",
+      "region": "Copenhagen"
+    },
+    {
+      "name": "Backyard",
+      "slug": "india-chennai-backyard",
+      "region": "Chennai"
+    },
+    {
+      "name": "Ubud Coworking",
+      "slug": "indonesia-bali-ubud-coworking",
+      "region": "Bali"
+    },
+    {
+      "name": "Cubo Soho",
+      "slug": "england-london-cubo-soho",
+      "region": "London"
+    }
+  ],
+  "awaiting_approval": [
+    "The Commons Martin Place",
+    "x+why Fivefields",
+    "WOTSO Pyrmont",
+    "The Commons Crown Street",
+    "Haymarket HQ",
+    "Red Coworking Valencia",
+    "The Commons Chippendale",
+    "Work Club Barangaroo",
+    "IDEA Spaces - Parque das Na\u00e7\u00f5es",
+    "The Berry Coworks Jhandewalan",
+    "Huckletree Soho",
+    "WeWork Raheja Woods",
+    "Runway East Bloomsbury",
+    "Spaces Victoria",
+    "Flex by Grosvenor - 25 Eccleston Place",
+    "Level 212 Coworks",
+    "MyBranch",
+    "Spaces Covent Garden",
+    "Knotel Old Sessions House",
+    "RIVVIA Covent Garden",
+    "Spaces Oriente",
+    "Coworking Space M\u00fcnchen | MANA",
+    "4Seas Nimman Coliving Coworking Space",
+    "One Workspace",
+    "ARC Earlsfield",
+    "The Engine Room",
+    "Runway East Shoreditch",
+    "TownSq Kingston",
+    "Heden Workspaces - Alvalade",
+    "Re-work Porto Cowork",
+    "Uncubate CoWorking Space",
+    "Paragraph Coworking",
+    "BSQUARE Coworking Spaces IIM Road",
+    "The Address WestGate",
+    "Dafftar",
+    "Workspace Coworking",
+    "Wish Cowork",
+    "Best Desk Cove",
+    "Urban Excubator",
+    "RAW Coworking Malviya Nagar",
+    "WeWork Kings Place",
+    "Station27",
+    "DevX",
+    "Connekt",
+    "Karma Workspaces",
+    "Avanta Business Centre \u2013 Statesman House, Connaught Place",
+    "Warna Coworking Space Bali",
+    "Facts Coworking",
+    "LACS - Communitivity of Creators Conde d\u2019\u00d3bidos",
+    "Spaces Theobalds Road",
+    "Oru Space Sutton",
+    "WeWork Aviation House",
+    "Bigspace Coworking",
+    "Silver Building",
+    "Cove Offices",
+    "Ministry of New",
+    "BASE Coworking",
+    "KOCOwork",
+    "Starthub Cowork",
+    "Avanta Business Centre \u2013 Ambadeep, Barakhamba Road",
+    "Lisbon WorkHub",
+    "COWRKS Worli, Birla Centurion",
+    "Techspace St Andrew Street",
+    "Eureka Coworking - Lisboa",
+    "Flex by Grosvenor - 22 Grosvenor Gardens",
+    "Atrium Coworks Anna Salai",
+    "MYO King's Cross",
+    "LACS Santos",
+    "S\u00edtio Alto de S\u00e3o Jo\u00e3o Cowork",
+    "Cowork RUZAFA",
+    "Clockwise Bromley",
+    "Coworking Tambor\u00ed",
+    "WeWork Aldwych House",
+    "The Executive Zone",
+    "Clockwise Wood Green",
+    "Spaces Euston Road",
+    "Workafella Banjara Hills",
+    "Spaces Finsbury Park",
+    "Spaces Fitzrovia",
+    "Huckletree Liverpool Street",
+    "Work Inc",
+    "Workit Spaces",
+    "Spaces Highbury and Islington",
+    "Covibe Coworking Space",
+    "The Commons George Street",
+    "Zeal Spaces",
+    "The Commons York Street",
+    "Sembari coworking & coliving",
+    "Workin Coworking Tilak Road",
+    "Desk606",
+    "Desk Space",
+    "Makerversity",
+    "De Beauvoir Block",
+    "Vertical Coworking Bolh\u00e3o",
+    "Industrious 15 Fitzroy",
+    "V74 coworking space",
+    "Backyard",
+    "Ubud Coworking",
+    "Cubo Soho"
+  ],
+  "taxonomy_requests": 0,
+  "retire_requests": 0,
+  "listing_requests": 5,
+  "upgrade_writes": 0,
+  "regions_copied": 190,
+  "listings_synced": [
+    {
+      "name": "Smartworks Olympia National Tower",
+      "verified": false,
+      "email": "spaces@nomadwise.io",
+      "republished": true
+    },
+    {
+      "name": "The Executive Centre - Olympia Teknos",
+      "verified": false,
+      "email": "spaces@nomadwise.io",
+      "republished": true
+    },
+    {
+      "name": "Workingdom Connaught Place",
+      "verified": false,
+      "email": "spaces@nomadwise.io",
+      "republished": true
+    },
+    {
+      "name": "OJAS Coworking",
+      "verified": false,
+      "email": "spaces@nomadwise.io",
+      "republished": true
+    },
+    {
+      "name": "CoNest - Coworking Space & Caf\u00e9",
+      "verified": false,
+      "email": "spaces@nomadwise.io",
+      "republished": true
+    }
+  ],
+  "page_text_copied": 37,
+  "page_facts": 1292,
+  "upgrades": {
+    "queue": {
+      "title:applied": 2,
+      "photos:applied": 1,
+      "description:applied": 2,
+      "search_description:applied": 2,
+      "search_description:superseded": 1
+    },
+    "drafted_slugs": [
+      "indonesia-bali-flow-workspace",
+      "monday"
+    ],
+    "open_requests": [],
+    "page_requests": []
+  },
+  "hours_backfilled": [],
+  "image_layout_fixed": [],
+  "page_photos": 1292,
+  "rotation": {
+    "day": "2026-12-05",
+    "ranked": 6,
+    "republished": 6,
+    "order": [
+      "Monday",
+      "DEOS Coworking",
+      "Nomio Coworking Lounge",
+      "Ofis Voyvoda Istanbul",
+      "Neighbors and Nomads Coworking",
+      "SOKKOOL Coliving & Coworking"
+    ]
+  },
+  "locations_copied": 472,
+  "location_suggested": [
+    "x+why Fivefields: Victoria",
+    "Red Coworking Valencia: Ruzafa",
+    "IDEA Spaces - Parque das Na\u00e7\u00f5es: Parque das Nacoes",
+    "Runway East Bloomsbury: Holborn",
+    "Spaces Victoria: Pimlico",
+    "Flex by Grosvenor - 25 Eccleston Place: Victoria",
+    "Level 212 Coworks: Camp",
+    "Spaces Covent Garden: Covent Garden",
+    "RIVVIA Covent Garden: Covent Garden",
+    "Spaces Oriente: Parque das Nacoes",
+    "Coworking Space M\u00fcnchen | MANA: Maxvorstadt",
+    "4Seas Nimman Coliving Coworking Space: Nimman",
+    "Runway East Shoreditch: Shoreditch",
+    "Workspace Coworking: Vaishali Nagar",
+    "RAW Coworking Malviya Nagar: Malviya Nagar",
+    "WeWork Kings Place: King's Cross",
+    "Avanta Business Centre \u2013 Statesman House, Connaught Place: Connaught Place",
+    "Warna Coworking Space Bali: Kuta (Bali)",
+    "LACS - Communitivity of Creators Conde d\u2019\u00d3bidos: Bica",
+    "Spaces Theobalds Road: Holborn",
+    "WeWork Aviation House: Holborn",
+    "Bigspace Coworking: Guindy",
+    "Cove Offices: Guindy",
+    "BASE Coworking: Maxvorstadt",
+    "Lisbon WorkHub: Marvila",
+    "Techspace St Andrew Street: Holborn",
+    "Eureka Coworking - Lisboa: Santo Antonio",
+    "Flex by Grosvenor - 22 Grosvenor Gardens: Victoria",
+    "MYO King's Cross: King's Cross",
+    "LACS Santos: Bica",
+    "Cowork RUZAFA: Ruzafa",
+    "Spaces Euston Road: Fitzrovia",
+    "Spaces Fitzrovia: Fitzrovia",
+    "Huckletree Liverpool Street: Shoreditch",
+    "Sembari coworking & coliving: Ubud",
+    "V74 coworking space: Vesterbro",
+    "Backyard: Guindy",
+    "Ubud Coworking: Ubud"
+  ],
+  "finished": "2026-12-05T13:33:50.903687+00:00"
+}
