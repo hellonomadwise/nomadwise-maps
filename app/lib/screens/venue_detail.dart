@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:http/http.dart' as http;
 import 'package:share_plus/share_plus.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
@@ -194,7 +195,109 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
         _isAdmin = true;
         _rebuildPhotos();
       });
+      _loadCoffee();
     }
+  }
+
+  // ---- founders only: the cappuccino price (Jonathan, 5 Dec 2026, in
+  // Gecko Coffeehouse: "I want to be able to add cappuccino price").
+  // Saved as typed and written to the page's Cappuccino Price field by
+  // the website push (migration 386).
+  Map<String, dynamic>? _coffee;
+
+  Future<void> _loadCoffee() async {
+    try {
+      final c = await _supabase.coffeePrice(venue.id);
+      if (mounted) setState(() => _coffee = c);
+    } catch (_) {}
+  }
+
+  String? _s(Object? x) {
+    final t = '${x ?? ''}'.trim();
+    return t.isEmpty ? null : t;
+  }
+
+  Future<void> _editCoffee() async {
+    final c = _coffee ?? {};
+    final mineSet = c['set_at'] != null;
+    final current = mineSet ? _s(c['mine']) : _s(c['page']);
+    final ctl = TextEditingController(text: current ?? '');
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Cappuccino price'),
+        content: TextField(
+          controller: ctl,
+          autofocus: true,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => Navigator.pop(ctx, ctl.text),
+          decoration: const InputDecoration(
+            hintText: 'e.g. £3.80',
+            helperText: 'As it should show on the page, with the currency.',
+          ),
+        ),
+        actions: [
+          if (current != null)
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, ''),
+                child: const Text('Remove')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, ctl.text),
+              style: FilledButton.styleFrom(backgroundColor: Brand.red),
+              child: const Text('Save')),
+        ],
+      ),
+    );
+    if (result == null || !mounted) return;
+    try {
+      final c2 = await _supabase.setCoffeePrice(venue.id, result.trim());
+      if (!mounted) return;
+      setState(() => _coffee = c2);
+      final hasPage = c2['has_page'] == true;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(result.trim().isEmpty
+              ? 'Removed. It comes off the page within a few minutes.'
+              : hasPage
+                  ? 'Saved. It goes on the page within a few minutes.'
+                  : 'Saved. It goes on the page when the page is made.')));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(e is PostgrestException
+              ? e.message
+              : 'Could not save the price. Try again in a moment.')));
+    }
+  }
+
+  Widget _coffeeRow() {
+    final c = _coffee;
+    if (c == null) return const SizedBox.shrink();
+    final owner = _s(c['owner']);
+    final mineSet = c['set_at'] != null;
+    final price = owner ?? (mineSet ? _s(c['mine']) : _s(c['page']));
+    final note = owner != null
+        ? 'set by the owner'
+        : c['waiting'] == true
+            ? 'going on the page'
+            : (mineSet && price != null && c['has_page'] != true)
+                ? 'goes on the page when it is made'
+                : null;
+    return Row(children: [
+      Icon(Icons.coffee_outlined, size: 14, color: Colors.grey.shade500),
+      const SizedBox(width: 6),
+      Expanded(
+        child: Text(
+            'Cappuccino: ${price ?? 'not added'}${note == null ? '' : ' ($note)'}',
+            style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+      ),
+      if (owner == null)
+        TextButton(
+          onPressed: _editCoffee,
+          child: Text(price == null ? 'Add price' : 'Change'),
+        ),
+    ]);
   }
 
   bool _isOut(String? name) =>
@@ -471,6 +574,7 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
                         ),
                     ]),
                   ),
+                if (_isAdmin) _coffeeRow(),
                 const SizedBox(height: 16),
 
                 // ---- wifi hero + login + in-place speed test ----

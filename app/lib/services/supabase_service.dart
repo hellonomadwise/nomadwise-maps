@@ -2637,6 +2637,20 @@ class SupabaseService {
 
   /// The way to ask a closed space if it opens again (migration 385):
   /// its email, WhatsApp and Instagram, and when it was last asked.
+  /// A space's cappuccino price for the founder's row on its screen:
+  /// mine (saved in the app), owner (theirs, not changed here), page
+  /// (on the site now), waiting (saved, not on the page yet). Migration 386.
+  Future<Map<String, dynamic>> coffeePrice(String venueId) async {
+    final r = await _db.rpc('admin_coffee_price', params: {'p_venue': venueId});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  Future<Map<String, dynamic>> setCoffeePrice(String venueId, String price) async {
+    final r = await _db.rpc('admin_set_coffee_price',
+        params: {'p_venue': venueId, 'p_price': price});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
   Future<Map<String, dynamic>> reopenContact(String venueId) async {
     final r = await _db.rpc('admin_reopen_contact', params: {'p_venue': venueId});
     return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};

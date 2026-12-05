@@ -1464,8 +1464,20 @@ except Exception as e:  # noqa: BLE001
         f'live Locations read: {str(e)[:160]}')
     liveloc_ = []
 
+# Cappuccino prices a founder added in the app (migration 386).
+try:
+    coffee_ = sb('rpc/coffee_prices_to_send', method='POST',
+                 body={'p_limit': 20}) or []
+except Exception as e:  # noqa: BLE001
+    # A warning: the first run after the upload can land before the
+    # build has applied migration 386.
+    report.setdefault('warnings', []).append(
+        f'cappuccino prices read: {str(e)[:160]}')
+    coffee_ = []
+
 if PUSH_ONLY and not queued and not requests_ and not retire_ and not listing_ \
-        and not snap_ and not upgrades_ and not marks_ and not liveloc_:
+        and not snap_ and not upgrades_ and not marks_ and not liveloc_ \
+        and not coffee_:
     finish(0)   # nothing to do: the common case, a second of runtime
 
 if PUSH_ONLY:
@@ -2579,6 +2591,43 @@ if len(upgrades_) >= 40:
         sb('rpc/upgrades_nudge', method='POST', body={})
     except Exception:  # noqa: BLE001
         pass
+
+
+# ------------------------------------------------- cappuccino prices
+# A cappuccino price a founder added on the space's screen in the app
+# (migration 386) goes into the page's Cappuccino Price field, as typed.
+# An empty save takes it off. Pages with the owner's own price are left
+# out by the database. Three Webflow calls a page at most.
+def send_coffee_prices(rows):
+    sent = 0
+    for r in rows:
+        try:
+            cms = r['webflow_cms_id']
+            item = wf(f'/v2/collections/{COLLECTION_ID}/items/{cms}') or {}
+            if not item.get('id'):
+                continue
+            want = ' '.join(str(r.get('price') or '').split()) or None
+            now_ = (item.get('fieldData') or {}).get('price-of-coffee') or None
+            if want != now_:
+                wf_write(f'/v2/collections/{COLLECTION_ID}/items/{cms}',
+                         'PATCH', {'fieldData': {'price-of-coffee': want}})
+                time.sleep(1.1)
+                if not item.get('isDraft') and not item.get('isArchived') \
+                        and item.get('lastPublished'):
+                    wf_write(f'/v2/collections/{COLLECTION_ID}/items/publish',
+                             'POST', {'itemIds': [cms]})
+                    time.sleep(1.1)
+            sb('rpc/coffee_price_sent', method='POST',
+               body={'p_venue': r['venue_id'], 'p_saved_at': r['saved_at']})
+            sent += 1
+        except Exception as e:  # noqa: BLE001
+            report.setdefault('warnings', []).append(
+                f"cappuccino price {r.get('name')}: {str(e)[:200]}")
+    if rows:
+        report['coffee_prices_sent'] = sent
+
+
+send_coffee_prices(coffee_)
 
 # ------------------------------------------------------- page text
 # Copy the description on the page (Best Text) into venues, for the
