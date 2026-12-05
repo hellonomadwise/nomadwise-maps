@@ -232,8 +232,8 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => Navigator.pop(ctx, ctl.text),
           decoration: const InputDecoration(
-            hintText: 'e.g. £3.80',
-            helperText: 'As it should show on the page, with the currency.',
+            hintText: 'e.g. £3.80 or 35k IDR',
+            helperText: 'With the currency. 35000 becomes 35k.',
           ),
         ),
         actions: [
@@ -260,8 +260,8 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
           content: Text(result.trim().isEmpty
               ? 'Removed. It comes off the page within a few minutes.'
               : hasPage
-                  ? 'Saved. It goes on the page within a few minutes.'
-                  : 'Saved. It goes on the page when the page is made.')));
+                  ? 'Saved as ${c2['mine'] ?? result.trim()}. It goes on the page within a few minutes.'
+                  : 'Saved as ${c2['mine'] ?? result.trim()}. It goes on the page when the page is made.')));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(

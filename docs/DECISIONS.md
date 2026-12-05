@@ -7383,3 +7383,6 @@ Jonathan: "For these temp closed spaces I'd like to be able to send an email or 
 ## 5 Dec 2026: founders add a cappuccino price from a space's screen
 
 Jonathan, in Gecko Coffeehouse: "With this [space] I want to be able to add cappuccino price". Founders now see "Cappuccino: ..." under the nomadwise.io line on a space's screen in the app, with Add price / Change. The price is saved as typed, with its currency (venues.coffee_price), and the website push writes it to the page's Cappuccino Price field within minutes, or once a queued space has its page; an empty save takes it off. A price the owner set in their Owner account stays theirs and is shown, not changed. Migration 386; scripts/webflow_sync.py send_coffee_prices.
+
+## 5 Dec 2026: big cappuccino prices written short
+Jonathan: "But idr for example would be 35k instead of 35000". A price saved in the app is tidied as the pages already write it: 10,000 or more becomes thousands with a k (35000 IDR, 35.000 IDR, IDR 35,000 all save as 35k IDR; 32500 as 32.5k), and a three-letter currency in front moves behind the number. Smaller prices stay as typed (€3.50, 1300 Ft). Migration 387: coffee_price_tidy().
