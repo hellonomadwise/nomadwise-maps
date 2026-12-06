@@ -1193,6 +1193,33 @@ class SupabaseService {
     return r is Map && r['told'] == true;
   }
 
+  /// Admin: an enquiry to send by a Facebook or Instagram message
+  /// (channel 'facebook' or 'instagram', migration 388): the message for
+  /// the space, and the customer's email saying where it went.
+  Future<Map<String, dynamic>> enquiryMessageDraft(String id, String channel) async {
+    final r = await _db.rpc('admin_enquiry_message_draft',
+        params: {'p_id': id, 'p_channel': channel});
+    return r is Map ? Map<String, dynamic>.from(r) : {};
+  }
+
+  /// Admin: the founder sent this enquiry by Facebook or Instagram
+  /// himself (migration 388). Returns whether the customer was told.
+  Future<bool> enquiryPassedByMessage(String id, String channel,
+      {String? body,
+      bool tellNomad = true,
+      String? nomadSubject,
+      String? nomadBody}) async {
+    final r = await _db.rpc('admin_enquiry_passed_message', params: {
+      'p_id': id,
+      'p_channel': channel,
+      'p_body': body,
+      'p_tell_nomad': tellNomad,
+      if (nomadSubject != null) 'p_nomad_subject': nomadSubject,
+      if (nomadBody != null) 'p_nomad_body': nomadBody,
+    });
+    return r is Map && r['told'] == true;
+  }
+
   /// Admin: the emails these enquiries would send, to show and edit
   /// before sending (migration 194): {spaces: [{id, venue_name,
   /// subject, body}], nomad: {to, subject, body}}.

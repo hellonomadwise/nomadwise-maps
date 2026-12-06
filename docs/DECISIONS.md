@@ -7386,3 +7386,6 @@ Jonathan, in Gecko Coffeehouse: "With this [space] I want to be able to add capp
 
 ## 5 Dec 2026: big cappuccino prices written short
 Jonathan: "But idr for example would be 35k instead of 35000". A price saved in the app is tidied as the pages already write it: 10,000 or more becomes thousands with a k (35000 IDR, 35.000 IDR, IDR 35,000 all save as 35k IDR; 32500 as 32.5k), and a three-letter currency in front moves behind the number. Smaller prices stay as typed (€3.50, 1300 Ft). Migration 387: coffee_price_tidy().
+
+## 6 Dec 2026: pass on an enquiry by a Facebook or Instagram message
+Jonathan sent Naplab Chula's enquiry on Facebook by hand (the space has no email), then: "Yes do it" to a way to record that. The pass-on window has "Send it by Facebook or Instagram" under the phone box. It opens a window like WhatsApp's: pick Facebook or Instagram, the message is copied (and their Facebook or Instagram opened when we have the link), he sends it there and presses "I sent it". The enquiry leaves the list as passed on (passed_to Facebook Messenger or Instagram), the message is kept on the space's Outreach contact when it has one, and the customer gets the "passed on" email, which says Facebook or Instagram instead of WhatsApp. Migration 388: admin_enquiry_message_draft, admin_enquiry_passed_message.

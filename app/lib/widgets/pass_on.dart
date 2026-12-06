@@ -143,6 +143,16 @@ class PassOnCard extends StatelessWidget {
                           // No email, or he would sooner message them:
                           // the enquiry as a WhatsApp draft (migration 316).
                           onWhatsApp: (number) => Navigator.pop(ctx, number)),
+                      // Or by a Facebook or Instagram message, sent by
+                      // hand (migration 388).
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                            onPressed: () => Navigator.pop(ctx, #message),
+                            icon: const Icon(Icons.forum_outlined, size: 16),
+                            label: const Text(
+                                'Send it by Facebook or Instagram')),
+                      ),
                     ],
                     const SizedBox(height: 4),
                     CheckboxListTile(
@@ -189,6 +199,10 @@ class PassOnCard extends StatelessWidget {
     if (!context.mounted) return;
     if (ok is String) {
       await _byWhatsApp(context, ok, tell);
+      return;
+    }
+    if (ok == #message) {
+      await _byMessage(context, tell);
       return;
     }
     if (ok != true) return;
@@ -383,6 +397,221 @@ class PassOnCard extends StatelessWidget {
       if (!context.mounted) return;
       _snack(context,
           'Passed on to $_space by WhatsApp${told ? ', and $_first has been told' : ''}.');
+      await onDone();
+    } catch (err) {
+      if (context.mounted) _snack(context, 'That did not work: $err', bad: true);
+    }
+  }
+
+  /// The enquiry by a Facebook or Instagram message (migration 388;
+  /// Jonathan, 6 Dec 2026, after sending Naplab Chula's on Facebook by
+  /// hand). Neither opens with the words written, so the message is
+  /// copied; he pastes and sends it there, then says so here.
+  Future<void> _byMessage(BuildContext context, bool tellFirst) async {
+    final website = (e['website'] ?? '').toString().trim();
+    final instagram = (e['instagram'] ?? '').toString().trim();
+    final fbLink = website.contains('facebook.com') ? website : '';
+    final igLink = instagram.isEmpty
+        ? ''
+        : instagram.startsWith('http')
+            ? instagram
+            : 'https://instagram.com/${instagram.replaceAll('@', '')}';
+    var channel = fbLink.isEmpty && igLink.isNotEmpty ? 'instagram' : 'facebook';
+    final drafts = <String, Map<String, dynamic>>{};
+    Future<Map<String, dynamic>> draftFor(String c) async {
+      if (drafts[c] != null) return drafts[c]!;
+      try {
+        drafts[c] = await supabase.enquiryMessageDraft('${e['id']}', c);
+      } catch (_) {
+        drafts[c] = {};
+      }
+      return drafts[c]!;
+    }
+
+    var d = await draftFor(channel);
+    var draft = '${d['text'] ?? ''}';
+    if (draft.trim().isEmpty) {
+      final msg = (e['message'] ?? '').toString().trim();
+      draft = 'Hi, this is Jonathan from Nomadwise. A remote worker found '
+          '$_space on our site and sent this enquiry for you:\n\n'
+          '${msg.isEmpty ? '' : '"$msg"\n\n'}'
+          'Name: ${e['name'] ?? ''}\nEmail: ${e['email'] ?? ''}\n\n'
+          'Could you reply to $_first directly? Thank you.';
+    }
+    if (!context.mounted) return;
+    final text = TextEditingController(text: draft);
+    final mail = TextEditingController(text: '${d['nomad_body'] ?? ''}');
+    var mailTo = '${d['nomad_to'] ?? e['email'] ?? ''}';
+    var mailSubject = '${d['nomad_subject'] ?? ''}';
+    var mailEdited = false;
+    var tell = tellFirst && mail.text.trim().isNotEmpty;
+    var copied = false;
+
+    String word(String c) => c == 'instagram' ? 'Instagram' : 'Facebook';
+    String link(String c) => c == 'instagram' ? igLink : fbLink;
+
+    final sent = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) {
+          final mailKnown = mail.text.trim().isNotEmpty;
+          Future<void> pick(String c) async {
+            if (c == channel) return;
+            final nd = await draftFor(c);
+            setD(() {
+              channel = c;
+              if (!mailEdited && '${nd['nomad_body'] ?? ''}'.isNotEmpty) {
+                mail.text = '${nd['nomad_body']}';
+                mailSubject = '${nd['nomad_subject'] ?? mailSubject}';
+                mailTo = '${nd['nomad_to'] ?? mailTo}';
+              }
+            });
+          }
+
+          return AlertDialog(
+            title: Text('${word(channel)} message to $_space'),
+            content: SizedBox(
+              width: 460,
+              child: SingleChildScrollView(
+                child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(spacing: 8, children: [
+                        for (final c in ['facebook', 'instagram'])
+                          ChoiceChip(
+                            label: Text(word(c)),
+                            selected: channel == c,
+                            showCheckmark: false,
+                            onSelected: copied ? null : (_) => pick(c),
+                          ),
+                      ]),
+                      const SizedBox(height: 10),
+                      Text('1. To $_space on ${word(channel)}. Change the '
+                          'words if you like.',
+                          style: const TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              color: Brand.ink)),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: text,
+                        minLines: 5,
+                        maxLines: 10,
+                        style: const TextStyle(fontSize: 13.5, height: 1.45),
+                        decoration: const InputDecoration(
+                            labelText: 'Message', alignLabelWithHint: true),
+                      ),
+                      const SizedBox(height: 10),
+                      CheckboxListTile(
+                        value: tell && mailKnown,
+                        onChanged: mailKnown
+                            ? (v) => setD(() => tell = v ?? true)
+                            : null,
+                        contentPadding: EdgeInsets.zero,
+                        dense: true,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text('2. Email $_first that it has been passed on',
+                            style: const TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                                color: Brand.ink)),
+                      ),
+                      if (!mailKnown)
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 6),
+                          child: Text(
+                              'The email could not be read just now, so none '
+                              'will be sent. Close this and try again to send one.',
+                              style: TextStyle(
+                                  fontSize: 12, height: 1.45, color: Brand.goldTextDark)),
+                        ),
+                      if (tell && mailKnown) ...[
+                        const SizedBox(height: 4),
+                        Text('To $mailTo  ·  $mailSubject',
+                            style: const TextStyle(
+                                fontSize: 12.5, color: Brand.inkSecondary)),
+                        const SizedBox(height: 8),
+                        TextField(
+                          controller: mail,
+                          minLines: 5,
+                          maxLines: 10,
+                          onChanged: (_) => mailEdited = true,
+                          style: const TextStyle(fontSize: 13.5, height: 1.45),
+                          decoration: const InputDecoration(
+                              labelText: 'Email to the customer',
+                              alignLabelWithHint: true),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                            'Sent as written here when you press "I sent it".',
+                            style: TextStyle(fontSize: 12, color: Brand.inkMuted)),
+                      ],
+                      const SizedBox(height: 8),
+                      Text(
+                          copied
+                              ? 'The message is copied. Paste it to them on '
+                                  '${word(channel)} and send it, then press '
+                                  '"I sent it" and the enquiry leaves this list'
+                                  '${tell && mailKnown ? ', and $_first gets the email above' : ''}.'
+                              : link(channel).isEmpty
+                                  ? 'This copies the message. Open their '
+                                      '${word(channel)} yourself to paste it.'
+                                  : 'This copies the message and opens their '
+                                      '${word(channel)}. Nothing is sent until '
+                                      'you send it there.',
+                          style: TextStyle(
+                              fontSize: 12,
+                              height: 1.45,
+                              color: copied ? Brand.goldTextDark : Brand.inkMuted)),
+                    ]),
+              ),
+            ),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: Text(copied ? 'Not sent' : 'Cancel')),
+              copied
+                  ? TextButton(
+                      onPressed: () async {
+                        await Clipboard.setData(
+                            ClipboardData(text: text.text.trim()));
+                        if (link(channel).isNotEmpty) await _open(link(channel));
+                      },
+                      child: const Text('Copy again'))
+                  : FilledButton.icon(
+                      onPressed: () async {
+                        await Clipboard.setData(
+                            ClipboardData(text: text.text.trim()));
+                        if (link(channel).isNotEmpty) await _open(link(channel));
+                        setD(() => copied = true);
+                      },
+                      icon: const Icon(Icons.copy, size: 16),
+                      label: Text(link(channel).isEmpty
+                          ? 'Copy the message'
+                          : 'Copy and open ${word(channel)}')),
+              if (copied)
+                FilledButton.icon(
+                    onPressed: () => Navigator.pop(ctx, true),
+                    icon: const Icon(Icons.check, size: 16),
+                    label: const Text('I sent it')),
+            ],
+          );
+        },
+      ),
+    );
+    if (sent != true || !context.mounted) return;
+    final canTell = tell && mail.text.trim().isNotEmpty;
+    try {
+      final told = await supabase.enquiryPassedByMessage('${e['id']}', channel,
+          body: text.text.trim(),
+          tellNomad: canTell,
+          nomadSubject: canTell && mailSubject.isNotEmpty ? mailSubject : null,
+          nomadBody: canTell ? mail.text.trim() : null);
+      if (!context.mounted) return;
+      _snack(context,
+          'Passed on to $_space on ${word(channel)}${told ? ', and $_first has been told' : ''}.');
       await onDone();
     } catch (err) {
       if (context.mounted) _snack(context, 'That did not work: $err', bad: true);
