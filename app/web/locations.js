@@ -981,17 +981,26 @@
       var c = outCard(r);
       if (match(c)) list.push({ c: c, p: [r.a, r.o], out: true });
     });
-    // Pins closer than 38px on screen join one bubble (none at street level).
-    var z = map.getZoom(), near = 38, wideLab = true, groups = {}, gl = [];
+    // Pins join one bubble only when their labels would really cover
+    // each other (none at street level). Each pin is measured as it
+    // will be drawn: a label by the length of its words, a dot as a dot.
+    // So short labels (cappuccino prices) and dots sit closer together
+    // than long ones, and more of them show (Jonathan, 6 Dec 2026: "the
+    // listings are being clustered too soon").
+    var z = map.getZoom(), lap = 4, groups = {}, gl = [];
     list.forEach(function (it) {
       var pt = map.project(it.p, z), g = null;
+      var lb = pinLabel(it.c).replace(/&[a-z#0-9]+;/gi, 'x');
+      var w = lb ? 17 + lb.length * 6.7 : 22, h = lb ? 25 : 22;
       if (z < 17) {
         for (var i = 0; i < gl.length; i++) {
-          var dx = gl[i].x - pt.x, dy = gl[i].y - pt.y;
-          if (wideLab ? (Math.abs(dx) < 84 && Math.abs(dy) < 30) : (dx * dx + dy * dy < near * near)) { g = gl[i]; break; }
+          var dx = Math.abs(gl[i].x - pt.x), dy = Math.abs(gl[i].y - pt.y);
+          if (dx < (gl[i].w + w) / 2 - lap && dy < (gl[i].h + h) / 2 - lap) { g = gl[i]; break; }
         }
       }
-      if (!g) { g = { x: pt.x, y: pt.y, items: [] }; gl.push(g); groups[gl.length] = g.items; }
+      if (!g) { g = { x: pt.x, y: pt.y, w: w, h: h, items: [] }; gl.push(g); groups[gl.length] = g.items; }
+      // A bubble is 34px across: the group keeps at least that size.
+      else { g.w = Math.max(g.w, 34); g.h = Math.max(g.h, 34); }
       g.items.push(it);
     });
     Object.keys(groups).forEach(function (k) {
