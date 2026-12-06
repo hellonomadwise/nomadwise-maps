@@ -843,6 +843,12 @@
     'html.nwl-on .hero_section [class*="max-width"],html.nwl-on .hero_section [class*="margin-bottom"]{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}',
     'html.nwl-on .hero_section h1,html.nwl-on .hero_section p{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important}',
     '@media (min-width:992px){',
+    // The filters stay in view on a computer while the list scrolls
+    // (design A, Jonathan, 6 Dec 2026): every chip and the row under
+    // them. At the top of the page they look as before; once stuck they
+    // get a white band and a soft line so the cards pass under them.
+    ' .nwl-flt{position:sticky;top:var(--nwl-nav,0px);z-index:40;background:#fff;margin:-10px -12px 0;padding:10px 12px 0}',
+    ' .nwl-flt.stuck{border-bottom:1px solid var(--b);box-shadow:0 6px 10px -8px rgba(31,35,40,.25)}',
     ' html.nwl-on .hero_section .page-padding-4{padding-left:0!important;padding-right:0!important}',
     ' .nwl-fab{display:none!important}',
     ' .nwl-grid{gap:28px 20px}',
@@ -1152,7 +1158,7 @@
     root.id = 'nwl';
     root.className = 'nwl nwl-nomap nwl-m-' + S.map;
     root.innerHTML =
-      '<div class="nwl-chips" role="group" aria-label="Filters"></div>' +
+      '<div class="nwl-flt"><div class="nwl-chips" role="group" aria-label="Filters"></div>' +
       '<div class="nwl-bar"><div class="nwl-count"></div>' +
       '<div class="nwl-capw" hidden><button type="button" class="nwl-cap" aria-haspopup="true"></button>' +
       '<div class="nwl-capp" hidden><div class="nwl-capr"><span>Cappuccino up to</span><b class="nwl-capv"></b></div>' +
@@ -1165,7 +1171,7 @@
       '<option value="early">Opens earliest</option><option value="late">Closes latest</option>' +
       '<option value="az">Name (A/Z)</option><option value="za">Name (Z/A)</option></select>' +
       '<div class="nwl-qw">' + ico(I.search) + '<input class="nwl-q" type="search" placeholder="Search..." aria-label="Search" autocomplete="off"></div>' +
-      '<button type="button" class="nwl-btn nwl-show">' + ico(I.map) + 'Show map</button></div>' +
+      '<button type="button" class="nwl-btn nwl-show">' + ico(I.map) + 'Show map</button></div></div>' +
       '<div class="nwl-body"><div class="nwl-grid"></div><aside class="nwl-mapcol" aria-label="Map"></aside></div>' +
       '<div class="nwl-about"></div>';
     grid = root.querySelector('.nwl-grid');
@@ -1216,12 +1222,38 @@
     // The heading lines up with the wider page on a computer.
     var nav = document.querySelector('.navbar-2,.w-nav');
     if (nav && /fixed|sticky/.test(getComputedStyle(nav).position)) root.style.setProperty('--nwl-top', (nav.offsetHeight + 16) + 'px');
+    stickFilters(nav && /fixed|sticky/.test(getComputedStyle(nav).position) ? nav : null);
 
     document.documentElement.classList.add('nwl-on');
     widen();
     wire();
     setMapSize(S.map, false);
     return true;
+  }
+  // Sticky filters on a computer: they sit under the menu bar, and the
+  // map sits under them, so a chip clicked further down the list still
+  // updates the map in view. The map's top follows the filters' height
+  // (the chips can wrap onto two or three lines).
+  function stickFilters(nav) {
+    var flt = root.querySelector('.nwl-flt');
+    if (!flt) return;
+    var navH = 0, raf = 0;
+    function size() {
+      navH = nav ? nav.offsetHeight : 0;
+      root.style.setProperty('--nwl-nav', navH + 'px');
+      if (wide()) root.style.setProperty('--nwl-top', (navH + flt.offsetHeight + 12) + 'px');
+      else if (nav) root.style.setProperty('--nwl-top', (navH + 16) + 'px');
+      stuck();
+    }
+    function stuck() {
+      raf = 0;
+      var on = wide() && root.getBoundingClientRect().top < navH - 1;
+      if (flt.classList.contains('stuck') !== on) flt.classList.toggle('stuck', on);
+    }
+    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(stuck); }, { passive: true });
+    window.addEventListener('resize', size);
+    try { new ResizeObserver(size).observe(flt); } catch (e) {}
+    size();
   }
   // Our page takes the exact width of the heading's box above it.
   function widen() {
