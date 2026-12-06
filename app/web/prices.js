@@ -2551,6 +2551,25 @@
     });
     if (/24 hours/.test(hours)) allDay = false;
 
+    // A cafe's cappuccino price, exactly as its page holds it
+    // ("27k IDR"). Cafes with a price only (Jonathan, 6 Dec 2026).
+    var cof = '';
+    if (CAFE) {
+      try {
+        var labs = document.querySelectorAll('.text-block-104, ._5th-col-text-header');
+        for (var ci = 0; ci < labs.length && !cof; ci++) {
+          if (!/^\s*cappuccino\s*:?\s*$/i.test(labs[ci].textContent || '')) continue;
+          var cc = labs[ci].closest ? labs[ci].closest('.w-layout-cell') : null;
+          var cn = cc ? cc.nextElementSibling : null;
+          var cv = cn ? cn.querySelector('.text-block-104, ._5th-col-text') : null;
+          var ct = cv && !cv.classList.contains('w-dyn-bind-empty') ? String(cv.textContent || '').replace(/\s+/g, ' ').trim() : '';
+          // "BHT" is a common slip for Thai baht: shown as THB, as on
+          // the location pages, the amount untouched.
+          if (/\d/.test(ct) && ct.length <= 24) cof = ct.replace(/BHT$/i, 'THB');
+        }
+      } catch (e) {}
+    }
+
     var box = document.createElement('div');
     box.className = 'nwv2-facts';
     var l1 = [], l2 = [];
@@ -2558,10 +2577,13 @@
       r: '<svg class="nwv2-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>',
       a: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
       h: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-      t: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>'
+      t: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>',
+      c: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>'
     };
     if (CAFE) l1.push({ k: 'type', g: 't', h: 'Cafe' });
     if (rating) l1.push({ k: 'rating', g: 'r', h: rating });
+    var cofPart = cof ? { k: 'coffee', g: 'c', h: 'Cappuccino <b>' + esc(cof) + '</b>' } : null;
+    if (cofPart) l1.push(cofPart);
     if (addr) l1.push({ k: 'addr', g: 'a', h: esc(addr) });
     if (dir) l1.push({ k: 'dir', g: 'a', h: '<a href="' + esc(dir) + '" target="_blank" rel="noopener" data-nwv2="dir">Get directions</a>' });
     if (hours) l2.push({ k: 'hours', g: 'h', h: esc(hours) });
@@ -2578,15 +2600,32 @@
       });
       return out;
     };
-    var ln1 = document.createElement('div'), ln2 = document.createElement('div');
-    ln1.className = ln2.className = 'nwv2-ln';
+    var ln1 = document.createElement('div'), ln2 = document.createElement('div'), ln3 = document.createElement('div');
+    ln1.className = ln2.className = ln3.className = 'nwv2-ln';
     if (l1.length) box.appendChild(ln1);
+    // The cappuccino price's own line, used only where line 1 has no
+    // room for it (a phone).
+    if (cofPart) { ln3.style.display = 'none'; box.appendChild(ln3); }
     if (l2.length) box.appendChild(ln2);
     if (!box.children.length) return;
     var h1box = top.querySelector('.div-block-138');
     if (h1box && h1box.nextSibling) top.insertBefore(box, h1box.nextSibling); else top.appendChild(box);
     var fit = function () {
-      [[ln1, l1, ['addr', 'type']], [ln2, l2, ['members']]].forEach(function (x) {
+      var rows = [[ln1, l1, ['addr', 'type']], [ln2, l2, ['members']]];
+      if (cofPart) {
+        // Does line 1 hold the price once the address and "Cafe" have
+        // made way? If not, the price moves to a line of its own and
+        // line 1 is fitted without it.
+        ln3.style.display = 'none';
+        var lean = l1.filter(function (p) { return p.k !== 'addr' && p.k !== 'type'; });
+        ln1.classList.remove('wrap');
+        ln1.innerHTML = draw(lean);
+        if (ln1.scrollWidth > ln1.clientWidth + 1) {
+          ln3.style.display = '';
+          rows = [[ln1, l1.filter(function (p) { return p.k !== 'coffee'; }), ['addr', 'type']], [ln3, [cofPart], []], [ln2, l2, ['members']]];
+        }
+      }
+      rows.forEach(function (x) {
         var el = x[0], parts = x[1].slice(), drop = x[2].slice();
         el.classList.remove('wrap');
         el.innerHTML = draw(parts);
@@ -2617,6 +2656,7 @@
     V2.dir = dir;
     V2.rating = rating;
     V2.hours = hours;
+    V2.coffee = cof;
     V2.ic = IC;
     var t = null;
     window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
@@ -3358,7 +3398,8 @@
     var h = '<h2>Visit ' + esc(who) + '</h2><div class="nwv2-cl">' +
       '<div>' + (IC.t || '') + '<span>Cafe' + (area ? ' in ' + esc(area) : '') + '</span></div>' +
       (V2.rating ? '<div>' + (IC.r || '') + '<span>' + V2.rating + '</span></div>' : '') +
-      (V2.hours ? '<div>' + (IC.h || '') + '<span>' + esc(V2.hours) + '</span></div>' : '') + '</div>';
+      (V2.hours ? '<div>' + (IC.h || '') + '<span>' + esc(V2.hours) + '</span></div>' : '') +
+      (V2.coffee ? '<div>' + (IC.c || '') + '<span>Cappuccino <b>' + esc(V2.coffee) + '</b></span></div>' : '') + '</div>';
     if (V2.dir) h += '<a class="nwv2-go" href="' + esc(V2.dir) + '" target="_blank" rel="noopener" data-c="dir">Get directions</a>';
     if (sh) h += '<a class="nwv2-btn2" href="' + esc(sh) + '" target="_blank" rel="' + esc(site.getAttribute('rel') || 'noopener') + '" data-c="site">Visit website</a>';
     if (!V2.dir && !sh && !V2.rating && !V2.hours) return;
