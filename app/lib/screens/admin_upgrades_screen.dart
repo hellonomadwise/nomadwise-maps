@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -2501,6 +2502,9 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
   int _req = 0;
   int _done = 0;
   final Set<String> _busy = {};
+  Timer? _typing;
+  // A city button: the cafes there without a price.
+  String? _region;
 
   @override
   void initState() {
@@ -2510,6 +2514,7 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
 
   @override
   void dispose() {
+    _typing?.cancel();
     _search.dispose();
     for (final c in _boxes.values) {
       c.dispose();
@@ -2532,7 +2537,7 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
     try {
       _loadCounts();
       final rows = await _supabase.coffeeGaps(
-          query: _search.text.trim(), limit: _limit);
+          query: _search.text.trim(), limit: _limit, region: _region);
       if (!mounted || n != _req) return;
       setState(() {
         _rows = rows;
@@ -2544,8 +2549,10 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
   }
 
   void _city(String? region) {
-    _search.text = region ?? '';
+    _search.clear();
+    _typing?.cancel();
     setState(() {
+      _region = region;
       _rows = null;
       _limit = 60;
     });
@@ -2579,15 +2586,25 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
     try {
       final c = await _supabase.setCoffeePrice(id, price);
       if (!mounted) return;
+      final had = '${r['price'] ?? ''}'.trim().isNotEmpty;
       setState(() {
-        _rows?.removeWhere((x) => '${x['venue_id']}' == id);
-        _done++;
-        final m = _counts['missing'];
-        if (m is num && m > 0) {
-          _counts = {..._counts, 'missing': m - 1};
+        if (_search.text.trim().isEmpty) {
+          _rows?.removeWhere((x) => '${x['venue_id']}' == id);
+        } else {
+          r['price'] = c['mine'] ?? price;
+          r['price_from'] = 'app';
+          _box(id).clear();
+        }
+        if (!had) {
+          _done++;
+          final m = _counts['missing'];
+          if (m is num && m > 0 && r['has_page'] != false && '${r['type'] ?? 'cafe'}' == 'cafe') {
+            _counts = {..._counts, 'missing': m - 1};
+          }
         }
       });
-      _snack('${r['name']}: ${c['mine'] ?? price}. On its way to the page.');
+      _snack('${r['name']}: ${c['mine'] ?? price}. '
+          '${c['has_page'] == true ? 'On its way to the page.' : 'It goes on the page when the page is made.'}');
     } catch (e) {
       _snack(_plainError(e), bad: true);
     } finally {
@@ -2610,6 +2627,10 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
     ].join(', ');
     final hint = '${r['hint'] ?? ''}'.trim();
     final slug = '${r['slug'] ?? ''}'.trim();
+    final now = '${r['price'] ?? ''}'.trim();
+    final owner = '${r['price_from'] ?? ''}' == 'owner';
+    final noPage = r['has_page'] == false;
+    final coworking = '${r['type'] ?? ''}' == 'coworking';
     final busy = _busy.contains(id);
     final box = _box(id);
 
@@ -2637,12 +2658,26 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
                       fontWeight: FontWeight.w600,
                       color: Brand.inkSecondary)),
             ]),
-        if (where.isNotEmpty) ...[
+        if (where.isNotEmpty || coworking || noPage) ...[
           const SizedBox(height: 3),
-          Text(where,
+          Text(
+              [
+                if (coworking) 'Coworking',
+                if (where.isNotEmpty) where,
+                if (noPage) 'No page yet',
+              ].join(' · '),
               style:
                   const TextStyle(fontSize: 12.5, color: Brand.inkSecondary)),
         ],
+        if (now.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(
+              'Cappuccino now: $now'
+              '${owner ? ' (set by the owner, changed in their Owner account)' : ''}',
+              style: const TextStyle(
+                  fontSize: 13.5, fontWeight: FontWeight.w700, color: Brand.ink)),
+        ],
+        if (!owner) ...[
         const SizedBox(height: 10),
         Row(children: [
           Expanded(
@@ -2654,7 +2689,7 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
               onSubmitted: (_) => _save(r),
               decoration: InputDecoration(
                 isDense: true,
-                labelText: 'Cappuccino price',
+                labelText: now.isEmpty ? 'Cappuccino price' : 'New cappuccino price',
                 hintText: hint.isEmpty ? 'e.g. £3.80' : 'e.g. $hint',
                 border: const OutlineInputBorder(),
               ),
@@ -2664,8 +2699,9 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
           FilledButton(
               onPressed: busy || box.text.trim().isEmpty ? null : () => _save(r),
               style: FilledButton.styleFrom(backgroundColor: Brand.red),
-              child: Text(busy ? 'Saving' : 'Save')),
+              child: Text(busy ? 'Saving' : (now.isEmpty ? 'Save' : 'Change'))),
         ]),
+        ],
         if (hint.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 4),
@@ -2692,9 +2728,9 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
   Widget _cities() {
     final regions = _counts['regions'];
     if (regions is! List || regions.isEmpty) return const SizedBox.shrink();
-    final now = _search.text.trim().toLowerCase();
+    final searching = _search.text.trim().isNotEmpty;
     Widget chip(String label, String? region) {
-      final on = region == null ? now.isEmpty : now == region.toLowerCase();
+      final on = !searching && _region == region;
       return ChoiceChip(
         label: Text(label),
         selected: on,
@@ -2768,13 +2804,29 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
                         const SizedBox(height: 10),
                         TextField(
                           controller: _search,
-                          onChanged: (_) => setState(() {}),
+                          // Filters as you type (Jonathan, 6 Dec 2026), and
+                          // finds every space, priced or not, with a page
+                          // or not (migration 391).
+                          onChanged: (_) {
+                            setState(() {});
+                            _typing?.cancel();
+                            _typing = Timer(const Duration(milliseconds: 350), () {
+                              if (!mounted) return;
+                              setState(() {
+                                _region = null;
+                                _rows = null;
+                                _limit = 60;
+                              });
+                              _load();
+                            });
+                          },
                           onSubmitted: (_) {
+                            _typing?.cancel();
                             setState(() => _rows = null);
                             _load();
                           },
                           decoration: InputDecoration(
-                            hintText: 'Search by cafe, area, city or country',
+                            hintText: 'Search any space by name, area, city or country',
                             prefixIcon: const Icon(Icons.search),
                             suffixIcon: _search.text.isEmpty
                                 ? null
@@ -2796,14 +2848,16 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
                                     color: Brand.red)),
                           )
                         else if (rows.isEmpty)
-                          const Padding(
-                            padding: EdgeInsets.all(24),
+                          Padding(
+                            padding: const EdgeInsets.all(24),
                             child: Center(
                               child: Text(
-                                  'Every cafe here has a price.',
+                                  _search.text.trim().isEmpty
+                                      ? 'Every cafe here has a price.'
+                                      : 'No space found for this search.',
                                   textAlign: TextAlign.center,
-                                  style:
-                                      TextStyle(color: Brand.inkSecondary)),
+                                  style: const TextStyle(
+                                      color: Brand.inkSecondary)),
                             ),
                           )
                         else ...[

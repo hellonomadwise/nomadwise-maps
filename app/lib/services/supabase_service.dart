@@ -2653,9 +2653,12 @@ class SupabaseService {
   /// Cafe pages with no cappuccino price, most viewed first, each with
   /// a price from another cafe in the same city as a hint (migration 390).
   Future<List<Map<String, dynamic>>> coffeeGaps(
-      {String query = '', int limit = 60}) async {
-    final r = await _db.rpc('admin_coffee_gaps',
-        params: {'p_q': query, 'p_limit': limit});
+      {String query = '', int limit = 60, String? region}) async {
+    final r = await _db.rpc('admin_coffee_gaps', params: {
+      'p_q': query,
+      'p_limit': limit,
+      if (region != null) 'p_region': region,
+    });
     return [
       for (final x in (r as List? ?? const [])) Map<String, dynamic>.from(x as Map)
     ];
