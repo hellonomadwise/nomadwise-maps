@@ -25,7 +25,9 @@
   // old layout never flashes; whenever the new design is not going to
   // be drawn, the hold is taken off here at once. If anything fails
   // the page stays exactly as it was.
-  var NWL_LIVE = false;
+  // LIVE FOR EVERYONE from 6 Dec 2026 (Jonathan: "can we get the new
+  // locations design live", then "Publish and go live now").
+  var NWL_LIVE = true;
   try {
     if (/^\/locations\/[a-z0-9-]+\/?$/i.test(location.pathname || '')) {
       var nwlGo = NWL_LIVE;
