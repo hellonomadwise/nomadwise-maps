@@ -174,6 +174,11 @@ class _AddVenueScreenState extends State<AddVenueScreen> {
 
   final _wifi = TextEditingController();
   final _wifiSsid = TextEditingController();
+  // The cappuccino price as seen on the menu (Jonathan, 6 Dec 2026:
+  // "When adding this space I still couldn't add the cappuccino price").
+  // Goes on the space, and its page, once the review is verified
+  // (migration 389).
+  final _coffee = TextEditingController();
   String _type = 'cafe';
 
   /// The typed wifi speed, cleaned up: comma accepted as the decimal
@@ -542,6 +547,8 @@ class _AddVenueScreenState extends State<AddVenueScreen> {
           'wifi_speed_mbps': _typedMbps(),
           if (_badPhotos.isNotEmpty)
             'hidden_photos': _badPhotos.toList(),
+        if (_coffee.text.trim().isNotEmpty)
+          'coffee_price': _coffee.text.trim(),
         ..._features,
       };
 
@@ -810,6 +817,16 @@ class _AddVenueScreenState extends State<AddVenueScreen> {
               decoration:
                   const InputDecoration(hintText: 'e.g. Old town'),
             ),
+          const SizedBox(height: 14),
+          const FieldLabel('Cappuccino price', optional: true),
+          TextFormField(
+            controller: _coffee,
+            maxLength: 40,
+            decoration: const InputDecoration(
+                hintText: 'e.g. £4.45 or 35k IDR',
+                helperText: 'As on the menu, with the currency.',
+                counterText: ''),
+          ),
           const SizedBox(height: 24),
           SectionLabel('WIFI',
               trailing: Text(
