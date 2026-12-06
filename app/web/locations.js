@@ -912,7 +912,10 @@
   function initMap() {
     var L = window.L;
     homeMap();
-    map = L.map(mapEl, { zoomControl: true, attributionControl: true, scrollWheelZoom: true });
+    // Half zoom steps when the map fits itself to the spaces, so they fill
+    // the frame and more of their labels show (Jonathan, 6 Dec 2026, on
+    // Gili Air). The + and - buttons still move a whole step.
+    map = L.map(mapEl, { zoomControl: true, attributionControl: true, scrollWheelZoom: true, zoomSnap: 0.5, zoomDelta: 1 });
     L.tileLayer(TILES, { maxZoom: 19, attribution: TILES_BY }).addTo(map);
     pinLayer = L.layerGroup().addTo(map);
     fit(false);
