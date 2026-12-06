@@ -2650,6 +2650,23 @@ class SupabaseService {
   /// change is already on its way ('pending').
   /// Live pages with fewer than five photos, most viewed first
   /// (migration 384). [photos]: only pages with exactly that many.
+  /// Cafe pages with no cappuccino price, most viewed first, each with
+  /// a price from another cafe in the same city as a hint (migration 390).
+  Future<List<Map<String, dynamic>>> coffeeGaps(
+      {String query = '', int limit = 60}) async {
+    final r = await _db.rpc('admin_coffee_gaps',
+        params: {'p_q': query, 'p_limit': limit});
+    return [
+      for (final x in (r as List? ?? const [])) Map<String, dynamic>.from(x as Map)
+    ];
+  }
+
+  /// {missing, total, regions: [{region, n}]} for the list above.
+  Future<Map<String, dynamic>> coffeeGapCounts() async {
+    final r = await _db.rpc('admin_coffee_gap_counts');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
   Future<List<Map<String, dynamic>>> upgradesPhotoGaps(
       {String query = '', int limit = 60, int? photos}) async {
     final r = await _db.rpc('admin_upgrades_photo_gaps', params: {

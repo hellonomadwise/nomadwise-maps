@@ -722,6 +722,43 @@ class _AdminUpgradesScreenState extends State<AdminUpgradesScreen>
             label: const Text('Choose a page')));
   }
 
+  // Cafe pages with no cappuccino price (migration 390).
+  Map<String, dynamic>? _coffeeCounts;
+  bool _coffeeAsked = false;
+
+  Widget _coffeeEntry() {
+    if (!_coffeeAsked) {
+      _coffeeAsked = true;
+      _supabase.coffeeGapCounts().then((c) {
+        if (mounted) setState(() => _coffeeCounts = c);
+      }).catchError((_) {});
+    }
+    final c = _coffeeCounts;
+    final missing = _int(c?['missing']);
+    final total = _int(c?['total']);
+    return _entry(
+        title: 'Cappuccino prices',
+        numbers: c == null
+            ? 'Counting...'
+            : '${_num(missing)} cafe pages with no price · '
+                '${_num(total - missing)} of ${_num(total)} have one',
+        what: 'Cafes with no cappuccino price, the most viewed first. Open '
+            'the place on Google, look at the menu, type the price and '
+            'save. It goes on the page within minutes, and on the area '
+            'pages with it.',
+        button: OutlinedButton.icon(
+            onPressed: () async {
+              await Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const _CoffeeGapsPage()));
+              if (!mounted) return;
+              _supabase.coffeeGapCounts().then((c) {
+                if (mounted) setState(() => _coffeeCounts = c);
+              }).catchError((_) {});
+            },
+            icon: const Icon(Icons.coffee_outlined, size: 18),
+            label: const Text('Add prices')));
+  }
+
   Widget _photosEntry(Map<String, dynamic> k) {
     final gap = _int(k['gap']);
     final more = _int(k['gap_more']);
@@ -1010,6 +1047,7 @@ class _AdminUpgradesScreenState extends State<AdminUpgradesScreen>
                           for (final k in kinds)
                             if (k is Map && k['paste'] == true)
                               _photosEntry(Map<String, dynamic>.from(k)),
+                        _coffeeEntry(),
                         const SizedBox(height: 12),
                         const Text('EVERY CHANGE, BY WHERE IT STANDS',
                             style: TextStyle(
@@ -2414,6 +2452,355 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
                                   'No page is short of photos here. If the '
                                   'screen was only just set up, the counts '
                                   'arrive with tonight\'s sync.',
+                                  textAlign: TextAlign.center,
+                                  style:
+                                      TextStyle(color: Brand.inkSecondary)),
+                            ),
+                          )
+                        else ...[
+                          for (final r in rows) _card(r),
+                          if (rows.length >= _limit && _limit < 2000)
+                            Center(
+                              child: OutlinedButton(
+                                  onPressed: () {
+                                    setState(() => _limit =
+                                        _limit + 100 > 2000 ? 2000 : _limit + 100);
+                                    _load();
+                                  },
+                                  child: const Text('Show more')),
+                            ),
+                        ],
+                      ]),
+                ),
+              ),
+            ),
+    );
+  }
+}
+
+
+/// Cafe pages with no cappuccino price, the most viewed first (Jonathan,
+/// 6 Dec 2026: "might be wanting to review spaces we don't yet have
+/// prices for, looking at menus on Google to obtain prices"). Each card
+/// opens the place on Google and saves the price in place
+/// (admin_set_coffee_price, migration 386; the list, migration 390).
+class _CoffeeGapsPage extends StatefulWidget {
+  const _CoffeeGapsPage();
+  @override
+  State<_CoffeeGapsPage> createState() => _CoffeeGapsPageState();
+}
+
+class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
+  final _supabase = SupabaseService();
+  final _search = TextEditingController();
+  final Map<String, TextEditingController> _boxes = {};
+  List<Map<String, dynamic>>? _rows;
+  Map<String, dynamic> _counts = const {};
+  String? _error;
+  int _limit = 60;
+  int _req = 0;
+  int _done = 0;
+  final Set<String> _busy = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    for (final c in _boxes.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  TextEditingController _box(String id) =>
+      _boxes.putIfAbsent(id, () => TextEditingController());
+
+  Future<void> _loadCounts() async {
+    try {
+      final c = await _supabase.coffeeGapCounts();
+      if (mounted) setState(() => _counts = c);
+    } catch (_) {}
+  }
+
+  Future<void> _load() async {
+    final n = ++_req;
+    try {
+      _loadCounts();
+      final rows = await _supabase.coffeeGaps(
+          query: _search.text.trim(), limit: _limit);
+      if (!mounted || n != _req) return;
+      setState(() {
+        _rows = rows;
+        _error = null;
+      });
+    } catch (e) {
+      if (mounted && n == _req) setState(() => _error = _plainError(e));
+    }
+  }
+
+  void _city(String? region) {
+    _search.text = region ?? '';
+    setState(() {
+      _rows = null;
+      _limit = 60;
+    });
+    _load();
+  }
+
+  void _snack(String text, {bool bad = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(text), backgroundColor: bad ? Brand.red : null));
+  }
+
+  /// The place on Google Maps, where its menu photos are.
+  void _openGoogle(Map<String, dynamic> r) {
+    final q = [r['name'], r['area'], r['region'], r['country']]
+        .where((x) => x != null && '$x'.trim().isNotEmpty)
+        .join(' ');
+    final pid = '${r['place_id'] ?? ''}'.trim();
+    launchUrl(Uri.https('www.google.com', '/maps/search/', {
+      'api': '1',
+      'query': q,
+      if (pid.isNotEmpty) 'query_place_id': pid,
+    }));
+  }
+
+  Future<void> _save(Map<String, dynamic> r) async {
+    final id = '${r['venue_id']}';
+    final price = _box(id).text.trim();
+    if (price.isEmpty || _busy.contains(id)) return;
+    setState(() => _busy.add(id));
+    try {
+      final c = await _supabase.setCoffeePrice(id, price);
+      if (!mounted) return;
+      setState(() {
+        _rows?.removeWhere((x) => '${x['venue_id']}' == id);
+        _done++;
+        final m = _counts['missing'];
+        if (m is num && m > 0) {
+          _counts = {..._counts, 'missing': m - 1};
+        }
+      });
+      _snack('${r['name']}: ${c['mine'] ?? price}. On its way to the page.');
+    } catch (e) {
+      _snack(_plainError(e), bad: true);
+    } finally {
+      if (mounted) setState(() => _busy.remove(id));
+    }
+  }
+
+  Widget _card(Map<String, dynamic> r) {
+    final id = '${r['venue_id']}';
+    final name = '${r['name'] ?? ''}'.trim();
+    final area = '${r['area'] ?? ''}'.trim();
+    final region = '${r['region'] ?? ''}'.trim();
+    final country = '${r['country'] ?? ''}'.trim();
+    final where = <String>[
+      if (area.isNotEmpty) area,
+      if (region.isNotEmpty && region.toLowerCase() != area.toLowerCase())
+        region,
+      if (country.isNotEmpty && country.toLowerCase() != region.toLowerCase())
+        country,
+    ].join(', ');
+    final hint = '${r['hint'] ?? ''}'.trim();
+    final slug = '${r['slug'] ?? ''}'.trim();
+    final busy = _busy.contains(id);
+    final box = _box(id);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Brand.surface,
+        border: Border.all(color: Brand.border),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(name.isEmpty ? 'A cafe' : name,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w800, fontSize: 15.5)),
+              Text(
+                  '${(r['views_month'] as num?)?.toInt() ?? 0} views a month',
+                  style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: Brand.inkSecondary)),
+            ]),
+        if (where.isNotEmpty) ...[
+          const SizedBox(height: 3),
+          Text(where,
+              style:
+                  const TextStyle(fontSize: 12.5, color: Brand.inkSecondary)),
+        ],
+        const SizedBox(height: 10),
+        Row(children: [
+          Expanded(
+            child: TextField(
+              controller: box,
+              enabled: !busy,
+              textInputAction: TextInputAction.done,
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) => _save(r),
+              decoration: InputDecoration(
+                isDense: true,
+                labelText: 'Cappuccino price',
+                hintText: hint.isEmpty ? 'e.g. £3.80' : 'e.g. $hint',
+                border: const OutlineInputBorder(),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          FilledButton(
+              onPressed: busy || box.text.trim().isEmpty ? null : () => _save(r),
+              style: FilledButton.styleFrom(backgroundColor: Brand.red),
+              child: Text(busy ? 'Saving' : 'Save')),
+        ]),
+        if (hint.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text('Another cafe in ${region.isEmpty ? 'this city' : region}: $hint',
+                style: const TextStyle(fontSize: 12, color: Brand.inkMuted)),
+          ),
+        const SizedBox(height: 4),
+        Wrap(spacing: 4, runSpacing: 0, children: [
+          TextButton.icon(
+              onPressed: () => _openGoogle(r),
+              icon: const Icon(Icons.travel_explore, size: 16),
+              label: const Text('Open on Google')),
+          if (slug.isNotEmpty)
+            TextButton.icon(
+                onPressed: () => launchUrl(
+                    Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                icon: const Icon(Icons.open_in_new, size: 16),
+                label: const Text('See the page')),
+        ]),
+      ]),
+    );
+  }
+
+  Widget _cities() {
+    final regions = _counts['regions'];
+    if (regions is! List || regions.isEmpty) return const SizedBox.shrink();
+    final now = _search.text.trim().toLowerCase();
+    Widget chip(String label, String? region) {
+      final on = region == null ? now.isEmpty : now == region.toLowerCase();
+      return ChoiceChip(
+        label: Text(label),
+        selected: on,
+        onSelected: (_) => _city(region),
+        selectedColor: Brand.accentTint,
+        labelStyle: TextStyle(
+            fontSize: 13,
+            fontWeight: on ? FontWeight.w700 : FontWeight.w600,
+            color: on ? Brand.red : Brand.ink),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        showCheckmark: false,
+      );
+    }
+
+    return Wrap(spacing: 8, runSpacing: 8, children: [
+      chip('All', null),
+      for (final x in regions)
+        if (x is Map && '${x['region'] ?? ''}'.isNotEmpty)
+          chip('${x['region']} · ${x['n']}', '${x['region']}'),
+    ]);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = _rows;
+    final missing = _counts['missing'];
+    final total = _counts['total'];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Cappuccino prices')),
+      body: _error != null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(_error!, style: const TextStyle(color: Brand.red)),
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                      onPressed: () {
+                        setState(() => _error = null);
+                        _load();
+                      },
+                      child: const Text('Try again')),
+                ]),
+              ),
+            )
+          : RefreshIndicator(
+              onRefresh: _load,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 820),
+                  child: ListView(
+                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 40),
+                      children: [
+                        if (missing is num && total is num)
+                          Text(
+                              '${(total - missing).toInt()} of ${total.toInt()} '
+                              'cafe pages have a price · ${missing.toInt()} to go'
+                              '${_done > 0 ? ' · $_done added just now' : ''}',
+                              style: const TextStyle(
+                                  fontSize: 14, fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 6),
+                        const Text(
+                            'The most viewed first. Open the place on Google, '
+                            'find the cappuccino on the menu photos, type the '
+                            'price with its currency and press Save. 35000 '
+                            'becomes 35k. It goes on the page within minutes.',
+                            style: TextStyle(
+                                fontSize: 13,
+                                height: 1.45,
+                                color: Brand.inkSecondary)),
+                        const SizedBox(height: 10),
+                        TextField(
+                          controller: _search,
+                          onChanged: (_) => setState(() {}),
+                          onSubmitted: (_) {
+                            setState(() => _rows = null);
+                            _load();
+                          },
+                          decoration: InputDecoration(
+                            hintText: 'Search by cafe, area, city or country',
+                            prefixIcon: const Icon(Icons.search),
+                            suffixIcon: _search.text.isEmpty
+                                ? null
+                                : IconButton(
+                                    icon: const Icon(Icons.clear),
+                                    onPressed: () => _city(null)),
+                            border: const OutlineInputBorder(),
+                            isDense: true,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        _cities(),
+                        const SizedBox(height: 12),
+                        if (rows == null)
+                          const Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Center(
+                                child: CircularProgressIndicator(
+                                    color: Brand.red)),
+                          )
+                        else if (rows.isEmpty)
+                          const Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Center(
+                              child: Text(
+                                  'Every cafe here has a price.',
                                   textAlign: TextAlign.center,
                                   style:
                                       TextStyle(color: Brand.inkSecondary)),
