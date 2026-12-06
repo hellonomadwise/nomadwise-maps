@@ -12,28 +12,48 @@
 // uses them breaks; if anything here fails they simply stay visible.
 // Adds BreadcrumbList data for Google.
 (function () {
-  // The new location page (web/locations.js, design D, 1 Dec 2026) is a
-  // preview for now: it is fetched only on /locations/ pages opened with
-  // ?preview=1 (remembered for that browser tab; ?preview=0 ends it).
-  // Every other visit skips this block, and if it fails the page stays
-  // exactly as it is.
+  // The new location page (web/locations.js, design D, 1 Dec 2026).
+  //
+  // NWL_LIVE is the one switch for everyone:
+  //   true   every visitor to a /locations/ page gets the new design.
+  //          ...?preview=0 shows the old page in that browser (kept
+  //          until ...?preview=1 is opened there).
+  //   false  the new design is a preview again: only on pages opened
+  //          with ?preview=1 (remembered for that browser tab).
+  // A small script in the head of the Webflow Locations template
+  // ("NomadwiseLocationPre") holds the page unseen for a moment so the
+  // old layout never flashes; whenever the new design is not going to
+  // be drawn, the hold is taken off here at once. If anything fails
+  // the page stays exactly as it was.
+  var NWL_LIVE = false;
   try {
     if (/^\/locations\/[a-z0-9-]+\/?$/i.test(location.pathname || '')) {
-      var pvw = /[?&]preview=([01])(&|$)/.exec(location.search || '');
-      if (pvw) {
-        if (pvw[1] === '1') sessionStorage.setItem('nwl_preview', '1');
-        else sessionStorage.removeItem('nwl_preview');
-      }
-      if (sessionStorage.getItem('nwl_preview') === '1') {
+      var nwlGo = NWL_LIVE;
+      try {
+        var pvw = /[?&]preview=([01])(&|$)/.exec(location.search || '');
+        if (pvw) {
+          if (pvw[1] === '1') { sessionStorage.setItem('nwl_preview', '1'); localStorage.removeItem('nwl_off'); }
+          else { sessionStorage.removeItem('nwl_preview'); localStorage.setItem('nwl_off', '1'); }
+        }
+        nwlGo = NWL_LIVE ? localStorage.getItem('nwl_off') !== '1' : sessionStorage.getItem('nwl_preview') === '1';
+      } catch (e2) {}
+      var nwlShow = function () {
+        try { clearTimeout(window.__nwlPre); document.documentElement.classList.remove('nwl-pre'); } catch (e3) {}
+      };
+      if (nwlGo) {
+        window.__nwlLive = NWL_LIVE;
         var me = document.currentScript;
         var from = me && me.src && /crumb\.js/.test(me.src) ? me.src.replace(/crumb\.js.*$/, '') : 'https://nomadmaps.io/';
         var ls = document.createElement('script');
         ls.src = from + 'locations.js';
         ls.async = true;
+        ls.onerror = nwlShow;
         document.head.appendChild(ls);
-      }
+      } else nwlShow();
     }
-  } catch (e) {}
+  } catch (e) {
+    try { document.documentElement.classList.remove('nwl-pre'); } catch (e4) {}
+  }
 
   var URL_ = '__NW_SUPABASE_URL__';
   var KEY = '__NW_SUPABASE_KEY__';

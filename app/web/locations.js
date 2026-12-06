@@ -2,10 +2,11 @@
  * "D, directory with map", picked by Jonathan on 1 Dec 2026
  * (listings/2026-12-01-location-pages-option-d-directory-with-map.md).
  *
- * PREVIEW ONLY for now. crumb.js loads this file on a location page
- * only when the address has ?preview=1 (remembered for that browser
- * tab; ?preview=0 turns it off again). Every other visitor gets the
- * page exactly as it was, and this file is never even fetched.
+ * crumb.js decides who gets it (the NWL_LIVE switch there). Live:
+ * every visitor, unless that browser opened ...?preview=0 (kept until
+ * ...?preview=1). Not live: only pages opened with ?preview=1
+ * (remembered for that browser tab). Anyone else gets the page
+ * exactly as it was, and this file is never even fetched.
  *
  * What it does: reads the Webflow cards already in the page (each one
  * holds its photo, rating, WiFi speed, cafe or coworking, and every
@@ -31,16 +32,23 @@
   if (window.__nwLoc) return;
   var pm = /^\/locations\/([a-z0-9-]+)\/?$/i.exec(location.pathname || '');
   if (!pm) return;
+  var LIVE = window.__nwlLive === true;
   var ON = false;
   try {
     var pv = /[?&]preview=([01])(&|$)/.exec(location.search || '');
     if (pv) {
-      if (pv[1] === '1') sessionStorage.setItem('nwl_preview', '1');
-      else sessionStorage.removeItem('nwl_preview');
+      if (pv[1] === '1') { sessionStorage.setItem('nwl_preview', '1'); localStorage.removeItem('nwl_off'); }
+      else { sessionStorage.removeItem('nwl_preview'); localStorage.setItem('nwl_off', '1'); }
     }
-    ON = sessionStorage.getItem('nwl_preview') === '1';
-  } catch (e) { ON = /[?&]preview=1(&|$)/.test(location.search || ''); }
-  if (!ON) return;
+    ON = LIVE ? localStorage.getItem('nwl_off') !== '1' : sessionStorage.getItem('nwl_preview') === '1';
+  } catch (e) { ON = LIVE || /[?&]preview=1(&|$)/.test(location.search || ''); }
+  // The head script on the Locations template holds the page unseen so
+  // the old layout never flashes. show() lets it be seen: once the new
+  // page is drawn, or at once when it is not going to be.
+  function show() {
+    try { clearTimeout(window.__nwlPre); document.documentElement.classList.remove('nwl-pre'); } catch (e) {}
+  }
+  if (!ON) { show(); return; }
   window.__nwLoc = true;
 
   var LOC = pm[1].toLowerCase();
@@ -64,7 +72,7 @@
   function track(ev, props) {
     try {
       if (window.posthog && window.posthog.capture) {
-        props = props || {}; props.location = LOC; props.preview = true;
+        props = props || {}; props.location = LOC; props.preview = true; props.live = LIVE;
         window.posthog.capture(ev, props);
       }
     } catch (e) {}
@@ -1372,11 +1380,14 @@
 
   function start() {
     try {
-      if (!build()) return;
+      var drawn = build();
+      show();
+      if (!drawn) return;
       loadData();
       track('location_preview_view', { spaces: CARDS.length, phone: !wide() });
     } catch (e) {
       off();
+      show();
       try { console.error('[nwl]', e); } catch (x) {}
     }
   }
