@@ -668,10 +668,19 @@
     '.nwl-capi{display:block;width:100%;margin:0;accent-color:#FF444F;cursor:pointer}',
     '.nwl-cape{display:flex;justify-content:space-between;color:var(--g);font-size:12px;margin-top:8px}',
     '.nwl-capp p{color:var(--g);font-size:12px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--b)}',
-    '.nwl-psw{position:absolute;z-index:1000;left:10px;bottom:52px;display:flex;background:#fff;border:1px solid var(--b);border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(31,35,40,.12)}',
-    '.nwl-psw button{border:0;background:#fff;color:var(--d);font:500 12px/1 Roboto,system-ui,sans-serif;padding:9px 10px;margin:0;cursor:pointer}',
+    // The bar above the map (design C, Jonathan, 6 Dec 2026): what the
+    // pins show on the left, the coworking and cafe key on the right.
+    // It sits off the map itself, so nothing covers the map, and is the
+    // same on the small map, the expanded map and the phone map sheet.
+    '.nwl-mbar{position:absolute;z-index:1001;left:0;right:0;top:0;height:44px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#fff;border-bottom:1px solid var(--b);white-space:nowrap}',
+    '.nwl-psw{display:flex;align-items:center;gap:8px}',
+    '.nwl-pl{font-size:12px;color:#5E6670}',
+    '.nwl-seg{display:flex;border:1px solid var(--b);border-radius:8px;overflow:hidden}',
+    '.nwl-psw button{border:0;background:#fff;color:var(--d);font:500 12px/1 Roboto,system-ui,sans-serif;padding:8px 10px;margin:0;cursor:pointer}',
     '.nwl-psw button.on{background:var(--d);color:#fff}',
-    '.nwl-sh-map .nwl-psw{bottom:auto;top:52px;left:auto;right:10px}',
+    // A narrow map drops the label first, then shortens the key.
+    '@container (max-width:460px){.nwl-pl{display:none}}',
+    '@container (max-width:400px){.nwl-key em{display:none}}',
     '.nwl-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--r);color:#fff;font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;margin:0}',
     '.nwl-btn:hover{background:#E63B45}',
     '.nwl-show{display:none}',
@@ -728,13 +737,14 @@
     // with few cards left after filtering it sits under them, flush left.
 
     '.nwl-mapcol{display:none}',
-    '.nwl-mapbox{position:relative;z-index:0;isolation:isolate;height:100%;border-radius:8px;overflow:hidden;border:1px solid var(--b);background:#EEF0F2}',
-    '.nwl-map{position:absolute;inset:0;font-family:Roboto,system-ui,sans-serif}',
-    '.nwl-mbtns{position:absolute;z-index:1000;top:10px;right:10px;display:flex;gap:8px}',
+    '.nwl-mapbox{position:relative;z-index:0;isolation:isolate;height:100%;border-radius:8px;overflow:hidden;border:1px solid var(--b);background:#EEF0F2;container-type:inline-size}',
+    '.nwl-map{position:absolute;inset:44px 0 0 0;font-family:Roboto,system-ui,sans-serif}',
+    '.nwl-mbtns{position:absolute;z-index:1000;top:54px;right:10px;display:flex;gap:8px}',
     '.nwl-mb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 13px/1 Roboto,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(31,35,40,.12);margin:0}',
     '.nwl-mb:hover{border-color:#C9CED4;color:var(--r)}',
-    '.nwl-area{position:absolute;z-index:1000;top:56px;left:50%;transform:translateX(-50%);box-shadow:0 2px 8px rgba(31,35,40,.2)}',
-    '.nwl-key{position:absolute;z-index:1000;left:10px;bottom:10px;display:flex;gap:12px;background:#fff;border:1px solid var(--b);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--d)}',
+    '.nwl-area{position:absolute;z-index:1000;top:100px;left:50%;transform:translateX(-50%);box-shadow:0 2px 8px rgba(31,35,40,.2)}',
+    '.nwl-key{display:flex;gap:12px;margin-left:auto;font-size:12px;color:var(--d)}',
+    '.nwl-key em{font-style:normal}.nwl-key .nwl-kt{display:inline}',
     '.nwl-key span{display:inline-flex;align-items:center;gap:6px}',
     '.nwl-key i{width:10px;height:10px;border-radius:50%;background:var(--r);display:block}.nwl-key i.f{background:var(--d)}',
     '.nwl-pin{background:none;border:0}',
@@ -803,7 +813,6 @@
     '.nwl-sh-map{position:relative;flex:1;min-height:0}',
     '.nwl-sh-map .nwl-mapbox{border:0;border-radius:0;position:absolute;inset:0;height:auto}',
     '.nwl-sh-map .nwl-mbtns{display:none}',
-    '.nwl-sh-map .nwl-key{bottom:auto;top:10px;left:auto;right:10px}',
     '.nwl-strip{position:absolute;z-index:1001;left:0;right:0;bottom:0;display:flex;gap:10px;overflow-x:auto;padding:10px 12px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
     '.nwl-strip::-webkit-scrollbar{display:none}',
     '.nwl-strip .nwl-mini{flex:none;scroll-snap-align:center;box-shadow:0 2px 10px rgba(31,35,40,.22);border:1px solid transparent}',
@@ -1158,8 +1167,9 @@
       '<div class="nwl-mbtns"><button type="button" class="nwl-mb nwl-grow"></button>' +
       '<button type="button" class="nwl-mb nwl-hide">' + ico(I.x) + 'Hide map</button></div>' +
       '<button type="button" class="nwl-btn nwl-area" hidden>' + ico(I.search) + 'Search this area</button>' +
-      '<div class="nwl-key"><span><i></i>Coworking space</span><span><i class="f"></i>Cafe</span></div>' +
-      '<div class="nwl-psw" hidden role="group" aria-label="What the pins show"><button type="button" data-p="wifi" class="on">Wi-Fi speed</button><button type="button" data-p="cap">Cappuccino</button></div>';
+      '<div class="nwl-mbar"><div class="nwl-psw" hidden role="group" aria-label="What the pins show"><span class="nwl-pl">Pins show</span>' +
+      '<span class="nwl-seg"><button type="button" data-p="wifi" class="on">Wi-Fi speed</button><button type="button" data-p="cap">Cappuccino</button></span></div>' +
+      '<div class="nwl-key"><span><i></i><span class="nwl-kt">Coworking<em> space</em></span></span><span><i class="f"></i>Cafe</span></div></div>';
     mapEl = mapBox.querySelector('.nwl-map');
     root.querySelector('.nwl-mapcol').appendChild(mapBox);
 
