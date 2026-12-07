@@ -450,11 +450,8 @@
   }
   function sorted(list) {
     var s = S.sort, l = list.slice();
-    // Featured (Premium) spaces always come first, under any sort too
-    // (Jonathan, 7 Dec 2026); the sort orders the rest, and orders the
-    // Featured spaces among themselves.
     function feat(a, b) { return (b.premium ? 1 : 0) - (a.premium ? 1 : 0); }
-    function by(f, dir) { l.sort(function (a, b) { return feat(a, b) || dir * (f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0) || a.idx - b.idx; }); }
+    function by(f, dir) { l.sort(function (a, b) { return dir * (f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0) || a.idx - b.idx; }); }
     if (s === 'wifi') by(function (c) { return c.wifi; }, -1);
     else if (s === 'rating') by(function (c) { return c.rating; }, -1);
     else if (s === 'reviews') by(function (c) { return c.reviews; }, -1);
@@ -463,7 +460,10 @@
     else if (s === 'az') by(function (c) { return c.name.toLowerCase(); }, 1);
     else if (s === 'za') by(function (c) { return c.name.toLowerCase(); }, -1);
     else if (s === 'cheap') by(function (c) { var k = coffee(c); return k && CAP && k.cur === CAP.cur ? k.n : Infinity; }, 1);
-    // No sort picked: Featured first, then the page's own order.
+    // Before a visitor picks a sort, Featured (Premium) spaces come first,
+    // then the page's own order (Jonathan, 7 Dec 2026). A sort the
+    // visitor picks is followed as chosen (Jonathan, 7 Dec: Featured not
+    // forced first under a chosen sort).
     else l.sort(function (a, b) { return feat(a, b) || a.idx - b.idx; });
     return l;
   }

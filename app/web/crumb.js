@@ -84,10 +84,13 @@
         document.head.appendChild(rs);
       } else nwrShow();
     }
-    // Country pages in the same design (Jonathan, 7 Dec 2026). Preview
-    // only for now: NWC_LIVE false means a country page gets the new
-    // design only in a tab opened with ?preview=1 (until ?preview=0).
-    var NWC_LIVE = false;
+    // Country pages in the same design (Jonathan, 7 Dec 2026).
+    // LIVE FOR EVERYONE from 7 Dec 2026 (Jonathan: "Put country pages live
+    // please"). false = preview only (?preview=1). Per browser, ?preview=0
+    // shows the old page until ?preview=1. The head script
+    // NomadwiseCountryPre on the Country template holds the page unseen
+    // until the new one is drawn.
+    var NWC_LIVE = true;
     if (/^\/country\/[a-z0-9-]+\/?$/i.test(location.pathname || '')) {
       var nwcGo = NWC_LIVE;
       try {
