@@ -952,12 +952,13 @@
     ' html.nwl-on .hero_section .page-padding-4,html.nwl-on .hero_section_coworking .page_padding_coworking{padding-left:0!important;padding-right:0!important}',
     ' .nwl-fab{display:none!important}',
     ' .nwl-grid{gap:28px 20px}',
-    ' .nwl-m-normal .nwl-body{grid-template-columns:minmax(0,1fr) 36%}',
+    // Default view: two cards side by side, each no wider than the one
+    // card of the expanded map (320px), so they are not too big; the map
+    // takes the rest (Leonie, via Jonathan, 7 Dec 2026). On narrower
+    // screens the list keeps its old share (64% less the gap).
+    ' .nwl-m-normal .nwl-body{grid-template-columns:min(660px,calc(64% - 24px)) minmax(0,1fr)}',
     ' .nwl-m-normal .nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}',
-    // Expanded map: the one column of cards is as wide as a card in the
-    // default two-card view (32% - 22px = half of 64% less the gaps),
-    // Jonathan and Leonie, 7 Dec 2026.
-    ' .nwl-m-big .nwl-body{grid-template-columns:calc(32% - 22px) minmax(0,1fr)}',
+    ' .nwl-m-big .nwl-body{grid-template-columns:320px minmax(0,1fr)}',
     ' .nwl-m-big .nwl-grid{grid-template-columns:minmax(0,1fr)}',
     // Expanded map, one column of cards: the tall banner would be three
     // cards high at full width, so it sits centred in a tile of its own
