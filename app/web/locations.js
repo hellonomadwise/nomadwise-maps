@@ -1756,7 +1756,9 @@
   function ready() {
     var tries = 0;
     (function wait() {
-      if (document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') || tries++ > 40) start();
+      // Country pages draw from the spaces file and their cards carry
+      // another class, so they need not wait.
+      if (COUNTRY || document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') || tries++ > 40) start();
       else setTimeout(wait, 100);
     })();
   }
