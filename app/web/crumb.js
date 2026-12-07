@@ -53,10 +53,13 @@
         document.head.appendChild(ls);
       } else nwlShow();
     }
-    // Region pages in the same design (Jonathan, 7 Dec 2026). Preview
-    // only for now: NWR_LIVE false means a region page gets the new
-    // design only in a tab opened with ?preview=1 (until ?preview=0).
-    var NWR_LIVE = false;
+    // Region pages in the same design (Jonathan, 7 Dec 2026).
+    // LIVE FOR EVERYONE from 7 Dec 2026 (Jonathan: "go"). false = preview
+    // only (?preview=1). Per browser, ?preview=0 shows the old page until
+    // ?preview=1. The head script NomadwiseRegionPre on the Regions
+    // template holds the page unseen until the new one is drawn; the hold
+    // is taken off here at once when the new design is not going to draw.
+    var NWR_LIVE = true;
     if (/^\/region\/[a-z0-9-]+\/?$/i.test(location.pathname || '')) {
       var nwrGo = NWR_LIVE;
       try {
@@ -67,6 +70,9 @@
         }
         nwrGo = NWR_LIVE ? localStorage.getItem('nwr_off') !== '1' : sessionStorage.getItem('nwr_preview') === '1';
       } catch (e5) {}
+      var nwrShow = function () {
+        try { clearTimeout(window.__nwlPre); document.documentElement.classList.remove('nwl-pre'); } catch (e6) {}
+      };
       if (nwrGo) {
         window.__nwrLive = NWR_LIVE;
         var me2 = document.currentScript;
@@ -74,8 +80,9 @@
         var rs = document.createElement('script');
         rs.src = from2 + 'locations.js';
         rs.async = true;
+        rs.onerror = nwrShow;
         document.head.appendChild(rs);
-      }
+      } else nwrShow();
     }
   } catch (e) {
     try { document.documentElement.classList.remove('nwl-pre'); } catch (e4) {}
