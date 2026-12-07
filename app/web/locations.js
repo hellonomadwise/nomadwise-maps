@@ -1012,52 +1012,52 @@
     // So short labels (cappuccino prices) and dots sit closer together
     // than long ones, and more of them show (Jonathan, 6 Dec 2026: "the
     // listings are being clustered too soon").
-    // A group is drawn as a 34px circle with its best value in a small
-    // label underneath (design B, 7 Dec 2026), so its footprint runs
-    // from 17px above its centre to 44px below, and as wide as that label.
     var z = map.getZoom(), lap = 4, groups = {}, gl = [];
     function cut(t) { return t.replace(/&[a-z#0-9]+;/gi, 'x'); }
-    function fitGroup(g) {
-      var t = cut(cluText(g.items)), hw = Math.max(17, t ? (14 + t.length * 6) / 2 : 0);
-      g.x0 = g.x - hw; g.x1 = g.x + hw; g.y0 = g.y - 17; g.y1 = g.y + (t ? 44 : 17);
-    }
     list.forEach(function (it) {
       var pt = map.project(it.p, z), g = null;
       var lb = cut(pinLabel(it.c));
-      var hw = (lb ? 17 + lb.length * 6.7 : 22) / 2, hh = (lb ? 25 : 22) / 2;
+      var w = lb ? 17 + lb.length * 6.7 : 22, h = lb ? 25 : 22;
       if (z < 17) {
         for (var i = 0; i < gl.length; i++) {
-          var o = gl[i];
-          if (pt.x - hw < o.x1 - lap && pt.x + hw > o.x0 + lap && pt.y - hh < o.y1 - lap && pt.y + hh > o.y0 + lap) { g = o; break; }
+          var dx = Math.abs(gl[i].x - pt.x), dy = Math.abs(gl[i].y - pt.y);
+          if (dx < (gl[i].w + w) / 2 - lap && dy < (gl[i].h + h) / 2 - lap) { g = gl[i]; break; }
         }
       }
-      it._pt = pt; it._hw = hw; it._hh = hh;
-      if (!g) { g = { x: pt.x, y: pt.y, x0: pt.x - hw, x1: pt.x + hw, y0: pt.y - hh, y1: pt.y + hh, items: [] }; gl.push(g); }
+      if (!g) { g = { x: pt.x, y: pt.y, w: w, h: h, items: [] }; gl.push(g); groups[gl.length] = g.items; }
+      // A bubble is 34px across: the group keeps at least that size.
+      else { g.w = Math.max(g.w, 34); g.h = Math.max(g.h, 34); }
       g.items.push(it);
-      if (g.items.length > 1) { centre(g); fitGroup(g); }
     });
-    // A group grows when its label is added, and sits where the average
-    // of its spaces is: join anything it now covers, until nothing
-    // covers anything.
-    function centre(g) {
-      var sx = 0, sy = 0;
-      g.items.forEach(function (x) { sx += x._pt.x; sy += x._pt.y; });
-      g.x = sx / g.items.length; g.y = sy / g.items.length;
-    }
-    function hit(a, b) { return a.x0 < b.x1 - lap && a.x1 > b.x0 + lap && a.y0 < b.y1 - lap && a.y1 > b.y0 + lap; }
-    for (var pass = 0, moved = z < 17; moved && pass < 30; pass++) {
-      moved = false;
-      for (var i = 0; i < gl.length && !moved; i++) {
-        for (var j = i + 1; j < gl.length; j++) {
-          if (!hit(gl[i], gl[j])) continue;
-          gl[i].items = gl[i].items.concat(gl[j].items);
-          gl.splice(j, 1);
-          centre(gl[i]); fitGroup(gl[i]);
-          moved = true; break;
-        }
+    // Each circle shows its best value in a small label underneath
+    // (design B, 7 Dec 2026), but only where that label has room: it
+    // never covers another label or circle, and it never makes pins join
+    // a circle. Biggest circles get first claim on the room.
+    var taken = [], cluLab = {};
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k];
+      if (g.length === 1) {
+        var lb = cut(pinLabel(g[0].c)), pt = map.project(g[0].p, z);
+        var hw = (lb ? 17 + lb.length * 6.7 : 22) / 2, hh = (lb ? 25 : 22) / 2;
+        taken.push([pt.x - hw, pt.y - hh, pt.x + hw, pt.y + hh]);
+      } else {
+        var la = 0, lo = 0;
+        g.forEach(function (x) { la += x.p[0]; lo += x.p[1]; });
+        var c = map.project([la / g.length, lo / g.length], z);
+        g._c = c;
+        taken.push([c.x - 17, c.y - 17, c.x + 17, c.y + 17]);
       }
-    }
-    gl.forEach(function (g, i) { groups[i + 1] = g.items; });
+    });
+    Object.keys(groups).filter(function (k) { return groups[k].length > 1; })
+      .sort(function (a, b) { return groups[b].length - groups[a].length; })
+      .forEach(function (k) {
+        var g = groups[k], t = cluText(g);
+        if (!t) return;
+        var hw = (14 + cut(t).length * 6) / 2, c = g._c;
+        var r = [c.x - hw, c.y + 21, c.x + hw, c.y + 44];
+        var clear = taken.every(function (o) { return !(r[0] < o[2] - 2 && r[2] > o[0] + 2 && r[1] < o[3] - 2 && r[3] > o[1] + 2); });
+        if (clear) { cluLab[k] = t; taken.push(r); }
+      });
     Object.keys(groups).forEach(function (k) {
       var g = groups[k];
       if (g.length === 1) {
@@ -1079,7 +1079,7 @@
         g.forEach(function (x) { la += x.p[0]; lo += x.p[1]; });
         var isHot = g.some(function (x) { return x.c.slug === hot; });
         var cm = L.marker([la / g.length, lo / g.length], {
-          icon: L.divIcon({ className: 'nwl-clu' + (isHot ? ' hot' : ''), html: '<b>' + g.length + '</b>' + (function (t) { return t ? '<em>' + t + '</em>' : ''; })(cluText(g)), iconSize: [34, 34], iconAnchor: [17, 17] }),
+          icon: L.divIcon({ className: 'nwl-clu' + (isHot ? ' hot' : ''), html: '<b>' + g.length + '</b>' + (cluLab[k] ? '<em>' + cluLab[k] + '</em>' : ''), iconSize: [34, 34], iconAnchor: [17, 17] }),
           keyboard: false, zIndexOffset: 800
         });
         cm.on('click', function () {
