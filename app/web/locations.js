@@ -624,7 +624,8 @@
   var AMAX = 10, aAll = false;
   function areasHtml() {
     if (!REGION || AREAS.length < 2) return '';
-    var h = '<button type="button" class="nwl-ach' + (S.loc === null ? ' on' : '') + '" data-a="" aria-pressed="' + (S.loc === null) + '">All areas <i>' + CARDS.length + '</i></button>';
+    var all = S.loc === null && !S.area;
+    var h = '<button type="button" class="nwl-ach' + (all ? ' on' : '') + '" data-a="" aria-pressed="' + all + '">All areas <i>' + CARDS.length + '</i></button>';
     AREAS.forEach(function (a, i) {
       var on = S.loc === a.name;
       h += '<button type="button" class="nwl-ach' + (i >= AMAX && !on ? ' nwl-ax' : '') + (on ? ' on' : '') + '" data-a="' + esc(a.name) + '" aria-pressed="' + on + '">' + esc(a.name) + ' <i>' + a.n + '</i></button>';
@@ -1508,6 +1509,10 @@
       else if (e.target.closest('.nwl-area')) {
         var b = map.getBounds();
         S.area = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()];
+        // "Search this area" shows every space in that part of the map,
+        // so a chosen area chip is let go (Jonathan, 7 Dec 2026); the
+        // feature filters stay on.
+        S.loc = null;
         track('location_search_area', {});
         render();
         mapBox.querySelector('.nwl-area').hidden = true;
