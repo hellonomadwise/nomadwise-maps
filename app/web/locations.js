@@ -1077,7 +1077,8 @@
     if (!pts.length) return;
     // A country page opens on every region (Jonathan, 7 Dec 2026: "the
     // map for indonesia is too zoomed in and on bali"): its regions are
-    // far apart by nature, so none is left out as a stray.
+    // far apart by nature, so none is left out as a stray. Within one
+    // chosen region a stray is still left out, as on region pages.
     if (!COUNTRY || S.loc !== null) pts = core(pts);
     autoUntil = Date.now() + 900;
     if (pts.length === 1) map.setView(pts[0], 15, { animate: !!anim });
