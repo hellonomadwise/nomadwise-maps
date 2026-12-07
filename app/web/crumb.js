@@ -107,6 +107,9 @@
     '.nwbc button[aria-expanded=true] .nwbc-car{transform:rotate(180deg)}',
     '.nwbc-m{position:absolute;top:calc(100% + 6px);left:0;width:280px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #E3E5E8;border-radius:8px;box-shadow:0 8px 24px rgba(31,35,40,.12);padding:8px;box-sizing:border-box}',
     '.nwbc-m[hidden]{display:none}',
+    // An open menu sits above the new page's sticky filters (z-index 40),
+    // which otherwise cover it and take its clicks (7 Dec 2026).
+    '.nwbc:has(.nwbc-m:not([hidden])),.nwbc.nwbc-up{z-index:60}',
     '.nwbc-mh{font-size:12px;color:#7A828C;padding:4px 8px 8px}',
     '.nwbc-m input{width:100%;height:36px;border:1px solid #C9CED4;border-radius:8px;padding:0 10px;font:400 14px Roboto,system-ui,sans-serif;margin:0 0 6px;box-sizing:border-box;color:#1F2328;background:#fff}',
     '.nwbc-m input:focus{outline:none;border-color:#5B6470;box-shadow:0 0 0 3px #EEF0F2}',

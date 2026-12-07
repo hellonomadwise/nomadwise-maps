@@ -107,12 +107,26 @@
     phone: 'M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5-2.5l5 2v4a2 2 0 0 1-2 2a16 16 0 0 1-15-15a2 2 0 0 1 2-2',
     plug: 'M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1-8.215-8.215l2.054-2.054zM4 20l3.5-3.5M15 4l-3.5 3.5M20 9l-3.5 3.5',
     screen: 'M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1zM7 20h10M9 16v4M15 16v4',
-    chair: 'M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2M5 11v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M6 19v2M18 19v2'
+    chair: 'M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2M5 11v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M6 19v2M18 19v2',
+    desk: 'M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2zM8 7v-2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13a20 20 0 0 0 18 0',
+    heart: 'M19.5 12.572l-7.5 7.428l-7.5-7.428a5 5 0 1 1 7.5-6.566a5 5 0 1 1 7.5 6.572',
+    hush: 'M6 15h-2a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2l3.5-4.5a.8.8 0 0 1 1.5.5v14a.8.8 0 0 1-1.5.5l-3.5-4.5M16 10l4 4M20 10l-4 4',
+    music: 'M3 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M13 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M9 17v-13h10v13M9 8h10',
+    camera: 'M5 7h1a2 2 0 0 0 2-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2M9 13a3 3 0 1 0 6 0a3 3 0 0 0-6 0',
+    leaf: 'M5 21c.5-4.5 2.5-8 7-10M9 18c6.218 0 10.5-3.288 11-12v-2h-4.014c-9 0-11.986 4-12 9c0 1 0 3 2 5h3z',
+    ticket: 'M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4v-3a2 2 0 0 1 2-2',
+    drop: 'M7.5 19.4c2.6 2.1 6.4 2.1 9 0c2.6-2.1 3.3-5.7 1.6-8.5l-4.9-7.3a1.4 1.4 0 0 0-2.3 0l-4.9 7.3c-1.7 2.8-1 6.4 1.6 8.5z',
+    dot: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0'
   };
   var TAG_ICON = {
     '24 hour access': I.clock, 'aircon': I.snow, 'quiet space': I.quiet, 'good for calls': I.phone,
     'skype room': I.phone, 'enough plug sockets': I.plug, 'monitor available': I.screen,
-    'office chairs': I.chair, 'comfortable seating': I.chair
+    'office chairs': I.chair, 'comfortable seating': I.chair,
+    // Every filter has an icon too, so the filters at the top look like
+    // the tags on the cards (Jonathan and Leonie, 7 Dec 2026).
+    'cafe': I.cup, 'coworking space': I.desk, 'cozy': I.heart, 'no traffic noise': I.hush,
+    'low background music': I.music, 'instagramable': I.camera, 'vegan friendly': I.leaf,
+    'pass required': I.ticket, 'free drinking water': I.drop
   };
   // Which two features a card shows, most useful for choosing first.
   var TAG_ORDER = ['24 hour access', 'quiet space', 'good for calls', 'skype room', 'monitor available',
@@ -594,7 +608,7 @@
     return live.map(function (ch) {
       var on = !!S.chips[ch.key];
       return '<button type="button" class="nwl-chip' + (on ? ' on' : '') + '" data-k="' + esc(ch.key) + '" aria-pressed="' + on + '">' +
-        (on ? ico(I.check) : '') + esc(ch.name) + '</button>';
+        ico(on ? I.check : (TAG_ICON[ch.key] || I.dot)) + esc(ch.name) + '</button>';
     }).join('');
   }
   // Nothing matches: say so, show every filter that is on with a way to
@@ -697,8 +711,11 @@
     '.nwl [hidden],.nwl-sheet[hidden],.nwl-sheet [hidden],.nwl-fab[hidden]{display:none!important}',
     '.nwl-i{width:16px;height:16px;flex:none}',
     '.nwl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}',
-    '.nwl-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
-    '.nwl-chip:hover{border-color:#C9CED4}',
+    // Filters look like the tags on the cards: pink with a red icon
+    // (Jonathan and Leonie, 7 Dec 2026). A filter that is on turns red.
+    '.nwl-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #FFF1F2;border-radius:8px;background:#FFF1F2;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
+    '.nwl-chip .nwl-i{color:var(--r);width:14px;height:14px}',
+    '.nwl-chip:hover{border-color:#FFC2C6}',
     '.nwl-areas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}',
     '.nwl-cb{display:none;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--d);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
     '.nwl-cb .nwl-i{width:14px;height:14px}',
@@ -714,8 +731,9 @@
     '.nwl-areas:not(.all) .nwl-ax{display:none}',
     '.nwl-alink{padding:0 0 0 8px;font:500 14px Roboto,system-ui,sans-serif;color:var(--d);text-decoration:none}',
     '.nwl-alink:hover{color:var(--r)}',
-    '.nwl-chip.on{background:#FFF1F2;border-color:var(--r)}',
-    '.nwl-chip.on .nwl-i{color:var(--r);width:14px;height:14px}',
+    '.nwl-chip.on{background:var(--r);border-color:var(--r);color:#fff}',
+    '.nwl-chip.on .nwl-i{color:#fff}',
+    '.nwl-chip.on:hover{background:var(--rh,#E63B45);border-color:var(--rh,#E63B45)}',
     '.nwl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 16px;min-height:40px}',
     '.nwl-count{font-size:14px;color:var(--g);margin-right:auto}',
     '.nwl-count b{color:var(--d);font-weight:500}',
@@ -936,7 +954,10 @@
     ' .nwl-grid{gap:28px 20px}',
     ' .nwl-m-normal .nwl-body{grid-template-columns:minmax(0,1fr) 36%}',
     ' .nwl-m-normal .nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}',
-    ' .nwl-m-big .nwl-body{grid-template-columns:320px minmax(0,1fr)}',
+    // Expanded map: the one column of cards is as wide as a card in the
+    // default two-card view (32% - 22px = half of 64% less the gaps),
+    // Jonathan and Leonie, 7 Dec 2026.
+    ' .nwl-m-big .nwl-body{grid-template-columns:calc(32% - 22px) minmax(0,1fr)}',
     ' .nwl-m-big .nwl-grid{grid-template-columns:minmax(0,1fr)}',
     // Expanded map, one column of cards: the tall banner would be three
     // cards high at full width, so it sits centred in a tile of its own
