@@ -902,8 +902,10 @@
     // cards line up with the logo, as they do there.
     '@media (min-width:1200px) and (max-width:1919px){html.nwl-on .hero_container,html.nwl-on .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px))!important;width:100%}}',
     // The heading and its line sit on the left, above the chips.
-    'html.nwl-on .hero_section [class*="max-width"],html.nwl-on .hero_section [class*="margin-bottom"]{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}',
-    'html.nwl-on .hero_section h1,html.nwl-on .hero_section p{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important}',
+    // Region pages use the same heading block under other class names
+    // (hero_section_coworking, page_padding_coworking, an h2 line).
+    'html.nwl-on .hero_section [class*="max-width"],html.nwl-on .hero_section [class*="margin-bottom"],html.nwl-on .hero_section_coworking [class*="max-width"],html.nwl-on .hero_section_coworking [class*="margin-bottom"]{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}',
+    'html.nwl-on .hero_section h1,html.nwl-on .hero_section p,html.nwl-on .hero_section_coworking h1,html.nwl-on .hero_section_coworking .margin-bottom h2,html.nwl-on .hero_section_coworking .margin-bottom p{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important}',
     '@media (min-width:992px){',
     // The filters stay in view on a computer while the list scrolls
     // (design A, Jonathan, 6 Dec 2026): every chip and the row under
@@ -911,7 +913,7 @@
     // get a white band and a soft line so the cards pass under them.
     ' .nwl-flt{position:sticky;top:var(--nwl-nav,0px);z-index:40;background:#fff;margin:-10px -12px 0;padding:10px 12px 0}',
     ' .nwl-flt.stuck{border-bottom:1px solid var(--b);box-shadow:0 6px 10px -8px rgba(31,35,40,.25)}',
-    ' html.nwl-on .hero_section .page-padding-4{padding-left:0!important;padding-right:0!important}',
+    ' html.nwl-on .hero_section .page-padding-4,html.nwl-on .hero_section_coworking .page_padding_coworking{padding-left:0!important;padding-right:0!important}',
     ' .nwl-fab{display:none!important}',
     ' .nwl-grid{gap:28px 20px}',
     ' .nwl-m-normal .nwl-body{grid-template-columns:minmax(0,1fr) 36%}',
