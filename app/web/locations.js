@@ -1058,11 +1058,12 @@
     if (S.pin === 'cap') {
       var lo = null;
       items.forEach(function (x) { var k = coffee(x.c); if (k && (!lo || k.n < lo.n)) lo = k; });
-      return lo ? 'from ' + esc(lo.s) : '';
+      return lo ? 'From ' + esc(lo.s) : '';
     }
     var hi = 0;
     items.forEach(function (x) { if (x.c.wifi > hi) hi = x.c.wifi; });
-    return hi ? 'up to ' + mbps(hi) : '';
+    // Jonathan, 7 Dec 2026: "Up to 106 Mbps", with the unit.
+    return hi ? 'Up to ' + mbps(hi) + ' Mbps' : '';
   }
   function pinLabel(c) {
     if (S.pin === 'cap') { var k = coffee(c); return k ? esc(k.s) : ''; }
