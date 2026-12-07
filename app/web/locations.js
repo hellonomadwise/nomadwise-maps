@@ -361,7 +361,10 @@
     var n = parseFloat(raw) * (m[3] ? 1000 : 1);
     if (!(n > 0)) return null;
     // "BHT" is a common slip for Thai baht: shown as THB, the amount untouched.
-    return { t: t.replace(/BHT$/i, 'THB'), n: n, cur: cur, s: (m[1] || '') + m[2] + (m[3] || '') };
+    // On the map a price keeps its currency: "€3.50", "110 THB", "35k IDR"
+    // (Jonathan, 7 Dec 2026: Thailand's pins said only "110").
+    var unit = m[1] ? '' : ' ' + (/^bht$/i.test(m[4]) ? 'THB' : m[4]);
+    return { t: t.replace(/BHT$/i, 'THB'), n: n, cur: cur, s: (m[1] || '') + m[2] + (m[3] || '') + unit };
   }
   function capInfo() {
     var by = {};
