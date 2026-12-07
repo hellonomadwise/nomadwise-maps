@@ -1075,7 +1075,10 @@
     var pts = shown().map(pos).filter(Boolean);
     if (!pts.length) pts = CARDS.map(pos).filter(Boolean);
     if (!pts.length) return;
-    pts = core(pts);
+    // A country page opens on every region (Jonathan, 7 Dec 2026: "the
+    // map for indonesia is too zoomed in and on bali"): its regions are
+    // far apart by nature, so none is left out as a stray.
+    if (!COUNTRY || S.loc !== null) pts = core(pts);
     autoUntil = Date.now() + 900;
     if (pts.length === 1) map.setView(pts[0], 15, { animate: !!anim });
     else {
