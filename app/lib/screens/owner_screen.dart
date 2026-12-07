@@ -220,6 +220,13 @@ class _OwnerScreenState extends State<OwnerScreen> {
   // leaves the page's photos (and our own top-ups) as they are.
   bool _photosFromPage = false;
   bool _photosTouched = false;
+  // A page with five photos keeps five (Jonathan, 7 Dec 2026: "once they
+  // have 5 images, can replace or update, but they should maintain at
+  // least 5 images. so they can add more, and then select the best 5").
+  // The editor holds up to ten; the first five go on the page.
+  static const _pageMax = 5;
+  static const _holdMax = 10;
+  int _photoFloor = 0;
   // The slot a dragged photo is over, to show where it will land.
   int? _photoDropAt;
   // The hours Google shows today, when the owner has set none of their
@@ -1115,6 +1122,8 @@ class _OwnerScreenState extends State<OwnerScreen> {
       _photos = _pagePhotos.take(5).toList();
       _photosFromPage = true;
     }
+    _photoFloor =
+        (_photos.length >= _pageMax || _pagePhotos.length >= _pageMax) ? _pageMax : 0;
     final m = Map<String, dynamic>.from(
         (d['mention'] ?? oc['mention'] ?? {}) as Map);
     _mentionKind = ['Event', 'Offer', 'Announcement'].contains(m['kind'])
@@ -1159,8 +1168,9 @@ class _OwnerScreenState extends State<OwnerScreen> {
         'enquiry_email': _enquiryEmail.text.trim(),
         // The page's own photos, untouched, are not saved as the
         // owner's (see _photosFromPage).
-        'photos':
-            _photosFromPage && !_photosTouched ? <String>[] : _photos,
+        'photos': _photosFromPage && !_photosTouched
+            ? <String>[]
+            : _photos.take(_pageMax).toList(),
         if (_verified)
           'mention': {
             'kind': _mentionKind,
@@ -1448,8 +1458,9 @@ class _OwnerScreenState extends State<OwnerScreen> {
           : 'Preview: photos cannot be added here.');
       return;
     }
-    if (_photos.length >= 5) {
-      setState(() => _savedNote = 'Five photos is the limit for a page.');
+    if (_photos.length >= _holdMax) {
+      setState(() => _savedNote = 'You can hold ten photos here. Your page '
+          'shows the first five.');
       return;
     }
     try {
@@ -1457,7 +1468,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
           maxWidth: 1600, maxHeight: 1600, imageQuality: 85);
       if (picked.isEmpty) return;
       setState(() => _saving = true);
-      for (final x in picked.take(5 - _photos.length)) {
+      for (final x in picked.take(_holdMax - _photos.length)) {
         final bytes = await x.readAsBytes();
         final ext = x.name.toLowerCase().endsWith('.png') ? 'png' : 'jpg';
         final link = await _supabase.ownerUploadPhoto(bytes, ext);
@@ -1515,6 +1526,11 @@ class _OwnerScreenState extends State<OwnerScreen> {
   /// Asks before a photo is taken out (the bin under each photo).
   Future<void> _confirmRemovePhoto(int i) async {
     if (i < 0 || i >= _photos.length) return;
+    if (_photos.length <= _photoFloor) {
+      setState(() => _savedNote = 'Your page keeps five photos. Add a new '
+          'one first, or press Replace to swap this one.');
+      return;
+    }
     final p = _photos[i];
     final yes = await _ownerDialog<bool>(
       context: context,
@@ -6925,7 +6941,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
         if (_facts[key] == true) _siteTags[key] ?? key
     ];
     final photos = _photos.isNotEmpty
-        ? _photos
+        ? _photos.take(_pageMax).toList()
         : _pagePhotos.isNotEmpty
             ? _pagePhotos
             : List<String>.from((v['google_photos'] ?? const []) as List);
@@ -6958,10 +6974,17 @@ class _OwnerScreenState extends State<OwnerScreen> {
             'Photos',
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                  'Up to five. The first is the large photo at the top of '
-                  'your page. Drag a photo to change the order (on a '
-                  'phone, press and hold it first), or press the star to '
-                  'make it the main one.',
+                  _photoFloor > 0
+                      ? 'Your page shows five photos. Add more if you like '
+                          '(up to ten here), then drag your best five to the '
+                          'front: only the first five go on your page. The '
+                          'first is the large photo at the top. On a phone, '
+                          'press and hold a photo to move it.'
+                      : 'Up to five on your page. You can add more here and '
+                          'drag your best five to the front. The first is the '
+                          'large photo at the top of your page. Drag a photo '
+                          'to change the order (on a phone, press and hold it '
+                          'first), or press the star to make it the main one.',
                   style: muted),
               const SizedBox(height: 12),
               // Two across on a phone, so five photos are not a long
@@ -6972,7 +6995,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
                     : _slotW;
                 return Wrap(spacing: 10, runSpacing: 10, children: [
                   for (var i = 0; i < _photos.length; i++) _photoSlot(i, w: w),
-                  if (_photos.length < 5) _addPhotoSlot(w: w),
+                  if (_photos.length < _holdMax) _addPhotoSlot(w: w),
                 ]);
               }),
             ]))
@@ -7710,7 +7733,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
     // Their own photos once added; else the ones on the page today;
     // else Google's.
     final photos = _photos.isNotEmpty
-        ? _photos
+        ? _photos.take(_pageMax).toList()
         : _pagePhotos.isNotEmpty
             ? _pagePhotos
             : List<String>.from((v['google_photos'] ?? const []) as List);
@@ -8192,6 +8215,30 @@ class _OwnerScreenState extends State<OwnerScreen> {
                     color: Brand.field,
                     child: const Icon(Icons.broken_image_outlined))),
           ),
+          if (i >= _pageMax)
+            Positioned.fill(
+              child: Container(
+                decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: .45),
+                    borderRadius: BorderRadius.circular(8)),
+              ),
+            ),
+          if (i >= _pageMax)
+            Positioned(
+              left: 6,
+              top: 6,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: .62),
+                    borderRadius: BorderRadius.circular(6)),
+                child: const Text('Not on your page',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700)),
+              ),
+            ),
           if (i == 0)
             Positioned(
               left: 6,
@@ -8298,7 +8345,9 @@ class _OwnerScreenState extends State<OwnerScreen> {
           IconButton(
             tooltip: _photos.length == 1
                 ? 'A page needs at least one photo'
-                : 'Remove this photo',
+                : _photos.length <= _photoFloor
+                    ? 'Your page keeps five photos: add one first'
+                    : 'Remove this photo',
             style: IconButton.styleFrom(
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap),
             visualDensity: VisualDensity.compact,
