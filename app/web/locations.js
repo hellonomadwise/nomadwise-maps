@@ -794,6 +794,7 @@
     '.nwl-pin.hot i,.nwl-pin:hover i{transform:scale(1.4);opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}',
     '.nwl-clu{background:none;border:0}',
     '.nwl-clu b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #2C2C2C;color:#2C2C2C;font:500 13px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}',
+    '.nwl-clu em{position:absolute;left:17px;top:38px;transform:translateX(-50%);white-space:nowrap;font:500 11px/1 Roboto,system-ui,sans-serif;font-style:normal;color:#2C2C2C;background:#fff;border:1px solid #E3E5E8;border-radius:8px;padding:4px 6px;box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none}',
     '.nwl-clu.hot b{border-color:#FF444F;box-shadow:0 0 0 4px rgba(255,68,79,.28)}',
     '.nwl-pop .leaflet-popup-content-wrapper{border-radius:8px;padding:0;box-shadow:0 8px 24px rgba(31,35,40,.2)}',
     '.nwl-pop .leaflet-popup-content{margin:0;width:auto!important;font-family:Roboto,system-ui,sans-serif}',
@@ -974,6 +975,18 @@
   // (Jonathan, 2 Dec 2026). A space without one keeps its plain dot.
   // Where cafes have cappuccino prices a switch on the map lets the
   // pins say those instead; a coworking space then keeps a dot.
+  // The best value in a group, under its circle: the fastest Wi-Fi, or
+  // the cheapest cappuccino (same currency as the page).
+  function cluText(items) {
+    if (S.pin === 'cap') {
+      var lo = null;
+      items.forEach(function (x) { var k = coffee(x.c); if (k && (!lo || k.n < lo.n)) lo = k; });
+      return lo ? 'from ' + esc(lo.s) : '';
+    }
+    var hi = 0;
+    items.forEach(function (x) { if (x.c.wifi > hi) hi = x.c.wifi; });
+    return hi ? 'up to ' + mbps(hi) : '';
+  }
   function pinLabel(c) {
     if (S.pin === 'cap') { var k = coffee(c); return k ? esc(k.s) : ''; }
     return c.wifi ? mbps(c.wifi) + ' Mbps' : '';
@@ -999,22 +1012,52 @@
     // So short labels (cappuccino prices) and dots sit closer together
     // than long ones, and more of them show (Jonathan, 6 Dec 2026: "the
     // listings are being clustered too soon").
+    // A group is drawn as a 34px circle with its best value in a small
+    // label underneath (design B, 7 Dec 2026), so its footprint runs
+    // from 17px above its centre to 44px below, and as wide as that label.
     var z = map.getZoom(), lap = 4, groups = {}, gl = [];
+    function cut(t) { return t.replace(/&[a-z#0-9]+;/gi, 'x'); }
+    function fitGroup(g) {
+      var t = cut(cluText(g.items)), hw = Math.max(17, t ? (14 + t.length * 6) / 2 : 0);
+      g.x0 = g.x - hw; g.x1 = g.x + hw; g.y0 = g.y - 17; g.y1 = g.y + (t ? 44 : 17);
+    }
     list.forEach(function (it) {
       var pt = map.project(it.p, z), g = null;
-      var lb = pinLabel(it.c).replace(/&[a-z#0-9]+;/gi, 'x');
-      var w = lb ? 17 + lb.length * 6.7 : 22, h = lb ? 25 : 22;
+      var lb = cut(pinLabel(it.c));
+      var hw = (lb ? 17 + lb.length * 6.7 : 22) / 2, hh = (lb ? 25 : 22) / 2;
       if (z < 17) {
         for (var i = 0; i < gl.length; i++) {
-          var dx = Math.abs(gl[i].x - pt.x), dy = Math.abs(gl[i].y - pt.y);
-          if (dx < (gl[i].w + w) / 2 - lap && dy < (gl[i].h + h) / 2 - lap) { g = gl[i]; break; }
+          var o = gl[i];
+          if (pt.x - hw < o.x1 - lap && pt.x + hw > o.x0 + lap && pt.y - hh < o.y1 - lap && pt.y + hh > o.y0 + lap) { g = o; break; }
         }
       }
-      if (!g) { g = { x: pt.x, y: pt.y, w: w, h: h, items: [] }; gl.push(g); groups[gl.length] = g.items; }
-      // A bubble is 34px across: the group keeps at least that size.
-      else { g.w = Math.max(g.w, 34); g.h = Math.max(g.h, 34); }
+      it._pt = pt; it._hw = hw; it._hh = hh;
+      if (!g) { g = { x: pt.x, y: pt.y, x0: pt.x - hw, x1: pt.x + hw, y0: pt.y - hh, y1: pt.y + hh, items: [] }; gl.push(g); }
       g.items.push(it);
+      if (g.items.length > 1) { centre(g); fitGroup(g); }
     });
+    // A group grows when its label is added, and sits where the average
+    // of its spaces is: join anything it now covers, until nothing
+    // covers anything.
+    function centre(g) {
+      var sx = 0, sy = 0;
+      g.items.forEach(function (x) { sx += x._pt.x; sy += x._pt.y; });
+      g.x = sx / g.items.length; g.y = sy / g.items.length;
+    }
+    function hit(a, b) { return a.x0 < b.x1 - lap && a.x1 > b.x0 + lap && a.y0 < b.y1 - lap && a.y1 > b.y0 + lap; }
+    for (var pass = 0, moved = z < 17; moved && pass < 30; pass++) {
+      moved = false;
+      for (var i = 0; i < gl.length && !moved; i++) {
+        for (var j = i + 1; j < gl.length; j++) {
+          if (!hit(gl[i], gl[j])) continue;
+          gl[i].items = gl[i].items.concat(gl[j].items);
+          gl.splice(j, 1);
+          centre(gl[i]); fitGroup(gl[i]);
+          moved = true; break;
+        }
+      }
+    }
+    gl.forEach(function (g, i) { groups[i + 1] = g.items; });
     Object.keys(groups).forEach(function (k) {
       var g = groups[k];
       if (g.length === 1) {
@@ -1036,7 +1079,7 @@
         g.forEach(function (x) { la += x.p[0]; lo += x.p[1]; });
         var isHot = g.some(function (x) { return x.c.slug === hot; });
         var cm = L.marker([la / g.length, lo / g.length], {
-          icon: L.divIcon({ className: 'nwl-clu' + (isHot ? ' hot' : ''), html: '<b>' + g.length + '</b>', iconSize: [34, 34], iconAnchor: [17, 17] }),
+          icon: L.divIcon({ className: 'nwl-clu' + (isHot ? ' hot' : ''), html: '<b>' + g.length + '</b>' + (function (t) { return t ? '<em>' + t + '</em>' : ''; })(cluText(g)), iconSize: [34, 34], iconAnchor: [17, 17] }),
           keyboard: false, zIndexOffset: 800
         });
         cm.on('click', function () {
