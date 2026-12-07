@@ -53,6 +53,30 @@
         document.head.appendChild(ls);
       } else nwlShow();
     }
+    // Region pages in the same design (Jonathan, 7 Dec 2026). Preview
+    // only for now: NWR_LIVE false means a region page gets the new
+    // design only in a tab opened with ?preview=1 (until ?preview=0).
+    var NWR_LIVE = false;
+    if (/^\/region\/[a-z0-9-]+\/?$/i.test(location.pathname || '')) {
+      var nwrGo = NWR_LIVE;
+      try {
+        var pvr = /[?&]preview=([01])(&|$)/.exec(location.search || '');
+        if (pvr) {
+          if (pvr[1] === '1') { sessionStorage.setItem('nwr_preview', '1'); localStorage.removeItem('nwr_off'); }
+          else { sessionStorage.removeItem('nwr_preview'); localStorage.setItem('nwr_off', '1'); }
+        }
+        nwrGo = NWR_LIVE ? localStorage.getItem('nwr_off') !== '1' : sessionStorage.getItem('nwr_preview') === '1';
+      } catch (e5) {}
+      if (nwrGo) {
+        window.__nwrLive = NWR_LIVE;
+        var me2 = document.currentScript;
+        var from2 = me2 && me2.src && /crumb\.js/.test(me2.src) ? me2.src.replace(/crumb\.js.*$/, '') : 'https://nomadmaps.io/';
+        var rs = document.createElement('script');
+        rs.src = from2 + 'locations.js';
+        rs.async = true;
+        document.head.appendChild(rs);
+      }
+    }
   } catch (e) {
     try { document.documentElement.classList.remove('nwl-pre'); } catch (e4) {}
   }

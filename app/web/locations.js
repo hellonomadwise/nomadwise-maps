@@ -30,17 +30,24 @@
 (function () {
   'use strict';
   if (window.__nwLoc) return;
-  var pm = /^\/locations\/([a-z0-9-]+)\/?$/i.exec(location.pathname || '');
+  // Region pages (/region/<slug>) get the same design (Jonathan, 7 Dec
+  // 2026: "i would like it to be consistent with location pages"), with
+  // a row of area chips on top and every space of the region in one list.
+  // They have their own switch in crumb.js (NWR_LIVE) and their own
+  // preview keys, so the location pages are not touched by it.
+  var pm = /^\/(locations|region)\/([a-z0-9-]+)\/?$/i.exec(location.pathname || '');
   if (!pm) return;
-  var LIVE = window.__nwlLive === true;
+  var REGION = pm[1].toLowerCase() === 'region';
+  var KP = REGION ? 'nwr' : 'nwl';
+  var LIVE = (REGION ? window.__nwrLive : window.__nwlLive) === true;
   var ON = false;
   try {
     var pv = /[?&]preview=([01])(&|$)/.exec(location.search || '');
     if (pv) {
-      if (pv[1] === '1') { sessionStorage.setItem('nwl_preview', '1'); localStorage.removeItem('nwl_off'); }
-      else { sessionStorage.removeItem('nwl_preview'); localStorage.setItem('nwl_off', '1'); }
+      if (pv[1] === '1') { sessionStorage.setItem(KP + '_preview', '1'); localStorage.removeItem(KP + '_off'); }
+      else { sessionStorage.removeItem(KP + '_preview'); localStorage.setItem(KP + '_off', '1'); }
     }
-    ON = LIVE ? localStorage.getItem('nwl_off') !== '1' : sessionStorage.getItem('nwl_preview') === '1';
+    ON = LIVE ? localStorage.getItem(KP + '_off') !== '1' : sessionStorage.getItem(KP + '_preview') === '1';
   } catch (e) { ON = LIVE || /[?&]preview=1(&|$)/.test(location.search || ''); }
   // The head script on the Locations template holds the page unseen so
   // the old layout never flashes. show() lets it be seen: once the new
@@ -51,7 +58,7 @@
   if (!ON) { show(); return; }
   window.__nwLoc = true;
 
-  var LOC = pm[1].toLowerCase();
+  var LOC = pm[2].toLowerCase();
   var BASE = 'https://nomadmaps.io/';
   try {
     var cs = document.currentScript;
@@ -73,6 +80,8 @@
     try {
       if (window.posthog && window.posthog.capture) {
         props = props || {}; props.location = LOC; props.preview = true; props.live = LIVE;
+        // Region pages send the same events under region_ names.
+        if (REGION) { ev = ev.replace(/^location_/, 'region_'); props.region = LOC; }
         window.posthog.capture(ev, props);
       }
     } catch (e) {}
@@ -126,7 +135,10 @@
   var ROWS = [];         // every row with a position
   var OUT = {};          // slug -> a card made from a row outside this area
   var PHOTO = {};        // slug -> photo address found on the space's own page
-  var S = { chips: {}, sort: '', q: '', at: null, cap: null, pin: 'wifi', map: 'normal', area: null, sheet: false };
+  var S = { chips: {}, sort: '', q: '', at: null, cap: null, pin: 'wifi', map: 'normal', area: null, sheet: false, loc: null };
+  var AREAS = [];        // region pages: {name, n}, biggest first
+  var ASLUG = {};        // region pages: area name -> its location page slug
+  var PRE = null;        // region pages: every card, read from all the list's pages
   try { if (sessionStorage.getItem('nwl_pin') === 'cap') S.pin = 'cap'; } catch (e) {}
   // Opening hours go by today's day of the week (monday is 0).
   var DAY = (new Date().getDay() + 6) % 7, HRS = {};
@@ -139,9 +151,11 @@
   function wide() { return window.innerWidth >= 992; }
 
   // ------------------------------------------------------- read the old page
-  function readCards() {
-    var out = [], seen = {};
-    [].forEach.call(document.querySelectorAll('.w-dyn-item'), function (it, idx) {
+  function readCards(scope, base, seen) {
+    var out = [];
+    seen = seen || {};
+    base = base || 0;
+    [].forEach.call((scope || document).querySelectorAll('.w-dyn-item'), function (it, idx) {
       if (it.closest('#nwl')) return;
       var a = it.querySelector('a.card-wrapper[href*="/coworking/"]') || it.querySelector('a[href*="/coworking/"]');
       if (!a || !it.querySelector('[fs-cmsfilter-field="name"]')) return;
@@ -161,9 +175,14 @@
       var pt = it.querySelector('.premium-tag');
       var nm = clean(it.querySelector('[fs-cmsfilter-field="name"]').textContent);
       var ln = it.querySelector('.location-name');
-      if (!placeName && ln) placeName = clean(ln.textContent);
+      if (!REGION && !placeName && ln) placeName = clean(ln.textContent);
+      if (REGION && !placeName) {
+        var rg = it.querySelector('[fs-cmsfilter-field="regions"]');
+        if (rg) placeName = clean(rg.textContent);
+      }
       out.push({
-        slug: slug, name: nm, cafe: typeName === 'cafe', feat: feat, idx: idx,
+        slug: slug, name: nm, cafe: typeName === 'cafe', feat: feat, idx: base + idx,
+        area: ln ? clean(ln.textContent) : '',
         img: img ? (img.getAttribute('src') || '') : '', srcset: img ? (img.getAttribute('srcset') || '') : '',
         wifi: wf ? parseFloat(clean(wf.textContent)) || 0 : 0,
         rating: rt ? parseFloat(clean(rt.textContent)) || 0 : 0,
@@ -210,6 +229,8 @@
         if (typeof r.a === 'number' && typeof r.o === 'number') ROWS.push(r);
       });
       HRS = {};
+      ASLUG = {};
+      CARDS.forEach(function (c) { var r = DATA[c.slug]; if (c.area && r && r.l && !ASLUG[c.area]) ASLUG[c.area] = r.l; });
       setCap();
       var at = root.querySelector('.nwl-at');
       if (at) at.hidden = !rows.some(function (r) { return r.h; });
@@ -352,6 +373,7 @@
 
   // ---------------------------------------------------------------- filters
   function match(c) {
+    if (S.loc !== null && c.area !== S.loc) return false;
     if (S.q && c.name.toLowerCase().indexOf(S.q) < 0) return false;
     if (S.at !== null && !openAt(c, S.at)) return false;
     // The cappuccino slider is about cafes: one over the price, or with
@@ -594,6 +616,21 @@
         : '<button type="button" class="nwl-btn nwl-back">Back to ' + esc(placeName || 'this area') + '</button>') +
       '<p class="nwl-none-own">Run a cafe or coworking space here? <a href="https://nomadmaps.io/" target="_blank" rel="noopener">List it on Nomadwise</a></p></div>';
   }
+  // Region pages: one chip per area, biggest first, with its number of
+  // spaces. One area at a time; "All areas" (or the chosen chip again)
+  // goes back to the whole region. On a computer the first ten show and
+  // the rest open with "+N more"; on a phone they slide in one row.
+  var AMAX = 10, aAll = false;
+  function areasHtml() {
+    if (!REGION || AREAS.length < 2) return '';
+    var h = '<button type="button" class="nwl-ach' + (S.loc === null ? ' on' : '') + '" data-a="" aria-pressed="' + (S.loc === null) + '">All areas <i>' + CARDS.length + '</i></button>';
+    AREAS.forEach(function (a, i) {
+      var on = S.loc === a.name;
+      h += '<button type="button" class="nwl-ach' + (i >= AMAX && !on ? ' nwl-ax' : '') + (on ? ' on' : '') + '" data-a="' + esc(a.name) + '" aria-pressed="' + on + '">' + esc(a.name) + ' <i>' + a.n + '</i></button>';
+    });
+    if (AREAS.length > AMAX) h += '<button type="button" class="nwl-ach nwl-amore">' + (aAll ? 'Fewer areas' : '+' + (AREAS.length - AMAX) + ' more') + '</button>';
+    return h;
+  }
   // A card already drawn is kept and moved, not rebuilt, so its photo does
   // not load again when a filter changes.
   var CEL = {};
@@ -615,9 +652,16 @@
     var ch = chipsHtml();
     [].forEach.call(document.querySelectorAll('.nwl-chips'), function (el) { el.innerHTML = ch; el.hidden = !ch || few; });
     root.querySelector('.nwl-bar').classList.toggle('nwl-few', few);
+    var ar = root.querySelector('.nwl-areas');
+    if (ar) { var asl = ar.scrollLeft; ar.innerHTML = areasHtml(); ar.scrollLeft = asl; }
     var cnt = root.querySelector('.nwl-count');
     var total = S.area ? list.length : CARDS.length;
-    cnt.innerHTML = S.area
+    if (S.loc !== null && !S.area) {
+      var inA = CARDS.filter(function (c) { return c.area === S.loc; }).length, sl = ASLUG[S.loc];
+      cnt.innerHTML = (list.length === inA ? '<b>' + inA + '</b> ' + (inA === 1 ? 'space' : 'spaces') + ' in ' + esc(S.loc)
+        : '<b>' + list.length + '</b> of ' + inA + ' spaces in ' + esc(S.loc) + ' <button type="button" class="nwl-clear">Clear filters</button>') +
+        (sl ? ' <a class="nwl-alink" href="/locations/' + esc(sl) + '">See the ' + esc(S.loc) + ' page</a>' : '');
+    } else cnt.innerHTML = S.area
       ? '<b>' + list.length + '</b> ' + (list.length === 1 ? 'space' : 'spaces') + ' in this part of the map <button type="button" class="nwl-back">Back to ' + esc(placeName || 'this area') + '</button>'
       : (list.length === total ? '<b>' + total + '</b> ' + (total === 1 ? 'space' : 'spaces')
         : '<b>' + list.length + '</b> of ' + total + ' spaces' + ' <button type="button" class="nwl-clear">Clear filters</button>');
@@ -648,6 +692,16 @@
     '.nwl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}',
     '.nwl-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
     '.nwl-chip:hover{border-color:#C9CED4}',
+    '.nwl-areas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}',
+    '.nwl-areas:empty{display:none}',
+    '.nwl-ach{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
+    '.nwl-ach i{font-style:normal;font-weight:400;color:var(--g)}',
+    '.nwl-ach:hover{border-color:#C9CED4}',
+    '.nwl-ach.on{background:var(--d);border-color:var(--d);color:#fff}',
+    '.nwl-ach.on i{color:#D5D9DE}',
+    '.nwl-areas:not(.all) .nwl-ax{display:none}',
+    '.nwl-alink{padding:0 0 0 8px;font:500 14px Roboto,system-ui,sans-serif;color:var(--d);text-decoration:none}',
+    '.nwl-alink:hover{color:var(--r)}',
     '.nwl-chip.on{background:#FFF1F2;border-color:var(--r)}',
     '.nwl-chip.on .nwl-i{color:var(--r);width:14px;height:14px}',
     '.nwl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 16px;min-height:40px}',
@@ -825,6 +879,10 @@
     ' .nwl{max-width:100vw;padding:0 16px 88px}',
     ' .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
     ' .nwl-chips::-webkit-scrollbar{display:none}',
+    ' .nwl-areas{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
+    ' .nwl-areas::-webkit-scrollbar{display:none}',
+    ' .nwl-areas .nwl-ax{display:inline-flex!important}',
+    ' .nwl-areas .nwl-amore{display:none}',
     // Filter bar in two rows (Jonathan, 3 Dec 2026): Cappuccino price beside
     // Opening times, then Sort by beside Search. A control missing on a page
     // lets its neighbour take the row.
@@ -1165,7 +1223,13 @@
     var filters = document.querySelector('.filters_container');
     var first = document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]');
     if (!filters || !first) return false;
-    CARDS = readCards();
+    CARDS = PRE || readCards();
+    if (REGION) {
+      var cnt0 = {};
+      CARDS.forEach(function (c) { if (c.area) cnt0[c.area] = (cnt0[c.area] || 0) + 1; });
+      AREAS = Object.keys(cnt0).map(function (k) { return { name: k, n: cnt0[k] }; })
+        .sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); });
+    }
     // A page with one, two or three spaces opens with the expanded map, so the
     // map and the nearby pins fill the page (Jonathan, 2 Dec 2026). A visitor's
     // own choice on these small pages is remembered apart from the big pages.
@@ -1207,7 +1271,8 @@
     root.id = 'nwl';
     root.className = 'nwl nwl-nomap nwl-m-' + S.map;
     root.innerHTML =
-      '<div class="nwl-flt"><div class="nwl-chips" role="group" aria-label="Filters"></div>' +
+      '<div class="nwl-flt">' + (REGION ? '<div class="nwl-areas" role="group" aria-label="Areas"></div>' : '') +
+      '<div class="nwl-chips" role="group" aria-label="Filters"></div>' +
       '<div class="nwl-bar"><div class="nwl-count"></div>' +
       '<div class="nwl-capw" hidden><button type="button" class="nwl-cap" aria-haspopup="true"></button>' +
       '<div class="nwl-capp" hidden><div class="nwl-capr"><span>Cappuccino up to</span><b class="nwl-capv"></b></div>' +
@@ -1256,6 +1321,9 @@
     // In: our page before the old chips row; the old rows hidden.
     filters.parentNode.insertBefore(root, filters);
     oldNodes = [filters, block].concat([].slice.call(document.querySelectorAll('.sort_wrapper-container')));
+    // Region pages: the old row of area chips in the heading goes; ours
+    // sits on top of the filters.
+    if (REGION) oldNodes = oldNodes.concat([].slice.call(document.querySelectorAll('.location_filters_container')));
     oldNodes.forEach(function (n) { n.setAttribute('data-nwl-old', '1'); });
     document.body.appendChild(fab);
     document.body.appendChild(sheet);
@@ -1332,6 +1400,21 @@
         else if (what === 'at') { S.at = null; var a0 = root.querySelector('.nwl-at'); a0.value = ''; a0.classList.remove('on'); }
         else if (what === 'cap') { S.cap = null; showCap(); }
         track('location_filter_removed', { what: what });
+        render();
+        return;
+      }
+      var ac = e.target.closest('.nwl-ach');
+      if (ac) {
+        if (ac.classList.contains('nwl-amore')) {
+          aAll = !aAll;
+          root.querySelector('.nwl-areas').classList.toggle('all', aAll);
+          ac.textContent = aAll ? 'Fewer areas' : '+' + (AREAS.length - AMAX) + ' more';
+          return;
+        }
+        var an = ac.getAttribute('data-a');
+        S.loc = !an || S.loc === an ? null : an;
+        S.area = null; userMoved = false;
+        track('location_area', { area: S.loc || 'all' });
         render();
         return;
       }
@@ -1478,13 +1561,56 @@
     } catch (e) {}
   }
 
+  // A region page holds its spaces 24 at a time over several pages
+  // (?xxxx_page=2, 3, ...). Every page is read first, eight at a time,
+  // so the list, the counts and the map cover the whole region. Gives
+  // up after six seconds and goes on with what it has.
+  function readAll(done) {
+    var first = document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]');
+    var lst = first && first.closest('.w-dyn-list');
+    var nx = lst && lst.querySelector('.w-pagination-next');
+    var m = nx && /[?&]([a-z0-9]+_page)=(\d+)/i.exec(nx.getAttribute('href') || '');
+    var seen = {}, cards = readCards(document, 0, seen), over = false;
+    if (!m) return done(cards);
+    var key = m[1];
+    var tm = setTimeout(function () { over = true; done(cards); }, 6000);
+    function batch(from) {
+      var ps = [];
+      for (var n = from; n < from + 8; n++) {
+        ps.push(fetch(location.pathname + '?' + key + '=' + n, { credentials: 'same-origin' })
+          .then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }));
+      }
+      Promise.all(ps).then(function (ts) {
+        if (over) return;
+        var more = false;
+        ts.forEach(function (t, i) {
+          if (!t) return;
+          var d = new DOMParser().parseFromString(t, 'text/html');
+          cards = cards.concat(readCards(d, (from + i) * 1000, seen));
+          if (i === ts.length - 1) {
+            var f2 = d.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]');
+            var l2 = f2 && f2.closest('.w-dyn-list');
+            more = !!(l2 && l2.querySelector('.w-pagination-next'));
+          }
+        });
+        if (more && from < 40) batch(from + 8);
+        else { clearTimeout(tm); over = true; done(cards); }
+      }).catch(function () { if (!over) { clearTimeout(tm); over = true; done(cards); } });
+    }
+    batch(+m[2]);
+  }
   function start() {
+    if (REGION && !PRE) {
+      try { readAll(function (cards) { PRE = cards; start(); }); }
+      catch (e) { show(); }
+      return;
+    }
     try {
       var drawn = build();
       show();
       if (!drawn) return;
       loadData();
-      track('location_preview_view', { spaces: CARDS.length, phone: !wide() });
+      track('location_preview_view', { spaces: CARDS.length, areas: AREAS.length, phone: !wide() });
     } catch (e) {
       off();
       show();
