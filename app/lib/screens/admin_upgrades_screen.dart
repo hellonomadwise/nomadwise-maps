@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../services/supabase_service.dart';
 import '../theme.dart';
+import 'photos_overview_screen.dart';
 import 'website_screen.dart' show openLivePagePhotos;
 
 /// The database's own words for a refused action.
@@ -2374,7 +2375,16 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
   Widget build(BuildContext context) {
     final rows = _rows;
     return Scaffold(
-      appBar: AppBar(title: const Text('Pages short of photos')),
+      appBar: AppBar(title: const Text('Pages short of photos'), actions: [
+        // What share of views see 5+ photos (Jonathan, 7 Dec 2026).
+        TextButton.icon(
+            onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                    builder: (_) => const PhotosOverviewScreen())),
+            icon: const Icon(Icons.bar_chart, size: 18),
+            label: const Text('Photos overview')),
+        const SizedBox(width: 6),
+      ]),
       body: _error != null
           ? Center(
               child: Padding(
