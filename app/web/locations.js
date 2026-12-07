@@ -35,11 +35,16 @@
   // a row of area chips on top and every space of the region in one list.
   // They have their own switch in crumb.js (NWR_LIVE) and their own
   // preview keys, so the location pages are not touched by it.
-  var pm = /^\/(locations|region)\/([a-z0-9-]+)\/?$/i.exec(location.pathname || '');
+  var pm = /^\/(locations|region|country)\/([a-z0-9-]+)\/?$/i.exec(location.pathname || '');
   if (!pm) return;
   var REGION = pm[1].toLowerCase() === 'region';
-  var KP = REGION ? 'nwr' : 'nwl';
-  var LIVE = (REGION ? window.__nwrLive : window.__nwlLive) === true;
+  // Country pages (Jonathan, 7 Dec 2026: "upgrade the /country/ pages per
+  // how the region pages are"): every space of the country from the
+  // spaces file, with a chip per region in place of the area chips.
+  var COUNTRY = pm[1].toLowerCase() === 'country';
+  var GROUP = REGION || COUNTRY;
+  var KP = REGION ? 'nwr' : COUNTRY ? 'nwc' : 'nwl';
+  var LIVE = (REGION ? window.__nwrLive : COUNTRY ? window.__nwcLive : window.__nwlLive) === true;
   var ON = false;
   try {
     var pv = /[?&]preview=([01])(&|$)/.exec(location.search || '');
@@ -82,6 +87,7 @@
         props = props || {}; props.location = LOC; props.preview = true; props.live = LIVE;
         // Region pages send the same events under region_ names.
         if (REGION) { ev = ev.replace(/^location_/, 'region_'); props.region = LOC; }
+        if (COUNTRY) { ev = ev.replace(/^location_/, 'country_'); props.country = LOC; }
         window.posthog.capture(ev, props);
       }
     } catch (e) {}
@@ -209,7 +215,10 @@
   }
   function readChips() {
     var out = [], seen = {};
-    [].forEach.call(document.querySelectorAll('.filters_container label'), function (l) {
+    // Country pages keep their feature filters in their own block; their
+    // .filters_container holds other lists.
+    var sel = COUNTRY && document.querySelector('.coworking_filters_container label') ? '.coworking_filters_container label' : '.filters_container label';
+    [].forEach.call(document.querySelectorAll(sel), function (l) {
       var f = l.querySelector('[fs-cmsfilter-field]');
       var name = clean(f ? f.getAttribute('fs-cmsfilter-field') : '');
       var key = name.toLowerCase();
@@ -232,6 +241,33 @@
     });
   }
 
+  // Country pages: every space of the country, from spaces.json ('y' is
+  // the country, 'g' and 'gn' the region, migration 395), best rated
+  // first; Featured come first in render as on every page. The photos
+  // of the few cards the page itself carries are used, the rest are read
+  // from each space's own page as they scroll into view.
+  function countryCards(rows) {
+    var pics = {};
+    [].forEach.call(document.querySelectorAll('.w-dyn-item a[href*="/coworking/"]'), function (a) {
+      var it = a.closest('.w-dyn-item'), img = it && (it.querySelector('img.directory_listing_image') || it.querySelector('.blog38_image-wrapper img:not([src$=".svg"])'));
+      var sl = (a.getAttribute('href') || '').split('?')[0].replace(/\/$/, '').split('/').pop().toLowerCase();
+      if (sl && img && !pics[sl]) pics[sl] = [img.getAttribute('src') || '', img.getAttribute('srcset') || ''];
+    });
+    var mine = rows.filter(function (r) { return r && r.s && r.y === LOC && r.gn; });
+    mine.sort(function (a, b) {
+      return ((b.r || 0) * Math.log(1 + (b.v || 0))) - ((a.r || 0) * Math.log(1 + (a.v || 0))) || (a.n < b.n ? -1 : 1);
+    });
+    return mine.map(function (r, i) {
+      var feat = {};
+      (r.k || '').split('').forEach(function (c) { if (LETTER[c]) feat[LETTER[c]] = 1; });
+      if (r.q === 1) feat['pass required'] = 1;
+      feat[r.t === 'f' ? 'cafe' : 'coworking space'] = 1;
+      var p = pics[r.s] || ['', ''];
+      return { slug: r.s, name: r.n, cafe: r.t === 'f', feat: feat, idx: i, area: r.gn, region: r.g,
+        img: p[0], srcset: p[1], wifi: r.w || 0, rating: r.r || 0, reviews: r.v || 0, premium: r.m === 1 };
+    });
+  }
+
   // --------------------------------------------------------------- the data
   function loadData() {
     fetch(BASE + 'data/spaces.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -245,7 +281,10 @@
       });
       HRS = {};
       ASLUG = {};
-      CARDS.forEach(function (c) { var r = DATA[c.slug]; if (c.area && r && r.l && !ASLUG[c.area]) ASLUG[c.area] = r.l; });
+      CARDS.forEach(function (c) {
+        var r = DATA[c.slug], to = r && (COUNTRY ? r.g : r.l);
+        if (c.area && to && !ASLUG[c.area]) ASLUG[c.area] = to;
+      });
       setCap();
       var at = root.querySelector('.nwl-at');
       if (at) at.hidden = !rows.some(function (r) { return r.h; });
@@ -637,9 +676,9 @@
   // the rest open with "+N more"; on a phone they slide in one row.
   var AMAX = 10, aAll = false;
   function areasHtml() {
-    if (!REGION || AREAS.length < 2) return '';
+    if (!GROUP || AREAS.length < 2) return '';
     var all = S.loc === null && !S.area;
-    var h = '<button type="button" class="nwl-ach' + (all ? ' on' : '') + '" data-a="" aria-pressed="' + all + '">All areas <i>' + CARDS.length + '</i></button>';
+    var h = '<button type="button" class="nwl-ach' + (all ? ' on' : '') + '" data-a="" aria-pressed="' + all + '">' + (COUNTRY ? 'All regions' : 'All areas') + ' <i>' + CARDS.length + '</i></button>';
     AREAS.forEach(function (a, i) {
       var on = S.loc === a.name;
       h += '<button type="button" class="nwl-ach' + (i >= AMAX && !on ? ' nwl-ax' : '') + (on ? ' on' : '') + '" data-a="' + esc(a.name) + '" aria-pressed="' + on + '">' + esc(a.name) + ' <i>' + a.n + '</i></button>';
@@ -671,7 +710,7 @@
     var ar = root.querySelector('.nwl-areas');
     if (ar) { var asl = ar.scrollLeft; ar.innerHTML = areasHtml(); ar.scrollLeft = asl; }
     var cba = root.querySelector('.nwl-cba'), cbn = root.querySelector('.nwl-cbn'), nOn = Object.keys(S.chips).length;
-    if (cba) { cba.innerHTML = esc(S.loc === null ? 'All areas' : S.loc) + ico(I.down); cba.hidden = AREAS.length < 2; }
+    if (cba) { cba.innerHTML = esc(S.loc === null ? (COUNTRY ? 'All regions' : 'All areas') : S.loc) + ico(I.down); cba.hidden = AREAS.length < 2; }
     if (cbn) { cbn.textContent = nOn ? String(nOn) : ''; cbn.hidden = !nOn; }
     var cbf = root.querySelector('.nwl-cbf');
     if (cbf) cbf.hidden = !ch || few;
@@ -681,7 +720,7 @@
       var inA = CARDS.filter(function (c) { return c.area === S.loc; }).length, sl = ASLUG[S.loc];
       cnt.innerHTML = (list.length === inA ? '<b>' + inA + '</b> ' + (inA === 1 ? 'space' : 'spaces') + ' in ' + esc(S.loc)
         : '<b>' + list.length + '</b> of ' + inA + ' spaces in ' + esc(S.loc) + ' <button type="button" class="nwl-clear">Clear filters</button>') +
-        (sl ? ' <a class="nwl-alink" href="/locations/' + esc(sl) + '">See the ' + esc(S.loc) + ' page</a>' : '');
+        (sl ? ' <a class="nwl-alink" href="/' + (COUNTRY ? 'region' : 'locations') + '/' + esc(sl) + '">See the ' + esc(S.loc) + ' page</a>' : '');
     } else cnt.innerHTML = S.area
       ? '<b>' + list.length + '</b> ' + (list.length === 1 ? 'space' : 'spaces') + ' in this part of the map <button type="button" class="nwl-back">Back to ' + esc(placeName || 'this area') + '</button>'
       : (list.length === total ? '<b>' + total + '</b> ' + (total === 1 ? 'space' : 'spaces')
@@ -930,12 +969,12 @@
     // laptop the page, its heading and the menu open up to 1320px; other
     // screens keep the site's own width. The heading, breadcrumb and
     // cards line up with the logo, as they do there.
-    '@media (min-width:1200px) and (max-width:1919px){html.nwl-on .hero_container,html.nwl-on .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px))!important;width:100%}}',
+    '@media (min-width:1200px) and (max-width:1919px){html.nwl-on .hero_container,html.nwl-on .coworking_hero_container,html.nwl-on .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px))!important;width:100%}}',
     // The heading and its line sit on the left, above the chips.
     // Region pages use the same heading block under other class names
     // (hero_section_coworking, page_padding_coworking, an h2 line).
-    'html.nwl-on .hero_section [class*="max-width"],html.nwl-on .hero_section [class*="margin-bottom"],html.nwl-on .hero_section_coworking [class*="max-width"],html.nwl-on .hero_section_coworking [class*="margin-bottom"]{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}',
-    'html.nwl-on .hero_section h1,html.nwl-on .hero_section p,html.nwl-on .hero_section_coworking h1,html.nwl-on .hero_section_coworking .margin-bottom h2,html.nwl-on .hero_section_coworking .margin-bottom p{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important}',
+    'html.nwl-on .hero_section [class*="max-width"],html.nwl-on .hero_section [class*="margin-bottom"],html.nwl-on .hero_section_coworking [class*="max-width"],html.nwl-on .hero_section_coworking [class*="margin-bottom"],html.nwl-on .coworking_hero_section [class*="max-width"],html.nwl-on .coworking_hero_section [class*="margin-bottom"]{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}',
+    'html.nwl-on .hero_section h1,html.nwl-on .hero_section p,html.nwl-on .hero_section_coworking h1,html.nwl-on .hero_section_coworking .margin-bottom h2,html.nwl-on .hero_section_coworking .margin-bottom p,html.nwl-on .coworking_hero_section h1,html.nwl-on .coworking_hero_section .margin-bottom h2,html.nwl-on .coworking_hero_section .margin-bottom p{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important}',
     '@media (min-width:992px){',
     // The filters stay in view on a computer while the list scrolls
     // (design A, Jonathan, 6 Dec 2026): every chip and the row under
@@ -949,7 +988,7 @@
     ' .nwl-flt.compact .nwl-count{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
     ' .nwl-flt.compact .nwl-q{width:min(200px,14vw)}',
     ' .nwl-flt.compact .nwl-cb{display:inline-flex}',
-    ' html.nwl-on .hero_section .page-padding-4,html.nwl-on .hero_section_coworking .page_padding_coworking{padding-left:0!important;padding-right:0!important}',
+    ' html.nwl-on .hero_section .page-padding-4,html.nwl-on .hero_section_coworking .page_padding_coworking,html.nwl-on .coworking_hero_section .page-padding-4{padding-left:0!important;padding-right:0!important}',
     ' .nwl-fab{display:none!important}',
     ' .nwl-grid{gap:28px 20px}',
     // Default view: two cards side by side, each no wider than the one
@@ -1263,11 +1302,12 @@
 
   // ------------------------------------------------------------------ build
   function build() {
-    var filters = document.querySelector('.filters_container');
-    var first = document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]');
+    var filters = COUNTRY ? (document.querySelector('.coworking_filters_container') || document.querySelector('.filters_container')) : document.querySelector('.filters_container');
+    var first = document.querySelector(COUNTRY ? '.w-dyn-item a[href*="/coworking/"]' : '.w-dyn-item a.card-wrapper[href*="/coworking/"]');
     if (!filters || !first) return false;
     CARDS = PRE || readCards();
-    if (REGION) {
+    if (COUNTRY && !CARDS.length) return false;
+    if (GROUP) {
       var cnt0 = {};
       CARDS.forEach(function (c) { if (c.area) cnt0[c.area] = (cnt0[c.area] || 0) + 1; });
       AREAS = Object.keys(cnt0).map(function (k) { return { name: k, n: cnt0[k] }; })
@@ -1314,9 +1354,9 @@
     root.id = 'nwl';
     root.className = 'nwl nwl-nomap nwl-m-' + S.map;
     root.innerHTML =
-      '<div class="nwl-flt"><div class="nwl-fp">' + (REGION ? '<div class="nwl-areas" role="group" aria-label="Areas"></div>' : '') +
+      '<div class="nwl-flt"><div class="nwl-fp">' + (GROUP ? '<div class="nwl-areas" role="group" aria-label="' + (COUNTRY ? 'Regions' : 'Areas') + '"></div>' : '') +
       '<div class="nwl-chips" role="group" aria-label="Filters"></div></div>' +
-      '<div class="nwl-bar">' + (REGION ? '<button type="button" class="nwl-cb nwl-cba" aria-expanded="false"></button>' : '') +
+      '<div class="nwl-bar">' + (GROUP ? '<button type="button" class="nwl-cb nwl-cba" aria-expanded="false"></button>' : '') +
       '<button type="button" class="nwl-cb nwl-cbf" aria-expanded="false">Filters<span class="nwl-cbn"></span></button>' +
       '<div class="nwl-count"></div>' +
       '<div class="nwl-capw" hidden><button type="button" class="nwl-cap" aria-haspopup="true"></button>' +
@@ -1369,6 +1409,9 @@
     // Region pages: the old row of area chips in the heading goes; ours
     // sits on top of the filters.
     if (REGION) oldNodes = oldNodes.concat([].slice.call(document.querySelectorAll('.location_filters_container')));
+    // Country pages: the old region row and the page's other filter
+    // blocks go; ours sit on top of the list.
+    if (COUNTRY) oldNodes = oldNodes.concat([].slice.call(document.querySelectorAll('.filters_container,.filters_container_region,.location_filters_container')));
     oldNodes.forEach(function (n) { n.setAttribute('data-nwl-old', '1'); });
     document.body.appendChild(fab);
     document.body.appendChild(sheet);
@@ -1680,6 +1723,18 @@
     batch(+m[2]);
   }
   function start() {
+    if (COUNTRY && !PRE) {
+      // Country name for "Back to ..." and the empty-list line: from the
+      // heading ("... in Indonesia"), else from the address.
+      var h1 = document.querySelector('h1'), hm = h1 && /\bin\s+([^,:|]+)\s*$/i.exec(clean(h1.textContent));
+      placeName = hm ? hm[1] : LOC.charAt(0).toUpperCase() + LOC.slice(1).replace(/-/g, ' ');
+      fetch(BASE + 'data/spaces.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        PRE = countryCards((j && j.spaces) || []);
+        if (!PRE.length) { show(); return; }
+        start();
+      }).catch(function () { show(); });
+      return;
+    }
     if (REGION && !PRE) {
       try { readAll(function (cards) { PRE = cards; start(); }); }
       catch (e) { show(); }
