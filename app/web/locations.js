@@ -91,6 +91,7 @@
       '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
   var I = {
+    down: 'M6 9l6 6l6-6',
     star: 'M12 17.75l-6.172 3.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z',
     wifi: 'M12 18l.01 0M9.172 15.172a4 4 0 0 1 5.656 0M6.343 12.343a8 8 0 0 1 11.314 0M3.515 9.515c4.686-4.687 12.284-4.687 17 0',
     check: 'M5 12l5 5l10-10',
@@ -654,6 +655,11 @@
     root.querySelector('.nwl-bar').classList.toggle('nwl-few', few);
     var ar = root.querySelector('.nwl-areas');
     if (ar) { var asl = ar.scrollLeft; ar.innerHTML = areasHtml(); ar.scrollLeft = asl; }
+    var cba = root.querySelector('.nwl-cba'), cbn = root.querySelector('.nwl-cbn'), nOn = Object.keys(S.chips).length;
+    if (cba) { cba.innerHTML = esc(S.loc === null ? 'All areas' : S.loc) + ico(I.down); cba.hidden = AREAS.length < 2; }
+    if (cbn) { cbn.textContent = nOn ? String(nOn) : ''; cbn.hidden = !nOn; }
+    var cbf = root.querySelector('.nwl-cbf');
+    if (cbf) cbf.hidden = !ch || few;
     var cnt = root.querySelector('.nwl-count');
     var total = S.area ? list.length : CARDS.length;
     if (S.loc !== null && !S.area) {
@@ -693,6 +699,11 @@
     '.nwl-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
     '.nwl-chip:hover{border-color:#C9CED4}',
     '.nwl-areas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}',
+    '.nwl-cb{display:none;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--d);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
+    '.nwl-cb .nwl-i{width:14px;height:14px}',
+    '.nwl-cbf{background:var(--d);color:#fff}',
+    '.nwl-cbn{background:var(--r);color:#fff;border-radius:8px;font:500 12px/1 Roboto,system-ui,sans-serif;padding:3px 7px}',
+    '.nwl-cb[hidden],.nwl-cbn[hidden]{display:none!important}',
     '.nwl-areas:empty{display:none}',
     '.nwl-ach{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}',
     '.nwl-ach i{font-style:normal;font-weight:400;color:var(--g)}',
@@ -913,6 +924,12 @@
     // get a white band and a soft line so the cards pass under them.
     ' .nwl-flt{position:sticky;top:var(--nwl-nav,0px);z-index:40;background:#fff;margin:-10px -12px 0;padding:10px 12px 0}',
     ' .nwl-flt.stuck{border-bottom:1px solid var(--b);box-shadow:0 6px 10px -8px rgba(31,35,40,.25)}',
+    ' .nwl-flt.compact .nwl-fp{display:none;position:absolute;left:12px;top:100%;width:min(780px,calc(100% - 24px));margin-top:6px;background:#fff;border:1px solid var(--b);border-radius:8px;box-shadow:0 10px 30px rgba(31,35,40,.18);padding:14px 14px 4px;max-height:calc(100vh - var(--nwl-nav,0px) - 110px);overflow:auto}',
+    ' .nwl-flt.compact.open .nwl-fp{display:block}',
+    ' .nwl-flt.compact .nwl-bar{margin-bottom:10px;flex-wrap:nowrap}',
+    ' .nwl-flt.compact .nwl-count{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+    ' .nwl-flt.compact .nwl-q{width:min(200px,14vw)}',
+    ' .nwl-flt.compact .nwl-cb{display:inline-flex}',
     ' html.nwl-on .hero_section .page-padding-4,html.nwl-on .hero_section_coworking .page_padding_coworking{padding-left:0!important;padding-right:0!important}',
     ' .nwl-fab{display:none!important}',
     ' .nwl-grid{gap:28px 20px}',
@@ -1273,9 +1290,11 @@
     root.id = 'nwl';
     root.className = 'nwl nwl-nomap nwl-m-' + S.map;
     root.innerHTML =
-      '<div class="nwl-flt">' + (REGION ? '<div class="nwl-areas" role="group" aria-label="Areas"></div>' : '') +
-      '<div class="nwl-chips" role="group" aria-label="Filters"></div>' +
-      '<div class="nwl-bar"><div class="nwl-count"></div>' +
+      '<div class="nwl-flt"><div class="nwl-fp">' + (REGION ? '<div class="nwl-areas" role="group" aria-label="Areas"></div>' : '') +
+      '<div class="nwl-chips" role="group" aria-label="Filters"></div></div>' +
+      '<div class="nwl-bar">' + (REGION ? '<button type="button" class="nwl-cb nwl-cba" aria-expanded="false"></button>' : '') +
+      '<button type="button" class="nwl-cb nwl-cbf" aria-expanded="false">Filters<span class="nwl-cbn"></span></button>' +
+      '<div class="nwl-count"></div>' +
       '<div class="nwl-capw" hidden><button type="button" class="nwl-cap" aria-haspopup="true"></button>' +
       '<div class="nwl-capp" hidden><div class="nwl-capr"><span>Cappuccino up to</span><b class="nwl-capv"></b></div>' +
       '<input type="range" class="nwl-capi" aria-label="Highest cappuccino price">' +
@@ -1353,6 +1372,13 @@
   // map sits under them, so a chip clicked further down the list still
   // updates the map in view. The map's top follows the filters' height
   // (the chips can wrap onto two or three lines).
+  function openPanel(v) {
+    var flt = root && root.querySelector('.nwl-flt');
+    if (!flt) return;
+    v = !!v && flt.classList.contains('compact');
+    flt.classList.toggle('open', v);
+    [].forEach.call(flt.querySelectorAll('.nwl-cb'), function (b) { b.setAttribute('aria-expanded', String(v)); });
+  }
   function stickFilters(nav) {
     var flt = root.querySelector('.nwl-flt');
     if (!flt) return;
@@ -1364,10 +1390,26 @@
       else if (nav) root.style.setProperty('--nwl-top', (navH + 16) + 'px');
       stuck();
     }
+    // Once scrolled further, the filters fold into one row (design B,
+    // Jonathan, 7 Dec 2026: the sticky block "is taking up too much of
+    // the fold"): area and Filters buttons open the chips in a panel.
+    // The fold waits until the full block's extra height has scrolled
+    // by, and keeps that space in the page, so nothing jumps.
+    var fullH = 0, compH = 66;
     function stuck() {
       raf = 0;
-      var on = wide() && root.getBoundingClientRect().top < navH - 1;
+      var top = root.getBoundingClientRect().top;
+      var on = wide() && top < navH - 1;
       if (flt.classList.contains('stuck') !== on) flt.classList.toggle('stuck', on);
+      var isC = flt.classList.contains('compact');
+      if (!isC) fullH = flt.offsetHeight;
+      var extra = Math.max(0, fullH - compH);
+      var c = on && extra > 24 && top < navH - 1 - extra;
+      if (c !== isC) {
+        flt.classList.toggle('compact', c);
+        if (c) { compH = flt.offsetHeight; flt.style.marginBottom = Math.max(0, fullH - compH) + 'px'; }
+        else { flt.style.marginBottom = ''; openPanel(false); }
+      }
     }
     window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(stuck); }, { passive: true });
     window.addEventListener('resize', size);
@@ -1405,6 +1447,12 @@
         render();
         return;
       }
+      if (e.target.closest('.nwl-cb')) {
+        var fl = root.querySelector('.nwl-flt');
+        openPanel(!fl.classList.contains('open'));
+        track('location_filters_panel', { open: fl.classList.contains('open') });
+        return;
+      }
       var ac = e.target.closest('.nwl-ach');
       if (ac) {
         if (ac.classList.contains('nwl-amore')) {
@@ -1418,6 +1466,7 @@
         S.area = null; userMoved = false;
         track('location_area', { area: S.loc || 'all' });
         render();
+        openPanel(false);
         return;
       }
       chipClick(e);
@@ -1482,6 +1531,7 @@
       capT = setTimeout(function () { track('location_cappuccino', { max: S.cap === null ? 'any' : S.cap, currency: CAP.cur }); }, 900);
     });
     document.addEventListener('pointerdown', function (e) {
+      if (!e.target.closest('.nwl-flt')) openPanel(false);
       var pp = root.querySelector('.nwl-capp');
       if (pp && !pp.hidden && !e.target.closest('.nwl-capw')) pp.hidden = true;
     });
