@@ -380,7 +380,10 @@
     else if (s === 'az') by(function (c) { return c.name.toLowerCase(); }, 1);
     else if (s === 'za') by(function (c) { return c.name.toLowerCase(); }, -1);
     else if (s === 'cheap') by(function (c) { var k = coffee(c); return k && CAP && k.cur === CAP.cur ? k.n : Infinity; }, 1);
-    else l.sort(function (a, b) { return a.idx - b.idx; });
+    // Before a visitor picks a sort, Featured (Premium) spaces come first,
+    // then the page's own order (Jonathan, 7 Dec 2026). A sort the
+    // visitor picks is followed as chosen.
+    else l.sort(function (a, b) { return (b.premium ? 1 : 0) - (a.premium ? 1 : 0) || a.idx - b.idx; });
     return l;
   }
   // The cards on show: this area's, or after "Search this area" every
