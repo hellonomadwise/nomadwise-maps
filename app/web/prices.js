@@ -2640,6 +2640,25 @@
           var sa = el.querySelector('a[data-nwv2="hours"]');
           if (sa) sa.textContent = 'All hours';
         }
+        // Still too long: shorter words for the same facts, one step at a
+        // time, before the line may break (Jonathan, 8 Dec 2026: on a
+        // phone the rating and the hours lines each broke onto two lines,
+        // ACME Pererenan). Nothing is cut; the words get shorter.
+        var SHORT = [
+          ['rating', / Google reviews\)/, ' reviews)'],
+          ['dir', />Get directions</, '>Directions<'],
+          ['hours', /^Open every day/, 'Open daily'],
+          ['hours', /:00(?=\s*[AP]M)/g, ''],
+          ['hours', /\s+[\u2013-]\s+/g, '\u2013']
+        ];
+        for (var si = 0; si < SHORT.length && el.scrollWidth > el.clientWidth + 1; si++) {
+          var sh = SHORT[si];
+          if (!parts.some(function (p) { return p.k === sh[0]; })) continue;
+          parts = parts.map(function (p) { return p.k === sh[0] ? { k: p.k, g: p.g, h: p.h.replace(sh[1], sh[2]) } : p; });
+          el.innerHTML = draw(parts);
+          var sc = el.querySelector('a[data-nwv2="hours"]');
+          if (sc) sc.textContent = 'All hours';
+        }
         // Still too long with only what must stay: let it wrap rather
         // than cut anything off.
         if (el.scrollWidth > el.clientWidth + 1) {
