@@ -71,8 +71,13 @@
   } catch (e) {}
   var LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
   // The map background. One line to change when a quieter style is chosen.
-  var TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-  var TILES_BY = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  // CARTO's pale "Positron" map, with Nomadwise's own free key (Jonathan,
+  // 8 Dec 2026). The key works only on nomadwise.io, www.nomadwise.io and
+  // nomadwise.webflow.io (set in CARTO), and is free for commercial use up
+  // to 1 million tiles a month. CARTO and OpenStreetMap must stay credited
+  // on the map. OpenStreetMap's own tiles are not meant for commercial sites.
+  var TILES = 'https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=cb1_5mz6_1_1ce0423d3ecf8ac7ee9553e2';
+  var TILES_BY = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
 
   // ---------------------------------------------------------------- helpers
   function esc(t) {
