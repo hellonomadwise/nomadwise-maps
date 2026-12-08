@@ -2381,15 +2381,16 @@
         // The breadcrumb sits midway between the photos and the card
         // below (Jonathan, 26 Nov 2026): 12px above its words, 13 below.
         '.nwv2-hasph .image-div-mobile+.section-8{padding:5px 0 0}' +
-      '.nwv2-ph{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:4px;height:238px;margin:8px 12px 0;border-radius:8px;overflow:hidden;contain:inline-size}' +
+      // Three photos in one row, 112px tall, so the price and the
+      // request button fit on the first screen of a phone (Jonathan,
+      // 8 Dec 2026, option B: was one large and two small, 238px).
+      '.nwv2-ph{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;gap:4px;height:112px;margin:8px 12px 0;border-radius:8px;overflow:hidden;contain:inline-size}' +
       '.nwv2-ph button.t{margin:0;padding:0;border:0;background:#E9ECEF center/cover no-repeat;cursor:pointer;min-width:0}' +
-      '.nwv2-ph button.t:first-child{grid-row:1/3}' +
       // Fewer than three photos (Jonathan, 30 Nov 2026: a space can be
       // listed with fewer, "the listing page just needs to still look
       // ok"): two side by side, or one across the width.
       '.nwv2-ph.n2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr}' +
       '.nwv2-ph.n1{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr}' +
-      '.nwv2-ph.n1 button.t:first-child,.nwv2-ph.n2 button.t:first-child{grid-row:auto}' +
       '.nwv2-all-ph{right:8px;bottom:8px}' +
       '}',
       // Computer: two columns, the box on the right stays in view.
@@ -3101,7 +3102,7 @@
       host.insertBefore(dg, host.firstChild);
       document.body.classList.add('nwv2-hasdg');
     }
-    // Phone: one large photo and two small ones instead of the slider.
+    // Phone: three photos in one row instead of the slider.
     var mob = document.querySelector('.image-div-mobile');
     if (mob) {
       var g = document.createElement('div');
