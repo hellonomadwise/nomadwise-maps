@@ -2471,7 +2471,9 @@
       // the only accent, no teal.
       '.nwv2-sure svg{color:#FF444F}',
       '.nwv2-all-ph{left:12px;right:auto;border:0;background:rgba(44,44,44,.92);color:#fff}',
-      '@media (max-width:767px){.nwv2-all-ph{left:8px;right:auto}}',
+      // Phone photo row: a small "5 photos" tag in the corner of the
+      // last photo, so the first photo is clear (Jonathan, 8 Dec 2026).
+      '@media (max-width:767px){.nwv2-all-ph{left:8px;right:auto}.nwv2-ph .nwv2-all-ph{left:auto;right:6px;bottom:6px;min-height:0;padding:4px 8px;font-size:12px}}',
       '.nwv2-amen{display:flex !important;flex-wrap:wrap;gap:8px}',
       '.nwv2-amen .modal-filtertag-tag{flex:0 0 auto;width:auto;gap:8px;padding:8px 12px;border-radius:8px;background:#FFF1F2}',
       '.nwv2-amen .modal-filtertag-tag .modal-filtertag-tagtext{font:500 14px/1.3 Roboto,sans-serif !important;color:#2C2C2C;white-space:nowrap}',
@@ -3112,7 +3114,8 @@
         hh += '<button type="button" class="t" data-i="' + i + '" aria-label="' + esc(name) + ', photo ' + (i + 1) + ' of ' + list.length +
           '" style="background-image:url(&quot;' + esc(list[i]) + '&quot;)"></button>';
       }
-      g.innerHTML = hh + (list.length > 1 ? '<button type="button" class="nwv2-all-ph" data-i="0">' + label + '</button>' : '');
+      g.innerHTML = hh + (list.length > 1 ? '<button type="button" class="nwv2-all-ph" data-i="0" aria-label="' + label + '">' +
+        list.length + ' photos</button>' : '');
       g.addEventListener('click', function (e) {
         var t = e.target.closest && e.target.closest('button');
         if (t) open(Number(t.getAttribute('data-i')) || 0, 'phone');
