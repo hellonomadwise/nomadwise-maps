@@ -778,6 +778,84 @@
       if (l.indexOf(slug) < 0) { l.push(slug); sessionStorage.setItem('nw_asked', JSON.stringify(l.slice(-30))); }
     } catch (e) {}
   }
+
+  // ------------------------------------------- the last request, carried
+  // A visitor who sends a request and then goes on to another space in
+  // the same visit (a space nearby, the back button, another listing)
+  // finds their answers already in: how many people, the date, name,
+  // email and message, all still editable. Kept in this browser tab
+  // only (sessionStorage), never sent anywhere by this, gone when the
+  // tab closes and forgotten after three hours (Jonathan, 8 Dec 2026,
+  // after the Dubai visitor of 27 Nov had to type it all twice).
+  var MEM_KEY = 'nw_req', MEM_TTL = 3 * 3600 * 1000;
+  var PEOPLE_N = { 'Just me': 1, '2': 2, '3 to 5': 3, '6 to 10': 6, 'More than 10': 11 };
+  function memGet() {
+    if (FRAMED) return null;
+    try {
+      var m = JSON.parse(sessionStorage.getItem(MEM_KEY) || 'null');
+      if (!m || typeof m !== 'object' || !(Date.now() - (+m.t || 0) < MEM_TTL)) return null;
+      return m;
+    } catch (e) { return null; }
+  }
+  function memPut(m) {
+    if (FRAMED) return;
+    try { m.t = Date.now(); sessionStorage.setItem(MEM_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+  function memText(v, n) { return String(v == null ? '' : v).slice(0, n); }
+  function memPeople(m) { return m && PEOPLE.indexOf(m.people) >= 0 ? m.people : ''; }
+  // The day they asked for, if it has not gone by yet.
+  function memDate(m) {
+    if (!m || m.flex || !m.date) return null;
+    var d = new Date(+m.date);
+    if (isNaN(d.getTime())) return null;
+    d.setHours(0, 0, 0, 0);
+    return d < today0() ? null : d;
+  }
+  // After a request from the price list.
+  function memSaveSheet() {
+    var pn = (S.peopleN && bucket(S.peopleN) === S.people) ? S.peopleN : (PEOPLE_N[S.people] || 0);
+    memPut({
+      name: memText(S.name, 200), email: memText(S.email, 200), news: !!S.news,
+      msg: memText(S.message.trim(), 1500), people: S.people, pn: pn,
+      date: (!S.flexible && S.date) ? S.date.getTime() : 0, flex: !!S.flexible
+    });
+  }
+  // After a request from the site's own pop-up (no people or date there,
+  // so those keep what an earlier request said).
+  function memSaveSite(w) {
+    if (!w || !EMAIL_OK(String(w.email || '').trim())) return;
+    var m = memGet() || {};
+    m.name = memText(String(w.name || '').trim(), 200);
+    m.email = memText(String(w.email || '').trim(), 200);
+    m.news = !!w.news;
+    if (String(w.text || '').trim()) m.msg = memText(String(w.text).trim(), 1500);
+    memPut(m);
+  }
+  // The site's own pop-up, as it opens: the empty boxes get the last
+  // name, email and message. Anything already typed is left alone.
+  function memFillSite() {
+    if (FRAMED || S.sending || ALSO.busy) return;
+    var m = memGet();
+    var f = document.getElementById('wf-form-Research-Form');
+    if (!m || !f) return;
+    [['Text-area', m.msg], ['Name-Of-Customer-2', m.name], ['email-of-customer-2', m.email]].forEach(function (p) {
+      var el = f.querySelector('[name="' + p[0] + '"]');
+      if (!el || !p[1] || String(el.value || '').trim()) return;
+      el.value = memText(p[1], p[0] === 'Text-area' ? 1500 : 200);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('.research-button, #research-button-wrapper');
+    if (t) setTimeout(memFillSite, 60);
+  }, true);
+  (function () {
+    var m = memGet();
+    if (!m) return;
+    S.name = memText(m.name, 200); S.email = memText(m.email, 200); S.news = !!m.news;
+    if (memPeople(m)) S.people = memPeople(m);
+  })();
   function awayText(metres) {
     var m = Number(metres);
     if (!isFinite(m)) return '';
@@ -1282,16 +1360,20 @@
     var it = pickedItem();
     if (!it) return;
     var k = kindOf(it);
+    var mem = DEMO ? null : memGet();
     if (S.kindFor !== k) {
-      S.date = openDay(k === 'start' ? nextMonday() : addDays(today0(), 1));
-      S.flexible = false; S.kindFor = k;
+      // The day from their last request in this visit, if there was one.
+      S.date = memDate(mem) || openDay(k === 'start' ? nextMonday() : addDays(today0(), 1));
+      S.flexible = !!(mem && mem.flex); S.kindFor = k;
       // A meeting room starts with no number picked, so the space is
-      // never told "just me" for a boardroom by mistake.
-      if (k === 'hour') S.people = '';
-      else if (!S.people) S.people = 'Just me';
+      // never told "just me" for a boardroom by mistake (a real number
+      // carried from their last request is kept).
+      if (k === 'hour') S.people = memPeople(mem) && memPeople(mem) !== 'Just me' ? memPeople(mem) : '';
+      else if (!S.people) S.people = memPeople(mem) || 'Just me';
       var t = today0();
       S.monthOffset = (S.date.getFullYear() - t.getFullYear()) * 12 + S.date.getMonth() - t.getMonth();
     }
+    if (!S.message && mem && mem.msg) S.message = memText(mem.msg, 1500);
     S.sheetOpen = true;
     S.focusKey = 'people' + Math.max(0, PEOPLE.indexOf(S.people));
     document.documentElement.style.overflow = 'hidden';
@@ -1533,6 +1615,7 @@
         S.sentWhen = S.flexible ? 'Flexible on dates' : (S.date ? (kind === 'start' ? 'Starting ' : '') + fmtDate(S.date, true) : 'Not given');
         S.sentTime = kind === 'hour' ? 'From ' + S.time + ', ' + S.length : '';
         track('price_enquiry_sent', { space: data.space, price: it.full, slug: SLUG, newsletter: !!S.news, from: AREA ? location.pathname : 'listing' });
+        memSaveSheet();
         if (!AREA) { askedAdd(SLUG); alsoOffer(); }
         // the pop-up form is ready again for the next one
         setTimeout(function () {
@@ -1661,7 +1744,7 @@
         // on a page with no matching price) had no "sent" step in the
         // visitor numbers; one from the price list is counted already
         // (Jonathan, 27 Nov 2026).
-        if (!ours) { track('site_enquiry_sent', { slug: SLUG }); askedAdd(SLUG); siteSent(wrote); }
+        if (!ours) { track('site_enquiry_sent', { slug: SLUG }); askedAdd(SLUG); memSaveSite(wrote); siteSent(wrote); }
         return;
       }
       if (Date.now() - t0 < 60000) setTimeout(look, 500);
@@ -2743,6 +2826,8 @@
 
   var CAFE = false;
   var V2 = { map: null, sel: null, need: null, people: 1, go: null, near: null, place: null, fit: null, addr: '', dir: '' };
+  // The team size from their last request in this visit.
+  (function () { var m = memGet(); if (m && +m.pn > 0) V2.people = Math.max(1, Math.min(50, Math.round(+m.pn))); })();
   function nearbyList() {
     if (!V2.near) {
       V2.near = fetch(URL_ + '/rest/v1/rpc/page_nearby', {
@@ -2883,7 +2968,7 @@
       }
       openSheet((st.sel || st.items[0]).id, 'go');
       // The team size chosen here is carried into the request.
-      S.people = bucket(V2.people);
+      S.people = bucket(V2.people); S.peopleN = V2.people;
       render();
     };
     box.addEventListener('click', function (e) {
