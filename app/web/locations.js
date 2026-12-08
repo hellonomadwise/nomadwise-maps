@@ -167,6 +167,19 @@
   var TILE = [], placeName = '';
   var map = null, pinLayer = null, PINS = {}, mapWanted = false, mapLoading = false;
   var autoUntil = 0, userMoved = false, hot = null, popup = null;
+  // Phones: a small map at the top of the list that opens the full map
+  // (design A, Jonathan, 8 Dec 2026, after 0 of 60 phone visits tapped
+  // the floating Map button).
+  var prev = null, pmap = null, pLayer = null, prevSeen = false;
+  // The switch: false = only in a browser that opened a page with
+  // ?mapstrip=1 (remembered; ?mapstrip=0 turns it off there); true = every
+  // phone visitor.
+  var STRIP_LIVE = false, STRIP_ME = false;
+  try {
+    var sq = /[?&]mapstrip=([01])/.exec(location.search);
+    if (sq) localStorage.setItem('nwl_strip', sq[1]);
+    STRIP_ME = localStorage.getItem('nwl_strip') === '1';
+  } catch (e) {}
   try { var sm = localStorage.getItem('nwl_map'); if (sm === 'big' || sm === 'off' || sm === 'normal') S.map = sm; } catch (e) {}
 
   function wide() { return window.innerWidth >= 992; }
@@ -289,7 +302,7 @@
       var at = root.querySelector('.nwl-at');
       if (at) at.hidden = !rows.some(function (r) { return r.h; });
       render();
-      if (hasPins()) { root.classList.remove('nwl-nomap'); fab.hidden = false; wantMap(); }
+      if (hasPins()) { root.classList.remove('nwl-nomap'); fabSync(); wantMap(); prevWant(); }
     }).catch(function () {});
   }
   function hasPins() { return CARDS.some(function (c) { return pos(c); }); }
@@ -746,6 +759,7 @@
       wantPhotos(strip);
     }
     drawPins(keepMap !== true);
+    if (prev && !prev.hidden) { prevCap(); prevPins(); }
   }
 
   var CSS = [
@@ -1020,7 +1034,19 @@
     // One fewer column than before, so cards are about as wide as on
     // the old Webflow page (Jonathan, 2 Dec 2026).
     ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}',
-    '}'
+    '}',
+    // The phone's small map (design A, 8 Dec 2026).
+    '.nwl-prev{position:relative;display:block;width:100%;height:120px;margin:0 0 14px;padding:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#EEF0EA;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.nwl-prev.nwl-pfew{height:100px}',
+    '.nwl-prev:focus-visible{outline:2px solid var(--r);outline-offset:2px}',
+    '.nwl-pmap{position:absolute;inset:0;z-index:0;pointer-events:none}',
+    '.nwl-pmap .leaflet-control-attribution{font-size:9px;line-height:1.3;padding:0 4px;background:rgba(255,255,255,.75);pointer-events:auto}',
+    '.nwl-pcap{position:absolute;left:8px;bottom:8px;z-index:500;background:#fff;color:var(--d);border-radius:8px;padding:6px 8px;font:500 12px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.2)}',
+    '.nwl-pgo{position:absolute;right:8px;bottom:8px;z-index:500;display:inline-flex;align-items:center;gap:6px;background:#FF444F;color:#fff;border-radius:8px;padding:9px 12px;font:500 14px/1 Roboto,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25)}',
+    '.nwl-pgo svg{width:16px;height:16px}',
+    '.nwl-prev:active .nwl-pgo{background:#E63B45}',
+    '.nwl-prev[hidden]{display:none!important}',
+    '@media (min-width:992px){.nwl-prev{display:none!important}}'
   ].join('\n');
 
   // ---------------------------------------------------------------- the map
@@ -1041,16 +1067,111 @@
   function loadLeaflet() {
     if (map || mapLoading) return;
     mapLoading = true;
-    if (window.L && window.L.map) return initMap();
+    withL(function () { try { initMap(); } catch (e) { mapLoading = false; } },
+      function () { mapLoading = false; root.classList.add('nwl-nomap'); fab.hidden = true; });
+  }
+  // Leaflet, fetched once for the map and the phone's small map alike.
+  var LQ = null;
+  function withL(ok, fail) {
+    if (window.L && window.L.map) { ok(); return; }
+    if (LQ) { LQ.push([ok, fail]); return; }
+    LQ = [[ok, fail]];
     var l = document.createElement('link');
     l.rel = 'stylesheet'; l.href = LEAFLET + '.css';
-    l.onload = function () { if (map) map.invalidateSize(); };
+    l.onload = function () { if (map) map.invalidateSize(); if (pmap) { pmap.invalidateSize(); prevPins(); } };
     document.head.appendChild(l);
     var s = document.createElement('script');
     s.src = LEAFLET + '.js';
-    s.onload = function () { try { initMap(); } catch (e) { mapLoading = false; } };
-    s.onerror = function () { mapLoading = false; root.classList.add('nwl-nomap'); fab.hidden = true; };
+    function done(i) { var q = LQ || []; LQ = null; q.forEach(function (f) { try { if (f[i]) f[i](); } catch (e) {} }); }
+    s.onload = function () { done(0); };
+    s.onerror = function () { done(1); };
     document.head.appendChild(s);
+  }
+  // The Map button floats only when the small map is not on screen.
+  function fabSync() {
+    if (!fab) return;
+    fab.hidden = !!S.sheet || !hasPins() || root.classList.contains('nwl-nomap') || (prevSeen && prev && !prev.hidden);
+  }
+
+  // -------------------------------------------- the phone's small map
+  // A strip under the filters: the spaces on a still map, the fastest
+  // Wi-Fi (or cheapest cappuccino) written on the pins that have room,
+  // and "Open map". A tap anywhere on it opens the full map. Phones and
+  // tablets only; it follows the filters.
+  function prevWant() {
+    if (!prev) return;
+    var on = (STRIP_LIVE || STRIP_ME) && !wide() && !!DATA && hasPins();
+    prev.hidden = !on;
+    fabSync();
+    if (!on) return;
+    prevCap();
+    if (pmap) { pmap.invalidateSize(); prevPins(); return; }
+    withL(initPrev, function () { prev.hidden = true; fabSync(); });
+  }
+  function initPrev() {
+    var L = window.L;
+    if (pmap || !prev) return;
+    pmap = L.map(prev.querySelector('.nwl-pmap'), {
+      zoomControl: false, attributionControl: true, dragging: false, touchZoom: false, scrollWheelZoom: false,
+      doubleClickZoom: false, boxZoom: false, keyboard: false, tap: false, zoomSnap: 0.5, fadeAnimation: false
+    });
+    pmap.attributionControl.setPrefix(false);
+    L.tileLayer(TILES, { maxZoom: 19, attribution: TILES_BY }).addTo(pmap);
+    pLayer = L.layerGroup().addTo(pmap);
+    prevPins();
+  }
+  function prevList() {
+    var l = shown().filter(function (c) { return pos(c); });
+    return l.length ? l : CARDS.filter(function (c) { return pos(c); });
+  }
+  function prevCap() {
+    var cap = prev && prev.querySelector('.nwl-pcap');
+    if (!cap) return;
+    var n = prevList().length;
+    cap.textContent = n + (n === 1 ? ' space' : ' spaces') + ' on the map';
+  }
+  function prevPins() {
+    if (!pmap || !pLayer || !prev || prev.hidden) return;
+    var L = window.L, list = prevList();
+    if (!list.length) return;
+    var pts = list.map(pos), fp = (!COUNTRY || S.loc !== null) ? core(pts) : pts;
+    if (fp.length === 1) pmap.setView(fp[0], 15, { animate: false });
+    else pmap.fitBounds(fp, { padding: [22, 22], maxZoom: 16, animate: false });
+    pLayer.clearLayers();
+    function cut(t) { return t.replace(/&[a-z#0-9]+;/gi, 'x'); }
+    // Labels first for the best values, each only where it covers no
+    // other label and stays inside the strip; the rest are dots.
+    var W = prev.clientWidth, H = prev.clientHeight, taken = [];
+    var go = prev.querySelector('.nwl-pgo'), cp = prev.querySelector('.nwl-pcap');
+    [go, cp].forEach(function (el) {
+      if (!el || !el.offsetWidth) return;
+      taken.push([el.offsetLeft - 4, el.offsetTop - 4, el.offsetLeft + el.offsetWidth + 4, el.offsetTop + el.offsetHeight + 4]);
+    });
+    function val(c) {
+      if (S.pin === 'cap') { var k = coffee(c); return k ? -k.n : -Infinity; }
+      return c.wifi || -Infinity;
+    }
+    var order = list.slice().sort(function (a, b) { return val(b) - val(a); });
+    var lab = {};
+    order.forEach(function (c) {
+      var t = pinLabel(c);
+      if (!t) return;
+      var p = pmap.latLngToContainerPoint(pos(c)), hw = (17 + cut(t).length * 6.7) / 2, hh = 13;
+      var r = [p.x - hw, p.y - hh, p.x + hw, p.y + hh];
+      if (r[0] < 2 || r[1] < 2 || r[2] > W - 2 || r[3] > H - 2) return;
+      var clear = taken.every(function (o) { return !(r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]); });
+      if (clear) { taken.push(r); lab[c.slug] = t; }
+    });
+    list.forEach(function (c) {
+      var t = lab[c.slug];
+      L.marker(pos(c), {
+        icon: L.divIcon({
+          className: 'nwl-pin ' + (t ? 'nwl-lab ' : '') + (c.cafe ? 'nwl-pin-f' : 'nwl-pin-c'),
+          html: t ? '<b>' + t + '</b>' : '<i></i>', iconSize: t ? [0, 0] : [22, 22], iconAnchor: t ? [0, 0] : [11, 11]
+        }),
+        interactive: false, keyboard: false, zIndexOffset: t ? 500 : 0
+      }).addTo(pLayer);
+    });
   }
   function homeMap() {
     var home = (!wide() && S.sheet) ? sheet.querySelector('.nwl-sh-map') : root.querySelector('.nwl-mapcol');
@@ -1292,13 +1413,13 @@
     }
   }
   var stripQuiet = 0, stripT = 0;
-  function openSheet(v) {
+  function openSheet(v, from) {
     S.sheet = v;
     sheet.hidden = !v;
-    fab.hidden = v || !hasPins();
+    fabSync();
     document.documentElement.style.overflow = v ? 'hidden' : '';
     if (v) {
-      track('location_map_open', {});
+      track('location_map_open', { from: from || 'button' });
       if (map) { homeMap(); setTimeout(function () { map.invalidateSize(); if (!userMoved) fit(false); }, 80); }
       else homeMapLater();
     } else if (map && wide()) homeMap();
@@ -1383,6 +1504,15 @@
       '<div class="nwl-body"><div class="nwl-grid"></div><aside class="nwl-mapcol" aria-label="Map"></aside></div>' +
       '<div class="nwl-about"></div>';
     grid = root.querySelector('.nwl-grid');
+
+    prev = document.createElement('div');
+    prev.className = 'nwl-prev' + (FEW ? ' nwl-pfew' : '');
+    prev.hidden = true;
+    prev.setAttribute('role', 'button');
+    prev.setAttribute('tabindex', '0');
+    prev.setAttribute('aria-label', 'Open the map');
+    prev.innerHTML = '<div class="nwl-pmap" aria-hidden="true"></div><span class="nwl-pcap"></span><span class="nwl-pgo" aria-hidden="true">' + ico(I.map) + 'Open map</span>';
+    root.insertBefore(prev, root.querySelector('.nwl-body'));
 
     mapBox = document.createElement('div');
     mapBox.className = 'nwl-mapbox';
@@ -1596,6 +1726,19 @@
       if (pc) track('location_card_click', { slug: pc.getAttribute('data-s'), from: 'map' });
     });
     fab.addEventListener('click', function () { openSheet(true); });
+    prev.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) return;
+      openSheet(true, 'preview');
+    });
+    prev.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(true, 'preview'); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        prevSeen = es[es.length - 1].isIntersecting;
+        fabSync();
+      }, { threshold: 0 }).observe(prev);
+    }
     var capi = root.querySelector('.nwl-capi'), capT = null, capR = null;
     capi.addEventListener('change', function () { clearTimeout(capR); render(true); });
     capi.addEventListener('input', function () {
@@ -1662,6 +1805,7 @@
           if (now && S.sheet) openSheet(false);
           if (map) homeMap();
           wantMap();
+          prevWant();
         }
         if (map) map.invalidateSize();
       }, 150);
