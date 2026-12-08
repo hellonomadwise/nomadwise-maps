@@ -174,7 +174,7 @@
   // The switch: false = only in a browser that opened a page with
   // ?mapstrip=1 (remembered; ?mapstrip=0 turns it off there); true = every
   // phone visitor.
-  var STRIP_LIVE = false, STRIP_ME = false;
+  var STRIP_LIVE = true, STRIP_ME = false;
   try {
     var sq = /[?&]mapstrip=([01])/.exec(location.search);
     if (sq) localStorage.setItem('nwl_strip', sq[1]);
@@ -1045,6 +1045,8 @@
     '.nwl-pgo{position:absolute;right:8px;bottom:8px;z-index:500;display:inline-flex;align-items:center;gap:6px;background:#FF444F;color:#fff;border-radius:8px;padding:9px 12px;font:500 14px/1 Roboto,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25)}',
     '.nwl-pgo svg{width:16px;height:16px}',
     '.nwl-prev:active .nwl-pgo{background:#E63B45}',
+    // Smaller dots, so a busy area still reads as a map.
+    '.nwl-prev .nwl-pin i{width:14px;height:14px;margin:4px;border-width:2px}',
     '.nwl-prev[hidden]{display:none!important}',
     '@media (min-width:992px){.nwl-prev{display:none!important}}'
   ].join('\n');
