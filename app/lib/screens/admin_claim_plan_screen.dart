@@ -36,9 +36,10 @@ const _red = Color(0xFFD42F3A);
 const _steps = <(String, String, String)>[
   ('replied', 'They wrote back: answer them',
       'Answer them in Outreach, and log what they wrote.'),
-  ('looked', 'Opened their claim page',
-      'Someone opened the claim page and stopped. Ask if they have any '
-          'questions: Outreach picks that message for you.'),
+  ('looked', 'Likely the owner',
+      'They began the claim form, or looked at the claim page from near '
+          'the space. One friendly note: Outreach picks it for you. Bots '
+          'and far-away looks never land here.'),
   ('follow_up', 'Follow up',
       'Written to, no answer, and the follow-up date has come.'),
   ('email', 'Send the email',

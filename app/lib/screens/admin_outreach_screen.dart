@@ -2586,10 +2586,12 @@ class _AdminOutreachScreenState extends State<_OutreachBody> {
     (
       'claim_looked',
       'Looked at the claim page',
-      'Someone opened the claim page for the space in the last 60 days, '
-          'it is still unclaimed, and we have not written since. Next: ask '
-          'whether they had a question, by email or WhatsApp. We do not '
-          'know the visitor was the owner, so the words do not say so.'
+      'A real sign the owner is interested: they began the claim form, or '
+          'looked at the claim page from near the space on a normal '
+          'connection, and we have never written. Data-centre (bot) and '
+          'far-away looks never count, and a look alone never brings back '
+          'a space we already wrote to. Next: one friendly note about their '
+          'page. The words never say we saw them looking.'
     ),
   ];
 
@@ -5691,8 +5693,9 @@ class _AdminOutreachScreenState extends State<_OutreachBody> {
           c,
           form.isNotEmpty
               ? 'Began the claim form ${_agoOf(l['last_at'])} and stopped.$wrote'
-              : 'Opened their claim page ${_agoOf(l['last_at'])}$again. '
-                  'No claim yet.$wrote');
+              : 'Looked at their claim page ${_agoOf(l['last_at'])} from '
+                  'near the space$again. No claim yet. One friendly note, '
+                  'then leave it.');
     }
     for (final c in b['due'] ?? const <Map<String, dynamic>>[]) {
       if (_closedLine(c) || _snoozed(c)) continue;
