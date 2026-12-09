@@ -2687,7 +2687,8 @@
       return out;
     };
     var ln1 = document.createElement('div'), ln2 = document.createElement('div'), ln3 = document.createElement('div');
-    ln1.className = ln2.className = ln3.className = 'nwv2-ln';
+    var lnW = document.createElement('div'), wifiPart = null;
+    ln1.className = ln2.className = ln3.className = lnW.className = 'nwv2-ln';
     if (l1.length) box.appendChild(ln1);
     // The cappuccino price's own line, used only where line 1 has no
     // room for it (a phone).
@@ -2710,6 +2711,17 @@
           ln3.style.display = '';
           rows = [[ln1, l1.filter(function (p) { return p.k !== 'coffee'; }), ['addr', 'type']], [ln3, [cofPart], []], [ln2, l2, ['members']]];
         }
+      }
+      if (wifiPart) {
+        // The WiFi speed joins the hours line where it fits in full;
+        // otherwise (a phone) it takes a line of its own.
+        lnW.style.display = 'none';
+        ln2.classList.remove('wrap');
+        ln2.innerHTML = draw(l2.concat([wifiPart]));
+        var w2 = ln2.scrollWidth <= ln2.clientWidth + 1;
+        if (!w2) lnW.style.display = '';
+        rows = rows.map(function (x) { return x[0] === ln2 && w2 ? [ln2, l2.concat([wifiPart]), x[2]] : x; });
+        if (!w2) rows.push([lnW, [wifiPart], []]);
       }
       rows.forEach(function (x) {
         var el = x[0], parts = x[1].slice(), drop = x[2].slice();
@@ -2766,9 +2778,10 @@
     // The WiFi speed joins the hours line when it arrives (v2Wifi).
     V2.addWifi = function (mb) {
       IC.w = WIFI_IC;
-      l2 = l2.filter(function (p) { return p.k !== 'wifi'; });
-      l2.push({ k: 'wifi', g: 'w', h: 'WiFi <b>' + esc(mb) + ' Mbps</b>' });
-      if (!ln2.parentNode) box.appendChild(ln2);
+      wifiPart = { k: 'wifi', g: 'w', h: 'WiFi <b>' + esc(mb) + ' Mbps</b>' };
+      if (!ln2.parentNode && l2.length) box.appendChild(ln2);
+      if (!lnW.parentNode) box.appendChild(lnW);
+      if (!l2.length) { lnW.innerHTML = draw([wifiPart]); return; }
       fit();
     };
     var t = null;
@@ -3187,7 +3200,14 @@
   }
   function v2Wifi(name) {
     if (!WIFI || document.querySelector('.nwv2-wifi')) return;
-    var space = name || spaceName();
+    // In sentences the name before " - " or " | " ("NODE Bali" for
+    // "NODE Bali - Coliving & Coworking Space").
+    var short = function (n) {
+      n = String(n || '').trim();
+      var c = n.split(/\s+[-|\u2013\u2014]\s+/)[0];
+      return c.length >= 3 ? c : n;
+    };
+    var space = name && name !== 'this space' ? short(name) : '';
     var css = document.createElement('style');
     css.textContent = [
       '.nwv2-wifi{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #E5E7EB;border-radius:8px;padding:16px 18px;margin:24px 0 0}',
@@ -3228,6 +3248,7 @@
     if (!before) before = document.querySelector('.left-column .modal-filtertag-div');
     var box = null;
     var draw = function (w) {
+      if (!space) space = short((w && w.space) || spaceName());
       var mb = w && w.mbps ? Number(w.mbps) : 0;
       if (mb && V2.addWifi) V2.addWifi(mb);
       if (!box) return;
