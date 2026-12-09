@@ -987,6 +987,13 @@
     '.nwl-strip::-webkit-scrollbar{display:none}',
     '.nwl-strip .nwl-mini{flex:none;scroll-snap-align:center;box-shadow:0 2px 10px rgba(31,35,40,.22);border:1px solid transparent}',
     '.nwl-strip .nwl-mini.hot{border-color:var(--r)}',
+    // The card along the bottom of the phone map: the photo fills the
+    // whole left side, the name is bolder (Jonathan, 9 Dec 2026: option A).
+    '.nwl-strip .nwl-mini{width:86vw;max-width:340px;padding:0;gap:0;overflow:hidden}',
+    '.nwl-strip .nwl-mini .nwl-mph{width:120px;height:auto;min-height:120px;border-radius:0}',
+    '.nwl-strip .nwl-mini .nwl-mt{padding:10px 12px}',
+    '.nwl-strip .nwl-mini .nwl-mn{font-weight:700;font-size:16px}',
+    '.nwl-strip .nwl-mini .nwl-price b{font-weight:700}',
     '@media (max-width:991px){',
     ' .nwl{max-width:100vw;padding:0 16px 88px}',
     ' .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
