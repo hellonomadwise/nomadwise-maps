@@ -400,7 +400,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   /// slowed by these reloads repeating, and a chat would not open.
   Future<void> _load({bool light = false}) async {
     final firstLoad = _inbox == null;
-    if (!light || firstLoad) {
+    if ((!light || firstLoad) && _loadTries == 0) {
       _loadClaudeLoc();
       _loadSiteChecks();
       _loadPhotoChecks();
@@ -526,9 +526,17 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       });
       // A new Location or Region on its way: read the list again every
       // 20 seconds until the space has moved on.
-      if ((_inbox ?? const []).any((v) =>
-          v['website_status'] == 'queued' && _awaiting(v) != null) &&
-          _photoWait == null) {
+      // Only for a space not waited on before: a Location that never
+      // arrives (its request failed) kept this going forever, 21
+      // readings every 20 seconds, which slowed the database for
+      // everyone (9 Dec 2026).
+      final awaiting = {
+        for (final v in (_inbox ?? const []))
+          if (v['website_status'] == 'queued' && _awaiting(v) != null)
+            '${v['id']}',
+      };
+      if (awaiting.difference(_awaitSeen).isNotEmpty && _photoWait == null) {
+        _awaitSeen.addAll(awaiting);
         _waitForPhotos();
       }
       _ringMenu();
@@ -557,10 +565,39 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         ];
         if (mounted) setState(() => _qualityDays = days);
       }).catchError((_) {});
+      _loadTries = 0;
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      // Jonathan, 9 Dec 2026, on "Could not load the control centre":
+      // "i always think theres something wrong when its doing this".
+      // It is almost always the database too busy to answer within its
+      // time limit (code 57014). Lists already on screen stay there; a
+      // first load tries twice more before saying anything.
+      if (!mounted) return;
+      if (_inbox != null) {
+        if (!light) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+              content: Text('The database was busy, so the lists were not '
+                  'refreshed. They will update on the next reload.'),
+              duration: Duration(seconds: 4)));
+        }
+        return;
+      }
+      if (_loadTries < 2) {
+        _loadTries++;
+        await Future.delayed(Duration(seconds: 3 * _loadTries));
+        if (mounted) return _load(light: light);
+        return;
+      }
+      _loadTries = 0;
+      setState(() => _error = '$e');
     }
   }
+
+  /// Quiet retries of a first load that timed out (see _load).
+  int _loadTries = 0;
+
+  /// Spaces already waited on for a new Location or Region.
+  final Set<String> _awaitSeen = {};
 
   // ------------------------------------------------------------ creators
 
@@ -3169,19 +3206,32 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         }),
       );
 
+  bool get _busyError =>
+      '$_error'.contains('57014') || '$_error'.contains('statement timeout');
+
   Widget _errorView() => ListView(padding: const EdgeInsets.all(24), children: [
         const SizedBox(height: 30),
         const Icon(Icons.cloud_off_outlined, size: 40, color: Brand.inkMuted),
         const SizedBox(height: 12),
-        const Text('Could not load the control centre',
+        Text(
+            _busyError
+                ? 'The database is busy right now'
+                : 'Could not load the control centre',
             textAlign: TextAlign.center,
-            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
         const SizedBox(height: 6),
         Text(
-            'If this is the first visit after an update, the database '
-            'migration may still be applying. Pull to retry.\n\n$_error',
+            _busyError
+                ? 'It did not answer in time, three tries in a row. Nothing '
+                    'is wrong with your spaces or pages. Try again in a minute.'
+                : 'If this is the first visit after an update, the database '
+                    'migration may still be applying. Try again in a minute.',
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12.5, color: Brand.inkMuted)),
+            style: const TextStyle(fontSize: 13.5, color: Brand.inkMuted)),
+        const SizedBox(height: 10),
+        Text('$_error',
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 11, color: Brand.inkMuted)),
         const SizedBox(height: 16),
         Center(
             child: OutlinedButton(
