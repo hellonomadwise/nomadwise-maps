@@ -761,6 +761,44 @@ class _AdminUpgradesScreenState extends State<AdminUpgradesScreen>
             label: const Text('Add prices')));
   }
 
+  // Visitors' WiFi tests on listing pages (migration 397).
+  Map<String, dynamic>? _wifiCounts;
+  bool _wifiAsked = false;
+
+  Widget _wifiEntry() {
+    if (!_wifiAsked) {
+      _wifiAsked = true;
+      _supabase.wifiTestCounts().then((c) {
+        if (mounted) setState(() => _wifiCounts = c);
+      }).catchError((_) {});
+    }
+    final c = _wifiCounts;
+    final week = _int(c?['week']);
+    final onPage = _int(c?['week_on_page']);
+    final blocked = _int(c?['blocked']);
+    return _entry(
+        title: 'WiFi tests',
+        numbers: c == null
+            ? 'Counting...'
+            : '${_num(week)} this week, ${_num(onPage)} on the page'
+                '${blocked > 0 ? ' · ${_num(blocked)} names left out this month' : ''}',
+        what: 'Visitors who tested the WiFi on a listing page, newest first, '
+            'with the name shown on the page. Remove name takes a name off '
+            'the page and keeps the speed. Rude names are left out '
+            'automatically.',
+        button: OutlinedButton.icon(
+            onPressed: () async {
+              await Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const _WifiTestsPage()));
+              if (!mounted) return;
+              _supabase.wifiTestCounts().then((c) {
+                if (mounted) setState(() => _wifiCounts = c);
+              }).catchError((_) {});
+            },
+            icon: const Icon(Icons.wifi, size: 18),
+            label: const Text('See tests')));
+  }
+
   Widget _photosEntry(Map<String, dynamic> k) {
     final gap = _int(k['gap']);
     final more = _int(k['gap_more']);
@@ -1050,6 +1088,7 @@ class _AdminUpgradesScreenState extends State<AdminUpgradesScreen>
                             if (k is Map && k['paste'] == true)
                               _photosEntry(Map<String, dynamic>.from(k)),
                         _coffeeEntry(),
+                        _wifiEntry(),
                         const SizedBox(height: 12),
                         const Text('EVERY CHANGE, BY WHERE IT STANDS',
                             style: TextStyle(
@@ -2883,6 +2922,228 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
                                   child: const Text('Show more')),
                             ),
                         ],
+                      ]),
+                ),
+              ),
+            ),
+    );
+  }
+}
+
+
+class _WifiTestsPage extends StatefulWidget {
+  const _WifiTestsPage();
+  @override
+  State<_WifiTestsPage> createState() => _WifiTestsPageState();
+}
+
+class _WifiTestsPageState extends State<_WifiTestsPage> {
+  final _supabase = SupabaseService();
+  List<Map<String, dynamic>>? _rows;
+  String? _error;
+  final Set<String> _busy = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final rows = await _supabase.wifiTests(limit: 200);
+      if (!mounted) return;
+      setState(() {
+        _rows = rows;
+        _error = null;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = _plainError(e));
+    }
+  }
+
+  void _snack(String text, {bool bad = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(text), backgroundColor: bad ? Brand.red : null));
+  }
+
+  Future<void> _remove(Map<String, dynamic> r) async {
+    final id = '${r['id']}';
+    if (_busy.contains(id)) return;
+    setState(() => _busy.add(id));
+    try {
+      final res = await _supabase.wifiRemoveName(id);
+      if (!mounted) return;
+      setState(() {
+        r['first_name'] = null;
+        r['name_on_page'] = false;
+        r['name_removed_at'] = DateTime.now().toIso8601String();
+      });
+      _snack(res['was_on_page'] == true
+          ? 'Name removed. The page shows the speed without it.'
+          : 'Name removed.');
+    } catch (e) {
+      _snack(_plainError(e), bad: true);
+    } finally {
+      if (mounted) setState(() => _busy.remove(id));
+    }
+  }
+
+  String _verdict(Map<String, dynamic> r) {
+    final d = (r['distance_m'] as num?)?.toDouble();
+    final far = d == null
+        ? ''
+        : d >= 1000
+            ? ' (${(d / 1000).toStringAsFixed(1)} km away)'
+            : ' (${d.round()} m away)';
+    switch ('${r['verdict'] ?? ''}') {
+      case 'at_space':
+        return r['on_page'] == true
+            ? 'At the space · on the page now'
+            : 'At the space · a newer test is on the page';
+      case 'too_far':
+        return 'Not at the space$far';
+      case 'mobile_data':
+        return 'On mobile data';
+      case 'rough_location':
+        return 'Location too rough to check';
+      case 'no_location':
+        return 'No location';
+      case 'no_pin':
+        return 'The space has no pin';
+      default:
+        return '${r['verdict'] ?? ''}';
+    }
+  }
+
+  Widget _card(Map<String, dynamic> r) {
+    final id = '${r['id']}';
+    final space = '${r['space'] ?? ''}'.trim();
+    final slug = '${r['slug'] ?? ''}'.trim();
+    final name = '${r['first_name'] ?? ''}'.trim();
+    final typed = '${r['typed_name'] ?? ''}'.trim();
+    final removed = r['name_removed_at'] != null;
+    final when = DateTime.tryParse('${r['created_at'] ?? ''}')?.toLocal();
+    final mbps = (r['mbps'] as num?)?.round() ?? 0;
+    final ok = '${r['verdict']}' == 'at_space';
+    final busy = _busy.contains(id);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Brand.surface,
+        border: Border.all(color: Brand.border),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(space.isEmpty ? 'A space' : space,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w800, fontSize: 15.5)),
+              Text('$mbps Mbps',
+                  style: const TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.w700, color: Brand.ink)),
+              if (when != null)
+                Text(DateFormat('d MMM, HH:mm').format(when),
+                    style: const TextStyle(
+                        fontSize: 12.5, color: Brand.inkSecondary)),
+            ]),
+        const SizedBox(height: 3),
+        Text(_verdict(r),
+            style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: ok ? Brand.success : Brand.inkSecondary)),
+        const SizedBox(height: 8),
+        Row(children: [
+          Expanded(
+            child: Text(
+                name.isNotEmpty
+                    ? 'Name: $name${r['name_on_page'] == true ? ' (on the page)' : ''}'
+                    : typed.isNotEmpty
+                        ? 'Name left out by the filter: "$typed"'
+                        : removed
+                            ? 'Name removed'
+                            : 'No name given',
+                style: TextStyle(
+                    fontSize: 13.5,
+                    color: name.isNotEmpty ? Brand.ink : Brand.inkSecondary)),
+          ),
+          if (name.isNotEmpty)
+            OutlinedButton(
+                onPressed: busy ? null : () => _remove(r),
+                child: Text(busy ? 'Removing' : 'Remove name')),
+        ]),
+        if (slug.isNotEmpty)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+                onPressed: () => launchUrl(
+                    Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                icon: const Icon(Icons.open_in_new, size: 16),
+                label: const Text('See the page')),
+          ),
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = _rows;
+    return Scaffold(
+      appBar: AppBar(title: const Text('WiFi tests')),
+      body: _error != null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(_error!, style: const TextStyle(color: Brand.red)),
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                      onPressed: () {
+                        setState(() => _error = null);
+                        _load();
+                      },
+                      child: const Text('Try again')),
+                ]),
+              ),
+            )
+          : RefreshIndicator(
+              onRefresh: _load,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 820),
+                  child: ListView(
+                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 40),
+                      children: [
+                        const Text(
+                            'Visitors who pressed Test the WiFi on a listing page. '
+                            'A test at the space goes on the page with the first '
+                            'name given. Rude names are left out automatically; '
+                            'Remove name takes off any the filter misses.',
+                            style: TextStyle(
+                                fontSize: 13.5, color: Brand.inkSecondary)),
+                        const SizedBox(height: 12),
+                        if (rows == null)
+                          const Padding(
+                            padding: EdgeInsets.all(30),
+                            child: Center(child: CircularProgressIndicator()),
+                          )
+                        else if (rows.isEmpty)
+                          const Padding(
+                            padding: EdgeInsets.all(30),
+                            child: Center(
+                                child: Text('No WiFi tests from visitors yet.',
+                                    style:
+                                        TextStyle(color: Brand.inkSecondary))),
+                          )
+                        else
+                          for (final r in rows) _card(r),
                       ]),
                 ),
               ),

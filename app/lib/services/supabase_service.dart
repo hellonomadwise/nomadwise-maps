@@ -2670,6 +2670,26 @@ class SupabaseService {
     return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
   }
 
+  /// Visitors' WiFi tests on listing pages, newest first (migration 397).
+  Future<List<Map<String, dynamic>>> wifiTests({int limit = 100}) async {
+    final r = await _db.rpc('admin_wifi_tests', params: {'p_limit': limit});
+    return [
+      for (final x in (r as List? ?? const [])) Map<String, dynamic>.from(x as Map)
+    ];
+  }
+
+  /// {week, week_on_page, blocked, total} for Quality > WiFi tests.
+  Future<Map<String, dynamic>> wifiTestCounts() async {
+    final r = await _db.rpc('admin_wifi_test_counts');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  /// Takes a visitor's first name off their WiFi test and the page.
+  Future<Map<String, dynamic>> wifiRemoveName(String testId) async {
+    final r = await _db.rpc('admin_wifi_remove_name', params: {'p_test': testId});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
   Future<List<Map<String, dynamic>>> upgradesPhotoGaps(
       {String query = '', int limit = 60, int? photos}) async {
     final r = await _db.rpc('admin_upgrades_photo_gaps', params: {
