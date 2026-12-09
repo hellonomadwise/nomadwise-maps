@@ -259,7 +259,7 @@
     feat[r.t === 'f' ? 'cafe' : 'coworking space'] = 1;
     return (OUT[r.s] = {
       slug: r.s, name: r.n, cafe: r.t === 'f', feat: feat, idx: 9999, img: '', srcset: '',
-      wifi: r.w || 0, rating: r.r || 0, reviews: r.v || 0, premium: r.m === 1, out: true
+      wifi: r.w || 0, rating: r.r || 0, reviews: r.v || 0, premium: r.m === 1, out: true, lname: r.ln || ''
     });
   }
 
@@ -285,7 +285,7 @@
       if (r.q === 1) feat['pass required'] = 1;
       feat[r.t === 'f' ? 'cafe' : 'coworking space'] = 1;
       var p = pics[r.s] || ['', ''];
-      return { slug: r.s, name: r.n, cafe: r.t === 'f', feat: feat, idx: i, area: r.gn, region: r.g,
+      return { slug: r.s, name: r.n, cafe: r.t === 'f', feat: feat, idx: i, area: r.gn, region: r.g, lname: r.ln || '',
         img: p[0], srcset: p[1], wifi: r.w || 0, rating: r.r || 0, reviews: r.v || 0, premium: r.m === 1 };
     });
   }
@@ -543,11 +543,26 @@
     return '<img src="' + esc(src) + '"' + (c.srcset ? ' srcset="' + esc(c.srcset) + '" sizes="(max-width: 600px) 92vw, 400px"' : '') +
       ' alt="' + esc(c.name) + '" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async">';
   }
+  // The kind of space and where it is, on one grey line: "Cafe ·
+  // Probolinggo, East Java" on country pages, "Cafe · Canggu" on region
+  // pages, and the place of a nearby space from another area on location
+  // pages (Jonathan, 9 Dec 2026: on the map "it isn't easy to see what
+  // region or location a space is").
+  function placeOf(c) {
+    if (c.out) return c.lname || '';
+    if (COUNTRY) return c.lname && c.area && c.lname.toLowerCase() !== c.area.toLowerCase() ? c.lname + ', ' + c.area : (c.lname || c.area || '');
+    if (REGION) return c.area || '';
+    return '';
+  }
+  function kindLine(c) {
+    var p = placeOf(c);
+    return (c.cafe ? 'Cafe' : 'Coworking space') + (p ? ' \u00b7 ' + esc(p) : '');
+  }
   function cardHtml(c, i) {
     var pl = priceLine(c);
     return '<a class="nwl-card" href="/coworking/' + esc(c.slug) + '" data-s="' + esc(c.slug) + '" data-n="' + i + '">' +
       '<div class="nwl-ph">' + photoTag(c, i < 6) + (c.premium ? '<span class="nwl-feat">Featured</span>' : '') + '</div>' +
-      '<div class="nwl-type">' + (c.cafe ? 'Cafe' : 'Coworking space') + '</div>' +
+      '<div class="nwl-type">' + kindLine(c) + '</div>' +
       '<h3 class="nwl-name">' + esc(c.name) + '</h3>' +
       '<div class="nwl-facts">' + facts(c) + '</div>' +
       '<div class="nwl-facts nwl-hrs">' + hoursLine(c) + '</div>' +
@@ -623,7 +638,7 @@
     var pl = priceLine(c);
     return '<a class="nwl-mini' + (cls ? ' ' + cls : '') + '" href="/coworking/' + esc(c.slug) + '" data-s="' + esc(c.slug) + '">' +
       '<div class="nwl-mph">' + photoTag(c, true) + '</div><div class="nwl-mt">' +
-      '<div class="nwl-type">' + (c.cafe ? 'Cafe' : 'Coworking space') + '</div>' +
+      '<div class="nwl-type">' + kindLine(c) + '</div>' +
       '<div class="nwl-mn">' + esc(c.name) + '</div>' +
       '<div class="nwl-facts">' + facts(c) + '</div>' +
       (hoursLine(c) ? '<div class="nwl-facts nwl-hrs">' + hoursLine(c) + '</div>' : '') +
@@ -1333,6 +1348,13 @@
       .sort(function (a, b) { return groups[b].length - groups[a].length; })
       .forEach(function (k) {
         var g = groups[k], t = cluText(g);
+        // Country pages, zoomed out: a group within one region says which
+        // ("East Java · Up to 33 Mbps"), so the map reads as regions
+        // (Jonathan, 9 Dec 2026).
+        if (COUNTRY && S.loc === null && z <= 9) {
+          var rn = g[0].c.area || '';
+          if (rn && g.every(function (x) { return x.c.area === rn; })) t = esc(rn) + (t ? ' \u00b7 ' + t : '');
+        }
         if (!t) return;
         var hw = (14 + cut(t).length * 6) / 2, c = g._c;
         var r = [c.x - hw, c.y + 21, c.x + hw, c.y + 44];
