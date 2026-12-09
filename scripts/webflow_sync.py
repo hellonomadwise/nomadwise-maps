@@ -462,6 +462,13 @@ if not PUSH_ONLY:
             tested.add(s['id'])
     except Exception as e:  # noqa: BLE001
         report.setdefault('warnings', []).append(f'owner wifi tests read: {e}')
+    # A visitor's test on the page, or any tested speed (migration 396):
+    # the page gets it from us too.
+    try:
+        for s in sb_all('venues?select=id&wifi_tested_at=not.is.null'):
+            tested.add(s['id'])
+    except Exception as e:  # noqa: BLE001
+        report.setdefault('warnings', []).append(f'tested wifi read: {e}')
 
     discovered = set()
     try:
@@ -1475,9 +1482,19 @@ except Exception as e:  # noqa: BLE001
         f'cappuccino prices read: {str(e)[:160]}')
     coffee_ = []
 
+# WiFi speeds tested at the space: by a visitor on the page, in the
+# Nomad Maps app, or by the owner (migration 396).
+try:
+    wifi_ = sb('rpc/wifi_speeds_to_send', method='POST',
+               body={'p_limit': 20}) or []
+except Exception as e:  # noqa: BLE001
+    report.setdefault('warnings', []).append(
+        f'tested wifi speeds read: {str(e)[:160]}')
+    wifi_ = []
+
 if PUSH_ONLY and not queued and not requests_ and not retire_ and not listing_ \
         and not snap_ and not upgrades_ and not marks_ and not liveloc_ \
-        and not coffee_:
+        and not coffee_ and not wifi_:
     finish(0)   # nothing to do: the common case, a second of runtime
 
 if PUSH_ONLY:
@@ -2628,6 +2645,38 @@ def send_coffee_prices(rows):
 
 
 send_coffee_prices(coffee_)
+
+
+def send_wifi_speeds(rows):
+    sent = 0
+    for r in rows:
+        try:
+            cms = r['webflow_cms_id']
+            item = wf(f'/v2/collections/{COLLECTION_ID}/items/{cms}') or {}
+            if not item.get('id'):
+                continue
+            want = r.get('mbps')
+            now_ = num((item.get('fieldData') or {}).get('average-internet-speed'))
+            if want and (not now_ or round(now_) != want):
+                wf_write(f'/v2/collections/{COLLECTION_ID}/items/{cms}',
+                         'PATCH', {'fieldData': {'average-internet-speed': want}})
+                time.sleep(1.1)
+                if not item.get('isDraft') and not item.get('isArchived') \
+                        and item.get('lastPublished'):
+                    wf_write(f'/v2/collections/{COLLECTION_ID}/items/publish',
+                             'POST', {'itemIds': [cms]})
+                    time.sleep(1.1)
+            sb('rpc/wifi_speed_sent', method='POST',
+               body={'p_venue': r['venue_id'], 'p_tested_at': r['tested_at']})
+            sent += 1
+        except Exception as e:  # noqa: BLE001
+            report.setdefault('warnings', []).append(
+                f"wifi speed {r.get('name')}: {str(e)[:200]}")
+    if rows:
+        report['wifi_speeds_sent'] = sent
+
+
+send_wifi_speeds(wifi_)
 
 # ------------------------------------------------------- page text
 # Copy the description on the page (Best Text) into venues, for the

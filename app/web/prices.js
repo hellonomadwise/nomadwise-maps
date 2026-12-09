@@ -2763,6 +2763,14 @@
     V2.hours = hours;
     V2.coffee = cof;
     V2.ic = IC;
+    // The WiFi speed joins the hours line when it arrives (v2Wifi).
+    V2.addWifi = function (mb) {
+      IC.w = WIFI_IC;
+      l2 = l2.filter(function (p) { return p.k !== 'wifi'; });
+      l2.push({ k: 'wifi', g: 'w', h: 'WiFi <b>' + esc(mb) + ' Mbps</b>' });
+      if (!ln2.parentNode) box.appendChild(ln2);
+      fit();
+    };
     var t = null;
     window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
     box.addEventListener('click', function (e) {
@@ -3096,6 +3104,281 @@
     // "Show all" button (26 Nov 2026).
     box.classList.add('all');
     row.classList.add('all');
+  }
+
+  // ------------------------------------------------- WiFi (migration 396)
+  // The space's WiFi speed with who tested it and when, and a "Test the
+  // WiFi" button (Jonathan, 9 Dec 2026, option B). The visitor stands in
+  // the space on its WiFi; the page measures the download speed itself
+  // from nomadmaps.io and the browser's location shows it was done
+  // there. A test that passes goes on the page at once, with the first
+  // name given and the month. The location itself is not kept, only
+  // how far away it was.
+  var WIFI = null;
+  var WIFI_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg>';
+  function wifiLoad() {
+    if (WIFI || !SLUG) return;
+    WIFI = fetch(URL_ + '/rest/v1/rpc/page_wifi', {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_slug: SLUG })
+    }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function wifiMonth(d) {
+    var m = /^(\d{4})-(\d{2})/.exec(String(d || ''));
+    if (!m) return '';
+    return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1] + ' ' + m[1];
+  }
+  // Download speed, measured for 10 seconds after a short warm-up, on
+  // four downloads at once, stopping early after 40 MB.
+  function wifiMeasure(onTick) {
+    return new Promise(function (res, rej) {
+      var SRC = 'https://nomadmaps.io/speedtest.bin', CAP = 40 * 1048576, WIN = 10000;
+      var total = 0, t0 = 0, done = false, ctl = [], began = Date.now(), iv = null;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        clearInterval(iv);
+        ctl.forEach(function (c) { try { c.abort(); } catch (e) {} });
+        var secs = t0 ? (Date.now() - t0) / 1000 : 0;
+        if (!t0 || secs < 0.25 || total < 150000) rej(new Error('test')); else res(total * 8 / secs / 1e6);
+      };
+      var stream = function () {
+        if (done) return;
+        var c = window.AbortController ? new AbortController() : null;
+        if (c) ctl.push(c);
+        fetch(SRC + '?cb=' + Date.now() + '' + Math.floor(Math.random() * 1e6), { cache: 'no-store', signal: c ? c.signal : undefined })
+          .then(function (r) {
+            if (!r.ok || !r.body || !r.body.getReader) throw new Error('read');
+            var rd = r.body.getReader();
+            var pump = function () {
+              return rd.read().then(function (x) {
+                if (done) { try { rd.cancel(); } catch (e) {} return; }
+                if (x.done) { stream(); return; }
+                if (t0) total += x.value.length;
+                if (total >= CAP) { finish(); return; }
+                return pump();
+              });
+            };
+            return pump();
+          })
+          .catch(function () {});
+      };
+      for (var i = 0; i < 4; i++) stream();
+      iv = setInterval(function () {
+        var now = Date.now();
+        if (!t0 && now - began >= 1500) t0 = now;
+        if (t0) {
+          var el = now - t0;
+          if (onTick) onTick(Math.min(1, el / WIN), Math.max(0, Math.ceil((WIN - el) / 1000)));
+          if (el >= WIN) finish();
+        } else if (onTick) onTick(0, 10);
+      }, 200);
+      setTimeout(function () { if (!done) { if (t0) finish(); else { done = true; clearInterval(iv); rej(new Error('test')); } } }, 25000);
+    });
+  }
+  function wifiLocate() {
+    return new Promise(function (res) {
+      if (!navigator.geolocation) { res(null); return; }
+      navigator.geolocation.getCurrentPosition(function (p) {
+        res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy });
+      }, function () { res(null); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    });
+  }
+  function v2Wifi(name) {
+    if (!WIFI || document.querySelector('.nwv2-wifi')) return;
+    var space = name || spaceName();
+    var css = document.createElement('style');
+    css.textContent = [
+      '.nwv2-wifi{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #E5E7EB;border-radius:8px;padding:16px 18px;margin:24px 0 0}',
+      '.nwv2-wifi .nwv2-wl{display:flex;align-items:center;gap:14px;min-width:0}',
+      '.nwv2-wifi .nwv2-wi{flex:0 0 40px;width:40px;height:40px;border-radius:8px;background:#FFF1F2;color:#FF444F;display:flex;align-items:center;justify-content:center}',
+      '.nwv2-wifi .nwv2-wi svg{width:22px;height:22px}',
+      '.nwv2-wifi .nwv2-wn{font:700 22px/1.2 Roboto,sans-serif;color:#2C2C2C}',
+      '.nwv2-wifi .nwv2-wn.s{font-size:17px}',
+      '.nwv2-wifi .nwv2-ws{margin-top:2px;font:400 14px/1.4 Roboto,sans-serif;color:#5E6670}',
+      '.nwv2-wbtn{flex:none;border:0;border-radius:8px;background:#FF444F;color:#fff;font:500 15px/1 Roboto,sans-serif;padding:12px 16px;cursor:pointer;white-space:nowrap}',
+      '.nwv2-wbtn:hover{background:#E63B45}',
+      '.nwv2-wbtn.g{background:#fff;color:#2C2C2C;border:1px solid #D1D5DB}',
+      '.nwv2-wbtn.g:hover{background:#fff;color:#FF444F;border-color:#FF444F}',
+      '.nwv2-wbtn[disabled]{opacity:.6;cursor:default}',
+      '@media (max-width:520px){.nwv2-wifi{flex-wrap:wrap}.nwv2-wifi .nwv2-wbtn{width:100%;min-height:46px}}',
+      '.nwv2-wov{position:fixed;inset:0;z-index:2147483000;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;padding:16px}',
+      '.nwv2-wp{position:relative;width:100%;max-width:380px;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:24px;font-family:Roboto,sans-serif;color:#2C2C2C}',
+      '.nwv2-wp h3{margin:0 28px 8px 0;font:700 19px/1.3 Roboto,sans-serif;color:#2C2C2C}',
+      '.nwv2-wp p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#444B53}',
+      '.nwv2-wp label{display:block;margin:0 0 6px;font-size:13px;color:#5E6670}',
+      '.nwv2-wp input{display:block;width:100%;box-sizing:border-box;border:1px solid #D1D5DB;border-radius:8px;padding:11px 12px;font:15px Roboto,sans-serif;color:#2C2C2C;margin:0 0 16px}',
+      '.nwv2-wp .nwv2-wbtn{width:100%;min-height:46px}',
+      '.nwv2-wp .nwv2-wx{position:absolute;top:14px;right:14px;width:32px;height:32px;border:0;background:none;border-radius:8px;cursor:pointer;color:#5E6670;font-size:22px;line-height:32px}',
+      '.nwv2-wp .nwv2-wx:hover{color:#FF444F}',
+      '.nwv2-wp .nwv2-wsm{margin:12px 0 0;font-size:13px;line-height:1.45;color:#7A828C}',
+      '.nwv2-wp .nwv2-wbar{height:8px;background:#F3F4F6;border-radius:8px;overflow:hidden;margin:16px 0 8px}',
+      '.nwv2-wp .nwv2-wbar i{display:block;height:100%;width:0;background:#FF444F;border-radius:8px;transition:width .2s linear}',
+      '.nwv2-wp .nwv2-wk{font-size:13px;color:#7A828C}',
+      '.nwv2-wp .nwv2-wr{font:700 34px/1.15 Roboto,sans-serif;color:#2C2C2C;margin:2px 0 4px}',
+      '.nwv2-wp .nwv2-wm{display:flex;gap:9px;align-items:flex-start;background:#F9FAFB;border-radius:8px;padding:11px 12px;margin:10px 0 16px;font-size:14px;line-height:1.45;color:#444B53}',
+      '.nwv2-wp .nwv2-wm svg{flex:0 0 16px;width:16px;height:16px;margin-top:2px;color:#16A34A}',
+      '.nwv2-wp .nwv2-wm.n svg{color:#9CA3AF}'
+    ].join('');
+    document.head.appendChild(css);
+
+    var host = document.querySelector('.left-column .nwv2-amen');
+    var before = host && host.previousElementSibling && host.previousElementSibling.classList.contains('nwv2-h') ? host.previousElementSibling : host;
+    if (!before) before = document.querySelector('.left-column .modal-filtertag-div');
+    var box = null;
+    var draw = function (w) {
+      var mb = w && w.mbps ? Number(w.mbps) : 0;
+      if (mb && V2.addWifi) V2.addWifi(mb);
+      if (!box) return;
+      var sub, btn;
+      if (mb && w.at) {
+        var who = w.src === 'visitor' && w.by ? ' by ' + esc(w.by) : (w.src === 'owner' ? ' by its owner' : '');
+        sub = 'Tested at ' + esc(space) + who + ', ' + esc(wifiMonth(w.at));
+        btn = '<button type="button" class="nwv2-wbtn g">Test it yourself</button>';
+      } else if (mb) {
+        sub = 'Been here lately? Check it’s still right.';
+        btn = '<button type="button" class="nwv2-wbtn g">Test it yourself</button>';
+      } else {
+        sub = 'Working at ' + esc(space) + '? Test it in 15 seconds and it goes on this page.';
+        btn = '<button type="button" class="nwv2-wbtn">Test the WiFi</button>';
+      }
+      box.style.display = '';
+      box.innerHTML = '<div class="nwv2-wl"><div class="nwv2-wi">' + WIFI_IC + '</div><div>' +
+        (mb ? '<div class="nwv2-wn">' + mb + ' Mbps</div>' : '<div class="nwv2-wn s">No WiFi speed yet</div>') +
+        '<div class="nwv2-ws">' + sub + '</div></div></div>' + btn;
+      box.querySelector('button').addEventListener('click', open);
+    };
+    var view = null;
+    var shut = function () {
+      if (!view) return;
+      view.parentNode.removeChild(view);
+      view = null;
+      document.documentElement.classList.remove('nwv2-lock');
+      document.removeEventListener('keydown', onKey);
+    };
+    var onKey = function (e) { if (e.key === 'Escape' && view && !view.busy) shut(); };
+    var panel = function (html) {
+      if (!view) return null;
+      var p = view.querySelector('.nwv2-wp');
+      p.innerHTML = '<button type="button" class="nwv2-wx" aria-label="Close">×</button>' + html;
+      p.querySelector('.nwv2-wx').addEventListener('click', function () { if (!view.busy) shut(); });
+      return p;
+    };
+    var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+    var TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+    var say = function (title, msg, again) {
+      var p = panel('<h3>' + esc(title) + '</h3><div class="nwv2-wm n">' + PIN + '<span>' + msg + '</span></div>' +
+        (again ? '<button type="button" class="nwv2-wbtn" data-w="again">Try again</button>' : '<button type="button" class="nwv2-wbtn g" data-w="close">Close</button>'));
+      if (!p) return;
+      var b = p.querySelector('[data-w]');
+      b.addEventListener('click', function () { if (b.getAttribute('data-w') === 'again') ask(); else shut(); });
+    };
+    var ask = function () {
+      var nm = '';
+      try { nm = localStorage.getItem('nw_wifi_name') || ''; } catch (e) {}
+      var p = panel('<h3>Test the WiFi at ' + esc(space) + '</h3>' +
+        '<p>Connect to ' + esc(space) + '’s WiFi, then press Start. It takes about 15 seconds. Your browser will ask for your location, to check you’re at ' + esc(space) + '.</p>' +
+        '<label for="nwv2-wname">Your first name (shown with the result)</label>' +
+        '<input id="nwv2-wname" type="text" maxlength="20" autocomplete="given-name" value="' + esc(nm) + '">' +
+        '<button type="button" class="nwv2-wbtn" data-w="go">Start the test</button>' +
+        '<p class="nwv2-wsm">We don’t keep your location, only how far you were from ' + esc(space) + '.</p>');
+      if (!p) return;
+      p.querySelector('[data-w="go"]').addEventListener('click', function () {
+        var who = String(p.querySelector('input').value || '').trim();
+        try { if (who) localStorage.setItem('nw_wifi_name', who); } catch (e) {}
+        run(who);
+      });
+    };
+    var run = function (who) {
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      var ctype = conn && conn.type ? String(conn.type) : '';
+      if (ctype === 'cellular') {
+        track('wifi_test_result', { slug: SLUG, verdict: 'mobile_data' });
+        say('You’re on mobile data', 'Connect to ' + esc(space) + '’s WiFi and try again, so the test measures the WiFi.', true);
+        return;
+      }
+      view.busy = true;
+      var p = panel('<h3>Checking you’re at ' + esc(space) + '…</h3><p>Allow your location when your browser asks.</p>');
+      wifiLocate().then(function (loc) {
+        if (!view) return;
+        if (!loc) {
+          view.busy = false;
+          track('wifi_test_result', { slug: SLUG, verdict: 'no_location' });
+          say('We need your location', 'Your location is how we check the test was done at ' + esc(space) + '. Allow location for this page in your browser and try again.', true);
+          return;
+        }
+        p = panel('<h3>Testing the WiFi…</h3><p>Stay on ' + esc(space) + '’s WiFi until it finishes.</p>' +
+          '<div class="nwv2-wbar"><i></i></div><div class="nwv2-wk">Warming up</div>');
+        var bar = p.querySelector('.nwv2-wbar i'), lab = p.querySelector('.nwv2-wk');
+        wifiMeasure(function (f, left) {
+          bar.style.width = Math.round(f * 100) + '%';
+          if (f > 0) lab.textContent = 'Measuring, ' + left + ' second' + (left === 1 ? '' : 's') + ' left';
+        }).then(function (mbps) {
+          if (!view) return null;
+          return fetch(URL_ + '/rest/v1/rpc/page_wifi_test', {
+            method: 'POST',
+            headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ p_slug: SLUG, p_mbps: Math.round(mbps * 10) / 10, p_lat: loc.lat, p_lng: loc.lng,
+              p_accuracy: loc.acc, p_connection: ctype || null, p_name: who || null })
+          }).then(function (r) {
+            return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.message) || 'save'); return j; });
+          }).then(function (j) { done(j, mbps); });
+        }).catch(function (e) {
+          if (!view) return;
+          view.busy = false;
+          var m = e && e.message && !/^(test|read|save)$/.test(e.message) && e.message.length < 140 ? esc(e.message) : 'The test didn’t finish. Check you’re connected to ' + esc(space) + '’s WiFi and try again.';
+          track('wifi_test_result', { slug: SLUG, verdict: 'failed' });
+          say('That didn’t work', m, true);
+        });
+      });
+    };
+    var done = function (j, mbps) {
+      if (!view) return;
+      view.busy = false;
+      var mb = j && j.mbps ? j.mbps : Math.round(mbps);
+      var v = j && j.verdict;
+      track('wifi_test_result', { slug: SLUG, verdict: v || 'unknown', mbps: mb });
+      var msg, ok = v === 'at_space';
+      if (ok) {
+        msg = 'Tested at ' + esc(space) + '. It’s on this page now' + (j.by ? ', with your name. Thank you, ' + esc(j.by) + '.' : '. Thank you.');
+        draw({ mbps: mb, at: j.at, by: j.by, src: 'visitor' });
+      } else if (v === 'too_far') {
+        var km = j.distance_m >= 1000 ? (Math.round(j.distance_m / 100) / 10) + ' km' : Math.round(j.distance_m) + ' m';
+        msg = 'You seem to be ' + km + ' from ' + esc(space) + ', so this can’t go on the page. Try again when you’re there, on its WiFi.';
+      } else if (v === 'rough_location') {
+        msg = 'Your location wasn’t precise enough to check you’re at ' + esc(space) + ', so this can’t go on the page. Turn on precise location and try again.';
+      } else if (v === 'mobile_data') {
+        msg = 'You seem to be on mobile data, so this can’t go on the page. Connect to ' + esc(space) + '’s WiFi and try again.';
+      } else {
+        msg = 'We can’t check ' + esc(space) + '’s location yet, so this can’t go on the page.';
+      }
+      var p = panel('<div class="nwv2-wk">' + (ok ? esc(space) + '’s WiFi' : 'Your WiFi') + '</div><div class="nwv2-wr">' + mb + ' Mbps</div>' +
+        '<div class="nwv2-wm' + (ok ? '' : ' n') + '">' + (ok ? TICK : PIN) + '<span>' + msg + '</span></div>' +
+        '<button type="button" class="nwv2-wbtn' + (ok ? '' : ' g') + '" data-w="close">' + (ok ? 'Done' : 'Close') + '</button>');
+      if (p) p.querySelector('[data-w]').addEventListener('click', shut);
+    };
+    var open = function () {
+      if (view) return;
+      track('wifi_test_open', { slug: SLUG });
+      view = document.createElement('div');
+      view.className = 'nwv2-wov';
+      view.innerHTML = '<div class="nwv2-wp" role="dialog" aria-modal="true" aria-label="Test the WiFi"></div>';
+      view.addEventListener('click', function (e) { if (e.target === view && !view.busy) shut(); });
+      document.body.appendChild(view);
+      document.documentElement.classList.add('nwv2-lock');
+      document.addEventListener('keydown', onKey);
+      ask();
+    };
+    if (before && before.parentNode) {
+      box = document.createElement('div');
+      box.className = 'nwv2-wifi';
+      box.style.display = 'none';
+      before.parentNode.insertBefore(box, before);
+    }
+    // Drawn once the speed is known, so the box does not change under
+    // the reader's eyes.
+    WIFI.then(function (w) { draw(w || null); });
   }
 
   function v2Photos(space) {
@@ -3563,6 +3846,7 @@
         v2Cafe(name);
       } else if (!document.querySelector('.nwv2-pick')) v2Ask(name);
       v2Amen();
+      v2Wifi(name);
       if (!plainCafe) v2Steps(name);
       v2Nearby();
       v2Claim();
@@ -3596,6 +3880,7 @@
     ratingLabel();
     tidyTags();
     realView();
+    if (PREVIEW) wifiLoad();
     fetch(URL_ + '/rest/v1/rpc/page_prices', {
       method: 'POST',
       headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
