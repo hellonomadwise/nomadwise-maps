@@ -9360,8 +9360,13 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     }
     final verdict = '${c['verdict'] ?? ''}';
     final conf = '${c['confidence'] ?? ''}';
+    // Cafes are asked one thing only (migration 399): does it say no
+    // laptops? Jonathan, 9 Dec 2026.
+    final cafe = '${v['type'] ?? ''}' == 'cafe';
     final good = verdict == 'list';
-    final bad = verdict == 'not_coworking' || verdict == 'closed';
+    final bad = (verdict == 'not_coworking' && !cafe) ||
+        verdict == 'no_laptops' ||
+        verdict == 'closed';
     final tint = good
         ? Brand.successTint
         : bad
@@ -9373,10 +9378,17 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             ? const Color(0xFFD42F3A)
             : Brand.goldTextDark;
     final title = switch (verdict) {
-      'list' => 'Website check: coworking you can list',
-      'not_coworking' => 'Website check: not coworking for our visitors',
+      'list' => cafe
+          ? 'Laptop check: nothing says no laptops'
+          : 'Website check: coworking you can list',
+      'no_laptops' => 'Laptop check: says no laptops',
+      'not_coworking' => cafe
+          ? 'Old check: asked the coworking question, ignore it'
+          : 'Website check: not coworking for our visitors',
       'closed' => 'Website check: looks closed',
-      _ => 'Website check: worth a look yourself',
+      _ => cafe
+          ? 'Laptop check: worth a look yourself'
+          : 'Website check: worth a look yourself',
     };
     final buy = [
       for (final b in (c['can_buy'] as List? ?? const []))
@@ -9580,6 +9592,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           : 'Website: not checked yet');
     }
     final verdict = '${c['verdict'] ?? ''}';
+    if ('${v['type'] ?? ''}' == 'cafe') {
+      if (verdict == 'no_laptops') return ('bad', 'Laptops: the cafe says no laptops');
+      if (verdict == 'closed') return ('bad', 'Laptops: looks closed');
+      if (verdict == 'list') return ('ok', 'Laptops: nothing says no laptops');
+      if (verdict == 'not_coworking') {
+        return ('warn', 'Laptops: being checked again');
+      }
+      return ('warn', 'Laptops: worth a look yourself');
+    }
     if (verdict == 'not_coworking') return ('bad', 'Website: not coworking for our visitors');
     if (verdict == 'closed') return ('bad', 'Website: looks closed');
     if (verdict != 'list') return ('warn', 'Website: worth a look yourself');
