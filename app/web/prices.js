@@ -294,6 +294,10 @@
     if (!it) return 'start';
     if (it.period === 'day') return 'day';
     if (it.period === 'hour' || it.period === 'half day' || (it.cat === 'meeting_room' && !it.period)) return 'hour';
+    // A pass with no unit given whose name says it is for hours or a day
+    // ("4 hour pass", "Day pass") is used on one day: "Which day?", not
+    // "When would you like to start?" (Jonathan, 10 Dec 2026, Monday).
+    if (!it.period && /\b(hours?|hrs?|half[- ]day|day)\b/i.test(String(it.full || it.name || '')) && !/\b(week|month|year|membership|weekly|monthly|yearly|annual)\b/i.test(String(it.full || it.name || ''))) return 'day';
     return 'start';
   }
 
@@ -2330,6 +2334,8 @@
       '.nwv2-haspick .left-column .div-block-80>.buttons-wrapper>.research-button,.nwv2-haspick .left-column .div-block-80>.buttons-wrapper>.div-block-829,.nwv2-haspick .nwp-jump{display:none !important}',
       '.nwv2-pick{margin:4px 0 24px;padding:18px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#fff;font-family:Roboto,sans-serif;color:#2C2C2C;display:flex;flex-direction:column;gap:14px;max-width:560px;contain:inline-size;scroll-margin-top:84px}',
       '.nwv2-pick *{box-sizing:border-box}',
+      '@keyframes nwv2flash{0%,100%{box-shadow:0 0 0 0 rgba(255,68,79,0)}25%,60%{box-shadow:0 0 0 3px rgba(255,68,79,.55)}}',
+      '.nwv2-pick.nwv2-flash{animation:nwv2flash 1.6s ease 1}',
       '.nwv2-pick h2{margin:0;font-size:18px;line-height:1.3;font-weight:700}',
       '.nwv2-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
       '.nwv2-needs button{min-height:48px;margin:0;padding:8px 10px;border:1px solid #C9CED4;border-radius:8px;background:#fff;font:500 14px/1.25 Roboto,sans-serif;color:#2C2C2C;cursor:pointer}',
@@ -3502,6 +3508,10 @@
       var dirA = CAFE ? (V2.dir || '') : '';
       if (CAFE && !dirA) { var da = document.querySelector('a[href*="google.com/maps"], a[href*="maps.app.goo.gl"]'); if (da) dirA = da.getAttribute('href') || ''; }
       var hasReq = !CAFE && !!document.querySelector('.nwv2-pick .nwv2-go, .left-column .buttons-wrapper .research-button');
+      // With a price list the visitor has not said what they want yet, so
+      // the button takes them to "What do you need?" rather than opening a
+      // request for a product they did not pick (Jonathan, 10 Dec 2026).
+      var pickBox = document.querySelector('.nwv2-pick .nwv2-needs') ? document.querySelector('.nwv2-pick') : null;
       view = document.createElement('div');
       view.className = 'nwv2-view nwv2-dark';
       view.setAttribute('role', 'dialog');
@@ -3524,7 +3534,7 @@
       }
       if (hasReq || dirA) {
         h += '<div class="nwv2-vbar"><div class="nwv2-vbt"><small>' + esc(space || '') + '</small>' + (priceLine && !CAFE ? '<b>' + esc(priceLine) + '</b>' : '') + '</div>' +
-          (CAFE ? '<a class="nwv2-vgo" href="' + esc(dirA) + '" target="_blank" rel="noopener">Get directions</a>' : '<button type="button" class="nwv2-vgo">Send a request</button>') + '</div>';
+          (CAFE ? '<a class="nwv2-vgo" href="' + esc(dirA) + '" target="_blank" rel="noopener">Get directions</a>' : '<button type="button" class="nwv2-vgo">' + (pickBox ? 'See prices and request' : 'Send a request') + '</button>') + '</div>';
       }
       view.innerHTML = h;
       document.body.appendChild(view);
@@ -3567,13 +3577,24 @@
         else if (t.classList.contains('nwv2-va')) go(idx + (t.classList.contains('n') ? 1 : -1), true);
         else if (t.hasAttribute('data-i')) go(Number(t.getAttribute('data-i')), true);
         else if (t.classList.contains('nwv2-vgo')) {
-          track('photos_request', { slug: SLUG, photo: idx + 1, of: N });
+          track('photos_request', { slug: SLUG, photo: idx + 1, of: N, to: pickBox ? 'prices' : 'form' });
           close();
-          setTimeout(function () {
+          var tries = 0;
+          setTimeout(function after() {
+            // Wait until the viewer is really gone (closing goes through the
+            // browser's back step), or the page cannot scroll yet.
+            if ((view || document.documentElement.classList.contains('nwv2-lock')) && tries++ < 20) { setTimeout(after, 50); return; }
+            if (pickBox) {
+              try { pickBox.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { pickBox.scrollIntoView(); }
+              pickBox.classList.remove('nwv2-flash'); void pickBox.offsetWidth; pickBox.classList.add('nwv2-flash');
+              var first = pickBox.querySelector('.nwv2-needs button');
+              if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+              return;
+            }
             var b = document.querySelector('.nwv2-pick .nwv2-go');
             if (b) b.click();
             else { var top = document.querySelector('.left-column .buttons-wrapper .research-button'); if (top) (top.querySelector('#research-button-wrapper') || top).click(); }
-          }, 120);
+          }, 150);
         }
       });
       var ga = view.querySelector('a.nwv2-vgo');
