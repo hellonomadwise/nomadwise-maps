@@ -776,6 +776,7 @@
       // Only cards out of place are moved.
       els.forEach(function (el, i) { if (grid.children[i] !== el) grid.insertBefore(el, grid.children[i] || null); });
       placeTiles(list.length);
+      placePrev();
     }
     wantPhotos(grid);
     if (strip) {
@@ -784,6 +785,16 @@
     }
     drawPins(keepMap !== true);
     if (prev && !prev.hidden) { prevCap(); prevPins(); }
+  }
+  // The phone's small map sits after the first two spaces (design B,
+  // Jonathan, 10 Dec 2026): above the list it halved how many phone
+  // visitors opened a space on location pages (33% to 17%, 8 to 10 Dec).
+  function placePrev() {
+    if (!prev || !grid) return;
+    var cards = grid.querySelectorAll('.nwl-card');
+    if (!cards.length) { if (prev.parentNode) prev.parentNode.removeChild(prev); return; }
+    var after = cards[Math.min(1, cards.length - 1)];
+    if (after.nextSibling !== prev) grid.insertBefore(prev, after.nextSibling);
   }
 
   var CSS = [
@@ -1067,7 +1078,7 @@
     ' .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}',
     '}',
     // The phone's small map (design A, 8 Dec 2026).
-    '.nwl-prev{position:relative;display:block;width:100%;height:120px;margin:0 0 14px;padding:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#EEF0EA;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.nwl-prev{position:relative;display:block;grid-column:1/-1;width:100%;height:150px;margin:0;padding:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#EEF0EA;cursor:pointer;-webkit-tap-highlight-color:transparent}',
     '.nwl-prev.nwl-pfew{height:100px}',
     '.nwl-prev:focus-visible{outline:2px solid var(--r);outline-offset:2px}',
     '.nwl-pmap{position:absolute;inset:0;z-index:0;pointer-events:none}',
@@ -1164,7 +1175,8 @@
     cap.textContent = n + (n === 1 ? ' space' : ' spaces') + ' on the map';
   }
   function prevPins() {
-    if (!pmap || !pLayer || !prev || prev.hidden) return;
+    if (!pmap || !pLayer || !prev || prev.hidden || !prev.parentNode) return;
+    pmap.invalidateSize();
     var L = window.L, list = prevList();
     if (!list.length) return;
     var pts = list.map(pos), fp = (!COUNTRY || S.loc !== null) ? core(pts) : pts;
@@ -1552,7 +1564,7 @@
     prev.setAttribute('tabindex', '0');
     prev.setAttribute('aria-label', 'Open the map');
     prev.innerHTML = '<div class="nwl-pmap" aria-hidden="true"></div><span class="nwl-pcap"></span><span class="nwl-pgo" aria-hidden="true">' + ico(I.map) + 'Open map</span>';
-    root.insertBefore(prev, root.querySelector('.nwl-body'));
+    // Placed in the list by placePrev() on each render.
 
     mapBox = document.createElement('div');
     mapBox.className = 'nwl-mapbox';
