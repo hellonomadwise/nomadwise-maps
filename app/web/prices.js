@@ -89,6 +89,46 @@
   function track(ev, props) {
     try { if (window.posthog && window.posthog.capture) window.posthog.capture(ev, props || {}); } catch (e) {}
   }
+  // Does the visitor reach the box on a listing, and for how long is it
+  // on screen? (Jonathan, 10 Dec 2026: most visitors never touch it;
+  // this tells "never reached" apart from "reached and passed".)
+  var BOXW = null;
+  function boxWatch(box, kind) {
+    if (BOXW || !box || !('IntersectionObserver' in window)) return;
+    var t0 = (window.performance && performance.now) ? performance.now() : 0;
+    var w = BOXW = { kind: kind, seen: false, vis: 0, since: 0, acted: false, sent: false, timer: 0 };
+    function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+    function phone() { return window.matchMedia ? !window.matchMedia('(min-width:768px)').matches : false; }
+    function pos() { var t = Math.round(box.getBoundingClientRect().top + (window.scrollY || 0)), vh = window.innerHeight || 0; return { box_top: t, screens_down: vh ? Math.round(t / vh * 10) / 10 : null }; }
+    box.addEventListener('click', function () { w.acted = true; }, true);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var on = e.isIntersecting && e.intersectionRatio >= 0.4;
+        if (on && !w.since) {
+          w.since = now();
+          if (!w.seen) w.timer = setTimeout(function () {
+            if (w.seen || !w.since) return;
+            w.seen = true;
+            var p = pos();
+            track('prices_box_seen', { slug: SLUG, kind: kind, secs: Math.round((now() - t0) / 1000),
+              box_top: p.box_top, screens_down: p.screens_down, device: phone() ? 'phone' : 'computer' });
+          }, 1000);
+        } else if (!on && w.since) {
+          w.vis += now() - w.since; w.since = 0; clearTimeout(w.timer);
+        }
+      });
+    }, { threshold: [0, 0.4, 1] });
+    io.observe(box);
+    function leave() {
+      if (w.sent) return; w.sent = true;
+      if (w.since) { w.vis += now() - w.since; w.since = 0; }
+      var p = pos();
+      track('prices_box_left', { slug: SLUG, kind: kind, seen: w.seen, secs_on_screen: Math.round(w.vis / 1000), acted: w.acted,
+        secs_on_page: Math.round((now() - t0) / 1000), box_top: p.box_top, screens_down: p.screens_down, device: phone() ? 'phone' : 'computer' });
+    }
+    window.addEventListener('pagehide', leave);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
+  }
   // The price as a row shows it: the usual price struck through, then
   // ours, then a small "Nomadwise discount" mark.
   // The price in three parts ("from", the amount, "/mo"), so a design
@@ -2976,6 +3016,7 @@
     box.id = 'nwv2-pick';
     box.setAttribute('aria-label', 'What do you need?');
     host.insertBefore(box, host.firstChild);
+    boxWatch(box, 'prices');
     document.body.classList.add('nwv2-haspick');
     var have = NEEDS.filter(function (n) { return needItems(n[0]).length > 0; });
     if (have.length === 1) V2.need = have[0][0];
@@ -3953,6 +3994,7 @@
       ' yet. Send a request, say what you need, and they reply to you by email.</p>' +
       '<button type="button" class="nwv2-go">Send a request</button><ul class="nwv2-sure"><li>' + TICK + 'Free, with no obligation</li><li>' + TICK + 'They reply to you by email</li></ul>';
     host.insertBefore(box, host.firstChild);
+    boxWatch(box, 'ask');
     document.body.classList.add('nwv2-haspick');
     box.querySelector('.nwv2-go').addEventListener('click', function () {
       track('picker_request', { slug: SLUG, need: 'ask', people: 1, from: 'box', matched: false });
@@ -3992,6 +4034,7 @@
     if (!V2.dir && !sh && !V2.rating && !V2.hours) return;
     box.innerHTML = h;
     host.insertBefore(box, host.firstChild);
+    boxWatch(box, 'cafe');
     box.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[data-c]') : null;
       if (!a) return;
