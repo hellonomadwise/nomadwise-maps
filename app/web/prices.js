@@ -2336,6 +2336,10 @@
       '.nwv2-pick *{box-sizing:border-box}',
       '@keyframes nwv2flash{0%,100%{box-shadow:0 0 0 0 rgba(255,68,79,0)}25%,60%{box-shadow:0 0 0 3px rgba(255,68,79,.55)}}',
       '.nwv2-pick.nwv2-flash{animation:nwv2flash 1.6s ease 1}',
+      '.nwv2-pick .nwv2-hint0{margin:0;font-size:14px;color:#5B6470}',
+      '.nwv2-pick .nwv2-err{margin:0;font-size:14px;color:#D92D3A}',
+      '.nwv2-pick .nwv2-needs.nwv2-bad button{border-color:#D92D3A}',
+      '.nwv2-pick .nwv2-res.nwv2-bad .nwv2-rad{box-shadow:0 0 0 2px #D92D3A}',
       '.nwv2-pick h2{margin:0;font-size:18px;line-height:1.3;font-weight:700}',
       '.nwv2-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
       '.nwv2-needs button{min-height:48px;margin:0;padding:8px 10px;border:1px solid #C9CED4;border-radius:8px;background:#fff;font:500 14px/1.25 Roboto,sans-serif;color:#2C2C2C;cursor:pointer}',
@@ -2959,7 +2963,10 @@
     var first = null;
     NEEDS.forEach(function (n) { if (!first && needItems(n[0]).length) first = n[0]; });
     if (!first) return;
-    V2.need = first;
+    // Nothing is chosen for the visitor: they pick what they need and
+    // which option (Jonathan, 10 Dec 2026: "a selection needs to be
+    // made"). Only where there is no choice is it set for them.
+    V2.need = null; V2.err = '';
     var box = document.createElement('section');
     box.className = 'nwv2-pick';
     box.id = 'nwv2-pick';
@@ -2967,22 +2974,23 @@
     host.insertBefore(box, host.firstChild);
     document.body.classList.add('nwv2-haspick');
     var have = NEEDS.filter(function (n) { return needItems(n[0]).length > 0; });
+    if (have.length === 1) V2.need = have[0][0];
     var bar = document.querySelector('.nwp-bar');
 
     var state = function () {
       var def = NEEDS.filter(function (n) { return n[0] === V2.need; })[0];
-      var items = needItems(V2.need);
+      var items = V2.need ? needItems(V2.need) : [];
       var many = V2.people > 1;
       var cta = 'Send a request';
-      if (items.length) {
+      if (items.length && def) {
         cta = V2.need === 'desk' && many ? 'Request desks for ' + V2.people
           : 'Request ' + def[2] + (many ? ' for ' + V2.people : '');
       }
-      var sel = items.filter(function (it) { return String(it.id) === String(V2.sel); })[0] || items[0] || null;
+      var sel = items.filter(function (it) { return String(it.id) === String(V2.sel); })[0] || (items.length === 1 ? items[0] : null);
       return { def: def, items: items, many: many, cta: cta, sel: sel };
     };
     var draw = function (focusKey) {
-      var st = state(), h = '<h2>What do you need?</h2><div class="nwv2-needs" role="group" aria-label="What do you need?">';
+      var st = state(), h = '<h2>What do you need?</h2><div class="nwv2-needs' + (V2.err && !V2.need ? ' nwv2-bad' : '') + '" role="group" aria-label="What do you need?">';
       // Only what this space itself offers: its page never points a
       // visitor to another space (Jonathan, 26 Nov 2026: an owner whose
       // page advertises other spaces would be rightly annoyed).
@@ -2993,7 +3001,8 @@
         '<button type="button" data-step="-1" data-k="less" aria-label="Fewer people"' + (V2.people <= 1 ? ' disabled' : '') + '>&minus;</button>' +
         '<b aria-live="polite">' + V2.people + '</b>' +
         '<button type="button" data-step="1" data-k="more" aria-label="More people"' + (V2.people >= 50 ? ' disabled' : '') + '>+</button></div></div>';
-      h += '<div class="nwv2-res">';
+      h += '<div class="nwv2-res' + (V2.err && V2.need && !st.sel ? ' nwv2-bad' : '') + '">';
+      if (!V2.need) h += '<p class="nwv2-hint0">Choose what you need to see the prices.</p>';
       if (st.items.length) {
         st.items.slice(0, 3).forEach(function (it) {
           // Name and price share the first line (the price drops under
@@ -3025,7 +3034,8 @@
             ', based on the price per person. ' + esc(data.space) + ' confirms the exact offer.</p>';
         }
       }
-      h += '</div><button type="button" class="nwv2-go" data-k="go">' + esc(st.cta) + '</button>' +
+      h += '</div>' + (V2.err ? '<p class="nwv2-err" role="alert">' + esc(V2.err) + '</p>' : '') +
+        '<button type="button" class="nwv2-go" data-k="go">' + esc(st.cta) + '</button>' +
         // Three short lines, left aligned, each with a small tick
         // (Jonathan, 26 Nov 2026: the centred paragraph looked poor).
         '<ul class="nwv2-sure"><li>' + TICK + 'Free, with no obligation</li><li>' + TICK + esc(data.space) + ' replies to you by email</li>' +
@@ -3039,6 +3049,13 @@
     };
     V2.go = function (from) {
       var st = state();
+      if (!V2.need || (st.items.length > 1 && !st.sel)) {
+        V2.err = !V2.need ? 'Choose what you need first.' : 'Choose one of the options above.';
+        track('picker_unchosen', { slug: SLUG, need: V2.need || 'none', from: from || 'box' });
+        draw(!V2.need ? (have[0] ? 'need-' + have[0][0] : null) : (st.items[0] ? 'it-' + st.items[0].id : null));
+        if (from === 'bar') { try { box.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { box.scrollIntoView(); } }
+        return;
+      }
       track('picker_request', { slug: SLUG, need: V2.need, people: V2.people, from: from || 'box', matched: st.items.length > 0 });
       if (!st.items.length) {
         var top = document.querySelector('.left-column .buttons-wrapper .research-button');
@@ -3055,7 +3072,7 @@
       if (!t) return;
       if (t.hasAttribute('data-need')) {
         V2.need = t.getAttribute('data-need');
-        V2.sel = null;
+        V2.sel = null; V2.err = '';
         track('picker_need', { slug: SLUG, need: V2.need });
         draw('need-' + V2.need);
       } else if (t.hasAttribute('data-step')) {
@@ -3063,7 +3080,7 @@
         V2.people = Math.max(1, Math.min(50, V2.people + (up ? 1 : -1)));
         draw(up ? (V2.people >= 50 ? 'less' : 'more') : (V2.people <= 1 ? 'more' : 'less'));
       } else if (t.hasAttribute('data-item')) {
-        V2.sel = t.getAttribute('data-item');
+        V2.sel = t.getAttribute('data-item'); V2.err = '';
         track('picker_item', { slug: SLUG, need: V2.need, item: V2.sel });
         draw('it-' + V2.sel);
       } else if (t.classList.contains('nwv2-go')) {
