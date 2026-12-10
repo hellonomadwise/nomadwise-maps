@@ -1312,7 +1312,7 @@
     }
     // Newsletter for nomads (Jonathan, 6 Nov 2026): never ticked for them.
     h += '<label class="nwp-ck"><input type="checkbox" data-f="news" data-k="news"' + (S.news ? ' checked' : '') + '>' +
-      '<span>Send me the Nomadwise newsletter now and then. Unsubscribe any time.</span></label>';
+      '<span><b>Where to work from next?</b> Our monthly email has destination ideas and tips for working on the road. Unsubscribe any time.</span></label>';
     h += '</div><div class="nwp-ft">' +
       (S.error && S.bad !== 'email' && S.bad !== 'when' ? '<p class="nwp-err" role="alert">' + esc(S.error) + '</p>' : '') +
       '<button type="button" class="nwp-send" data-a="send" data-k="send"' + (S.sending ? ' disabled aria-busy="true"' : '') + '>' +
