@@ -2475,6 +2475,31 @@
       '.nwv2-view-top button{flex:none;min-height:44px;margin:0;padding:8px 16px;border:1px solid #2C2C2C;border-radius:8px;background:#fff;font:500 15px/1.2 Roboto,sans-serif;color:#2C2C2C;cursor:pointer}',
       '.nwv2-view-list{display:flex;flex-direction:column;gap:8px;max-width:900px;margin:0 auto;padding:12px 12px 40px}',
       '.nwv2-view-list img{display:block;width:100%;height:auto;border-radius:8px;background:#E9ECEF}',
+      // The photo viewer, one photo at a time (10 Dec 2026).
+      '.nwv2-view.nwv2-dark{background:#111;overflow:hidden;display:flex;flex-direction:column;color:#fff}',
+      '.nwv2-vt{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px}',
+      '.nwv2-vt b{font:500 15px/1.3 Roboto,sans-serif;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.nwv2-vc{color:rgba(255,255,255,.75)}',
+      '.nwv2-vx{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:0;margin:0}',
+      '.nwv2-vs{position:relative;flex:1 1 auto;min-height:0}',
+      '.nwv2-vtrack{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:0}',
+      '.nwv2-vtrack::-webkit-scrollbar{display:none}',
+      '.nwv2-vslide{box-sizing:border-box;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:0 8px}',
+      '.nwv2-vslide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;user-select:none;-webkit-user-drag:none}',
+      '.nwv2-va{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#2C2C2C;font:400 28px/1 Roboto,sans-serif;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0 0 3px;margin:0}',
+      '.nwv2-va.p{left:16px}.nwv2-va.n{right:16px}.nwv2-va:disabled{opacity:.3;cursor:default}',
+      '@media (min-width:768px){.nwv2-va{display:flex}.nwv2-vslide{padding:0 76px}}',
+      '.nwv2-vd{flex:none;display:flex;justify-content:center;gap:6px;padding:12px 0 4px}',
+      '.nwv2-vd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.nwv2-vd i.on{background:#fff}',
+      '.nwv2-vh{flex:none;text-align:center;font:400 13px/1.4 Roboto,sans-serif;color:rgba(255,255,255,.6);padding:4px 0 2px;transition:opacity .3s}.nwv2-vh.gone{opacity:0}',
+      '.nwv2-vth{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 16px 4px;justify-content:safe center}',
+      '.nwv2-vth button{flex:0 0 76px;height:52px;border:0;border-radius:8px;background-size:cover;background-position:center;opacity:.55;cursor:pointer;padding:0;margin:0}',
+      '.nwv2-vth button.on{opacity:1;outline:2px solid #fff;outline-offset:1px}',
+      '.nwv2-vbar{flex:none;display:flex;flex-direction:column;gap:10px;margin-top:12px;background:#fff;color:#2C2C2C;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}',
+      '.nwv2-vbt small{display:block;font:400 13px/1.3 Roboto,sans-serif;color:#5B6470}.nwv2-vbt b{display:block;font:700 16px/1.3 Roboto,sans-serif;margin-top:2px}',
+      '.nwv2-vgo{display:flex;align-items:center;justify-content:center;min-height:50px;border:0;border-radius:8px;background:#FF444F;color:#fff!important;font:700 17px/1 Roboto,sans-serif;text-decoration:none!important;cursor:pointer;padding:0 22px;margin:0}',
+      '.nwv2-vgo:hover{background:#E63B45}',
+      '@media (min-width:768px){.nwv2-vbar{flex-direction:row;align-items:center;justify-content:space-between;border-radius:0;padding:14px 24px}.nwv2-vgo{min-width:240px}}',
       'html.nwv2-lock,html.nwv2-lock body{overflow:hidden !important}',
       '@media (max-width:767px){' +
       '.nwv2-h{margin:24px 0 12px;font-size:17px}' +
@@ -3445,6 +3470,7 @@
     var view = null, last = null;
     var shut = function () {
       if (!view) return;
+      try { track('photos_close', { slug: SLUG, seen: Object.keys(view._seen || {}).length, of: list.length }); } catch (e) {}
       view.parentNode.removeChild(view);
       view = null;
       document.documentElement.classList.remove('nwv2-lock');
@@ -3456,30 +3482,110 @@
       // back button closes the photos; closing by hand takes it back.
       if (history.state && history.state.nwv2 === 'photos') history.back(); else shut();
     };
-    var onKey = function (e) { if (e.key === 'Escape') close(); };
+    var onKey = function (e) {
+      if (e.key === 'Escape') close();
+      else if (view && view._go && e.key === 'ArrowRight') { e.preventDefault(); view._go(1); }
+      else if (view && view._go && e.key === 'ArrowLeft') { e.preventDefault(); view._go(-1); }
+    };
     window.addEventListener('popstate', shut);
+    // One photo at a time, swiped sideways (Jonathan, 10 Dec 2026: the
+    // long list drew 28 swipes in a fortnight that did nothing), with the
+    // space and a request button along the bottom.
     var open = function (at, from) {
       if (view) return;
       last = document.activeElement;
+      var N = list.length, idx = Math.max(0, Math.min(N - 1, at || 0)), seen = {}, swiped = false;
+      var wideV = !!(window.matchMedia && window.matchMedia('(min-width:768px)').matches);
+      var g0 = null;
+      if (data && data.groups) data.groups.forEach(function (g) { if (!g0 && g.price && /\d/.test(g.price)) g0 = g; });
+      var priceLine = g0 ? g0.title + ' from ' + g0.price + (g0.per || '') : '';
+      var dirA = CAFE ? (V2.dir || '') : '';
+      if (CAFE && !dirA) { var da = document.querySelector('a[href*="google.com/maps"], a[href*="maps.app.goo.gl"]'); if (da) dirA = da.getAttribute('href') || ''; }
+      var hasReq = !CAFE && !!document.querySelector('.nwv2-pick .nwv2-go, .left-column .buttons-wrapper .research-button');
       view = document.createElement('div');
-      view.className = 'nwv2-view';
+      view.className = 'nwv2-view nwv2-dark';
       view.setAttribute('role', 'dialog');
       view.setAttribute('aria-modal', 'true');
       view.setAttribute('aria-label', 'Photos of ' + name);
-      var h = '<div class="nwv2-view-top"><b>' + (space ? esc(space) + ', ' : '') + list.length + ' photos</b><button type="button">Close</button></div><div class="nwv2-view-list">';
-      list.forEach(function (s, i) {
-        h += '<img src="' + esc(s) + '" alt="' + esc(name) + ', photo ' + (i + 1) + '" loading="' + (i === at ? 'eager' : 'lazy') + '" width="1360" height="1020">';
+      var h = '<div class="nwv2-vt"><b><span class="nwv2-vn">' + esc(space || '') + '</span><span class="nwv2-vc"></span></b>' +
+        '<button type="button" class="nwv2-vx" aria-label="Close photos">' +
+        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>' +
+        '<div class="nwv2-vs"><div class="nwv2-vtrack" tabindex="-1">';
+      list.forEach(function (src, i) {
+        h += '<div class="nwv2-vslide"><img src="' + esc(src) + '" alt="' + esc(name) + ', photo ' + (i + 1) + ' of ' + N + '" loading="' + (Math.abs(i - idx) <= 1 ? 'eager' : 'lazy') + '" draggable="false"></div>';
       });
-      view.innerHTML = h + '</div>';
+      h += '</div>' + (N > 1 ? '<button type="button" class="nwv2-va p" aria-label="Previous photo">&#8249;</button><button type="button" class="nwv2-va n" aria-label="Next photo">&#8250;</button>' : '') + '</div>';
+      if (N > 1 && N <= 15) { h += '<div class="nwv2-vd" aria-hidden="true">'; for (var d = 0; d < N; d++) h += '<i></i>'; h += '</div>'; }
+      if (N > 1 && !wideV) h += '<div class="nwv2-vh">Swipe for more photos</div>';
+      if (N > 1 && wideV) {
+        h += '<div class="nwv2-vth">';
+        list.forEach(function (src, i) { h += '<button type="button" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '" style="background-image:url(&quot;' + esc(src) + '&quot;)"></button>'; });
+        h += '</div>';
+      }
+      if (hasReq || dirA) {
+        h += '<div class="nwv2-vbar"><div class="nwv2-vbt"><small>' + esc(space || '') + '</small>' + (priceLine && !CAFE ? '<b>' + esc(priceLine) + '</b>' : '') + '</div>' +
+          (CAFE ? '<a class="nwv2-vgo" href="' + esc(dirA) + '" target="_blank" rel="noopener">Get directions</a>' : '<button type="button" class="nwv2-vgo">Send a request</button>') + '</div>';
+      }
+      view.innerHTML = h;
       document.body.appendChild(view);
       document.documentElement.classList.add('nwv2-lock');
-      var btn = view.querySelector('button');
-      btn.addEventListener('click', close);
+      var strack = view.querySelector('.nwv2-vtrack');
+      var count = view.querySelector('.nwv2-vc');
+      var dots = view.querySelectorAll('.nwv2-vd i'), thumbs = view.querySelectorAll('.nwv2-vth button');
+      var hint = view.querySelector('.nwv2-vh');
+      var show = function () {
+        count.textContent = (space ? ' · ' : '') + (idx + 1) + ' of ' + N;
+        [].forEach.call(dots, function (x, i) { x.classList.toggle('on', i === idx); });
+        [].forEach.call(thumbs, function (x, i) { x.classList.toggle('on', i === idx); });
+        var pb = view.querySelector('.nwv2-va.p'), nb = view.querySelector('.nwv2-va.n');
+        if (pb) pb.disabled = idx === 0;
+        if (nb) nb.disabled = idx === N - 1;
+        seen[idx] = 1;
+      };
+      var go = function (i, smooth) {
+        idx = Math.max(0, Math.min(N - 1, i));
+        strack.scrollTo({ left: idx * strack.clientWidth, behavior: smooth && !REDUCED ? 'smooth' : 'auto' });
+        show();
+      };
+      var st = 0;
+      strack.addEventListener('scroll', function () {
+        clearTimeout(st);
+        st = setTimeout(function () {
+          var i = Math.round(strack.scrollLeft / Math.max(1, strack.clientWidth));
+          if (i !== idx) { idx = i; show(); if (!swiped) { swiped = true; if (hint) hint.classList.add('gone'); } }
+        }, 60);
+      }, { passive: true });
+      // A tap on the left or right quarter of the photo moves one step.
+      strack.addEventListener('click', function (e) {
+        var r = strack.getBoundingClientRect(), x = e.clientX - r.left;
+        if (x < r.width * 0.25) go(idx - 1, true); else if (x > r.width * 0.75) go(idx + 1, true);
+      });
+      view.addEventListener('click', function (e) {
+        var t = e.target.closest ? e.target.closest('button') : null;
+        if (!t) return;
+        if (t.classList.contains('nwv2-vx')) close();
+        else if (t.classList.contains('nwv2-va')) go(idx + (t.classList.contains('n') ? 1 : -1), true);
+        else if (t.hasAttribute('data-i')) go(Number(t.getAttribute('data-i')), true);
+        else if (t.classList.contains('nwv2-vgo')) {
+          track('photos_request', { slug: SLUG, photo: idx + 1, of: N });
+          close();
+          setTimeout(function () {
+            var b = document.querySelector('.nwv2-pick .nwv2-go');
+            if (b) b.click();
+            else { var top = document.querySelector('.left-column .buttons-wrapper .research-button'); if (top) (top.querySelector('#research-button-wrapper') || top).click(); }
+          }, 120);
+        }
+      });
+      var ga = view.querySelector('a.nwv2-vgo');
+      if (ga) ga.addEventListener('click', function () { track('directions_tap', { slug: SLUG, from: 'photos' }); });
       document.addEventListener('keydown', onKey);
       try { history.pushState({ nwv2: 'photos' }, ''); } catch (e) {}
-      try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
-      if (at > 0) { var im = view.querySelectorAll('img')[at]; if (im) im.scrollIntoView(); }
-      track('photos_open', { slug: SLUG, from: from, count: list.length });
+      var xb = view.querySelector('.nwv2-vx');
+      try { xb.focus({ preventScroll: true }); } catch (e) { xb.focus(); }
+      view._go = function (dlt) { go(idx + dlt, true); };
+      requestAnimationFrame(function () { go(idx, false); });
+      view._seen = seen;
+      track('photos_open', { slug: SLUG, from: from, count: N });
     };
     var label = 'Show all ' + list.length + ' photos';
     // Computer: the page's own grid, with the button on it.
