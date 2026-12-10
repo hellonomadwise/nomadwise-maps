@@ -427,6 +427,12 @@
       '.nwp-fl{display:flex;flex-direction:column;gap:7px}',
       '.nwp-fl > .nwp-lt{font-size:13px;font-weight:500;color:var(--nwp-ink)}',
       '.nwp-fl > .nwp-lt i{font-style:normal;font-weight:400;color:var(--nwp-muted)}',
+      '.nwp-pplsum{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:0 4px 0 14px;border:1px solid var(--nwp-line);border-radius:8px;background:var(--nwp-soft);font-size:15px}',
+      '.nwp-pplch,.nwp-addnote{background:none;border:0;padding:10px;font-family:inherit;font-size:15px;font-weight:500;color:var(--nwp-red);cursor:pointer;border-radius:8px}',
+      '.nwp-addnote{align-self:flex-start;padding:4px 0;text-align:left}',
+      '.nwp-when.bad{border-color:#D92D3A!important;box-shadow:0 0 0 1px #D92D3A}',
+      '.nwp-when.nwp-when-none span{color:var(--nwp-muted)}',
+      '.nwp-hint-on{color:#D92D3A;font-size:13px}',
       '.nwp-seg{display:flex;flex-wrap:wrap;gap:6px}',
       // People: five buttons of the same width (Jonathan, 4 Nov 2026).
       '.nwp-seg-people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.nwp-seg-people .nwp-sg{padding:0 4px;white-space:nowrap}',
@@ -1264,15 +1270,25 @@
     var kind = kindOf(it);
     keepAhead(kind);
     var whenLabel = kind === 'start' ? 'When would you like to start?' : 'Which day?';
-    var whenText = S.flexible ? "I'm flexible on dates" : (S.date ? fmtDate(S.date, true) : 'Pick a date');
+    var whenText = S.date ? fmtDate(S.date, true) : (kind === 'start' ? 'Pick a start date' : 'Pick a day');
     var h = head + '<div class="nwp-bd">';
-    h += '<div class="nwp-fl"><span class="nwp-lt" id="nwp-ppl">How many people?</span>' + segHtml('people', PEOPLE, PEOPLE_LABEL, S.people, 'How many people') + '</div>';
+    // Phones (Jonathan, 10 Dec 2026): the number of people already chosen
+    // shows as one line with "Change", so the form fits on one screen.
+    if (S.phone && S.people && !S.pplOpen && S.bad !== 'people') {
+      h += '<div class="nwp-fl"><span class="nwp-lt">How many people?</span><div class="nwp-pplsum"><b>' +
+        esc(S.people === 'Just me' ? 'Just me' : S.people + ' people') + '</b>' +
+        '<button type="button" class="nwp-pplch" data-a="ppl" data-k="pplch" aria-label="Change how many people">Change</button></div></div>';
+    } else {
+      h += '<div class="nwp-fl"><span class="nwp-lt" id="nwp-ppl">How many people?</span>' + segHtml('people', PEOPLE, PEOPLE_LABEL, S.people, 'How many people') + '</div>';
+    }
     h += '<div class="nwp-fl"><span class="nwp-lt" id="nwp-when-l">' + whenLabel + '</span>' +
-      '<button type="button" class="nwp-when" data-a="cal" data-k="cal" aria-labelledby="nwp-when-l" aria-expanded="' + S.calOpen + '">' + ICON_CAL +
-      '<span>' + esc(whenText) + '</span>' + ICON_CHEV + '</button>' + (S.calOpen ? calendarHtml(kind) : '') + '</div>';
+      '<button type="button" class="nwp-when' + (S.bad === 'when' ? ' bad' : '') + (S.date ? '' : ' nwp-when-none') + '" data-a="cal" data-k="cal" aria-labelledby="nwp-when-l" aria-expanded="' + S.calOpen + '"' + (S.bad === 'when' ? ' aria-invalid="true"' : '') + '>' + ICON_CAL +
+      '<span>' + esc(whenText) + '</span>' + ICON_CHEV + '</button>' +
+      (S.bad === 'when' ? '<span class="nwp-hint nwp-hint-on">' + esc(S.error) + '</span>' : '') +
+      (S.calOpen ? calendarHtml(kind) : '') + '</div>';
     if (kind === 'hour') {
       h += '<div class="nwp-fl"><label class="nwp-lt" for="nwp-time">Starting at</label><select class="nwp-in" id="nwp-time" data-f="time" data-k="time">';
-      var hr0 = S.flexible ? HOUR_FIRST : firstHourOn(S.date);
+      var hr0 = S.date ? firstHourOn(S.date) : HOUR_FIRST;
       for (var hr = hr0; hr <= HOUR_LAST; hr++) {
         var tt = hourText(hr);
         h += '<option' + (S.time === tt ? ' selected' : '') + '>' + tt + '</option>';
@@ -1284,13 +1300,17 @@
       '<div class="nwp-fl"><label class="nwp-lt" for="nwp-name">Your name</label><input class="nwp-in' + (S.bad === 'name' ? ' bad' : '') + '" id="nwp-name" type="text" autocomplete="name" maxlength="120" data-f="name" data-k="name" value="' + esc(S.name) + '"' + (S.bad === 'name' ? ' aria-invalid="true"' : '') + '></div>' +
       '<div class="nwp-fl"><label class="nwp-lt" for="nwp-email">Your email</label><input class="nwp-in' + (S.bad === 'email' ? ' bad' : '') + '" id="nwp-email" type="email" inputmode="email" autocomplete="email" maxlength="200" data-f="email" data-k="email" value="' + esc(S.email) + '" aria-describedby="nwp-email-hint"' + (S.bad === 'email' ? ' aria-invalid="true"' : '') + '>' +
       '<span class="nwp-hint" id="nwp-email-hint">' + (S.bad === 'email' ? esc(S.error) : '') + '</span></div>';
-    h += '<div class="nwp-fl"><label class="nwp-lt" for="nwp-msg">Anything to add? <i>(optional)</i></label>' +
-      '<textarea class="nwp-in" id="nwp-msg" rows="2" maxlength="1500" data-f="message" data-k="message">' + esc(S.message) + '</textarea></div>';
+    if (S.phone && !S.noteOpen && !S.message.trim()) {
+      h += '<button type="button" class="nwp-addnote" data-a="note" data-k="addnote">+ Add a note (optional)</button>';
+    } else {
+      h += '<div class="nwp-fl"><label class="nwp-lt" for="nwp-msg">Anything to add? <i>(optional)</i></label>' +
+        '<textarea class="nwp-in" id="nwp-msg" rows="2" maxlength="1500" data-f="message" data-k="message">' + esc(S.message) + '</textarea></div>';
+    }
     // Newsletter for nomads (Jonathan, 6 Nov 2026): never ticked for them.
     h += '<label class="nwp-ck"><input type="checkbox" data-f="news" data-k="news"' + (S.news ? ' checked' : '') + '>' +
       '<span>Send me the Nomadwise newsletter now and then. Unsubscribe any time.</span></label>';
     h += '</div><div class="nwp-ft">' +
-      (S.error && S.bad !== 'email' ? '<p class="nwp-err" role="alert">' + esc(S.error) + '</p>' : '') +
+      (S.error && S.bad !== 'email' && S.bad !== 'when' ? '<p class="nwp-err" role="alert">' + esc(S.error) + '</p>' : '') +
       '<button type="button" class="nwp-send" data-a="send" data-k="send"' + (S.sending ? ' disabled aria-busy="true"' : '') + '>' +
       (S.sending ? '<span class="nwp-spin" aria-hidden="true"></span>Sending' : 'Send request') + '</button>' +
       '<p class="nwp-trust">Free, with no obligation. ' + esc(data.space) + ' replies by email. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.</p></div>';
@@ -1363,16 +1383,20 @@
     var mem = DEMO ? null : memGet();
     if (S.kindFor !== k) {
       // The day from their last request in this visit, if there was one.
-      S.date = memDate(mem) || openDay(k === 'start' ? nextMonday() : addDays(today0(), 1));
-      S.flexible = !!(mem && mem.flex); S.kindFor = k;
+      // No day is filled in for them: the visitor picks it, so every
+      // request carries a real date (Jonathan, 10 Dec 2026). A day they
+      // picked on an earlier request in this visit is kept.
+      S.date = memDate(mem);
+      S.flexible = false; S.kindFor = k;
       // A meeting room starts with no number picked, so the space is
       // never told "just me" for a boardroom by mistake (a real number
       // carried from their last request is kept).
       if (k === 'hour') S.people = memPeople(mem) && memPeople(mem) !== 'Just me' ? memPeople(mem) : '';
       else if (!S.people) S.people = memPeople(mem) || 'Just me';
       var t = today0();
-      S.monthOffset = (S.date.getFullYear() - t.getFullYear()) * 12 + S.date.getMonth() - t.getMonth();
+      S.monthOffset = S.date ? (S.date.getFullYear() - t.getFullYear()) * 12 + S.date.getMonth() - t.getMonth() : 0;
     }
+    S.pplOpen = false; S.noteOpen = false;
     if (!S.message && mem && mem.msg) S.message = memText(mem.msg, 1500);
     S.sheetOpen = true;
     S.focusKey = 'people' + Math.max(0, PEOPLE.indexOf(S.people));
@@ -1461,9 +1485,11 @@
       if (S.bad === 'people' && b.getAttribute('data-f') === 'people') { S.bad = null; S.error = ''; }
     }
     else if (a === 'cal') { S.calOpen = !S.calOpen; }
+    else if (a === 'ppl') { S.pplOpen = true; S.focusKey = 'people' + Math.max(0, PEOPLE.indexOf(S.people)); }
+    else if (a === 'note') { S.noteOpen = true; S.focusKey = 'message'; }
     else if (a === 'prev') { S.monthOffset = Math.max(0, S.monthOffset - 1); }
     else if (a === 'next') { S.monthOffset = Math.min(11, S.monthOffset + 1); }
-    else if (a === 'day') { S.date = new Date(+v); S.flexible = false; S.calOpen = false; S.focusKey = 'cal'; }
+    else if (a === 'day') { S.date = new Date(+v); S.flexible = false; S.calOpen = false; S.focusKey = 'cal'; if (S.bad === 'when') { S.bad = null; S.error = ''; } }
     else if (a === 'quick') {
       if (v === 'flex') { S.flexible = true; }
       else {
@@ -1554,6 +1580,7 @@
     if (!it || S.sending) return;
     S.name = S.name.trim(); S.email = S.email.trim();
     if (!S.people) { S.error = 'Please choose how many people.'; S.bad = 'people'; S.focusKey = 'people0'; render(); return; }
+    if (!S.date) { S.error = kindOf(it) === 'start' ? 'Please pick the day you would like to start.' : 'Please pick a day.'; S.bad = 'when'; S.focusKey = 'cal'; S.calOpen = true; render(); return; }
     if (!S.name) { S.error = 'Please add your name.'; S.bad = 'name'; S.focusKey = 'name'; render(); return; }
     if (!EMAIL_OK(S.email)) { S.error = "That email doesn't look quite right."; S.bad = 'email'; S.focusKey = 'email'; render(); return; }
     S.bad = null;
