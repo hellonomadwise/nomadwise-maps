@@ -427,6 +427,11 @@ class SupabaseService {
   Future<void> ownerApplyDraft(String id) =>
       _db.rpc('owner_apply_draft', params: {'p_draft': id});
 
+  /// Puts an owner's change on the page but leaves the photos as the
+  /// page shows them today.
+  Future<void> ownerApplyDraftKeepPhotos(String id) =>
+      _db.rpc('owner_apply_draft_keep_photos', params: {'p_draft': id});
+
   Future<void> ownerDeclineDraft(String id, String note) =>
       _db.rpc('owner_decline_draft', params: {'p_draft': id, 'p_note': note});
 

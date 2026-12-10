@@ -6508,6 +6508,24 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     row('Enquiries to', '', draft['enquiry_email']);
     final photos = List<String>.from((draft['photos'] ?? const []) as List);
     final oldPhotos = List<String>.from((oc['photos'] ?? const []) as List);
+    // What the page shows today, ours or the owner's, against what the
+    // change would show (Jonathan, 10 Dec 2026: owners were replacing a
+    // full five with fewer of their own, and the card did not say so).
+    final pagePhotos = [
+      for (final u in (v['page_photos'] as List? ?? const []))
+        if ('$u'.startsWith('http')) '$u'
+    ];
+    final beforePhotos = pagePhotos.isNotEmpty ? pagePhotos : oldPhotos;
+    final beforeN = beforePhotos.length > 5 ? 5 : beforePhotos.length;
+    final afterN = photos.length > 5 ? 5 : photos.length;
+    final photosSame = photos.isNotEmpty &&
+        afterN == beforeN &&
+        [for (var i = 0; i < afterN; i++) photos[i] == beforePhotos[i]]
+            .every((x) => x);
+    final photosRemoved = beforePhotos.take(5).where((p) => !photos.contains(p)).length;
+    final photosAdded = photos.take(5).where((p) => !beforePhotos.contains(p)).length;
+    final fewPhotos = photos.isNotEmpty && !photosSame && afterN < 5;
+    final photoMore = 5 - afterN;
     final m = Map<String, dynamic>.from(draft['mention'] as Map? ?? {});
     final om = Map<String, dynamic>.from(oc['mention'] as Map? ?? {});
     if (verified) {
@@ -6602,7 +6620,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         if (photos.isNotEmpty) ...[
           Text(
               'Photos (${photos.length})'
-              '${oldPhotos.isNotEmpty ? ', replacing ${oldPhotos.length} on file' : ''}',
+              '${photosSame ? ', the same as on the page' : beforeN > 0 ? ', instead of the $beforeN on the page' : ''}',
               style: const TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w800,
@@ -6660,7 +6678,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         if (photos.isNotEmpty) ...[
           Text(
               'Photos (${photos.length})'
-              '${oldPhotos.isNotEmpty ? ', replacing ${oldPhotos.length} on file' : ''}',
+              '${photosSame ? ', the same as on the page' : beforeN > 0 ? ', instead of the $beforeN on the page' : ''}',
               style: const TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w800,
@@ -6683,6 +6701,29 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           const SizedBox(height: 8),
         ],
         ],
+        if (photos.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.photo_library_outlined,
+                  size: 16,
+                  color: fewPhotos ? Brand.red : Brand.inkSecondary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                    photosSame
+                        ? 'Photos: no change, the same $afterN as on the page.'
+                        : 'Photos: $beforeN → $afterN on the page.'
+                            '${photosRemoved > 0 ? ' They removed $photosRemoved of the current ones' : ''}'
+                            '${photosAdded > 0 ? '${photosRemoved > 0 ? ' and added' : ' They added'} $photosAdded of their own' : ''}'
+                            '${photosRemoved > 0 || photosAdded > 0 ? '.' : ''}',
+                    style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: fewPhotos ? FontWeight.w700 : FontWeight.w400,
+                        color: fewPhotos ? Brand.red : Brand.inkSecondary)),
+              ),
+            ]),
+          ),
         const SizedBox(height: 4),
         Wrap(spacing: 8, runSpacing: 8, children: [
           FilledButton.icon(
@@ -6690,6 +6731,21 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               style: FilledButton.styleFrom(backgroundColor: Brand.success),
               icon: const Icon(Icons.check, size: 18),
               label: const Text('Put it on the page')),
+          if (fewPhotos)
+            OutlinedButton(
+                onPressed: () => _applyOwnerDraft(d, keepPhotos: true),
+                child: const Text('Text only, keep photos')),
+          if (fewPhotos)
+            OutlinedButton(
+                onPressed: () => _declineOwnerDraft(d,
+                    prefill: 'Thank you for the photos. Your page has room '
+                        'for five, and with this change it would show '
+                        '$afterN. Could you add $photoMore more of the '
+                        'workspace itself, ideally in daylight: the desks, '
+                        'the seating and the coffee? New photos go to the '
+                        'front of your gallery, so there is no need to '
+                        'remove the ones already there.'),
+                child: Text('Ask for $photoMore more')),
           TextButton(
               onPressed: () => _declineOwnerDraft(d),
               child: const Text('Send back')),
@@ -6711,10 +6767,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     );
   }
 
-  Future<void> _applyOwnerDraft(Map<String, dynamic> d) async {
+  Future<void> _applyOwnerDraft(Map<String, dynamic> d,
+      {bool keepPhotos = false}) async {
     final name = '${(d['venue'] as Map?)?['name'] ?? 'the space'}';
     try {
-      await _supabase.ownerApplyDraft('${d['id']}');
+      if (keepPhotos) {
+        await _supabase.ownerApplyDraftKeepPhotos('${d['id']}');
+      } else {
+        await _supabase.ownerApplyDraft('${d['id']}');
+      }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('$name: on its way to the page. The site updates '
@@ -6733,9 +6794,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   // so an owner never gets a bare "these changes aren't good"
   // (Jonathan, 29 Sep and 1 Oct).
 
-  Future<void> _declineOwnerDraft(Map<String, dynamic> d) async {
+  Future<void> _declineOwnerDraft(Map<String, dynamic> d,
+      {String? prefill}) async {
     final name = '${(d['venue'] as Map?)?['name'] ?? 'the space'}';
-    final ctl = TextEditingController();
+    final ctl = TextEditingController(text: prefill ?? '');
     final suggested = suggestReplies(
         Map<String, dynamic>.from(d['draft'] as Map? ?? {}),
         verified: (d['venue'] as Map?)?['listing_tier'] == 'verified');

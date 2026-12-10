@@ -179,14 +179,18 @@ List<ReplySuggestion> suggestReplies(Map<String, dynamic> draft,
 
   // --------------------------------------------------------- photos
   final photos = (draft['photos'] as List? ?? const []);
-  if (draft.containsKey('photos') && photos.isNotEmpty && photos.length < 3) {
+  // Five is the page's gallery (Jonathan, 10 Dec 2026).
+  if (draft.containsKey('photos') && photos.isNotEmpty && photos.length < 5) {
+    final more = 5 - photos.length;
     out.add(ReplySuggestion(
         'More photos',
         '${photos.length} photo${photos.length == 1 ? '' : 's'}',
-        'Thank you for the photo${photos.length == 1 ? '' : 's'}. Could you '
-            'add a few more of the workspace itself, ideally in daylight: '
-            'the desks, the seating and the coffee? Three or more makes the '
-            'page much more convincing.'));
+        'Thank you for the photo${photos.length == 1 ? '' : 's'}. Your page '
+            'has room for five, and with this change it would show '
+            '${photos.length}. Could you add $more more of the workspace '
+            'itself, ideally in daylight: the desks, the seating and the '
+            'coffee? New photos go to the front of your gallery, so there '
+            'is no need to remove the ones already there.'));
   }
 
   // -------------------------------------------------------- contact

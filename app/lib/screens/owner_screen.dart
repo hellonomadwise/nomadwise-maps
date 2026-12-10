@@ -1468,11 +1468,15 @@ class _OwnerScreenState extends State<OwnerScreen> {
           maxWidth: 1600, maxHeight: 1600, imageQuality: 85);
       if (picked.isEmpty) return;
       setState(() => _saving = true);
+      // New photos go to the front, in the order picked, and the ones
+      // already there move back (Jonathan, 10 Dec 2026: owners were
+      // deleting ours to make room, and pages fell below five).
+      var at = 0;
       for (final x in picked.take(_holdMax - _photos.length)) {
         final bytes = await x.readAsBytes();
         final ext = x.name.toLowerCase().endsWith('.png') ? 'png' : 'jpg';
         final link = await _supabase.ownerUploadPhoto(bytes, ext);
-        _photos.add(link);
+        _photos.insert(at++, link);
       }
       _photosTouched = true;
       _dirty = true;
@@ -1515,6 +1519,85 @@ class _OwnerScreenState extends State<OwnerScreen> {
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  /// Asked when a photo change would leave the page with fewer than
+  /// five: keep some of the photos the page shows now, add more, or
+  /// save anyway. Null: back to the editor.
+  Future<String?> _askFewPhotos(int shown, int spare) {
+    final more = _pageMax - shown;
+    final keep = spare < more ? spare : more;
+    return _ownerDialog<String>(
+      context: context,
+      builder: (ctx) => Dialog(
+        insetPadding: const EdgeInsets.all(16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 440),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 22, 24, 18),
+            child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                      'Your page will show $shown photo${shown == 1 ? '' : 's'}',
+                      style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          color: _edInk)),
+                  const SizedBox(height: 6),
+                  Text(
+                      'It has room for five. A full gallery shows people '
+                      'what it is like to work there, and photos are the '
+                      'first thing they look at.'
+                      '${keep > 0 ? ' You can keep $keep of the photos your page shows now.' : ''}',
+                      style: const TextStyle(
+                          fontSize: 14, height: 1.5, color: _edMuted)),
+                  const SizedBox(height: 18),
+                  Wrap(spacing: 10, runSpacing: 8, children: [
+                    if (keep > 0)
+                      FilledButton(
+                        onPressed: () => Navigator.of(ctx).pop('keep'),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 44),
+                          backgroundColor: _pageRed,
+                          foregroundColor: Colors.white,
+                        ),
+                        child: Text('Keep $keep of the current ones'),
+                      ),
+                    if (keep > 0)
+                      OutlinedButton(
+                        onPressed: () => Navigator.of(ctx).pop('add'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 44),
+                          foregroundColor: _edInk,
+                          side: const BorderSide(color: _edBorder),
+                        ),
+                        child: Text('Add $more more'),
+                      )
+                    else
+                      FilledButton(
+                        onPressed: () => Navigator.of(ctx).pop('add'),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 44),
+                          backgroundColor: _pageRed,
+                          foregroundColor: Colors.white,
+                        ),
+                        child: Text('Add $more more'),
+                      ),
+                  ]),
+                  const SizedBox(height: 6),
+                  TextButton(
+                    onPressed: () => Navigator.of(ctx).pop('anyway'),
+                    style: TextButton.styleFrom(foregroundColor: _edMuted),
+                    child: Text('Save with $shown anyway'),
+                  ),
+                ]),
+          ),
+        ),
+      ),
+    );
   }
 
   void _removePhoto(int i) => setState(() {
@@ -5234,6 +5317,27 @@ class _OwnerScreenState extends State<OwnerScreen> {
       setState(() => _savedNote = 'Please check the email address.');
       return;
     }
+    if (part == 'photos' && _photosTouched && !_isPreview) {
+      final shown = _photos.take(_pageMax).length;
+      if (shown < _pageMax) {
+        final spare = [
+          for (final u in _pagePhotos)
+            if (!_photos.contains(u)) u
+        ].take(_pageMax - shown).toList();
+        final choice = await _askFewPhotos(shown, spare.length);
+        if (!mounted || choice == null) return;
+        _trk.step('few_photos', {'shown': shown, 'choice': choice}, _venueId);
+        if (choice == 'keep') {
+          setState(() {
+            _photos.addAll(spare);
+            _dirty = true;
+          });
+        } else if (choice == 'add') {
+          await _addPhotos();
+          return;
+        }
+      }
+    }
     if (part == 'prices' && _pasteBusy) {
       setState(() => _savedNote =
           'Please wait until your price list has been read, then save.');
@@ -6975,16 +7079,18 @@ class _OwnerScreenState extends State<OwnerScreen> {
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
                   _photoFloor > 0
-                      ? 'Your page shows five photos. Add more if you like '
-                          '(up to ten here), then drag your best five to the '
-                          'front: only the first five go on your page. The '
-                          'first is the large photo at the top. On a phone, '
-                          'press and hold a photo to move it.'
-                      : 'Up to five on your page. You can add more here and '
-                          'drag your best five to the front. The first is the '
-                          'large photo at the top of your page. Drag a photo '
-                          'to change the order (on a phone, press and hold it '
-                          'first), or press the star to make it the main one.',
+                      ? 'Your page shows five photos. New photos you add go '
+                          'to the front, and the others move back: only the '
+                          'first five go on your page, so there is no need '
+                          'to remove any. The first is the large photo at '
+                          'the top. On a phone, press and hold a photo to '
+                          'move it.'
+                      : 'Your page has room for five. New photos you add go '
+                          'to the front, and the others move back. The first '
+                          'is the large photo at the top of your page. Drag '
+                          'a photo to change the order (on a phone, press '
+                          'and hold it first), or press the star to make it '
+                          'the main one.',
                   style: muted),
               const SizedBox(height: 12),
               // Two across on a phone, so five photos are not a long
