@@ -1645,7 +1645,11 @@
         S.sending = false; S.sent = true; S.error = ''; S.focusKey = 'done'; OK_DRAWN = false;
         S.sentWhen = S.flexible ? 'Flexible on dates' : (S.date ? (kind === 'start' ? 'Starting ' : '') + fmtDate(S.date, true) : 'Not given');
         S.sentTime = kind === 'hour' ? 'From ' + S.time + ', ' + S.length : '';
-        track('price_enquiry_sent', { space: data.space, price: it.full, slug: SLUG, newsletter: !!S.news, from: AREA ? location.pathname : 'listing' });
+        var gi = groupOf(it.id), ahead = S.date ? Math.round((new Date(S.date).setHours(12, 0, 0, 0) - today0().setHours(12, 0, 0, 0)) / 864e5) : null;
+        track('price_enquiry_sent', { space: data.space, price: it.full, slug: SLUG, newsletter: !!S.news, from: AREA ? location.pathname : 'listing',
+          need: (V2 && V2.need) || null, option: it.full, option_group: (data.groups[gi] || {}).title || null, option_kind: kind,
+          people: S.people || null, people_n: S.people === 'Just me' ? 1 : (parseInt(S.people, 10) || null), days_ahead: isNaN(ahead) ? null : ahead,
+          with_note: !!S.message.trim(), device: S.phone ? 'phone' : 'computer' });
         memSaveSheet();
         if (!AREA) { askedAdd(SLUG); alsoOffer(); }
         // the pop-up form is ready again for the next one
