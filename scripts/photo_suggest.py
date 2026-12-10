@@ -469,6 +469,7 @@ def suggest():
     taste = taste_vector() if model else None
 
     for v in todo:
+        errs_before = len(report['errors'])
         cands = candidates_for(v)
         if v.get('_rescore'):
             # Rescoring keeps every photo found before (some came from
@@ -480,9 +481,15 @@ def suggest():
                                   'thumb': c.get('thumb') or thumb_of(c['uri']),
                                   'source': c.get('source') or 'google'})
                     have.add(c['uri'])
+        if not cands and len(report['errors']) > errs_before:
+            # Google failed for this place (8 Dec 2026: a whole batch of
+            # Crete cafes came back with none, though Google has photos
+            # of them). Not recorded as "none found": the next run tries
+            # again, so a passing error does not leave the card empty.
+            continue
         if not cands:
             # Nothing to offer; remember we looked so it is not retried
-            # every ten minutes. Edit -> Refresh clears it.
+            # every ten minutes. "Find photos" on the card clears it.
             sb(f"venues?id=eq.{v['id']}", method='PATCH',
                body={'website_photo_candidates': [],
                      'website_photo_candidates_at': now},

@@ -702,8 +702,25 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   bool _findingPhotos(Map<String, dynamic> v) =>
       v['website_status'] == 'queued' &&
       _pasted(v).isEmpty &&
-      _prepared(v).isEmpty &&
-      v['website_photo_candidates_at'] == null;
+      v['website_photo_candidates_at'] == null &&
+      (_prepared(v).isEmpty || v['website_photo_candidates'] == null);
+
+  /// Jonathan, 10 Dec 2026, on Speira Cafe with no photos: "would have
+  /// been better if there was a way where you could run the suggested
+  /// photos". The photo finder looks on Google again; its five best are
+  /// put on the card by themselves, as for a newly queued space.
+  Future<void> _findPhotosAgain(Map<String, dynamic> v) async {
+    await _update(
+        v,
+        {
+          'website_photo_candidates': null,
+          'website_photo_candidates_at': null,
+        },
+        'Looking for photos of ${v['name']}. They appear on its card in '
+            'about ten minutes.');
+    _awaitSeen.remove('${v['id']}');
+    _waitForPhotos();
+  }
 
   Timer? _photoWait;
   DateTime _photoWaitUntil = DateTime.fromMillisecondsSinceEpoch(0);
@@ -9002,7 +9019,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             : enough
                 ? '$count photo${count == 1 ? '' : 's'} ready for the page'
                 : count == 0
-                    ? 'No photos yet. Add at least one to approve'
+                    ? (_candidates(v).isEmpty
+                        ? 'No photos found yet. Find photos looks on Google '
+                            'again, or add your own'
+                        : 'No photos yet. Add at least one to approve')
                     : '$count photo${count == 1 ? '' : 's'}. Enough to approve: '
                         'the page shows a smaller gallery. Add more if you find them',
         style: TextStyle(
@@ -9073,6 +9093,14 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           ],
           Expanded(child: text),
           const SizedBox(width: 6),
+          if (!fresh &&
+              count == 0 &&
+              _candidates(v).isEmpty &&
+              v['website_status'] == 'queued')
+            TextButton.icon(
+                onPressed: () => _findPhotosAgain(v),
+                icon: const Icon(Icons.auto_awesome_outlined, size: 16),
+                label: const Text('Find photos')),
           fresh ? freshButton : button,
         ]),
       ]),
