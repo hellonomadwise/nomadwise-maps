@@ -7427,3 +7427,7 @@ Jonathan: "if i dont know about the name ... how can i change it and make sure t
 
 ## 11 Dec 2026: owner descriptions keep their bold, sub-headings and number ranges
 NODE Bali's description (first Premium owner) reached the page with "### Desk Setup" and "**Work in peace**" shown as typed, "2–10 people" turned into "2, 10 people", and a heading and line repeated. rich() in webflow_sync.py now turns "### " into a bold line and **words** into bold, and leaves out a paragraph or heading that only repeats the one before it. no_dashes() turns a dash between two numbers into "to". The owner's words are otherwise untouched.
+
+## 11 Dec 2026: NODE Bali's first evening on Premium
+- Owner-change card: "Requests go to" is compared with the address in use (it showed as a change every time), and a submission with nothing changed says so (migration 402).
+- "Your changes are on the page" email: one per space in 3 hours; later approvals in that time go on quietly. Jonathan: "to be emailed after each individual change, is a bit much" (migration 403). A change sent back always emails.
