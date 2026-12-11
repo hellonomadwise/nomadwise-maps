@@ -143,6 +143,9 @@ class _OwnerScreenState extends State<OwnerScreen> {
   bool _coffeeCurOpen = false;
   bool _helpShownLogged = false;
   bool _perfShownLogged = false;
+  // The next step on My listing (migration 401): logged once per page
+  // and step.
+  String? _nextShownLogged;
   Timer? _helpTimer;
   // Things they asked for that we have done: "It's here now".
   List<Map<String, dynamic>> _wishNews = const [];
@@ -2332,6 +2335,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
           if (_tab == _Tab.message && _verified) _actionBar(wide),
           if (_tab != _Tab.locations) _statusBanner(),
           if (_tab == _Tab.listing && _editing == null) _perfLine(wide),
+          if (_tab == _Tab.listing && _editing == null) _nextLine(wide),
           if ((_tab == _Tab.listing || _tab == _Tab.locations) &&
               _editing == null)
             _helpLine(),
@@ -2794,6 +2798,92 @@ class _OwnerScreenState extends State<OwnerScreen> {
                               ]),
                   ),
                   if (wide) ...[const SizedBox(width: 12), link],
+                ]),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The page's next step on My listing, where every owner lands
+  /// (Jonathan, 11 Dec 2026: "do 1"). The same step and words as "Get
+  /// more from your page" on Performance, which 4 owners have ever
+  /// opened. One tap opens that part ready to fill in (or the Wi-Fi
+  /// test). Nothing when the page has everything.
+  Widget _nextLine(bool wide) {
+    if (_isPreview) return const SizedBox.shrink();
+    final id = '${_venue?['id']}';
+    final st = _locStats[id];
+    final m = st?['parts'];
+    if (m is! Map) return const SizedBox.shrink();
+    final next = '${m['next'] ?? ''}';
+    if (!_perfParts.containsKey(next) || !_perfNext.containsKey(next)) {
+      return const SizedBox.shrink();
+    }
+    var title = _perfNext[next]!.$1;
+    if (next == 'photos') {
+      var n = 0;
+      for (final x in (m['parts'] as List? ?? const [])) {
+        if (x is Map && x['key'] == 'photos') n = (x['count'] as num?)?.toInt() ?? 0;
+      }
+      if (n >= 1 && n < 5) {
+        final more = 5 - n;
+        title = 'Add $more more photo${more == 1 ? '' : 's'}';
+      }
+    }
+    final done = (m['done'] as num?)?.toInt();
+    final total = (m['total'] as num?)?.toInt();
+    final key = '$id-$next';
+    if (_nextShownLogged != key) {
+      _nextShownLogged = key;
+      _trk.step('next_shown', {'next': next}, _venueId);
+    }
+    final small = TextStyle(
+        fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: .6, color: _perfRed);
+    final go = Row(mainAxisSize: MainAxisSize.min, children: [
+      Text(_perfNext[next]!.$3,
+          style: const TextStyle(
+              fontSize: 14, fontWeight: FontWeight.w700, color: _perfRed)),
+      const Icon(Icons.chevron_right, size: 18, color: _perfRed),
+    ]);
+    final words = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(
+          done != null && total != null
+              ? 'NEXT FOR YOUR PAGE · $done OF $total DONE'
+              : 'NEXT FOR YOUR PAGE',
+          style: small),
+      const SizedBox(height: 3),
+      Text(title,
+          style: const TextStyle(
+              fontSize: 15, fontWeight: FontWeight.w700, color: Brand.ink)),
+      if (!wide) ...[const SizedBox(height: 6), go],
+    ]);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Material(
+        color: Brand.surface,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: const BorderSide(color: Brand.red, width: 1.5)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () {
+            _trk.step('next_open', {'next': next}, _venueId);
+            _perfAdd(_perfParts[next]!.$3);
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+                crossAxisAlignment:
+                    wide ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 1),
+                    child: Icon(Icons.flag_outlined, size: 20, color: _perfRed),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(child: words),
+                  if (wide) ...[const SizedBox(width: 12), go],
                 ]),
           ),
         ),
@@ -6298,6 +6388,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
     if (!mounted) return;
     if (applied != null) {
       setState(() => _venue?['wifi_speed_mbps'] = applied);
+      _loadLocStats(); // the next step moves on
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(_isPreview
               ? 'Preview: the owner\'s page would show $applied Mbps.'
