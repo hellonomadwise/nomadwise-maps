@@ -1591,6 +1591,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
 
   void _startOneByOne(int total) => setState(() {
         _oneByOne = true;
+        _groupKey = 'ready';
         _convDone.clear();
         _convSkipped.clear();
         _convUndo = null;
@@ -1709,70 +1710,82 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   Widget _convCard(Map<String, dynamic> v) {
     final p = _prepared(v);
     final facts = Map<String, dynamic>.from(p['facts'] as Map? ?? {});
-    final left = <Widget>[
-      _title(v, badge: 'REVIEW'),
-      _ownerNote(v),
-      _wherePanel(v, p),
-    ];
-    final right = <Widget>[
-      _checklist(v),
-      if (_siteOpen.contains('${v['id']}') || !_siteCheckFine(v))
-        ..._siteCheckBox(v),
-      const SizedBox(height: 4),
-      _kv(Icons.title, p['h1'] ?? ''),
-      _photosRow(v),
-      const SizedBox(height: 6),
-      Wrap(spacing: 6, runSpacing: 6, children: [
-        if (p['rating'] != null)
-          StatusChip('★ ${p['rating']} (${p['reviews'] ?? 0})',
-              dotColor: Brand.gold),
-        if (p['wifi_mbps'] != null)
-          StatusChip('${p['wifi_mbps']} Mbps', dotColor: Brand.success),
-        if ('${p['kind'] ?? ''}'.isNotEmpty)
-          StatusChip(p['kind'] ?? '', dotColor: Brand.inkMuted),
-        ...facts.entries.map((e) => StatusChip('${e.key}: ${e.value}',
-            dotColor: e.value == 'Yes' ? Brand.success : Brand.inkFaint)),
-      ]),
-      const SizedBox(height: 6),
-      Wrap(spacing: 4, children: [
-        TextButton.icon(
-            onPressed: () => _editVenue(v),
-            icon: const Icon(Icons.edit_outlined, size: 16),
-            label: const Text('Edit')),
-        TextButton(
-            onPressed: () async {
-              await _unqueue(v);
-              if (mounted) setState(() => _convDone.add('${v['id']}'));
-            },
-            style: TextButton.styleFrom(foregroundColor: Brand.inkSecondary),
-            child: const Text('Remove from queue')),
-      ]),
-    ];
+    final id = '${v['id']}';
+    // Compact for a computer screen (Jonathan, 11 Dec 2026, second
+    // pass: "i dont want to have to scroll"). Row 1 the name. Row 2
+    // where it goes with its map side by side, the checks beside them.
+    // Row 3 the photos with the facts and Edit. The website check box
+    // opens only when its line in the checks is tapped.
+    final chips = Wrap(spacing: 6, runSpacing: 6, children: [
+      if (p['rating'] != null)
+        StatusChip('★ ${p['rating']} (${p['reviews'] ?? 0})',
+            dotColor: Brand.gold),
+      if (p['wifi_mbps'] != null)
+        StatusChip('${p['wifi_mbps']} Mbps', dotColor: Brand.success),
+      if ('${p['kind'] ?? ''}'.isNotEmpty)
+        StatusChip(p['kind'] ?? '', dotColor: Brand.inkMuted),
+      ...facts.entries.map((e) => StatusChip('${e.key}: ${e.value}',
+          dotColor: e.value == 'Yes' ? Brand.success : Brand.inkFaint)),
+    ]);
+    final tools = Wrap(spacing: 4, children: [
+      TextButton.icon(
+          onPressed: () => _editVenue(v),
+          icon: const Icon(Icons.edit_outlined, size: 16),
+          label: const Text('Edit')),
+      TextButton(
+          onPressed: () async {
+            await _unqueue(v);
+            if (mounted) setState(() => _convDone.add(id));
+          },
+          style: TextButton.styleFrom(foregroundColor: Brand.inkSecondary),
+          child: const Text('Remove from queue')),
+    ]);
+    final checks = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _checklist(v),
+          if (_siteOpen.contains(id)) ..._siteCheckBox(v),
+        ]);
     return _card(
       child: LayoutBuilder(builder: (context, box) {
         if (box.maxWidth < 900) {
-          return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [...left, const SizedBox(height: 8), ...right]);
+          return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _title(v, badge: 'REVIEW'),
+            _ownerNote(v),
+            _wherePanel(v, p),
+            checks,
+            _photosRow(v),
+            const SizedBox(height: 6),
+            chips,
+            tools,
+          ]);
         }
-        return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(
-              flex: 11,
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: left)),
-          const SizedBox(width: 20),
-          Expanded(
-              flex: 10,
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: right)),
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _title(v, badge: 'REVIEW'),
+          _ownerNote(v),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(flex: 13, child: _wherePanel(v, p, side: true)),
+            const SizedBox(width: 14),
+            Expanded(
+                flex: 7,
+                child: Padding(
+                    padding: const EdgeInsets.only(top: 10), child: checks)),
+          ]),
+          const SizedBox(height: 4),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(flex: 13, child: _photosRow(v)),
+            const SizedBox(width: 14),
+            Expanded(
+                flex: 7,
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [const SizedBox(height: 8), chips, tools])),
+          ]),
         ]);
       }),
     );
   }
 
-  // (Rebuild nudge, 11 Dec 2026 17:15.)
   /// Review one by one as the whole area under the tabs: a thin header
   /// with progress, the card (scrolls by itself only if it must), and
   /// a bar fixed at the bottom so Approve is always in reach.
@@ -3732,7 +3745,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         child: LayoutBuilder(builder: (context, c) {
           // Review one by one takes the whole width, with no "Next up"
           // beside it (Jonathan, 11 Dec 2026).
-          final belt = _oneByOne && (_groupKey ?? '') == 'ready';
+          final belt = _oneByOne;
           final beside = !belt && c.maxWidth >= _nextUpBesideFrom;
           return Center(
             child: ConstrainedBox(
@@ -6255,6 +6268,12 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // Review one by one: only the belt, the full height (Jonathan,
     // 11 Dec 2026: no scrolling on a computer).
     final belt = _oneByOne && key == 'ready' && !cleanup;
+    // Left the Ready to approve list another way: the belt switches off.
+    if (_oneByOne && !cleanup && key != 'ready') {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _oneByOne) setState(() => _oneByOne = false);
+      });
+    }
     return Column(children: [
       if (!cleanup) ...[
         SizedBox(
@@ -10598,7 +10617,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   /// Where the page will sit on nomadwise.io, large: Country, Region,
   /// and the Location in big type with whether it is settled, the map
   /// of the spaces around it beside that, and the address underneath.
-  Widget _wherePanel(Map<String, dynamic> v, Map<String, dynamic> p) {
+  Widget _wherePanel(Map<String, dynamic> v, Map<String, dynamic> p,
+      {bool side = false}) {
     final loc = '${p['location'] ?? ''}'.trim();
     final region = '${p['region'] ?? ''}'.trim();
     final country = '${p['country'] ?? ''}'.trim();
@@ -10707,7 +10727,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               color: ok ? Brand.success.withValues(alpha: .45) : Brand.gold,
               width: 1.5)),
       child: LayoutBuilder(builder: (context, box) {
-        if (box.maxWidth < 700) {
+        if (box.maxWidth < 700 && !(side && box.maxWidth >= 480)) {
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             info,
             const SizedBox(height: 10),
