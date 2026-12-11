@@ -2972,7 +2972,7 @@ class SupabaseService {
       // goes to that region's page (24 Nov 2026).
       'webflow_region_id, webflow_location_id, '
       'website_new_region, website_new_location, '
-      'website_slug_override, website_photos, sitemap_added_at, created_at, '
+      'website_slug_override, website_name_ok, website_photos, sitemap_added_at, created_at, '
       'google_rating_snapshot, google_reviews_snapshot, wifi_speed_mbps, '
       'laptops_allowed, website_photo_candidates, website_photos_auto, '
       'website_publish_requested_at, '

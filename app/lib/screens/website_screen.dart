@@ -9826,6 +9826,156 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     return ('ok', 'Name: $name');
   }
 
+  // ---- a name that is a street address (10 Dec 2026)
+  //
+  // Jonathan, on "WeWork Cra 11B #99-25": "if i dont know about the
+  // name ... how can i change it and make sure the slug isn't shit",
+  // then "can this be considered for next time". Rule: brand plus the
+  // area people know it by; the street when that brand already has a
+  // space in the area, or no area is picked yet.
+
+  static const _streetWords = {
+    'cra': 'Carrera', 'cr': 'Carrera', 'kra': 'Carrera', 'kr': 'Carrera',
+    'carrera': 'Carrera', 'cl': 'Calle', 'cll': 'Calle', 'calle': 'Calle',
+    'ac': 'Avenida Calle', 'ak': 'Avenida Carrera', 'av': 'Avenida',
+    'avenida': 'Avenida', 'dg': 'Diagonal', 'diagonal': 'Diagonal',
+    'tv': 'Transversal', 'transversal': 'Transversal', 'jl': 'Jalan',
+    'jalan': 'Jalan', 'rua': 'Rua',
+  };
+
+  /// (brand, street) when [name] is a brand followed by a street
+  /// address ("WeWork Cra 11B #99-25" -> WeWork, Carrera 11B); null for
+  /// an ordinary name.
+  static (String, String)? _addressName(String name) {
+    final m = RegExp(
+            r'^(.+?)\s+(cra|cr|kra|kr|carrera|cl|cll|calle|ac|ak|av|avenida|dg|diagonal|tv|transversal|jl|jalan|rua)\.?\s+(\d+\s?[a-z]?)\b(.*)$',
+            caseSensitive: false)
+        .firstMatch(name.trim());
+    if (m == null) return null;
+    final rest = m.group(4) ?? '';
+    // An address has a house number after the street ("#99-25",
+    // "No. 10", "99-25"); "Cafe Calle 8" alone is a name.
+    if (!RegExp(r'(#|no\.?\s*\d|\d+\s*-\s*\d+)', caseSensitive: false)
+        .hasMatch(rest)) {
+      return null;
+    }
+    final brand = m.group(1)!.trim();
+    if (brand.isEmpty || RegExp(r'^\d').hasMatch(brand)) return null;
+    final word = _streetWords[m.group(2)!.toLowerCase()]!;
+    final num = m.group(3)!.replaceAll(' ', '').toUpperCase();
+    return (brand, '$word $num');
+  }
+
+  /// The suggested name and why, or null when the name is fine.
+  (String, String?)? _suggestName(Map<String, dynamic> v, Map<String, dynamic> p) {
+    final parts = _addressName('${v['name'] ?? ''}');
+    if (parts == null) return null;
+    final (brand, street) = parts;
+    final area = '${p['location'] ?? ''}'.trim();
+    if (area.isEmpty) {
+      return ('$brand $street',
+          'Uses the street until you pick the area. Pick the area first if '
+          "you'd rather name it after that.");
+    }
+    // Another space of the same brand already in this area: the area
+    // alone would not tell them apart.
+    final b = brand.toLowerCase();
+    for (final x in [...?_inbox, ..._drafts, ..._released]) {
+      if ('${x['id']}' == '${v['id']}') continue;
+      final n = '${x['name'] ?? ''}'.toLowerCase();
+      if (!n.startsWith('$b ')) continue;
+      final xa = '${_prepared(x)['location'] ?? ''}'.trim().toLowerCase();
+      if (xa == area.toLowerCase() || n == '$b ${area.toLowerCase()}') {
+        return ('$brand $street',
+            'Not "$brand $area": ${x['name']} is already in $area.');
+      }
+    }
+    return ('$brand $area', null);
+  }
+
+  String _slugForName(Map<String, dynamic> v, Map<String, dynamic> p, String name) {
+    final region = _regionFor(v);
+    final country = '${p['country'] ?? ''}'.trim().isNotEmpty
+        ? '${p['country']}'
+        : (_countryOf(v) ?? region?['country'] ?? '');
+    final regionName = '${p['region'] ?? ''}'.trim().isNotEmpty
+        ? '${p['region']}'
+        : '${region?['name'] ?? ''}';
+    return _pageSlug('$country', regionName, name);
+  }
+
+  List<Widget> _nameSuggestion(Map<String, dynamic> v, Map<String, dynamic> p) {
+    if (v['website_status'] != 'queued' ||
+        v['website_approved_at'] != null ||
+        v['website_name_ok'] == true) {
+      return const [];
+    }
+    final s = _suggestName(v, p);
+    if (s == null) return const [];
+    final (name, why) = s;
+    final slug = _slugForName(v, p, name);
+    return [
+      Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
+        decoration: BoxDecoration(
+            color: Brand.goldTint, borderRadius: BorderRadius.circular(8)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Row(children: [
+            Icon(Icons.edit_note, size: 16, color: Brand.goldTextDark),
+            SizedBox(width: 6),
+            Flexible(
+              child: Text('This name looks like a street address',
+                  style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: Brand.goldTextDark)),
+            ),
+          ]),
+          const SizedBox(height: 6),
+          Text(name,
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 2),
+          Text('/coworking/$slug',
+              style: const TextStyle(fontSize: 12, color: Brand.inkSecondary)),
+          if (why != null) ...[
+            const SizedBox(height: 4),
+            Text(why,
+                style: const TextStyle(fontSize: 12, color: Brand.inkSecondary)),
+          ],
+          Wrap(spacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            ElevatedButton(
+                onPressed: () => _useSuggestedName(v, p, name, slug),
+                child: const Text('Use this')),
+            TextButton(
+                onPressed: () => _editVenue(v), child: const Text('Edit name')),
+            TextButton(
+                onPressed: () => _update(v, {'website_name_ok': true},
+                    'Name kept. The suggestion will not show again.'),
+                style: TextButton.styleFrom(foregroundColor: Brand.inkSecondary),
+                child: const Text('Keep as it is')),
+          ]),
+        ]),
+      ),
+    ];
+  }
+
+  Future<void> _useSuggestedName(Map<String, dynamic> v, Map<String, dynamic> p,
+      String name, String slug) async {
+    final next = Map<String, dynamic>.from(p)
+      ..['slug'] = slug
+      ..['url'] = 'https://www.nomadwise.io/coworking/$slug';
+    await _update(
+        v,
+        {
+          'name': name,
+          'website_slug_override': slug,
+          if (p.isNotEmpty) 'website_prepared': next,
+        },
+        'Renamed to $name: /coworking/$slug');
+  }
+
   List<(String, String)> _checks(Map<String, dynamic> v) =>
       [_checkWebsite(v), _checkLocation(v), _checkPhotos(v), _checkName(v)];
 
@@ -9906,6 +10056,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         ]),
       ),
       ..._locationHint(v, p),
+      ..._nameSuggestion(v, p),
       const SizedBox(height: 4),
       // The address it will get. Editable until approval.
       InkWell(
