@@ -1782,7 +1782,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   }
 
   /// Claude's first area for a page that has none yet and none chosen.
-  Map<String, dynamic>? _claudeTop(Map<String, dynamic> v) {
+  Map<String, dynamic>? _claudeFirst(Map<String, dynamic> v) {
     final p = _prepared(v);
     if (p['location_chosen'] == true) return null;
     if ('${p['location'] ?? ''}'.trim().isNotEmpty) return null;
@@ -1801,7 +1801,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     final groups = <String, _AreaGroup>{};
     for (final v in ready) {
       if (_bulkHidden.contains('${v['id']}')) continue;
-      final top = _claudeTop(v);
+      final top = _claudeFirst(v);
       if (top == null || top['kind'] != 'new') continue;
       final name = '${top['name'] ?? ''}'.trim();
       if (name.isEmpty) continue;
@@ -1956,7 +1956,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     var areaOk = true;
     var areaNew = false;
     if (loc.isEmpty) {
-      final top = _claudeTop(v);
+      final top = _claudeFirst(v);
       final conf = '${top?['confidence'] ?? ''}';
       if (top != null && top['kind'] == 'new') {
         area = '${top['name']}';
@@ -2051,7 +2051,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         continue;
       }
       // Claude's existing area goes with it, as if picked on the card.
-      final top = _claudeTop(v);
+      final top = _claudeFirst(v);
       final lid = '${top?['location_id'] ?? ''}';
       if (top != null && top['kind'] != 'new' && lid.isNotEmpty) {
         final p = _prepared(v);
