@@ -1156,7 +1156,13 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               ],
             ));
     if (saved != true) return;
-    final slug = _slugify(ctl.text);
+    await _saveSlug(v, ctl.text);
+  }
+
+  /// A new slug, shown at once (the screen does not reload).
+  Future<void> _saveSlug(Map<String, dynamic> v, String raw) async {
+    final p = _prepared(v);
+    final slug = _slugify(raw);
     if (slug.isEmpty) return;
     // Shown immediately; the sync re-checks it is unique tonight and,
     // if approved, creates the page with it.
@@ -1164,7 +1170,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       ..['slug'] = slug
       ..['url'] = 'https://www.nomadwise.io/coworking/$slug';
     if (p['error'] == 'slug_taken') next.remove('error');
-    await _update(
+    await _updateQuick(
         v,
         {
           'website_slug_override': slug,
@@ -1604,6 +1610,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
 
   void _startOneByOne(int total) => setState(() {
         _oneByOne = true;
+        _bulk = '';
+        _convOnly = null;
         _groupKey = 'ready';
         _convDone.clear();
         _convSkipped.clear();
@@ -1612,6 +1620,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       });
 
   void _endOneByOne() {
+    if (_convOnly != null) {
+      _backToTickList();
+      return;
+    }
     _convUndoTimer?.cancel();
     setState(() {
       _oneByOne = false;
@@ -1703,16 +1715,834 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     _useClaude(v, a, options[n - 1]);
   }
 
-  Widget _oneByOneButton(int total) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: OutlinedButton.icon(
-              onPressed: () => _startOneByOne(total),
-              icon: const Icon(Icons.view_carousel_outlined, size: 18),
-              label: Text('Review one by one ($total)')),
-        ),
+  // ------------------------------------------------ review in two steps
+
+  // Jonathan, 11 Dec 2026: "the main thing I review here, are whether a
+  // new location needs to be created ... with photos I'm finding that
+  // I'm trusting the scoring ... and then its reviewing the slug to make
+  // sure its not silly or too long. and then that the space is actually
+  // one we would be comfortable to list". He picked "sort the new areas
+  // first, then a tick list". Step 1: each new area Claude wants, decided
+  // once for every space in it. Step 2: one row per page with its area,
+  // web address and website check, approved in one go. Photos are left
+  // to the scoring.
+  String _bulk = ''; // '', 'areas' or 'list'
+  final _bulkHidden = <String>{}; // spaces handled here
+  final _bulkAreasDone = <String>{}; // area groups decided
+  final _bulkTick = <String, bool>{};
+  String? _bulkProgress;
+  // A space opened from the tick list in the full card; back to the
+  // tick list once it is handled.
+  String? _convOnly;
+
+  static const _bulkSlugLong = 50;
+  static const _slugFluff = {
+    'coworking', 'cowork', 'coliving', 'space', 'spaces', 'workspace',
+    'workspaces', 'shared', 'office', 'offices'
+  };
+
+  bool get _beltOn => _oneByOne || _bulk.isNotEmpty;
+
+  void _startBulk(List<Map<String, dynamic>> ready) {
+    _bulkHidden.clear();
+    _bulkAreasDone.clear();
+    _bulkTick.clear();
+    setState(() {
+      _oneByOne = false;
+      _convOnly = null;
+      _groupKey = 'ready';
+      _bulk = _newAreaGroups(ready).isEmpty ? 'list' : 'areas';
+    });
+  }
+
+  void _endBulk() {
+    setState(() => _bulk = '');
+    _load(light: true);
+  }
+
+  void _openFromTickList(Map<String, dynamic> v) => setState(() {
+        _convOnly = '${v['id']}';
+        _bulk = '';
+        _oneByOne = true;
+        _convDone.clear();
+        _convSkipped.clear();
+        _convUndo = null;
+        _convStartTotal = 1;
+      });
+
+  void _backToTickList() {
+    _convUndoTimer?.cancel();
+    setState(() {
+      _bulkHidden.addAll(_convDone);
+      _oneByOne = false;
+      _convOnly = null;
+      _convUndo = null;
+      _bulk = 'list';
+    });
+  }
+
+  /// Claude's first area for a page that has none yet and none chosen.
+  Map<String, dynamic>? _claudeTop(Map<String, dynamic> v) {
+    final p = _prepared(v);
+    if (p['location_chosen'] == true) return null;
+    if ('${p['location'] ?? ''}'.trim().isNotEmpty) return null;
+    final a = _claudeFor(v, p);
+    if (a == null) return null;
+    final o = _claudeOptions(v, a);
+    return o.isEmpty ? null : o.first;
+  }
+
+  static int _confRank(String c) =>
+      switch (c) { 'high' => 3, 'medium' => 2, 'low' => 1, _ => 0 };
+
+  /// The new areas Claude wants, each with the waiting spaces it would
+  /// hold, the biggest first.
+  List<_AreaGroup> _newAreaGroups(List<Map<String, dynamic>> ready) {
+    final groups = <String, _AreaGroup>{};
+    for (final v in ready) {
+      if (_bulkHidden.contains('${v['id']}')) continue;
+      final top = _claudeTop(v);
+      if (top == null || top['kind'] != 'new') continue;
+      final name = '${top['name'] ?? ''}'.trim();
+      if (name.isEmpty) continue;
+      final p = _prepared(v);
+      final key = '${p['region_id'] ?? ''}|${name.toLowerCase()}';
+      if (_bulkAreasDone.contains(key)) continue;
+      final conf = '${top['confidence'] ?? ''}';
+      final g = groups[key];
+      if (g == null) {
+        groups[key] = (
+          key: key,
+          name: name,
+          region: '${p['region'] ?? ''}',
+          spaces: [v],
+          conf: conf,
+        );
+      } else {
+        g.spaces.add(v);
+        // A group is only as sure as its least sure space.
+        if (_confRank(conf) < _confRank(g.conf)) {
+          groups[key] = (
+            key: g.key,
+            name: g.name,
+            region: g.region,
+            spaces: g.spaces,
+            conf: conf,
+          );
+        }
+      }
+    }
+    return groups.values.toList()
+      ..sort((a, b) {
+        final c = b.spaces.length.compareTo(a.spaces.length);
+        return c != 0 ? c : '${a.region} ${a.name}'.compareTo('${b.region} ${b.name}');
+      });
+  }
+
+  Future<void> _bulkCreate(_AreaGroup g) async {
+    final made = await _createLocationQuick(g.spaces.first, g.name);
+    if (!made || !mounted) return;
+    setState(() {
+      _bulkAreasDone.add(g.key);
+      for (final v in g.spaces) {
+        _bulkHidden.add('${v['id']}');
+      }
+    });
+    for (final v in g.spaces.skip(1)) {
+      final fields = <String, dynamic>{
+        'website_new_location': g.name,
+        'website_location_override': null,
+        'website_prepared': null,
+      };
+      try {
+        await _supabase.updateVenueFields('${v['id']}', fields);
+        v.addAll(fields);
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('${v['name']} did not save: $e'),
+            backgroundColor: Brand.red));
+      }
+    }
+    if (!mounted) return;
+    final n = g.spaces.length;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('${g.name} is being created. '
+            '${n == 1 ? 'Its space comes' : 'Its $n spaces come'} back to the '
+            'tick list in a few minutes.')));
+    _reloadSoon();
+  }
+
+  Future<void> _bulkUseExisting(_AreaGroup g) async {
+    final v0 = g.spaces.first;
+    final p = _prepared(v0);
+    final regionId = p['region_id'] ?? _regionFor(v0)?['id'];
+    final regionName = '${p['region'] ?? _regionFor(v0)?['name'] ?? ''}'.trim();
+    final inRegion = _withRegion(
+        _locations.where((l) => l['region_id'] == regionId), regionName);
+    final n = g.spaces.length;
+    final picked = await showModalBottomSheet<Map<String, dynamic>>(
+        context: context,
+        isScrollControlled: true,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(18))),
+        builder: (_) => _RegionPicker(
+            regions: [
+              {'id': 'none', 'name': 'No Location (Region page only)',
+                'country': null},
+              ...inRegion,
+            ],
+            forName: n == 1 ? '${v0['name']}' : '$n spaces',
+            onRefresh: _refreshFromWebflow,
+            hint: 'Search Locations',
+            title: n == 1
+                ? 'Which Location is ${v0['name']} in?'
+                : 'Which Location are these $n spaces in?',
+            subtitle: 'Instead of a new ${g.name}. Only pick one you are '
+                'sure of; the Region alone is fine.'));
+    if (picked == null || !mounted) return;
+    setState(() => _bulkAreasDone.add(g.key));
+    for (final v in g.spaces) {
+      await _applyLocation(v, picked);
+    }
+  }
+
+  Future<void> _bulkCityOnly(_AreaGroup g) async {
+    setState(() => _bulkAreasDone.add(g.key));
+    for (final v in g.spaces) {
+      await _applyLocation(v, {'id': 'none'});
+    }
+  }
+
+  /// The web address in words, each marked when it is filler the
+  /// shorter version leaves out. The first word of the name is always
+  /// kept ("Spaces Finsbury Park" stays spaces-finsbury-park).
+  static List<(String, bool)> _slugParts(
+      String slug, String country, String region) {
+    final pre = [_slugify(country), _slugify(region)]
+        .where((x) => x.isNotEmpty)
+        .join('-');
+    if (pre.isEmpty || !slug.startsWith('$pre-')) {
+      return [(slug, false)];
+    }
+    final rest = slug.substring(pre.length + 1).split('-');
+    final out = <(String, bool)>[(pre, false)];
+    for (var i = 0; i < rest.length; i++) {
+      final w = rest[i];
+      final pair = w == 'co' &&
+          i + 1 < rest.length &&
+          (rest[i + 1] == 'working' || rest[i + 1] == 'living');
+      if (i > 0 && pair) {
+        out.add(('co-${rest[i + 1]}', true));
+        i++;
+      } else {
+        out.add((w, i > 0 && _slugFluff.contains(w)));
+      }
+    }
+    return out;
+  }
+
+  static String _shorterSlug(List<(String, bool)> parts) {
+    final kept = [for (final (w, cut) in parts) if (!cut) w];
+    return kept.join('-');
+  }
+
+  _BulkInfo _bulkInfo(Map<String, dynamic> v) {
+    final p = _prepared(v);
+    final loc = '${p['location'] ?? ''}'.trim();
+    var area = loc;
+    var areaNote = '';
+    var areaOk = true;
+    var areaNew = false;
+    if (loc.isEmpty) {
+      final top = _claudeTop(v);
+      final conf = '${top?['confidence'] ?? ''}';
+      if (top != null && top['kind'] == 'new') {
+        area = '${top['name']}';
+        areaNew = true;
+        areaOk = false;
+        areaNote = 'New area: decide it in step 1';
+      } else if (top != null) {
+        area = '${top['name']}';
+        areaOk = conf == 'high';
+        areaNote = conf == 'high'
+            ? "Claude's pick"
+            : "Claude's pick, ${conf == 'medium' ? 'fairly sure' : 'unsure'}";
+      } else if (p['location_chosen'] == true) {
+        area = 'City page only';
+      } else {
+        area = 'No area yet';
+        areaOk = false;
+      }
+    }
+    final region = _regionFor(v);
+    final slug =
+        '${p['slug'] ?? (region != null ? _slugPreview(v, region) : '')}';
+    final parts = _slugParts(slug, '${p['country'] ?? ''}', '${p['region'] ?? ''}');
+    final (state, words) = _checkWebsite(v);
+    final c = _siteCheck['${v['id']}'] ?? const <String, dynamic>{};
+    final why = '${c['watch_out'] ?? ''}'.trim().isNotEmpty
+        ? '${c['watch_out']}'.trim()
+        : '${c['reason'] ?? ''}'.trim();
+    final site = '${c['website'] ?? ''}'.trim();
+    return (
+      area: area,
+      areaOk: areaOk,
+      areaNew: areaNew,
+      areaNote: areaNote,
+      slug: slug,
+      parts: parts,
+      siteState: state,
+      siteWords: words.replaceFirst(RegExp(r'^(Website|Laptops): '), ''),
+      siteWhy: why,
+      siteUrl: site.startsWith('http') ? site : '',
+    );
+  }
+
+  bool _bulkFine(Map<String, dynamic> v, _BulkInfo i) =>
+      i.areaOk &&
+      i.slug.isNotEmpty &&
+      i.slug.length <= _bulkSlugLong &&
+      i.siteState == 'ok' &&
+      _photoCount(v) >= minPhotos;
+
+  bool _bulkCanTick(Map<String, dynamic> v, _BulkInfo i) =>
+      !i.areaNew && _approveFields(v) != null;
+
+  bool _bulkTicked(Map<String, dynamic> v) {
+    final i = _bulkInfo(v);
+    return _bulkCanTick(v, i) && (_bulkTick['${v['id']}'] ?? _bulkFine(v, i));
+  }
+
+  Future<void> _bulkApprove(List<Map<String, dynamic>> ticked) async {
+    if (ticked.isEmpty || _bulkProgress != null) return;
+    final n = ticked.length;
+    final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+              title: Text(n == 1 ? 'Approve 1 page?' : 'Approve $n pages?'),
+              content: DialogBody(
+                  child: const Text(
+                      'Each page is built in Webflow with its photos and goes '
+                      'live by itself once it has passed the check. A page '
+                      'whose check finds a problem waits for you under In '
+                      'Webflow. The web addresses are used as shown and '
+                      'cannot be changed afterwards without a redirect.',
+                      style: TextStyle(height: 1.45))),
+              actions: [
+                TextButton(
+                    onPressed: () => Navigator.pop(ctx, false),
+                    child: const Text('Not yet')),
+                ElevatedButton(
+                    onPressed: () => Navigator.pop(ctx, true),
+                    child: Text(n == 1 ? 'Approve' : 'Approve $n')),
+              ],
+            ));
+    if (ok != true || !mounted) return;
+    var done = 0;
+    final failed = <String>[];
+    for (final v in ticked) {
+      if (!mounted) return;
+      setState(() => _bulkProgress = 'Approving ${done + failed.length + 1} of $n');
+      final fields = _approveFields(v);
+      if (fields == null) {
+        failed.add('${v['name']}');
+        continue;
+      }
+      // Claude's existing area goes with it, as if picked on the card.
+      final top = _claudeTop(v);
+      final lid = '${top?['location_id'] ?? ''}';
+      if (top != null && top['kind'] != 'new' && lid.isNotEmpty) {
+        final p = _prepared(v);
+        fields['website_location_override'] = lid;
+        if (p.isNotEmpty) {
+          fields['website_prepared'] = Map<String, dynamic>.from(p)
+            ..['location'] = top['name']
+            ..['location_id'] = lid
+            ..['location_chosen'] = true
+            ..remove('location_note');
+        }
+      }
+      try {
+        await _supabase.updateVenueFields('${v['id']}', fields);
+        v.addAll(fields);
+        _bulkHidden.add('${v['id']}');
+        done++;
+        _recordPicks(v);
+        if (top != null && top['kind'] != 'new' && lid.isNotEmpty) {
+          final ask = (_claudeFor(v, _prepared(v))?['ask'] as num?)?.toInt();
+          if (ask != null) {
+            try {
+              await _supabase.locationAskChosen(ask,
+                  kind: 'existing', name: '${top['name']}', locationId: lid);
+            } catch (_) {
+              // The area is set either way; only the learning is missed.
+            }
+          }
+        }
+      } catch (e) {
+        failed.add('${v['name']}');
+      }
+    }
+    if (!mounted) return;
+    setState(() => _bulkProgress = null);
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        backgroundColor: failed.isEmpty ? null : Brand.red,
+        content: Text(failed.isEmpty
+            ? '$done approved. Each goes live by itself in a few minutes; '
+                'Pages shows how far it is.'
+            : '$done approved. Not saved: ${failed.join(', ')}.')));
+    _reloadSoon();
+  }
+
+  Widget _reviewButtons(List<Map<String, dynamic>> ready) {
+    final areas = _newAreaGroups(ready).length;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Wrap(spacing: 8, runSpacing: 8, children: [
+        ElevatedButton.icon(
+            onPressed: () => _startBulk(ready),
+            icon: const Icon(Icons.checklist, size: 18),
+            label: Text(areas > 0
+                ? 'Review: $areas new ${areas == 1 ? 'area' : 'areas'}, then the tick list'
+                : 'Review as a tick list (${ready.length})')),
+        OutlinedButton.icon(
+            onPressed: () => _startOneByOne(ready.length),
+            icon: const Icon(Icons.view_carousel_outlined, size: 18),
+            label: const Text('One by one')),
+      ]),
+    );
+  }
+
+  Widget _bulkWhole(List<Map<String, dynamic>> ready) {
+    final groups = _newAreaGroups(ready);
+    final areas = _bulk == 'areas' && groups.isNotEmpty;
+    final rows =
+        ready.where((v) => !_bulkHidden.contains('${v['id']}')).toList();
+    final ticked = rows.where(_bulkTicked).toList();
+    final waiting = groups.fold<int>(0, (s, g) => s + g.spaces.length);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(14, 2, 14, 6),
+        child: Row(children: [
+          Flexible(
+            child: Text(
+                areas
+                    ? 'Step 1 of 2 · New areas Claude wants to create'
+                    : 'Step 2 of 2 · Web address and OK to list',
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                    fontSize: 13.5, fontWeight: FontWeight.w700)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+                areas
+                    ? '$waiting ${waiting == 1 ? 'page waits' : 'pages wait'} on '
+                        '${groups.length} new ${groups.length == 1 ? 'area' : 'areas'}. '
+                        'Decide each once and its spaces follow.'
+                    : 'Photos are left to the scoring. Tap a name for the full card.',
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 12, color: Brand.inkSecondary)),
+          ),
+          if (areas)
+            TextButton(
+                onPressed: () => setState(() => _bulk = 'list'),
+                child: const Text('Go to step 2'))
+          else if (groups.isNotEmpty)
+            TextButton(
+                onPressed: () => setState(() => _bulk = 'areas'),
+                child: Text('Step 1 (${groups.length} left)')),
+          TextButton(
+              onPressed: _endBulk, child: const Text('Back to the list')),
+        ]),
+      ),
+      Expanded(
+          child: areas ? _bulkAreasList(groups) : _bulkTickList(rows)),
+      Container(
+        padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+        decoration: const BoxDecoration(
+            color: Brand.surface,
+            border: Border(top: BorderSide(color: Brand.border))),
+        child: Row(children: [
+          Expanded(
+            child: Text(
+                areas
+                    ? 'Biggest areas first. Anything you leave waits in step 2, unticked.'
+                    : (_bulkProgress ??
+                        '${ticked.length} of ${rows.length} ticked'),
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 13, color: Brand.inkSecondary)),
+          ),
+          const SizedBox(width: 8),
+          SizedBox(
+            width: 240,
+            child: ElevatedButton(
+                onPressed: areas
+                    ? () => setState(() => _bulk = 'list')
+                    : (ticked.isEmpty || _bulkProgress != null
+                        ? null
+                        : () {
+                            _bulkApprove(ticked);
+                          }),
+                style:
+                    ElevatedButton.styleFrom(minimumSize: const Size(0, 44)),
+                child: Text(areas
+                    ? 'Next: the tick list'
+                    : 'Approve ${ticked.length} ticked')),
+          ),
+        ]),
+      ),
+    ]);
+  }
+
+  Widget _bulkAreasList(List<_AreaGroup> groups) => ListView.separated(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+        itemCount: groups.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 6),
+        itemBuilder: (_, i) => KeyedSubtree(
+            key: ValueKey('area-${groups[i].key}'),
+            child: _bulkAreaRow(groups[i])),
       );
+
+  Widget _bulkAreaRow(_AreaGroup g) {
+    final names = [for (final v in g.spaces) '${v['name'] ?? ''}'];
+    final shown = names.take(3).join(', ') +
+        (names.length > 3 ? ' +${names.length - 3}' : '');
+    final n = g.spaces.length;
+    final sure = switch (g.conf) {
+      'high' => 'sure',
+      'medium' => 'fairly sure',
+      _ => 'unsure'
+    };
+    final title = Text.rich(
+        TextSpan(children: [
+          if (g.region.isNotEmpty)
+            TextSpan(
+                text: '${g.region} › ',
+                style: const TextStyle(
+                    color: Brand.inkSecondary, fontWeight: FontWeight.w600)),
+          TextSpan(text: g.name),
+        ]),
+        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700));
+    final info = Text(shown,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 12.5, color: Brand.inkSecondary));
+    final pill = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+          color: g.conf == 'high' ? Brand.field : Brand.goldTint,
+          borderRadius: BorderRadius.circular(8)),
+      child: Text('$n ${n == 1 ? 'space' : 'spaces'} · $sure',
+          style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w600,
+              color: g.conf == 'high' ? Brand.inkSecondary : Brand.goldTextDark)),
+    );
+    final actions = Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          ElevatedButton(
+              onPressed: () => _bulkCreate(g),
+              style: ElevatedButton.styleFrom(minimumSize: const Size(0, 36)),
+              child: Text(n > 1 ? 'Create, use for all $n' : 'Create')),
+          OutlinedButton(
+              onPressed: () => _bulkUseExisting(g),
+              style: OutlinedButton.styleFrom(minimumSize: const Size(0, 36)),
+              child: const Text('Use existing…')),
+          TextButton(
+              onPressed: () => _bulkCityOnly(g),
+              child: const Text('City page only')),
+          TextButton.icon(
+              onPressed: () => _openNearby(g.spaces.first),
+              icon: const Icon(Icons.map_outlined, size: 16),
+              label: const Text('Map')),
+        ]);
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+          color: Brand.surface,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Brand.border)),
+      child: LayoutBuilder(
+          builder: (context, c) => c.maxWidth >= 1000
+              ? Row(children: [
+                  SizedBox(width: 230, child: title),
+                  const SizedBox(width: 12),
+                  Expanded(child: info),
+                  const SizedBox(width: 12),
+                  pill,
+                  const SizedBox(width: 12),
+                  actions,
+                ])
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                      title,
+                      const SizedBox(height: 4),
+                      info,
+                      const SizedBox(height: 6),
+                      pill,
+                      const SizedBox(height: 8),
+                      actions,
+                    ])),
+    );
+  }
+
+  Widget _bulkTickList(List<Map<String, dynamic>> rows) {
+    if (rows.isEmpty) {
+      return const Center(
+          child: Text('All done. Nothing left to approve.',
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)));
+    }
+    final infos = {for (final v in rows) '${v['id']}': _bulkInfo(v)};
+    final fine = rows.where((v) => _bulkFine(v, infos['${v['id']}']!)).toList();
+    final look = rows.where((v) => !_bulkFine(v, infos['${v['id']}']!)).toList();
+    Widget section(String t, String sub) => Padding(
+          padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
+          child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 10,
+              children: [
+                Text(t,
+                    style: const TextStyle(
+                        fontSize: 13, fontWeight: FontWeight.w700)),
+                Text(sub,
+                    style:
+                        const TextStyle(fontSize: 12, color: Brand.inkMuted)),
+              ]),
+        );
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+      children: [
+        if (look.isNotEmpty) ...[
+          section('Needs a look · ${look.length}',
+              'Tick once you are happy, or tap the name for the full card.'),
+          for (final v in look) _bulkRow(v, infos['${v['id']}']!),
+        ],
+        if (fine.isNotEmpty) ...[
+          section('Looks fine · ${fine.length}',
+              'Ticked for you. Check each web address, untick anything you are not sure of.'),
+          for (final v in fine) _bulkRow(v, infos['${v['id']}']!),
+        ],
+      ],
+    );
+  }
+
+  Widget _bulkRow(Map<String, dynamic> v, _BulkInfo i) {
+    final id = '${v['id']}';
+    final canTick = _bulkCanTick(v, i);
+    final ticked = canTick && (_bulkTick[id] ?? _bulkFine(v, i));
+    final p = _prepared(v);
+    final city = '${p['region'] ?? v['city'] ?? ''}';
+    final tick = Tooltip(
+      message: canTick
+          ? ''
+          : i.areaNew
+              ? 'Create its area in step 1 first, or open the card'
+              : 'Needs a Region and a photo: open the card',
+      child: Checkbox(
+          value: ticked,
+          activeColor: Brand.accent,
+          onChanged: canTick
+              ? (x) => setState(() => _bulkTick[id] = x ?? false)
+              : null),
+    );
+    final name = InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () => _openFromTickList(v),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('${v['name'] ?? ''}',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                  fontSize: 13.5, fontWeight: FontWeight.w700)),
+          if (city.isNotEmpty)
+            Text(city,
+                style:
+                    const TextStyle(fontSize: 12, color: Brand.inkSecondary)),
+        ]),
+      ),
+    );
+    final area = InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () {
+        if (i.areaNew) {
+          setState(() => _bulk = 'areas');
+        } else {
+          _pickLocation(v);
+        }
+      },
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+              color: i.areaNew
+                  ? Brand.accentTint
+                  : (i.areaOk ? Brand.field : Brand.goldTint),
+              borderRadius: BorderRadius.circular(8)),
+          child: Text(i.areaNew ? '+ ${i.area}' : i.area,
+              style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: i.areaNew
+                      ? Brand.accent
+                      : (i.areaOk ? Brand.ink : Brand.goldTextDark))),
+        ),
+        if (i.areaNote.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(i.areaNote,
+                style: const TextStyle(fontSize: 11, color: Brand.inkMuted)),
+          ),
+      ]),
+    );
+    final long = i.slug.length > _bulkSlugLong;
+    final shorter = _shorterSlug(i.parts);
+    final canShorten = shorter.isNotEmpty && shorter != i.slug;
+    const mono = TextStyle(
+        fontFamily: 'monospace',
+        fontFamilyFallback: ['Menlo', 'Consolas', 'Courier New'],
+        fontSize: 12,
+        color: Brand.ink);
+    final slug = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => _editSlug(v),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+              color: Brand.field, borderRadius: BorderRadius.circular(8)),
+          child: Text.rich(
+              TextSpan(children: [
+                for (var k = 0; k < i.parts.length; k++) ...[
+                  if (k > 0) const TextSpan(text: '-'),
+                  TextSpan(
+                      text: i.parts[k].$1,
+                      style: k == 0 && i.parts.length > 1
+                          ? const TextStyle(color: Brand.inkMuted)
+                          : (i.parts[k].$2
+                              ? const TextStyle(
+                                  color: Brand.red,
+                                  backgroundColor: Brand.accentTint)
+                              : null)),
+                ],
+              ]),
+              style: mono),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: Wrap(spacing: 8, children: [
+          Text('${i.slug.length} characters',
+              style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: long ? FontWeight.w700 : FontWeight.w400,
+                  color: long ? Brand.red : Brand.inkMuted)),
+          if (canShorten)
+            InkWell(
+              onTap: () => _saveSlug(v, shorter),
+              child: Tooltip(
+                message: 'Use /coworking/$shorter',
+                child: const Text('Shorten',
+                    style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: Brand.accent)),
+              ),
+            ),
+        ]),
+      ),
+    ]);
+    final siteColor = switch (i.siteState) {
+      'ok' => Brand.success,
+      'bad' => Brand.red,
+      _ => Brand.goldTextDark,
+    };
+    final site = Tooltip(
+      message: i.siteWhy,
+      waitDuration: const Duration(milliseconds: 300),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(
+            i.siteState == 'ok'
+                ? Icons.check_circle
+                : (i.siteState == 'bad' ? Icons.cancel : Icons.error_outline),
+            size: 16,
+            color: siteColor),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(i.siteWords,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12.5, color: siteColor)),
+        ),
+        if (i.siteUrl.isNotEmpty)
+          InkWell(
+            onTap: () => launchUrl(Uri.parse(i.siteUrl),
+                webOnlyWindowName: '_blank'),
+            child: const Padding(
+              padding: EdgeInsets.only(left: 6),
+              child: Tooltip(
+                  message: 'Open their website',
+                  child: Icon(Icons.open_in_new,
+                      size: 15, color: Brand.inkSecondary)),
+            ),
+          ),
+      ]),
+    );
+    final drop = IconButton(
+        tooltip: 'Not for the site',
+        visualDensity: VisualDensity.compact,
+        onPressed: () async {
+          final ok = await _dismiss(v, quick: true);
+          if (ok && mounted) setState(() => _bulkHidden.add(id));
+        },
+        icon: const Icon(Icons.close, size: 18, color: Brand.inkMuted));
+    return Container(
+      key: ValueKey('bulk-$id'),
+      margin: const EdgeInsets.only(bottom: 4),
+      padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
+      decoration: BoxDecoration(
+          color: ticked ? Brand.surface : Brand.surface.withValues(alpha: .7),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: ticked ? Brand.accent.withValues(alpha: .35) : Brand.border)),
+      child: LayoutBuilder(
+          builder: (context, c) => c.maxWidth >= 760
+              ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  tick,
+                  Expanded(flex: 5, child: name),
+                  const SizedBox(width: 10),
+                  Expanded(flex: 3, child: area),
+                  const SizedBox(width: 10),
+                  Expanded(flex: 6, child: slug),
+                  const SizedBox(width: 10),
+                  Expanded(flex: 4, child: site),
+                  drop,
+                ])
+              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [tick, Expanded(child: name), drop]),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 2, 12, 4),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          area,
+                          const SizedBox(height: 6),
+                          slug,
+                          const SizedBox(height: 6),
+                          site,
+                        ]),
+                  ),
+                ])),
+    );
+  }
 
   /// The card in review one by one: wide on a computer, so a whole
   /// page fits without scrolling (Jonathan, 11 Dec 2026: "i dont want
@@ -1803,16 +2633,26 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   /// with progress, the card (scrolls by itself only if it must), and
   /// a bar fixed at the bottom so Approve is always in reach.
   Widget _conveyorWhole(List<Map<String, dynamic>> ready) {
-    final left = ready
+    final only = _convOnly;
+    final left = (only == null
+            ? ready
+            : ready.where((v) => '${v['id']}' == only))
         .where((v) =>
             !_convDone.contains('${v['id']}') &&
             !_convSkipped.contains('${v['id']}'))
         .toList();
-    final total =
-        _convStartTotal < ready.length ? ready.length : _convStartTotal;
+    final total = only != null
+        ? 1
+        : (_convStartTotal < ready.length ? ready.length : _convStartTotal);
     final handled = _convDone.length + _convSkipped.length;
     final v = left.isEmpty ? null : left.first;
     final next = left.length > 1 ? left[1] : null;
+    if (only != null && v == null) {
+      // Opened from the tick list and now handled: straight back to it.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _convOnly == only) _backToTickList();
+      });
+    }
     final keys = <ShortcutActivator, VoidCallback>{
       if (v != null) ...{
         const SingleActivator(LogicalKeyboardKey.digit1): () => _convPick(v, 1),
@@ -3758,7 +4598,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         child: LayoutBuilder(builder: (context, c) {
           // Review one by one takes the whole width, with no "Next up"
           // beside it (Jonathan, 11 Dec 2026).
-          final belt = _oneByOne;
+          final belt = _beltOn;
           final beside = !belt && c.maxWidth >= _nextUpBesideFrom;
           return Center(
             child: ConstrainedBox(
@@ -6095,7 +6935,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       'ready' => [
               if (_listingsGoal != null && g.ready.isNotEmpty)
                 ListingsGoalStrip(goal: _listingsGoal!),
-              if (g.ready.length > 1) _oneByOneButton(g.ready.length),
+              if (g.ready.length > 1) _reviewButtons(g.ready),
               if (g.ready.isNotEmpty) _approveGreenBar(g.ready),
               ...g.ready.map(_readyCard),
             ],
@@ -6157,6 +6997,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     };
     // The later stages have their own list screens.
     final Widget? whole = switch (key) {
+      'ready' when _bulk.isNotEmpty && !cleanup => _bulkWhole(g.ready),
       'ready' when _oneByOne && !cleanup => _conveyorWhole(g.ready),
       'candidates' => CandidatesTab(
           key: const ValueKey('candidates-tab'),
@@ -6280,11 +7121,17 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     final away = _topAway && _smallScreen;
     // Review one by one: only the belt, the full height (Jonathan,
     // 11 Dec 2026: no scrolling on a computer).
-    final belt = _oneByOne && key == 'ready' && !cleanup;
+    final belt = _beltOn && key == 'ready' && !cleanup;
     // Left the Ready to approve list another way: the belt switches off.
-    if (_oneByOne && !cleanup && key != 'ready') {
+    if (_beltOn && !cleanup && key != 'ready') {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _oneByOne) setState(() => _oneByOne = false);
+        if (mounted && _beltOn) {
+          setState(() {
+            _oneByOne = false;
+            _bulk = '';
+            _convOnly = null;
+          });
+        }
       });
     }
     return Column(children: [
@@ -14830,3 +15677,26 @@ class _NextJob {
   final String? second;
   final VoidCallback? onSecond;
 }
+
+/// A new area Claude wants, with the waiting spaces it would hold.
+typedef _AreaGroup = ({
+  String key,
+  String name,
+  String region,
+  List<Map<String, dynamic>> spaces,
+  String conf
+});
+
+/// One row of the tick list.
+typedef _BulkInfo = ({
+  String area,
+  bool areaOk,
+  bool areaNew,
+  String areaNote,
+  String slug,
+  List<(String, bool)> parts,
+  String siteState,
+  String siteWords,
+  String siteWhy,
+  String siteUrl
+});
