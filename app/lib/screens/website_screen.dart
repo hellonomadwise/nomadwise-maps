@@ -6454,7 +6454,37 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         .replaceAll(RegExp(r'/+$'), '');
     String price(String x) => x.toLowerCase().replaceAll(RegExp(r'[\s,]'), '');
 
-    row('Description', oc['description'], draft['description']);
+    // Description: only the paragraphs that changed (Jonathan, 10 Dec
+    // 2026: Ellipsis added one line and the card struck out the whole
+    // text and showed it again, so it looked like a rewrite).
+    {
+      final b = s(oc['description']), a = s(draft['description']);
+      List<String> paras(String x) => [
+            for (final p in x.split(RegExp(r'\n\s*\n')))
+              if (p.trim().isNotEmpty) p.trim()
+          ];
+      final bp = paras(b), ap = paras(a);
+      final kept = ap.where(bp.contains).length;
+      if (a == b || a.isEmpty || b.isEmpty || kept == 0) {
+        row('Description', oc['description'], draft['description']);
+      } else {
+        final gone = [for (final p in bp) if (!ap.contains(p)) p];
+        final added = [for (final p in ap) if (!bp.contains(p)) p];
+        final same = '$kept paragraph${kept == 1 ? '' : 's'} unchanged';
+        if (gone.isEmpty && added.isEmpty) {
+          rows.add(('Description: $same, in a new order', '', a));
+        } else {
+          rows.add((
+            'Description: ${[
+              if (added.isNotEmpty) 'added ${added.length}',
+              if (gone.isNotEmpty) 'removed ${gone.length}',
+            ].join(', ')}; $same',
+            gone.join('\n\n'),
+            added.isEmpty ? '(only removed, nothing new)' : added.join('\n\n'),
+          ));
+        }
+      }
+    }
     final np = Map<String, dynamic>.from(draft['prices'] as Map? ?? {});
     final op = Map<String, dynamic>.from(oc['prices'] as Map? ?? {});
     for (final (k, label) in [
