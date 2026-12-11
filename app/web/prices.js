@@ -2518,6 +2518,7 @@
         '.nwv2-hasdg .div-block-212>.w-slider{display:none !important}' +
         '.nwv2-dg{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%;height:clamp(320px,min(36vw,50vh),520px)}' +
         '.nwv2-dg button.t{margin:0;padding:0;border:0;border-radius:8px;background:#E9ECEF center/cover no-repeat;cursor:pointer;min-width:0}' +
+        '.nwv2-dg button.t.tall{background-position:center top}' +
         '.nwv2-dg button.t:first-child{grid-row:1/3}' +
         '.nwv2-dg.n2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}' +
         '.nwv2-dg.n1{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}' +
@@ -2575,6 +2576,10 @@
       // 8 Dec 2026, option B: was one large and two small, 238px).
       '.nwv2-ph{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;gap:4px;height:112px;margin:8px 12px 0;border-radius:8px;overflow:hidden;contain:inline-size}' +
       '.nwv2-ph button.t{margin:0;padding:0;border:0;background:#E9ECEF center/cover no-repeat;cursor:pointer;min-width:0}' +
+      // A tall photo is cut from the top, a little closer in when three
+      // share the row (see v2TallPhotos).
+      '.nwv2-ph button.t.tall{background-position:center top}' +
+      '.nwv2-ph.n3 button.t.tall{background-size:125% auto}' +
       // Fewer than three photos (Jonathan, 30 Nov 2026: a space can be
       // listed with fewer, "the listing page just needs to still look
       // ok"): two side by side, or one across the width.
@@ -2647,6 +2652,7 @@
         '.nwv2-wide .row-4.is-gallery>.col:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px}' +
         '.nwv2-wide .gallery-popup__image-wrapper{height:100%;padding:0 !important;aspect-ratio:auto}' +
         '.nwv2-wide .gallery-popup__image-wrapper img{width:100%;height:100%;object-fit:cover;border-radius:0}' +
+        '.nwv2-wide .gallery-popup__image-wrapper img.nwv2-tall{object-position:center top}' +
         '.nwv2-wide .listing-wrapper>.nwv2-nearby{flex:0 0 100%;width:100%;margin:8px 0 32px;padding:0 3px}' +
       '.nwv2-wide .listing-wrapper>.nwv2-nearby .nwv2-near{grid-template-columns:repeat(4,minmax(0,1fr))}' +
       '}',
@@ -3728,6 +3734,26 @@
       mob.appendChild(g);
       document.body.classList.add('nwv2-hasph');
     }
+    v2TallPhotos(list);
+  }
+
+  // A tall photo in a wide box was cut from its middle. Owners' posters
+  // (the room on top, words underneath: NODE Bali, 11 Dec 2026) lost
+  // the room and kept half the words. A photo clearly taller than wide
+  // is now cut from the top. The full viewer shows it whole as before.
+  function v2TallPhotos(list) {
+    var tall = function (w, h) { return w > 0 && h > w * 1.15; };
+    [].slice.call(document.querySelectorAll('.gallery__component img.gallery__image')).forEach(function (im) {
+      var mark = function () { if (tall(im.naturalWidth, im.naturalHeight)) im.classList.add('nwv2-tall'); };
+      if (im.complete && im.naturalWidth) mark(); else im.addEventListener('load', mark);
+    });
+    [].slice.call(document.querySelectorAll('.nwv2-dg button.t, .nwv2-ph button.t')).forEach(function (b) {
+      var u = list[Number(b.getAttribute('data-i')) || 0];
+      if (!u) return;
+      var probe = new Image();
+      probe.onload = function () { if (tall(probe.naturalWidth, probe.naturalHeight)) b.classList.add('tall'); };
+      probe.src = u;
+    });
   }
 
   // Computer: the box moves to the right-hand column and stays in view
