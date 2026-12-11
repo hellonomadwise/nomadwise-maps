@@ -1772,6 +1772,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     );
   }
 
+  // (Rebuild nudge, 11 Dec 2026 17:15.)
   /// Review one by one as the whole area under the tabs: a thin header
   /// with progress, the card (scrolls by itself only if it must), and
   /// a bar fixed at the bottom so Approve is always in reach.
