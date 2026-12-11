@@ -384,6 +384,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // map, the address is the map's again.
     if (!widget.standalone) addr.setAddress('/');
     _searchTimer?.cancel();
+    _quickReload?.cancel();
+    _convUndoTimer?.cancel();
+    _convFocus.dispose();
     _photoWait?.cancel();
     _pageWatch?.cancel();
     _searchCtl.dispose();
@@ -919,8 +922,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
 
   /// Not for the site: leaves the inbox (status unchanged), with the
   /// reason kept so the decision makes sense later.
-  Future<void> _dismiss(Map<String, dynamic> v,
-      {String? suggested, Map<String, dynamic> extra = const {}}) async {
+  Future<bool> _dismiss(Map<String, dynamic> v,
+      {String? suggested,
+      Map<String, dynamic> extra = const {},
+      bool quick = false}) async {
     String? reason = v['website_dismiss_reason'] ?? suggested;
     final note = TextEditingController(text: v['website_dismiss_note'] ?? '');
     final ok = await showDialog<bool>(
@@ -976,17 +981,21 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                 ],
               ),
             ));
-    if (ok != true) return;
-    await _update(
-        v,
-        {
-          'website_dismissed_at': DateTime.now().toUtc().toIso8601String(),
-          'website_dismiss_reason': reason,
-          'website_dismiss_note':
-              note.text.trim().isEmpty ? null : note.text.trim(),
-          ...extra,
-        },
-        '${v['name']} marked as not for the site.');
+    if (ok != true) return false;
+    final fields = <String, dynamic>{
+      'website_dismissed_at': DateTime.now().toUtc().toIso8601String(),
+      'website_dismiss_reason': reason,
+      'website_dismiss_note':
+          note.text.trim().isEmpty ? null : note.text.trim(),
+      ...extra,
+    };
+    final toast = '${v['name']} marked as not for the site.';
+    if (quick) {
+      await _updateQuick(v, fields, toast);
+    } else {
+      await _update(v, fields, toast);
+    }
+    return true;
   }
 
   /// One-tap "Not for the site" with a preset reason, for the cases
@@ -1388,7 +1397,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       ..['location_id'] = none ? null : picked['id']
       ..['location_chosen'] = true
       ..remove('location_note');
-    await _update(
+    await _updateQuick(
         v,
         {
           'website_location_override': picked['id'],
@@ -1437,7 +1446,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                 venueId: '${v['id']}',
                 googleNames: _googleAreas(v))));
     if (made == null || !mounted) return false;
-    await _update(
+    await _updateQuick(
         v,
         {
           'website_new_location': made,
@@ -1447,6 +1456,412 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         '$made is being created on nomadwise.io; ${v['name']} is linked '
             'to it once it exists.');
     return true;
+  }
+
+  /// A save that does not wait for the whole screen to reload
+  /// (Jonathan, 11 Dec 2026: every Location choice held the screen
+  /// while about twenty lists reloaded). The card changes at once,
+  /// the save runs behind it, and one light reload follows a few
+  /// seconds after the last change.
+  Future<void> _updateQuick(Map<String, dynamic> v,
+      Map<String, dynamic> fields, String toast) async {
+    setState(() => v.addAll(fields));
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(toast), duration: const Duration(seconds: 2)));
+    try {
+      await _supabase.updateVenueFields('${v['id']}', fields);
+      _reloadSoon();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('That did not save: $e'),
+          backgroundColor: Brand.red));
+      await _load();
+    }
+  }
+
+  Timer? _quickReload;
+  void _reloadSoon() {
+    _quickReload?.cancel();
+    _quickReload = Timer(const Duration(seconds: 4), () {
+      if (mounted) _load(light: true);
+    });
+  }
+
+  /// A new Location in one tap, with Claude's name and the site's usual
+  /// slug (country-city-area). Falls back to the full "new Location"
+  /// page when the Region is unknown or the slug is taken.
+  Future<bool> _createLocationQuick(
+      Map<String, dynamic> v, String name) async {
+    final regionId =
+        '${_prepared(v)['region_id'] ?? _regionFor(v)?['id'] ?? ''}';
+    final region =
+        _regions.where((r) => '${r['id']}' == regionId).firstOrNull;
+    if (region == null || name.trim().isEmpty) {
+      return _createLocationFor(v, name);
+    }
+    final slug = [
+      _slugify('${region['country'] ?? ''}'),
+      _slugify('${region['name'] ?? ''}'),
+      _slugify(name),
+    ].where((x) => x.isNotEmpty).join('-');
+    if (_locations.any((l) =>
+        l['slug'] == slug ||
+        ('${l['region_id']}' == regionId &&
+            '${l['name'] ?? ''}'.trim().toLowerCase() ==
+                name.trim().toLowerCase()))) {
+      return _createLocationFor(v, name);
+    }
+    try {
+      await _supabase.createTaxonomyRequest({
+        'kind': 'location',
+        'name': name.trim(),
+        'region_id': regionId,
+        'slug': slug,
+        'description': null,
+        'venue_id': '${v['id']}',
+      });
+    } catch (e) {
+      if (!mounted) return false;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('That did not save: $e'),
+          backgroundColor: Brand.red));
+      return false;
+    }
+    if (!mounted) return false;
+    await _updateQuick(
+        v,
+        {
+          'website_new_location': name.trim(),
+          'website_location_override': null,
+          'website_prepared': null,
+        },
+        '${name.trim()} is being created on nomadwise.io; ${v['name']} is '
+            'linked to it once it exists.');
+    return true;
+  }
+
+  /// Claude's options for a space, in its order, with a "new" one that
+  /// has been created since counted as the existing Location.
+  List<Map<String, dynamic>> _claudeOptions(
+      Map<String, dynamic> v, Map<String, dynamic> a) {
+    final regionId = '${_prepared(v)['region_id'] ?? a['region_id'] ?? ''}';
+    return [
+      for (final x in (a['options'] as List? ?? const []))
+        if (x is Map)
+          () {
+            final o = Map<String, dynamic>.from(x);
+            if (o['kind'] != 'new') return o;
+            final want = '${o['name'] ?? ''}'.trim().toLowerCase();
+            final hit = _locations
+                .where((l) =>
+                    '${l['region_id']}' == regionId &&
+                    '${l['name'] ?? ''}'.trim().toLowerCase() == want)
+                .firstOrNull;
+            if (hit == null) return o;
+            return {...o, 'kind': 'existing', 'location_id': hit['id'],
+              'name': hit['name']};
+          }(),
+    ];
+  }
+
+  // ------------------------------------------------ review one by one
+
+  // Jonathan, 11 Dec 2026: "can this whole page be better utilised like
+  // a conveyor belt". One page at a time, the choices large, the next
+  // page straight after each decision, saves behind the scenes, and
+  // keys on a computer: 1 to 3 for Claude's Locations, A approve,
+  // S skip, N not for the site.
+  bool _oneByOne = false;
+  final _convDone = <String>{};
+  final _convSkipped = <String>{};
+  int _convStartTotal = 0;
+  ({String id, String label, Map<String, dynamic> before})? _convUndo;
+  Timer? _convUndoTimer;
+  final _convFocus = FocusNode();
+
+  void _armConvUndo() {
+    _convUndoTimer?.cancel();
+    _convUndoTimer = Timer(const Duration(seconds: 8), () {
+      if (mounted) setState(() => _convUndo = null);
+    });
+    _convFocus.requestFocus();
+  }
+
+  void _startOneByOne(int total) => setState(() {
+        _oneByOne = true;
+        _convDone.clear();
+        _convSkipped.clear();
+        _convUndo = null;
+        _convStartTotal = total;
+      });
+
+  void _endOneByOne() {
+    _convUndoTimer?.cancel();
+    setState(() {
+      _oneByOne = false;
+      _convUndo = null;
+    });
+    _load(light: true);
+  }
+
+  Future<void> _convApprove(Map<String, dynamic> v) async {
+    final fields = _approveFields(v);
+    if (fields == null) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('This one needs a Region and a photo before it can '
+              'be approved. Skip it, or fix it on the card.')));
+      return;
+    }
+    final id = '${v['id']}';
+    final before = <String, dynamic>{for (final k in fields.keys) k: v[k]};
+    setState(() {
+      _convDone.add(id);
+      _convUndo = (id: id, label: 'Approved: ${v['name']}', before: before);
+    });
+    _armConvUndo();
+    try {
+      await _supabase.updateVenueFields(id, fields);
+      v.addAll(fields);
+      _recordPicks(v);
+      _reloadSoon();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _convDone.remove(id);
+        _convUndo = null;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('${v['name']} did not save: $e'),
+          backgroundColor: Brand.red));
+    }
+  }
+
+  void _convSkip(Map<String, dynamic> v) {
+    final id = '${v['id']}';
+    setState(() {
+      _convSkipped.add(id);
+      _convUndo = (id: id, label: 'Skipped: ${v['name']}',
+        before: const <String, dynamic>{});
+    });
+    _armConvUndo();
+  }
+
+  Future<void> _convNotForSite(Map<String, dynamic> v) async {
+    final ok = await _dismiss(v, quick: true);
+    if (!ok || !mounted) return;
+    setState(() {
+      _convDone.add('${v['id']}');
+      _convUndo = null;
+    });
+    _convFocus.requestFocus();
+  }
+
+  Future<void> _convUndoLast() async {
+    final u = _convUndo;
+    if (u == null) return;
+    _convUndoTimer?.cancel();
+    setState(() {
+      _convUndo = null;
+      _convDone.remove(u.id);
+      _convSkipped.remove(u.id);
+    });
+    _convFocus.requestFocus();
+    if (u.before.isEmpty) return;
+    try {
+      await _supabase.updateVenueFields(u.id, u.before);
+      _reloadSoon();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('Undo did not save: $e'),
+          backgroundColor: Brand.red));
+    }
+  }
+
+  void _convPick(Map<String, dynamic> v, int n) {
+    final p = _prepared(v);
+    final a = p['location_chosen'] == true ? null : _claudeFor(v, p);
+    if (a == null) return;
+    final options = _claudeOptions(v, a);
+    if (n < 1 || n > options.length) return;
+    _useClaude(v, a, options[n - 1]);
+  }
+
+  Widget _oneByOneButton(int total) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton.icon(
+              onPressed: () => _startOneByOne(total),
+              icon: const Icon(Icons.view_carousel_outlined, size: 18),
+              label: Text('Review one by one ($total)')),
+        ),
+      );
+
+  List<Widget> _conveyor(List<Map<String, dynamic>> ready) {
+    final left = ready
+        .where((v) =>
+            !_convDone.contains('${v['id']}') &&
+            !_convSkipped.contains('${v['id']}'))
+        .toList();
+    final total = _convStartTotal < ready.length ? ready.length : _convStartTotal;
+    final handled = _convDone.length + _convSkipped.length;
+    final v = left.isEmpty ? null : left.first;
+    final next = left.length > 1 ? left[1] : null;
+    final keys = <ShortcutActivator, VoidCallback>{
+      if (v != null) ...{
+        const SingleActivator(LogicalKeyboardKey.digit1): () => _convPick(v, 1),
+        const SingleActivator(LogicalKeyboardKey.digit2): () => _convPick(v, 2),
+        const SingleActivator(LogicalKeyboardKey.digit3): () => _convPick(v, 3),
+        const SingleActivator(LogicalKeyboardKey.keyA): () => _convApprove(v),
+        const SingleActivator(LogicalKeyboardKey.keyS): () => _convSkip(v),
+        const SingleActivator(LogicalKeyboardKey.keyN): () => _convNotForSite(v),
+      },
+      if (_convUndo != null)
+        const SingleActivator(LogicalKeyboardKey.keyZ): _convUndoLast,
+      const SingleActivator(LogicalKeyboardKey.escape): _endOneByOne,
+    };
+    Widget keyHint(String k) => Text(' $k',
+        style: const TextStyle(
+            fontSize: 11, fontWeight: FontWeight.w700, color: Brand.inkMuted));
+    final undo = _convUndo;
+    return [
+      CallbackShortcuts(
+        bindings: keys,
+        child: Focus(
+          focusNode: _convFocus,
+          autofocus: true,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Expanded(
+                child: Text(
+                    v == null
+                        ? 'Review one by one · all done'
+                        : 'Review one by one · ${handled + 1 > total ? total : handled + 1} of $total',
+                    style: const TextStyle(
+                        fontSize: 13.5, fontWeight: FontWeight.w700)),
+              ),
+              if (next != null)
+                Flexible(
+                  child: Text('Next: ${next['name']}',
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 12, color: Brand.inkSecondary)),
+                ),
+              TextButton(
+                  onPressed: _endOneByOne,
+                  child: const Text('Back to the list')),
+            ]),
+            Padding(
+              padding: const EdgeInsets.only(top: 4, bottom: 12),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                    value: total == 0 ? 1 : (handled / total).clamp(0, 1).toDouble(),
+                    minHeight: 4,
+                    color: Brand.accent,
+                    backgroundColor: Brand.field),
+              ),
+            ),
+            if (v == null)
+              _card(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                          _convSkipped.isEmpty
+                              ? 'All done. Nothing left to approve.'
+                              : 'All done, apart from ${_convSkipped.length} '
+                                  'you skipped.',
+                          style: const TextStyle(
+                              fontSize: 15, fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 10),
+                      Wrap(spacing: 8, runSpacing: 8, children: [
+                        if (_convSkipped.isNotEmpty)
+                          ElevatedButton(
+                              onPressed: () =>
+                                  setState(() => _convSkipped.clear()),
+                              child: Text(
+                                  'Go through the ${_convSkipped.length} skipped')),
+                        OutlinedButton(
+                            onPressed: _endOneByOne,
+                            child: const Text('Back to the list')),
+                      ]),
+                    ]),
+              )
+            else ...[
+              KeyedSubtree(
+                  key: ValueKey('conv-${v['id']}'), child: _readyCard(v)),
+              const SizedBox(height: 8),
+              Row(children: [
+                Expanded(
+                  child: ElevatedButton(
+                      onPressed: () => _convApprove(v),
+                      style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(0, 48)),
+                      child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text('Approve'),
+                            keyHint('A'),
+                          ])),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton(
+                    onPressed: () => _convSkip(v),
+                    style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 48)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      const Text('Skip'),
+                      keyHint('S'),
+                    ])),
+                const SizedBox(width: 8),
+                TextButton(
+                    onPressed: () => _convNotForSite(v),
+                    style: TextButton.styleFrom(
+                        minimumSize: const Size(0, 48),
+                        foregroundColor: Brand.inkSecondary),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      const Text('Not for the site'),
+                      keyHint('N'),
+                    ])),
+              ]),
+              const Padding(
+                padding: EdgeInsets.only(top: 6),
+                child: Text(
+                    'On a computer: 1, 2 and 3 pick Claude\'s Locations, '
+                    'A approves, S skips, N is not for the site, Z undoes, '
+                    'Esc goes back to the list.',
+                    style: TextStyle(fontSize: 11.5, color: Brand.inkMuted)),
+              ),
+            ],
+            if (undo != null)
+              Container(
+                margin: const EdgeInsets.only(top: 10),
+                padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+                decoration: BoxDecoration(
+                    color: Brand.surface,
+                    border: Border.all(color: Brand.border),
+                    borderRadius: BorderRadius.circular(8)),
+                child: Row(children: [
+                  const Icon(Icons.check, size: 16, color: Brand.success),
+                  const SizedBox(width: 6),
+                  Expanded(
+                      child: Text(undo.label,
+                          style: const TextStyle(fontSize: 13))),
+                  if (undo.before.isNotEmpty ||
+                      undo.label.startsWith('Skipped'))
+                    TextButton(
+                        onPressed: _convUndoLast,
+                        child: const Text('Undo')),
+                ]),
+              ),
+          ]),
+        ),
+      ),
+    ];
   }
 
   /// Claude's answer for this space, when it is about the Region the
@@ -1469,8 +1884,25 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     final name = o == null ? null : '${o['name'] ?? ''}';
     final lid = o == null ? null : '${o['location_id'] ?? ''}';
     if (kind == 'new') {
-      final made = await _createLocationFor(v, name!);
+      // Review one by one: one tap, with Claude's name (Jonathan,
+      // 11 Dec 2026). The page goes back to be prepared again with
+      // its new Location, so the belt moves on.
+      final made = _oneByOne
+          ? await _createLocationQuick(v, name!)
+          : await _createLocationFor(v, name!);
       if (!made) return;
+      if (_oneByOne && mounted) {
+        setState(() {
+          _convDone.add('${v['id']}');
+          _convUndo = (
+            id: '${v['id']}',
+            label: '$name is being created. ${v['name']} comes back to '
+                'Ready to approve in a few minutes.',
+            before: const <String, dynamic>{},
+          );
+        });
+        _armConvUndo();
+      }
     } else {
       await _applyLocation(
           v, kind == 'none' ? {'id': 'none'} : {'id': lid, 'name': name});
@@ -5543,12 +5975,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           if (_freeUsed.isNotEmpty) _freeUsedCard(),
           if (_answers.isNotEmpty) _answersCard(),
         ],
-      'ready' => [
-          if (_listingsGoal != null && g.ready.isNotEmpty)
-            ListingsGoalStrip(goal: _listingsGoal!),
-          if (g.ready.isNotEmpty) _approveGreenBar(g.ready),
-          ...g.ready.map(_readyCard),
-        ],
+      'ready' => _oneByOne
+          ? _conveyor(g.ready)
+          : [
+              if (_listingsGoal != null && g.ready.isNotEmpty)
+                ListingsGoalStrip(goal: _listingsGoal!),
+              if (g.ready.length > 1) _oneByOneButton(g.ready.length),
+              if (g.ready.isNotEmpty) _approveGreenBar(g.ready),
+              ...g.ready.map(_readyCard),
+            ],
       'region' => g.needsRegion.map(_needsRegionCard).toList(),
       'fresh' => g.fresh.map(_freshCard).toList(),
       'preparing' => g.preparing.map(_preparingTile).toList(),
