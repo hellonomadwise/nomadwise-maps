@@ -488,9 +488,22 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         _held = results[15];
         // Claims that stopped before paying, last 30 days: the owner
         // filled in the form, so a founder can still follow up.
-        _started = (results[16] as List<Map<String, dynamic>>)
+        // Not once the same space has paid or been approved on a later
+        // claim: NODE Bali paid for Premium on 11 Dec 2026 and its
+        // week-old unfinished claim still said "Started, not paid".
+        final claimsAll = results[16] as List<Map<String, dynamic>>;
+        bool laterDone(Map<String, dynamic> c) => claimsAll.any((o) =>
+            o['venue_id'] != null &&
+            o['venue_id'] == c['venue_id'] &&
+            (o['status'] == 'paid' ||
+                o['status'] == 'free' ||
+                o['status'] == 'awaiting_approval' ||
+                o['status'] == 'free_pending') &&
+            '${o['created_at']}'.compareTo('${c['created_at']}') > 0);
+        _started = claimsAll
             .where((c) =>
                 c['status'] == 'started' &&
+                !laterDone(c) &&
                 DateTime.tryParse('${c['created_at']}')
                         ?.isAfter(DateTime.now()
                             .subtract(const Duration(days: 30))) ==
@@ -8324,7 +8337,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             decoration: BoxDecoration(
                 color: verified ? Brand.success : Brand.field,
                 borderRadius: BorderRadius.circular(8)),
-            child: Text(verified ? 'VERIFIED' : 'FREE',
+            child: Text(verified ? 'PREMIUM' : 'FREE',
                 style: TextStyle(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w800,
