@@ -3756,16 +3756,54 @@
   // is now cut from the top. The full viewer shows it whole as before.
   function v2TallPhotos(list) {
     var tall = function (w, h) { return w > 0 && h > w * 1.15; };
+    // On a narrower computer screen the photo boxes are closer to
+    // square, and the top cut alone still let the words in (checked at
+    // 1024 wide, 11 Dec 2026). A tall photo shows its top 62% at most:
+    // it is brought closer in, by up to 1.3 times, until that holds.
+    var zoomFor = function (el, w, h) {
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return 1;
+      var f = (r.height / r.width) / (h / w);
+      return f > 0.62 ? Math.min(1.3, f / 0.62) : 1;
+    };
+    var fits = [];
+    var fitAll = function () { fits.forEach(function (fn) { try { fn(); } catch (e) {} }); };
     [].slice.call(document.querySelectorAll('.gallery__component img.gallery__image')).forEach(function (im) {
-      var mark = function () { if (tall(im.naturalWidth, im.naturalHeight)) im.classList.add('nwv2-tall'); };
+      var mark = function () {
+        if (!tall(im.naturalWidth, im.naturalHeight)) return;
+        im.classList.add('nwv2-tall');
+        var fit = function () {
+          var z = zoomFor((im.closest && im.closest('.gallery-popup__image-wrapper')) || im.parentElement || im, im.naturalWidth, im.naturalHeight);
+          im.style.transformOrigin = 'center top';
+          im.style.transform = z > 1.01 ? 'scale(' + z.toFixed(3) + ')' : '';
+        };
+        fits.push(fit);
+        fit();
+      };
       if (im.complete && im.naturalWidth) mark(); else im.addEventListener('load', mark);
     });
     [].slice.call(document.querySelectorAll('.nwv2-dg button.t, .nwv2-ph button.t')).forEach(function (b) {
       var u = list[Number(b.getAttribute('data-i')) || 0];
       if (!u) return;
       var probe = new Image();
-      probe.onload = function () { if (tall(probe.naturalWidth, probe.naturalHeight)) b.classList.add('tall'); };
+      probe.onload = function () {
+        if (!tall(probe.naturalWidth, probe.naturalHeight)) return;
+        b.classList.add('tall');
+        // The phone row has its own fixed rule; this is the computer grid.
+        if (!b.closest || !b.closest('.nwv2-dg')) return;
+        var fit = function () {
+          var z = zoomFor(b, probe.naturalWidth, probe.naturalHeight);
+          b.style.backgroundSize = z > 1.01 ? (z * 100).toFixed(1) + '% auto' : '';
+        };
+        fits.push(fit);
+        fit();
+      };
       probe.src = u;
+    });
+    var fitT = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(fitT);
+      fitT = setTimeout(fitAll, 150);
     });
   }
 
