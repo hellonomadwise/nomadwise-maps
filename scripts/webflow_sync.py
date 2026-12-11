@@ -1574,9 +1574,27 @@ def unique_slug(base, taken):
 
 
 def rich(text):
+    """An owner's description as page HTML. "## " is a heading; "### "
+    a bold line; **words** bold (NODE Bali, 11 Dec 2026: these showed
+    on the page as typed, stars and hashes included). A paragraph or a
+    heading that only repeats the one before it is left out."""
     paras = [p.strip() for p in (text or '').split('\n') if p.strip()]
-    return ''.join(f'<h2>{p[3:].strip()}</h2>' if p.startswith('## ')
-                   else f'<p>{p}</p>' for p in paras) if paras else None
+    out, last_p, last_kind = [], None, None
+    for p in paras:
+        if p.startswith('### '):
+            kind, body = 'p', f"<strong>{p[4:].strip().strip('*').strip()}</strong>"
+        elif p.startswith('## '):
+            kind, body = 'h2', p[3:].strip().strip('*').strip()
+        else:
+            kind, body = 'p', re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', p)
+        if kind == 'p':
+            if body == last_p:
+                continue
+            last_p = body
+        elif out and out[-1] == ('h2', body):
+            continue
+        out.append((kind, body))
+    return ''.join(f'<{k}>{b}</{k}>' for k, b in out) if out else None
 
 
 def create_and_publish(coll, fields):
@@ -2137,7 +2155,10 @@ def no_dashes(t):
     """Owners' words go on the page without long dashes (they read as
     machine-written): "tables—and" and "tables - and" become
     "tables, and". Hyphens inside words (high-speed) stay."""
-    t = re.sub(r'\s*[\u2014\u2013]\s*', ', ', str(t or ''))
+    # A range of numbers keeps its meaning: "2–10 people" is "2 to 10
+    # people", not "2, 10 people" (NODE Bali, 11 Dec 2026).
+    t = re.sub(r'(?<=\d)\s*[\u2014\u2013]\s*(?=\d)', ' to ', str(t or ''))
+    t = re.sub(r'\s*[\u2014\u2013]\s*', ', ', t)
     t = re.sub(r'\s+-\s+', ', ', t)
     t = re.sub(r',\s*,', ',', t)
     return re.sub(r'[ \t]{2,}', ' ', t)
