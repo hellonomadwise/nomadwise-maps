@@ -7108,7 +7108,11 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     row('Website', v['website'], draft['website'], same: site);
     row('Instagram', v['instagram'], draft['instagram'], same: handle);
     row('WhatsApp', oc['whatsapp'], draft['whatsapp'], same: digits);
-    row('Enquiries to', '', draft['enquiry_email']);
+    // Against the address requests go to today: with nothing to compare
+    // it was listed as a change every time (NODE Bali, 11 Dec 2026:
+    // "i cant see what change they made").
+    row('Requests go to', v['listing_enquiry_email'], draft['enquiry_email'],
+        same: (x) => x.toLowerCase().trim());
     final photos = List<String>.from((draft['photos'] ?? const []) as List);
     final oldPhotos = List<String>.from((oc['photos'] ?? const []) as List);
     // What the page shows today, ours or the owner's, against what the
@@ -7191,9 +7195,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                       fontWeight: FontWeight.w700,
                       color: Brand.inkSecondary)),
               children: [
-        if (rows.isEmpty && photos.isEmpty)
-          const Text('Nothing the owner changed differs from the page. Put it on or send it back.',
-              style: TextStyle(fontSize: 12.5, color: Brand.inkSecondary)),
+        if (rows.isEmpty && (photos.isEmpty || photosSame))
+          const Text(
+              'Nothing changed. The owner pressed Save again without '
+              'changing anything, so the page already matches. Put it on '
+              'the page to clear this card.',
+              style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Brand.goldTextDark)),
         for (final (label, before, after) in rows)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -7249,9 +7259,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             ),
           ),
         ] else ...[
-        if (rows.isEmpty && photos.isEmpty)
-          const Text('Nothing the owner changed differs from the page. Put it on or send it back.',
-              style: TextStyle(fontSize: 12.5, color: Brand.inkSecondary)),
+        if (rows.isEmpty && (photos.isEmpty || photosSame))
+          const Text(
+              'Nothing changed. The owner pressed Save again without '
+              'changing anything, so the page already matches. Put it on '
+              'the page to clear this card.',
+              style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Brand.goldTextDark)),
         for (final (label, before, after) in rows)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
