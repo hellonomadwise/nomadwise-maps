@@ -1700,13 +1700,89 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         ),
       );
 
-  List<Widget> _conveyor(List<Map<String, dynamic>> ready) {
+  /// The card in review one by one: wide on a computer, so a whole
+  /// page fits without scrolling (Jonathan, 11 Dec 2026: "i dont want
+  /// to need to scroll when on desktop"). Left: name and where it goes
+  /// (with the map). Right: the checks, the website check, the heading,
+  /// the photos and the facts. The usual Edit and Remove sit small at
+  /// the foot; Approve, Skip and Not for the site are in the bar below.
+  Widget _convCard(Map<String, dynamic> v) {
+    final p = _prepared(v);
+    final facts = Map<String, dynamic>.from(p['facts'] as Map? ?? {});
+    final left = <Widget>[
+      _title(v, badge: 'REVIEW'),
+      _ownerNote(v),
+      _wherePanel(v, p),
+    ];
+    final right = <Widget>[
+      _checklist(v),
+      if (_siteOpen.contains('${v['id']}') || !_siteCheckFine(v))
+        ..._siteCheckBox(v),
+      const SizedBox(height: 4),
+      _kv(Icons.title, p['h1'] ?? ''),
+      _photosRow(v),
+      const SizedBox(height: 6),
+      Wrap(spacing: 6, runSpacing: 6, children: [
+        if (p['rating'] != null)
+          StatusChip('★ ${p['rating']} (${p['reviews'] ?? 0})',
+              dotColor: Brand.gold),
+        if (p['wifi_mbps'] != null)
+          StatusChip('${p['wifi_mbps']} Mbps', dotColor: Brand.success),
+        if ('${p['kind'] ?? ''}'.isNotEmpty)
+          StatusChip(p['kind'] ?? '', dotColor: Brand.inkMuted),
+        ...facts.entries.map((e) => StatusChip('${e.key}: ${e.value}',
+            dotColor: e.value == 'Yes' ? Brand.success : Brand.inkFaint)),
+      ]),
+      const SizedBox(height: 6),
+      Wrap(spacing: 4, children: [
+        TextButton.icon(
+            onPressed: () => _editVenue(v),
+            icon: const Icon(Icons.edit_outlined, size: 16),
+            label: const Text('Edit')),
+        TextButton(
+            onPressed: () async {
+              await _unqueue(v);
+              if (mounted) setState(() => _convDone.add('${v['id']}'));
+            },
+            style: TextButton.styleFrom(foregroundColor: Brand.inkSecondary),
+            child: const Text('Remove from queue')),
+      ]),
+    ];
+    return _card(
+      child: LayoutBuilder(builder: (context, box) {
+        if (box.maxWidth < 900) {
+          return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [...left, const SizedBox(height: 8), ...right]);
+        }
+        return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+              flex: 11,
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: left)),
+          const SizedBox(width: 20),
+          Expanded(
+              flex: 10,
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: right)),
+        ]);
+      }),
+    );
+  }
+
+  /// Review one by one as the whole area under the tabs: a thin header
+  /// with progress, the card (scrolls by itself only if it must), and
+  /// a bar fixed at the bottom so Approve is always in reach.
+  Widget _conveyorWhole(List<Map<String, dynamic>> ready) {
     final left = ready
         .where((v) =>
             !_convDone.contains('${v['id']}') &&
             !_convSkipped.contains('${v['id']}'))
         .toList();
-    final total = _convStartTotal < ready.length ? ready.length : _convStartTotal;
+    final total =
+        _convStartTotal < ready.length ? ready.length : _convStartTotal;
     final handled = _convDone.length + _convSkipped.length;
     final v = left.isEmpty ? null : left.first;
     final next = left.length > 1 ? left[1] : null;
@@ -1723,145 +1799,154 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         const SingleActivator(LogicalKeyboardKey.keyZ): _convUndoLast,
       const SingleActivator(LogicalKeyboardKey.escape): _endOneByOne,
     };
-    Widget keyHint(String k) => Text(' $k',
-        style: const TextStyle(
-            fontSize: 11, fontWeight: FontWeight.w700, color: Brand.inkMuted));
+    Widget keyHint(String k, {bool light = false}) => Text(' $k',
+        style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            color: light ? Colors.white70 : Brand.inkMuted));
     final undo = _convUndo;
-    return [
-      CallbackShortcuts(
-        bindings: keys,
-        child: Focus(
-          focusNode: _convFocus,
-          autofocus: true,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [
+    return CallbackShortcuts(
+      bindings: keys,
+      child: Focus(
+        focusNode: _convFocus,
+        autofocus: true,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 2, 14, 0),
+            child: Row(children: [
+              Text(
+                  v == null
+                      ? 'Review one by one · all done'
+                      : 'Review one by one · ${handled + 1 > total ? total : handled + 1} of $total',
+                  style: const TextStyle(
+                      fontSize: 13.5, fontWeight: FontWeight.w700)),
+              const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                    v == null
-                        ? 'Review one by one · all done'
-                        : 'Review one by one · ${handled + 1 > total ? total : handled + 1} of $total',
-                    style: const TextStyle(
-                        fontSize: 13.5, fontWeight: FontWeight.w700)),
+                child: next == null
+                    ? const SizedBox()
+                    : Text('Next: ${next['name']}',
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontSize: 12, color: Brand.inkSecondary)),
               ),
-              if (next != null)
-                Flexible(
-                  child: Text('Next: ${next['name']}',
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontSize: 12, color: Brand.inkSecondary)),
-                ),
+              const Text('1-3 Location · A · S · N · Z undo · Esc',
+                  style: TextStyle(fontSize: 11.5, color: Brand.inkMuted)),
               TextButton(
                   onPressed: _endOneByOne,
                   child: const Text('Back to the list')),
             ]),
-            Padding(
-              padding: const EdgeInsets.only(top: 4, bottom: 12),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: LinearProgressIndicator(
-                    value: total == 0 ? 1 : (handled / total).clamp(0, 1).toDouble(),
-                    minHeight: 4,
-                    color: Brand.accent,
-                    backgroundColor: Brand.field),
-              ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                  value: total == 0
+                      ? 1
+                      : (handled / total).clamp(0, 1).toDouble(),
+                  minHeight: 4,
+                  color: Brand.accent,
+                  backgroundColor: Brand.field),
             ),
-            if (v == null)
-              _card(
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                          _convSkipped.isEmpty
-                              ? 'All done. Nothing left to approve.'
-                              : 'All done, apart from ${_convSkipped.length} '
-                                  'you skipped.',
-                          style: const TextStyle(
-                              fontSize: 15, fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 10),
-                      Wrap(spacing: 8, runSpacing: 8, children: [
-                        if (_convSkipped.isNotEmpty)
-                          ElevatedButton(
-                              onPressed: () =>
-                                  setState(() => _convSkipped.clear()),
-                              child: Text(
-                                  'Go through the ${_convSkipped.length} skipped')),
-                        OutlinedButton(
-                            onPressed: _endOneByOne,
-                            child: const Text('Back to the list')),
-                      ]),
-                    ]),
-              )
-            else ...[
-              KeyedSubtree(
-                  key: ValueKey('conv-${v['id']}'), child: _readyCard(v)),
-              const SizedBox(height: 8),
-              Row(children: [
-                Expanded(
-                  child: ElevatedButton(
-                      onPressed: () => _convApprove(v),
-                      style: ElevatedButton.styleFrom(
-                          minimumSize: const Size(0, 48)),
-                      child: Row(
-                          mainAxisSize: MainAxisSize.min,
+          ),
+          Expanded(
+            child: SingleChildScrollView(
+              key: ValueKey('conv-scroll-${v?['id']}'),
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+              child: v == null
+                  ? _card(
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Approve'),
-                            keyHint('A'),
-                          ])),
-                ),
-                const SizedBox(width: 8),
-                OutlinedButton(
-                    onPressed: () => _convSkip(v),
-                    style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(0, 48)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      const Text('Skip'),
-                      keyHint('S'),
-                    ])),
-                const SizedBox(width: 8),
+                            Text(
+                                _convSkipped.isEmpty
+                                    ? 'All done. Nothing left to approve.'
+                                    : 'All done, apart from ${_convSkipped.length} '
+                                        'you skipped.',
+                                style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700)),
+                            const SizedBox(height: 10),
+                            Wrap(spacing: 8, runSpacing: 8, children: [
+                              if (_convSkipped.isNotEmpty)
+                                ElevatedButton(
+                                    onPressed: () =>
+                                        setState(() => _convSkipped.clear()),
+                                    child: Text(
+                                        'Go through the ${_convSkipped.length} skipped')),
+                              OutlinedButton(
+                                  onPressed: _endOneByOne,
+                                  child: const Text('Back to the list')),
+                            ]),
+                          ]),
+                    )
+                  : KeyedSubtree(
+                      key: ValueKey('conv-${v['id']}'), child: _convCard(v)),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+            decoration: const BoxDecoration(
+                color: Brand.surface,
+                border: Border(top: BorderSide(color: Brand.border))),
+            child: Row(children: [
+              if (undo != null) ...[
+                const Icon(Icons.check, size: 16, color: Brand.success),
+                const SizedBox(width: 6),
+                Flexible(
+                    child: Text(undo.label,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 13))),
+                if (undo.before.isNotEmpty ||
+                    undo.label.startsWith('Skipped'))
+                  TextButton(
+                      onPressed: _convUndoLast,
+                      child: const Text('Undo')),
+              ],
+              const Spacer(),
+              if (v != null) ...[
                 TextButton(
                     onPressed: () => _convNotForSite(v),
                     style: TextButton.styleFrom(
-                        minimumSize: const Size(0, 48),
+                        minimumSize: const Size(0, 44),
                         foregroundColor: Brand.inkSecondary),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       const Text('Not for the site'),
                       keyHint('N'),
                     ])),
-              ]),
-              const Padding(
-                padding: EdgeInsets.only(top: 6),
-                child: Text(
-                    'On a computer: 1, 2 and 3 pick Claude\'s Locations, '
-                    'A approves, S skips, N is not for the site, Z undoes, '
-                    'Esc goes back to the list.',
-                    style: TextStyle(fontSize: 11.5, color: Brand.inkMuted)),
-              ),
-            ],
-            if (undo != null)
-              Container(
-                margin: const EdgeInsets.only(top: 10),
-                padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
-                decoration: BoxDecoration(
-                    color: Brand.surface,
-                    border: Border.all(color: Brand.border),
-                    borderRadius: BorderRadius.circular(8)),
-                child: Row(children: [
-                  const Icon(Icons.check, size: 16, color: Brand.success),
-                  const SizedBox(width: 6),
-                  Expanded(
-                      child: Text(undo.label,
-                          style: const TextStyle(fontSize: 13))),
-                  if (undo.before.isNotEmpty ||
-                      undo.label.startsWith('Skipped'))
-                    TextButton(
-                        onPressed: _convUndoLast,
-                        child: const Text('Undo')),
-                ]),
-              ),
-          ]),
-        ),
+                const SizedBox(width: 8),
+                OutlinedButton(
+                    onPressed: () => _convSkip(v),
+                    style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 44)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      const Text('Skip'),
+                      keyHint('S'),
+                    ])),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 220,
+                  child: ElevatedButton(
+                      onPressed: _photoCount(v) >= minPhotos
+                          ? () => _convApprove(v)
+                          : null,
+                      style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(0, 44)),
+                      child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(_photoCount(v) >= minPhotos
+                                ? 'Approve'
+                                : 'Add a photo first'),
+                            keyHint('A', light: true),
+                          ])),
+                ),
+              ],
+            ]),
+          ),
+        ]),
       ),
-    ];
+    );
   }
 
   /// Claude's answer for this space, when it is about the Region the
@@ -3644,14 +3729,19 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   Widget _wrap() => RefreshIndicator(
         onRefresh: _load,
         child: LayoutBuilder(builder: (context, c) {
-          final beside = c.maxWidth >= _nextUpBesideFrom;
+          // Review one by one takes the whole width, with no "Next up"
+          // beside it (Jonathan, 11 Dec 2026).
+          final belt = _oneByOne && (_groupKey ?? '') == 'ready';
+          final beside = !belt && c.maxWidth >= _nextUpBesideFrom;
           return Center(
             child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: beside ? 1066 : 760),
+              constraints: BoxConstraints(
+                  maxWidth: belt ? 1500 : (beside ? 1066 : 760)),
               child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: _pipeline(nextUpBeside: beside)),
+                    Expanded(
+                        child: _pipeline(nextUpBeside: beside || belt)),
                     if (beside) ...[
                       const SizedBox(width: 6),
                       SizedBox(
@@ -5975,9 +6065,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           if (_freeUsed.isNotEmpty) _freeUsedCard(),
           if (_answers.isNotEmpty) _answersCard(),
         ],
-      'ready' => _oneByOne
-          ? _conveyor(g.ready)
-          : [
+      'ready' => [
               if (_listingsGoal != null && g.ready.isNotEmpty)
                 ListingsGoalStrip(goal: _listingsGoal!),
               if (g.ready.length > 1) _oneByOneButton(g.ready.length),
@@ -6042,6 +6130,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     };
     // The later stages have their own list screens.
     final Widget? whole = switch (key) {
+      'ready' when _oneByOne && !cleanup => _conveyorWhole(g.ready),
       'candidates' => CandidatesTab(
           key: const ValueKey('candidates-tab'),
           supabase: _supabase,
@@ -6162,6 +6251,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       _topAway = false;
     }
     final away = _topAway && _smallScreen;
+    // Review one by one: only the belt, the full height (Jonathan,
+    // 11 Dec 2026: no scrolling on a computer).
+    final belt = _oneByOne && key == 'ready' && !cleanup;
     return Column(children: [
       if (!cleanup) ...[
         SizedBox(
@@ -6171,12 +6263,12 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             curve: Curves.easeOut,
             alignment: Alignment.topCenter,
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              if (!nextUpBeside) _nextUpCard(g),
-              if (!away) _todayStrip(g),
+              if (!nextUpBeside && !belt) _nextUpCard(g),
+              if (!away && !belt) _todayStrip(g),
             ]),
           ),
         ),
-        _sectionSwitch(g, section),
+        if (!belt) _sectionSwitch(g, section),
       ] else ...[
         const SizedBox(height: 4),
         // The chart of the list on show. On a phone it leaves with the
@@ -6195,6 +6287,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       // The groups of the chosen section, side by side: a swipe on a
       // phone, arrows at either end on a laptop (a mouse cannot swipe),
       // which only show when there is more to see in that direction.
+      if (!belt)
       SizedBox(
         height: 50,
         child: Stack(children: [
