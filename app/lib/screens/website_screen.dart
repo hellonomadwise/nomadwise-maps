@@ -2974,7 +2974,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                             onPressed: () => go(() async {
                                   final full = await _supabase.venueFull(id);
                                   if (full != null && mounted) {
-                                    await _editPhotos(full);
+                                    await _editLivePhotos(full);
                                   }
                                 }),
                             child: const Text('Edit photos')),
@@ -9031,6 +9031,42 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
 
   /// Paste up to five image links; saved on the venue, used by the
   /// sync for the Images entry when the draft is created.
+  /// Photos for a page that is already live: saving goes through the
+  /// page-upgrade queue (admin_upgrade_photos), which writes them to
+  /// the website within minutes. Setting website_photos alone does not
+  /// reach a live page (found 11 Dec 2026 on Living On Air).
+  Future<void> _editLivePhotos(Map<String, dynamic> v) async {
+    final current = _pasted(v);
+    final saved = await Navigator.push<List<String>>(
+        context,
+        MaterialPageRoute(
+            builder: (_) => _PhotosPage(
+                name: v['name'] ?? '',
+                searchText: [v['name'], _where(v), _countryOf(v)]
+                    .where((x) => x != null && '$x'.isNotEmpty)
+                    .join(' '),
+                placeId: v['google_place_id'],
+                candidates: _candidates(v),
+                initial: current)));
+    if (saved == null || !mounted) return;
+    try {
+      await _supabase.upgradePhotos('${v['id']}', saved);
+      await _supabase.updateVenueFields(v['id'], {
+        'website_photos': saved,
+        'website_photos_auto': false,
+      });
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('${saved.length} photo${saved.length == 1 ? '' : 's'} '
+              'saved. The page shows them within a few minutes.')));
+      await _load();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('That did not save: $e'), backgroundColor: Brand.red));
+    }
+  }
+
   Future<void> _editPhotos(Map<String, dynamic> v) async {
     final saved = await Navigator.push<List<String>>(
         context,
