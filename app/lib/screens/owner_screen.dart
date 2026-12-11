@@ -4007,12 +4007,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
           borderRadius: BorderRadius.circular(8),
           child: url == null
               ? Container(width: w, height: h, color: const Color(0xFFE6E9ED))
-              : Image.network(url,
-                  width: w,
-                  height: h,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) =>
-                      Container(width: w, height: h, color: const Color(0xFFE6E9ED))),
+              : _CoverPhoto(url, width: w, height: h),
         );
     Widget row((String, String, String) it, {bool phone = false}) => Container(
           padding: EdgeInsets.symmetric(vertical: phone ? 10 : 9),
@@ -4147,9 +4142,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
           if (photoFor(gi) != null)
             AspectRatio(
               aspectRatio: 16 / 10,
-              child: Image.network(photoFor(gi)!,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(color: const Color(0xFFE6E9ED))),
+              child: _CoverPhoto(photoFor(gi)!),
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 2, 14, 6),
@@ -10550,6 +10543,75 @@ enum _Step { done, now, todo }
 
 
 /// One price in the Owner account's price list (migration 218).
+/// A photo filling its box. A tall one (an owner's poster: the room on
+/// top, words underneath) is cut from the top, so the room shows and
+/// not half the words (NODE Bali, 11 Dec 2026). The same rule as on the
+/// listing page.
+class _CoverPhoto extends StatefulWidget {
+  final String url;
+  final double? width, height;
+  const _CoverPhoto(this.url, {this.width, this.height});
+
+  @override
+  State<_CoverPhoto> createState() => _CoverPhotoState();
+}
+
+class _CoverPhotoState extends State<_CoverPhoto> {
+  ImageStream? _stream;
+  ImageStreamListener? _listener;
+  bool _tall = false;
+
+  void _watch() {
+    _unwatch();
+    final stream = NetworkImage(widget.url).resolve(ImageConfiguration.empty);
+    final listener = ImageStreamListener((info, _) {
+      final tall = info.image.height > info.image.width * 1.15;
+      if (mounted && tall != _tall) setState(() => _tall = tall);
+    }, onError: (_, __) {});
+    stream.addListener(listener);
+    _stream = stream;
+    _listener = listener;
+  }
+
+  void _unwatch() {
+    if (_stream != null && _listener != null) _stream!.removeListener(_listener!);
+    _stream = null;
+    _listener = null;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _watch();
+  }
+
+  @override
+  void didUpdateWidget(_CoverPhoto old) {
+    super.didUpdateWidget(old);
+    if (old.url != widget.url) {
+      _tall = false;
+      _watch();
+    }
+  }
+
+  @override
+  void dispose() {
+    _unwatch();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Image.network(widget.url,
+      width: widget.width,
+      height: widget.height,
+      fit: BoxFit.cover,
+      alignment: _tall ? Alignment.topCenter : Alignment.center,
+      errorBuilder: (_, __, ___) => Container(
+          width: widget.width,
+          height: widget.height,
+          color: const Color(0xFFE6E9ED)));
+}
+
 class _PriceRow {
   final String? id; // the price on the page; null for a new one
   String category;

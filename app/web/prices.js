@@ -670,8 +670,21 @@
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'nwp-css';
-    st.textContent = css;
+    // A tall product photo (an owner's poster: the room on top, words
+    // underneath) in a wide box is cut from the top, so the room shows
+    // and not half the words (NODE Bali, 11 Dec 2026).
+    st.textContent = css + '\n.nwp-tall{object-position:center top !important}';
     document.head.appendChild(st);
+    var tallSel = '.nwp-gimg,.nwp-timg,.nwp-hd img';
+    var markTall = function (im) {
+      if (im && im.naturalWidth > 0 && im.naturalHeight > im.naturalWidth * 1.15) im.classList.add('nwp-tall');
+    };
+    // "load" does not bubble, so it is caught on the way down.
+    document.addEventListener('load', function (e) {
+      var im = e.target;
+      if (im && im.tagName === 'IMG' && im.matches && im.matches(tallSel)) markTall(im);
+    }, true);
+    [].slice.call(document.querySelectorAll(tallSel)).forEach(function (im) { if (im.complete) markTall(im); });
   }
 
   // ------------------------------------------------------------ the page
