@@ -1799,6 +1799,18 @@ class SupabaseService {
   }
 
   /// A listing by its nomadwise.io slug, for the booking request form.
+  /// The whole row for one space (team only), e.g. to open its photo
+  /// editor from the search sheet.
+  Future<Map<String, dynamic>?> venueFull(String id) async {
+    try {
+      final rows = await _db.from('venues').select('*').eq('id', id).limit(1);
+      if ((rows as List).isEmpty) return null;
+      return Map<String, dynamic>.from(rows.first);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<Map<String, dynamic>?> venueBySlug(String slug) async {
     try {
       final rows = await _db

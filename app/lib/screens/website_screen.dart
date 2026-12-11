@@ -2966,6 +2966,18 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                       TextButton(
                           onPressed: () => go(() => _openVenue(v)),
                           child: const Text('Open the space')),
+                      // Photos straight from search (Jonathan, 11 Dec
+                      // 2026: "Show in list" did not lead to a card
+                      // with Edit photos for a claimed space).
+                      if (live)
+                        TextButton(
+                            onPressed: () => go(() async {
+                                  final full = await _supabase.venueFull(id);
+                                  if (full != null && mounted) {
+                                    await _editPhotos(full);
+                                  }
+                                }),
+                            child: const Text('Edit photos')),
                       if (where != null)
                         TextButton(
                             onPressed: () => go(() => _goToGroup(where)),
