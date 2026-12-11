@@ -2227,10 +2227,31 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           TextSpan(text: g.name),
         ]),
         style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700));
-    final info = Text(shown,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontSize: 12.5, color: Brand.inkSecondary));
+    // Claude's reason is the evidence for the name (Google's area for
+    // the address, the street, the space's own name), so it shows on the
+    // row: Jonathan asked "how do i know?".
+    final why = '${_claudeFirst(g.spaces.first)?['reason'] ?? ''}'.trim();
+    final info = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(shown,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: Brand.ink)),
+          if (why.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text('Why: $why',
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      fontSize: 12, height: 1.35, color: Brand.inkSecondary)),
+            ),
+        ]);
     final pill = Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
