@@ -2381,7 +2381,35 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
         );
       }
       final u = list[i];
-      return ClipRRect(
+      // Reorder on the large photos (Jonathan, 12 Dec 2026: "i should be
+      // able to reorder with the initial images, that are shown bigger"):
+      // drag one onto another, or use the arrows and "Make photo 1".
+      void move(int from, int to) {
+        if (from == to || to < 0 || to >= list.length) return;
+        final next = [...list];
+        final x = next.removeAt(from);
+        next.insert(to, x);
+        setState(() => _kept[id] = next);
+      }
+
+      Widget chip(String label, VoidCallback? onTap) => Material(
+            color: Colors.white.withValues(alpha: 0.92),
+            borderRadius: BorderRadius.circular(8),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: busy ? null : onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                child: Text(label,
+                    style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: Brand.ink)),
+              ),
+            ),
+          );
+
+      final photo = ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: Stack(fit: StackFit.expand, children: [
           InkWell(
@@ -2430,7 +2458,44 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
               ),
             ),
           ),
+          Positioned(
+            left: 8,
+            right: 8,
+            bottom: 8,
+            child: Wrap(spacing: 6, runSpacing: 6, children: [
+              if (i > 0) chip('\u2190', () => move(i, i - 1)),
+              if (i < list.length - 1) chip('\u2192', () => move(i, i + 1)),
+              if (i > 0) chip('Make photo 1', () => move(i, 0)),
+            ]),
+          ),
         ]),
+      );
+      return DragTarget<int>(
+        onWillAcceptWithDetails: (d) => !busy && d.data != i,
+        onAcceptWithDetails: (d) => move(d.data, i),
+        builder: (context, cand, _) => Draggable<int>(
+          data: i,
+          maxSimultaneousDrags: busy ? 0 : 1,
+          feedback: SizedBox(
+            width: 160,
+            height: 120,
+            child: Opacity(
+              opacity: 0.85,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(u, fit: BoxFit.cover),
+              ),
+            ),
+          ),
+          childWhenDragging: Opacity(opacity: 0.35, child: photo),
+          child: cand.isEmpty
+              ? photo
+              : Container(
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Brand.red, width: 3)),
+                  child: photo),
+        ),
       );
     }
 
@@ -2445,7 +2510,8 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
       const Text(
           'Picked and scored the same way as for new listings. Laid out as '
           'on the page: photo 1 large, 2 and 3 beside it, 4 and 5 in the '
-          'viewer. Tap a photo to see it full size.',
+          'viewer. Tap a photo to see it full size. To change the order, drag '
+          'a photo onto another place, or use the arrows and "Make photo 1".',
           style: TextStyle(fontSize: 12.5, color: Brand.inkSecondary)),
       const SizedBox(height: 10),
       LayoutBuilder(builder: (context, c) {
