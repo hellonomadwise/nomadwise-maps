@@ -8580,15 +8580,17 @@ class _OwnerScreenState extends State<OwnerScreen> {
       );
 
   /// One large photo and four small ones, as on the page.
+  /// The photos as the listing page shows them (photo viewer of 10 Dec
+  /// 2026): on a computer one large photo with two stacked beside it,
+  /// on a phone three in a row, and a "Show all" label when there are
+  /// more. It showed five, so it no longer matched the page (Jonathan,
+  /// 12 Dec 2026). A tall photo is cut from the top, as on the page.
   Widget _photoGrid(List<String> photos, {double height = 130}) {
     Widget img(int i) => ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: i < photos.length
-              ? Image.network(photos[i],
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: double.infinity,
-                  errorBuilder: (_, __, ___) => Container(color: Brand.field))
+              ? _CoverPhoto(photos[i],
+                  width: double.infinity, height: double.infinity)
               : Container(color: Brand.field),
         );
     if (photos.isEmpty) {
@@ -8600,31 +8602,46 @@ class _OwnerScreenState extends State<OwnerScreen> {
           child: const Text('No photos yet',
               style: TextStyle(color: Brand.inkMuted)));
     }
-    return SizedBox(
-      height: height,
-      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Expanded(flex: 2, child: img(0)),
-        const SizedBox(width: 4),
-        Expanded(
-          flex: 2,
-          child: Column(children: [
-            Expanded(
-                child: Row(children: [
-              Expanded(child: img(1)),
-              const SizedBox(width: 4),
-              Expanded(child: img(2)),
-            ])),
-            const SizedBox(height: 4),
-            Expanded(
-                child: Row(children: [
-              Expanded(child: img(3)),
-              const SizedBox(width: 4),
-              Expanded(child: img(4)),
-            ])),
+    Widget all(bool phone) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+              color: const Color(0xCC2C2C2C),
+              borderRadius: BorderRadius.circular(8)),
+          child: Text(
+              phone ? '${photos.length} photos' : 'Show all ${photos.length} photos',
+              style: const TextStyle(
+                  fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white)),
+        );
+    return LayoutBuilder(builder: (context, c) {
+        final phone = c.maxWidth < 560;
+        final grid = phone
+            ? Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                for (var i = 0; i < 3; i++) ...[
+                  if (i > 0) const SizedBox(width: 4),
+                  Expanded(child: img(i)),
+                ],
+              ])
+            : Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Expanded(flex: 2, child: img(0)),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Column(children: [
+                    Expanded(child: img(1)),
+                    const SizedBox(height: 6),
+                    Expanded(child: img(2)),
+                  ]),
+                ),
+              ]);
+        // On a phone the three boxes are near square, as on the page.
+        return SizedBox(
+          height: phone ? (c.maxWidth - 8) / 3 : height,
+          child: Stack(children: [
+            Positioned.fill(child: grid),
+            if (photos.length > 1)
+              Positioned(left: 10, bottom: 10, child: all(phone)),
           ]),
-        ),
-      ]),
-    );
+        );
+      });
   }
 
   /// The description as the page sets it: a line starting "## " is a
@@ -9518,7 +9535,14 @@ class _OwnerScreenState extends State<OwnerScreen> {
               key(Brand.ink, 'Page views'),
             ]),
         const SizedBox(height: 18),
-        LayoutBuilder(builder: (context, c) {
+        // A fixed height around the chart: next to "What people searched
+        // for" both cards are sized to the taller one (IntrinsicHeight),
+        // and a LayoutBuilder cannot report its own height, so the card
+        // came out too short and the bars ran out of it (Jonathan, 12 Dec
+        // 2026: "the by day container, looks broken").
+        SizedBox(
+          height: h + 8 + 16,
+          child: LayoutBuilder(builder: (context, c) {
           final n = months.isEmpty ? 1 : months.length;
           final slot = c.maxWidth / n;
           // Two bars per slot, as wide as there is room for (thin for
@@ -9581,6 +9605,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
             ),
           ]);
         }),
+        ),
         const SizedBox(height: 6),
         Text(
             switch (unit) {
