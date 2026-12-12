@@ -456,6 +456,9 @@
       // the pop-up
       '.nwp-sheet{position:fixed;inset:0;z-index:2147483002;display:none;align-items:center;justify-content:center;padding:24px;font-family:Roboto,sans-serif;color:var(--nwp-ink);background:rgba(20,32,50,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .2s,backdrop-filter .2s,-webkit-backdrop-filter .2s}',
       '.nwp-sheet.open{display:flex}',
+      // Same for the request window: the site's menu could cover its top
+      // and its X on those screen widths (see html.nwv2-lock .navbar-2).
+      'html:has(.nwp-sheet.open) .navbar-2{z-index:1000 !important}',
       '.nwp-sheet.in{background:rgba(20,32,50,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
       '.nwp-dlg{position:relative;background:#fff;border-radius:8px;width:100%;max-width:480px;max-height:calc(100vh - 48px);display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(20,32,50,.28),0 2px 8px rgba(20,32,50,.08);overflow:hidden;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .2s ' + EASE + ',transform .24s ' + EASE + '}',
       '.nwp-sheet.in .nwp-dlg{opacity:1;transform:none}',
@@ -2569,6 +2572,11 @@
       '.nwv2-vgo:hover{background:#E63B45}',
       '@media (min-width:768px){.nwv2-vbar{flex-direction:row;align-items:center;justify-content:space-between;border-radius:0;padding:14px 24px}.nwv2-vgo{min-width:240px}}',
       'html.nwv2-lock,html.nwv2-lock body{overflow:hidden !important}',
+      // The site's own menu has the highest layer number there is on screens
+      // 1280 to 1439 and 1920 or more wide, so it sat over the top of the
+      // photo viewer and hid its X (Jonathan, 12 Dec 2026). While one of
+      // our full-screen layers is open the menu goes behind it.
+      'html.nwv2-lock .navbar-2{z-index:1000 !important}',
       '@media (max-width:767px){' +
       '.nwv2-h{margin:24px 0 12px;font-size:17px}' +
         '.nwv2-amen{grid-template-columns:minmax(0,1fr);gap:16px}' +

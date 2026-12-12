@@ -7431,3 +7431,6 @@ NODE Bali's description (first Premium owner) reached the page with "### Desk Se
 ## 11 Dec 2026: NODE Bali's first evening on Premium
 - Owner-change card: "Requests go to" is compared with the address in use (it showed as a change every time), and a submission with nothing changed says so (migration 402).
 - "Your changes are on the page" email: one per space in 3 hours; later approvals in that time go on quietly. Jonathan: "to be emailed after each individual change, is a bit much" (migration 403). A change sent back always emails.
+
+## 12 Dec 2026: the site menu no longer covers the photo viewer's X
+Jonathan: "theres no X button after a user clicks on the photo". The Webflow menu (.navbar-2) has the highest layer number there is (2147483647) on screens 1280 to 1439 wide and 1920 or more wide, above the photo viewer (2147483000), so it sat over the viewer's top bar with the space name, the count and the X. Other widths were fine, which is why it was missed. While the viewer or the WiFi test is open (html.nwv2-lock), or the request window is open (.nwp-sheet.open), the menu now drops behind. Checks of full-screen layers should include 1366 and 1920 wide.
