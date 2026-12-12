@@ -7452,3 +7452,6 @@ Jonathan: "is it possible to iterate through existing listings that dont have en
 
 ## 12 Dec 2026: reorder the suggested photos on the large view
 Jonathan: "i should be able to reorder with the initial images, that are shown bigger, because i cant really see the photos properly when smaller". On a card's suggested photos (migration 404) a photo can be dragged onto another place, or moved with the arrows, and photos 2 to 5 have "Make photo 1". "Use these" saves them in that order. The photo editor is still there for pasting new ones.
+
+## 12 Dec 2026: the photo editor shows the photos large
+Jonathan, on the photo editor (thumbnails beside long links): "this isn't the ideal view for me, i cant really see the images, and then its difficult for me to make a decision". Mock-up approved ("yes go"). The editor (_PhotosPage: new listings, Pages short of photos, Edit photos on owners' pages) is now up to 1,000 wide and shows the five slots as the page does: photo 1 large and marked "Main photo", 2 and 3 beside it, 4 and 5 below. Tap for full size; drag a photo onto another place, or the arrows and "Make photo 1"; Remove on each. A free slot takes a pasted image address or an upload. The links list is still there behind "Show the photo links".

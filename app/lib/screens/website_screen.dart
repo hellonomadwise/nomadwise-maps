@@ -13276,6 +13276,231 @@ class _PhotosPageState extends State<_PhotosPage> {
     });
   }
 
+  bool _showLinks = false;
+
+  /// One photo full size, on a dark background; tap anywhere to close.
+  void _showFull(String url) {
+    showDialog<void>(
+      context: context,
+      barrierColor: Colors.black87,
+      builder: (ctx) => GestureDetector(
+        onTap: () => Navigator.of(ctx).pop(),
+        child: Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.all(16),
+          child: InteractiveViewer(
+            child: Image.network(url,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const Icon(
+                    Icons.broken_image_outlined,
+                    color: Colors.white70,
+                    size: 48)),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The five slots as the page shows them, large (Jonathan, 12 Dec
+  /// 2026: "this isn't the ideal view for me, i cant really see the
+  /// images"): photo 1 large with 2 and 3 beside it, then 4 and 5. A
+  /// photo is dragged onto another place, or moved with the arrows and
+  /// "Make photo 1"; a free slot takes a pasted link or an upload. The
+  /// links themselves are behind "Show the photo links".
+  Widget _bigSlots() {
+    Widget chip(String label, VoidCallback onTap) => Material(
+          color: Colors.white.withValues(alpha: 0.94),
+          borderRadius: BorderRadius.circular(8),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+              child: Text(label,
+                  style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: Brand.ink)),
+            ),
+          ),
+        );
+
+    Widget tile(int i) {
+      final u = _ctl[i].text.trim();
+      final filled = u.startsWith('http');
+      Widget body;
+      if (!filled) {
+        body = Container(
+          decoration: BoxDecoration(
+              color: Brand.field,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Brand.border, width: 1.5)),
+          padding: const EdgeInsets.all(10),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text(i == 0 ? 'Main photo' : 'Photo ${i + 1}',
+                style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: Brand.inkSecondary)),
+            const SizedBox(height: 6),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 280),
+              child: TextField(
+                controller: _ctl[i],
+                style: const TextStyle(fontSize: 12.5),
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                    isDense: true,
+                    hintText: 'Paste an image address',
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: Brand.border))),
+              ),
+            ),
+            TextButton(
+                onPressed: _uploading ? null : () => _upload(slot: i),
+                child: const Text('or upload a photo')),
+          ]),
+        );
+      } else {
+        body = ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Stack(fit: StackFit.expand, children: [
+            InkWell(
+              onTap: () => _showFull(u),
+              child: Image.network(u,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(
+                      color: Brand.field,
+                      child: const Icon(Icons.broken_image_outlined,
+                          color: Brand.inkMuted))),
+            ),
+            Positioned(
+              left: 10,
+              top: 10,
+              child: Row(children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  decoration: BoxDecoration(
+                      color: const Color(0xD92C2C2C),
+                      borderRadius: BorderRadius.circular(8)),
+                  child: Text('${i + 1}',
+                      style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white)),
+                ),
+                if (i == 0) ...[
+                  const SizedBox(width: 6),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                    decoration: BoxDecoration(
+                        color: Brand.red,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: const Text('Main photo',
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white)),
+                  ),
+                ],
+              ]),
+            ),
+            Positioned(
+                right: 10,
+                top: 10,
+                child: chip('Remove', () => setState(() => _ctl[i].clear()))),
+            Positioned(
+              left: 10,
+              right: 10,
+              bottom: 10,
+              child: Wrap(spacing: 6, runSpacing: 6, children: [
+                if (i > 0) chip('←', () => _move(i, i - 1)),
+                if (i < _ctl.length - 1) chip('→', () => _move(i, i + 1)),
+                if (i > 0) chip('Make photo 1', () => _move(i, 0)),
+              ]),
+            ),
+          ]),
+        );
+      }
+      return DragTarget<int>(
+        onWillAcceptWithDetails: (d) => d.data != i,
+        onAcceptWithDetails: (d) => _move(d.data, i),
+        builder: (context, cand, _) {
+          final shown = cand.isEmpty
+              ? body
+              : Container(
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Brand.red, width: 3)),
+                  child: body);
+          if (!filled) return shown;
+          return Draggable<int>(
+            data: i,
+            feedback: SizedBox(
+              width: 180,
+              height: 135,
+              child: Opacity(
+                opacity: 0.85,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.network(u, fit: BoxFit.cover),
+                ),
+              ),
+            ),
+            childWhenDragging: Opacity(opacity: 0.35, child: body),
+            child: shown,
+          );
+        },
+      );
+    }
+
+    return LayoutBuilder(builder: (context, c) {
+      final w = c.maxWidth;
+      if (w < 560) {
+        final half = (w - 8) / 2;
+        return Column(children: [
+          SizedBox(height: w * 0.66, child: tile(0)),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (var i = 1; i < _ctl.length; i++)
+              SizedBox(width: half, height: half * 0.8, child: tile(i)),
+          ]),
+        ]);
+      }
+      return Column(children: [
+        SizedBox(
+          height: w * 0.44,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Expanded(flex: 2, child: tile(0)),
+            const SizedBox(width: 10),
+            Expanded(
+                child: Column(children: [
+              Expanded(child: tile(1)),
+              const SizedBox(height: 10),
+              Expanded(child: tile(2)),
+            ])),
+          ]),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          height: w * 0.22,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Expanded(child: tile(3)),
+            const SizedBox(width: 10),
+            Expanded(child: tile(4)),
+            const SizedBox(width: 10),
+            const Expanded(child: SizedBox.shrink()),
+          ]),
+        ),
+      ]);
+    });
+  }
+
   /// The five slots, in page order. Each can be dragged by its handle
   /// (mouse or finger) or moved one place with its arrows.
   Widget _slots() {
@@ -13524,7 +13749,7 @@ class _PhotosPageState extends State<_PhotosPage> {
       ),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
+          constraints: const BoxConstraints(maxWidth: 1000),
           child: ListView(padding: const EdgeInsets.all(14), children: [
             if (widget.candidates.isNotEmpty) ...[
               const Text('SUGGESTED',
@@ -13607,12 +13832,14 @@ class _PhotosPageState extends State<_PhotosPage> {
             ]),
             const SizedBox(height: 12),
             const Text(
-                'To change the order, drag a photo by the handle on its left, '
-                'or use the arrows on its right. The first one is the main '
-                'picture.',
+                'The photos as the page shows them: photo 1 large, 2 and 3 '
+                'beside it, 4 and 5 in the viewer. Tap a photo to see it full '
+                'size. To change the order, drag a photo onto another place, or '
+                'use the arrows and "Make photo 1".',
                 style: TextStyle(fontSize: 12.5, height: 1.45, color: Brand.inkSecondary)),
             const SizedBox(height: 8),
-            _slots(),
+            _bigSlots(),
+            const SizedBox(height: 10),
             Text(
                 widget.livePage
                     ? (n >= 5
@@ -13636,6 +13863,19 @@ class _PhotosPageState extends State<_PhotosPage> {
                 label: Text(widget.livePage
                     ? 'Save and send to the page'
                     : 'Save photos')),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                  onPressed: () => setState(() => _showLinks = !_showLinks),
+                  child: Text(_showLinks
+                      ? 'Hide the photo links'
+                      : 'Show the photo links')),
+            ),
+            if (_showLinks) ...[
+              const SizedBox(height: 6),
+              _slots(),
+            ],
             const SizedBox(height: 40),
           ]),
         ),
