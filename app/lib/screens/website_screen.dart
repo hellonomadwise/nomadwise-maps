@@ -1908,6 +1908,23 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     }
   }
 
+  /// Jonathan's own question to Claude about a new area ("i also want
+  /// to be able to ask claude"). The answer replaces Claude's view of
+  /// the first space, so the row updates when the sheet closes.
+  Future<void> _askAboutArea(_AreaGroup g) async {
+    final v0 = g.spaces.first;
+    await showDialog<void>(
+        context: context,
+        builder: (_) => _AskClaudeDialog(
+            venueId: '${v0['id']}',
+            regionId: '${_prepared(v0)['region_id'] ?? ''}',
+            title: '${g.region.isEmpty ? '' : '${g.region} › '}${g.name}',
+            spaces: [for (final v in g.spaces) '${v['name'] ?? ''}'],
+            supabase: _supabase));
+    if (!mounted) return;
+    await _loadClaudeLoc();
+  }
+
   Future<void> _bulkCityOnly(_AreaGroup g) async {
     setState(() => _bulkAreasDone.add(g.key));
     for (final v in g.spaces) {
@@ -2283,6 +2300,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               onPressed: () => _openNearby(g.spaces.first),
               icon: const Icon(Icons.map_outlined, size: 16),
               label: const Text('Map')),
+          TextButton.icon(
+              onPressed: () => _askAboutArea(g),
+              icon: const Icon(Icons.auto_awesome, size: 16),
+              label: const Text('Ask Claude')),
         ]);
     return Container(
       padding: const EdgeInsets.all(12),
@@ -15721,3 +15742,191 @@ typedef _BulkInfo = ({
   String siteWhy,
   String siteUrl
 });
+
+/// Ask Claude a question of your own about where a space belongs. The
+/// answer comes back in about half a minute: a few plain sentences and
+/// Claude's options in light of the question.
+class _AskClaudeDialog extends StatefulWidget {
+  final String venueId;
+  final String regionId;
+  final String title;
+  final List<String> spaces;
+  final SupabaseService supabase;
+  const _AskClaudeDialog(
+      {required this.venueId,
+      required this.regionId,
+      required this.title,
+      required this.spaces,
+      required this.supabase});
+
+  @override
+  State<_AskClaudeDialog> createState() => _AskClaudeDialogState();
+}
+
+class _AskClaudeDialogState extends State<_AskClaudeDialog> {
+  final _q = TextEditingController();
+  bool _asking = false;
+  String? _error;
+  Map<String, dynamic>? _answer;
+
+  @override
+  void dispose() {
+    _q.dispose();
+    super.dispose();
+  }
+
+  Future<void> _ask() async {
+    final q = _q.text.trim();
+    if (q.isEmpty || _asking) return;
+    setState(() {
+      _asking = true;
+      _error = null;
+      _answer = null;
+    });
+    try {
+      final id = await widget.supabase.locationAsk(widget.venueId,
+          regionId: widget.regionId, question: q);
+      for (var i = 0; i < 45; i++) {
+        await Future.delayed(const Duration(seconds: 2));
+        if (!mounted) return;
+        final a = await widget.supabase.locationAnswer(id);
+        final status = '${a['status'] ?? ''}';
+        if (status == 'waiting') continue;
+        if (!mounted) return;
+        setState(() {
+          _asking = false;
+          if (status == 'done') {
+            _answer = a;
+          } else {
+            _error = '${a['error'] ?? 'Something went wrong.'}';
+          }
+        });
+        return;
+      }
+      if (!mounted) return;
+      setState(() {
+        _asking = false;
+        _error = 'No answer after a minute and a half. Try again.';
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _asking = false;
+        _error = '$e'.replaceFirst('Exception: ', '');
+      });
+    }
+  }
+
+  static String _sureWord(String c) => switch (c) {
+        'high' => 'sure',
+        'medium' => 'fairly sure',
+        _ => 'unsure'
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final a = _answer;
+    final note = '${a?['note'] ?? ''}'.trim();
+    final options = [
+      for (final o in (a?['options'] as List? ?? const []))
+        if (o is Map) Map<String, dynamic>.from(o)
+    ];
+    final n = widget.spaces.length;
+    return AlertDialog(
+      title: Text('Ask Claude about ${widget.title}'),
+      content: SizedBox(
+        width: 560,
+        child: SingleChildScrollView(
+          child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                    n == 1
+                        ? 'About ${widget.spaces.first}.'
+                        : 'About ${widget.spaces.first} and ${n - 1} more in this area.',
+                    style: const TextStyle(
+                        fontSize: 13, color: Brand.inkSecondary)),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _q,
+                  autofocus: true,
+                  minLines: 2,
+                  maxLines: 4,
+                  enabled: !_asking,
+                  textInputAction: TextInputAction.send,
+                  onSubmitted: (_) => _ask(),
+                  decoration: const InputDecoration(
+                      hintText: 'For example: would a visitor know this name, '
+                          'or is there a better-known area?'),
+                ),
+                const SizedBox(height: 12),
+                if (_asking)
+                  const Row(children: [
+                    SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2)),
+                    SizedBox(width: 10),
+                    Text('Claude is thinking. About half a minute.',
+                        style: TextStyle(fontSize: 13)),
+                  ]),
+                if (_error != null)
+                  Text(_error!,
+                      style: const TextStyle(fontSize: 13, color: Brand.red)),
+                if (note.isNotEmpty)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                        color: Brand.field,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: Text(note,
+                        style: const TextStyle(fontSize: 14, height: 1.45)),
+                  ),
+                if (options.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  const Text("Claude's options now",
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: Brand.inkSecondary)),
+                  const SizedBox(height: 4),
+                  for (final o in options)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text.rich(TextSpan(children: [
+                        TextSpan(
+                            text: '${o['name'] ?? ''}',
+                            style: const TextStyle(fontWeight: FontWeight.w700)),
+                        TextSpan(
+                            text: '  ${o['kind'] == 'new' ? 'new area' : 'existing area'}'
+                                ' · ${_sureWord('${o['confidence'] ?? ''}')}',
+                            style: const TextStyle(
+                                fontSize: 12, color: Brand.inkSecondary)),
+                        if ('${o['reason'] ?? ''}'.trim().isNotEmpty)
+                          TextSpan(
+                              text: '\n${o['reason']}',
+                              style: const TextStyle(
+                                  fontSize: 12.5, color: Brand.inkSecondary)),
+                      ])),
+                    ),
+                  const SizedBox(height: 8),
+                  const Text(
+                      'Close to see the row updated with these options.',
+                      style: TextStyle(fontSize: 12, color: Brand.inkMuted)),
+                ],
+              ]),
+        ),
+      ),
+      actions: [
+        TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(a == null ? 'Cancel' : 'Close')),
+        ElevatedButton(
+            onPressed: _asking ? null : _ask,
+            child: Text(a == null ? 'Ask' : 'Ask again')),
+      ],
+    );
+  }
+}

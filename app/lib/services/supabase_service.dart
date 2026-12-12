@@ -3617,11 +3617,15 @@ class SupabaseService {
   /// Asks Claude which Location a space is in (migration 169). Returns
   /// the question's number; the answer is read with [locationAnswer].
   Future<int> locationAsk(String venueId,
-      {String? regionId, List<String> areaNames = const []}) async {
+      {String? regionId,
+      List<String> areaNames = const [],
+      String? question}) async {
     final r = await _db.rpc('admin_location_ask', params: {
       'p_venue': venueId,
       if ((regionId ?? '').isNotEmpty) 'p_region': regionId,
       if (areaNames.isNotEmpty) 'p_names': areaNames,
+      // Jonathan's own question, answered in the note (migration 404).
+      if ((question ?? '').trim().isNotEmpty) 'p_question': question!.trim(),
     });
     return (r as num).toInt();
   }
