@@ -2178,6 +2178,9 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
   // by average monthly page views". Null is every page short of photos.
   int? _photos;
   Map<String, int> _counts = const {};
+  // Suggested photos (migration 404) the founder removed one by one on
+  // a card, by page: what is left is what "Use these" saves.
+  final Map<String, List<String>> _kept = {};
 
   @override
   void initState() {
@@ -2241,6 +2244,273 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(text), backgroundColor: bad ? Brand.red : null));
+  }
+
+  /// The suggested photos still kept on this card.
+  List<String> _suggestedOf(Map<String, dynamic> r) =>
+      _kept['${r['venue_id']}'] ?? _photoLinks(r['suggested']);
+
+  /// "Use these": the kept suggestions go on the page, as Add photos
+  /// would send them.
+  Future<void> _useSuggested(Map<String, dynamic> r) async {
+    final id = '${r['venue_id']}';
+    final list = _suggestedOf(r);
+    if (list.isEmpty || _busy.contains(id)) return;
+    setState(() => _busy.add(id));
+    try {
+      await _supabase.upgradePhotos(id, list,
+          seen: _photoLinks(r['pending_urls'] ?? r['urls']));
+      // Used: the card does not offer them again.
+      try {
+        await _supabase.liveSuggestionsDismiss(id);
+      } catch (_) {}
+      _kept.remove(id);
+      _snack('${r['name']}: ${list.length} of 5, on its way to the website.');
+      await _load();
+    } catch (e) {
+      _snack(_plainError(e), bad: true);
+      await _load();
+    } finally {
+      if (mounted) setState(() => _busy.remove(id));
+    }
+  }
+
+  /// "Change or reorder first": the photo editor, starting from the
+  /// kept suggestions, with the page's own photos in any free slot.
+  Future<void> _editSuggested(Map<String, dynamic> r) async {
+    final id = '${r['venue_id']}';
+    if (_busy.contains(id)) return;
+    final current = _photoLinks(r['pending_urls'] ?? r['urls']);
+    final start = <String>[..._suggestedOf(r)];
+    for (final u in current) {
+      if (start.length >= 5) break;
+      if (!start.contains(u)) start.add(u);
+    }
+    final saved = await openLivePagePhotos(context,
+        name: '${r['name'] ?? ''}',
+        searchText: [r['name'], r['area'], r['region'], r['country']]
+            .where((x) => x != null && '$x'.trim().isNotEmpty)
+            .join(' '),
+        placeId: r['place_id'] == null ? null : '${r['place_id']}',
+        current: start);
+    if (saved == null || !mounted) return;
+    if (saved.isEmpty) {
+      _snack('Add at least one photo.', bad: true);
+      return;
+    }
+    setState(() => _busy.add(id));
+    try {
+      await _supabase.upgradePhotos(id, saved, seen: current);
+      try {
+        await _supabase.liveSuggestionsDismiss(id);
+      } catch (_) {}
+      _kept.remove(id);
+      _snack('${r['name']}: ${saved.length} of 5, on its way to the website.');
+      await _load();
+    } catch (e) {
+      _snack(_plainError(e), bad: true);
+      await _load();
+    } finally {
+      if (mounted) setState(() => _busy.remove(id));
+    }
+  }
+
+  /// "Not these": the card goes back to how it was.
+  Future<void> _dismissSuggested(Map<String, dynamic> r) async {
+    final id = '${r['venue_id']}';
+    if (_busy.contains(id)) return;
+    setState(() => _busy.add(id));
+    try {
+      await _supabase.liveSuggestionsDismiss(id);
+      _kept.remove(id);
+      await _load();
+    } catch (e) {
+      _snack(_plainError(e), bad: true);
+    } finally {
+      if (mounted) setState(() => _busy.remove(id));
+    }
+  }
+
+  /// One photo full size, on a dark background; tap anywhere to close.
+  void _showFull(String url) {
+    showDialog<void>(
+      context: context,
+      barrierColor: Colors.black87,
+      builder: (ctx) => GestureDetector(
+        onTap: () => Navigator.of(ctx).pop(),
+        child: Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.all(16),
+          child: InteractiveViewer(
+            child: Image.network(url,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const Icon(
+                    Icons.broken_image_outlined,
+                    color: Colors.white70,
+                    size: 48)),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The suggested photos, large and laid out as the page shows them:
+  /// photo 1 large with 2 and 3 beside it, then 4 and 5 (Jonathan, 12
+  /// Dec 2026: "i want to view them in a good size").
+  Widget _suggestions(Map<String, dynamic> r) {
+    final id = '${r['venue_id']}';
+    final list = _suggestedOf(r);
+    final busy = _busy.contains(id);
+    Widget tile(int i) {
+      if (i >= list.length) {
+        return InkWell(
+          onTap: busy ? null : () => _editSuggested(r),
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: Brand.field,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Brand.border, width: 1.5)),
+            child: const Text('+ Add a photo',
+                style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: Brand.inkSecondary)),
+          ),
+        );
+      }
+      final u = list[i];
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Stack(fit: StackFit.expand, children: [
+          InkWell(
+            onTap: () => _showFull(u),
+            child: Image.network(u,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                    color: Brand.field,
+                    child: const Icon(Icons.broken_image_outlined,
+                        color: Brand.inkMuted))),
+          ),
+          Positioned(
+            left: 8,
+            top: 8,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                  color: const Color(0xCC2C2C2C),
+                  borderRadius: BorderRadius.circular(8)),
+              child: Text('${i + 1}',
+                  style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white)),
+            ),
+          ),
+          Positioned(
+            right: 8,
+            top: 8,
+            child: Material(
+              color: Colors.white.withValues(alpha: 0.92),
+              borderRadius: BorderRadius.circular(8),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: busy
+                    ? null
+                    : () => setState(() => _kept[id] = [...list]..removeAt(i)),
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Text('Remove',
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Brand.ink)),
+                ),
+              ),
+            ),
+          ),
+        ]),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 12),
+      const Divider(height: 1),
+      const SizedBox(height: 12),
+      Text(
+          'Suggested from Google: ${list.length} photo${list.length == 1 ? '' : 's'}',
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 2),
+      const Text(
+          'Picked and scored the same way as for new listings. Laid out as '
+          'on the page: photo 1 large, 2 and 3 beside it, 4 and 5 in the '
+          'viewer. Tap a photo to see it full size.',
+          style: TextStyle(fontSize: 12.5, color: Brand.inkSecondary)),
+      const SizedBox(height: 10),
+      LayoutBuilder(builder: (context, c) {
+        final phone = c.maxWidth < 560;
+        if (phone) {
+          final w = (c.maxWidth - 8) / 2;
+          return Column(children: [
+            SizedBox(height: c.maxWidth * 0.6, child: tile(0)),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (var i = 1; i < 5; i++)
+                SizedBox(width: w, height: w * 0.75, child: tile(i)),
+            ]),
+          ]);
+        }
+        return Column(children: [
+          SizedBox(
+            height: c.maxWidth * 0.42,
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(flex: 2, child: tile(0)),
+              const SizedBox(width: 8),
+              Expanded(
+                  child: Column(children: [
+                Expanded(child: tile(1)),
+                const SizedBox(height: 8),
+                Expanded(child: tile(2)),
+              ])),
+            ]),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: c.maxWidth * 0.2,
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(child: tile(3)),
+              const SizedBox(width: 8),
+              Expanded(child: tile(4)),
+              const SizedBox(width: 8),
+              const Expanded(child: SizedBox.shrink()),
+            ]),
+          ),
+        ]);
+      }),
+      const SizedBox(height: 12),
+      Wrap(
+          spacing: 10,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            FilledButton(
+                onPressed: busy || list.isEmpty ? null : () => _useSuggested(r),
+                child: Text('Use these ${list.length}')),
+            OutlinedButton(
+                onPressed: busy ? null : () => _editSuggested(r),
+                child: const Text('Change or reorder first')),
+            TextButton(
+                onPressed: busy ? null : () => _dismissSuggested(r),
+                child: const Text('Not these')),
+          ]),
+      const SizedBox(height: 6),
+      const Text(
+          '"Use these" replaces the page\'s photos. "Change or reorder first" '
+          'opens them in the photo editor, with the page\'s current photo in '
+          'any free slot.',
+          style: TextStyle(fontSize: 12, color: Brand.inkMuted)),
+    ]);
   }
 
   Future<void> _add(Map<String, dynamic> r) async {
@@ -2376,6 +2646,8 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
                     icon: const Icon(Icons.open_in_new, size: 16),
                     label: const Text('See the page')),
             ]),
+        if (pending.isEmpty && _photoLinks(r['suggested']).isNotEmpty)
+          _suggestions(r),
       ]),
     );
   }

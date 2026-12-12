@@ -2778,6 +2778,10 @@ class SupabaseService {
       _db.rpc('admin_upgrade_photos',
           params: {'p_venue': venueId, 'p_urls': urls, 'p_seen': seen});
 
+  /// "Not these" on a page's suggested photos (migration 404).
+  Future<void> liveSuggestionsDismiss(String venueId) =>
+      _db.rpc('admin_live_photos_dismiss', params: {'p_venue': venueId});
+
   Future<Map<String, dynamic>> setPricingGroup(String code, num monthlyEur,
       num yearlyEur, String? priceMonthly, String? priceYearly) async {
     final r = await _db.rpc('admin_set_pricing_group', params: {

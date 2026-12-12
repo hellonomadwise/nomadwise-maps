@@ -105,6 +105,8 @@ SAME = 0.95           # embeddings this close are the same photo or nearly
                       # of them on one page (migration 369 checks it too)
 SIMILAR = 0.92        # this close is usually two views of one corner:
                       # avoided while there are other good photos
+LIVE_PER_RUN = 3      # live pages short of photos looked at per run
+                      # (migration 404 stops after 100 in all)
 FOOD_HARD = 0.30      # this much belief that it is a food close-up and
                       # the photo is never "good", whatever the taste
                       # bonus says; it sinks to the bottom of the list
@@ -435,6 +437,86 @@ def score_all(v, cands, model, prompts, taste):
     return scored
 
 
+def pick_five(scored):
+    """The scored candidates best first, and the five picked from them:
+    good and different first, then good ones that are only similar,
+    then the best of the weak ones (flagged). Marks each candidate
+    suggested or not and drops the embeddings. Used for queued spaces
+    and live pages alike."""
+    ranked = sorted(scored, key=lambda c: -c['score'])
+
+    def close(c, picked, limit):
+        # Too like a photo already picked (Jonathan, 28 Nov 2026: no
+        # duplicates within the selected five).
+        e = c.get('_e')
+        return e is not None and any(
+            x.get('_e') is not None and dot(e, x['_e']) >= limit
+            for x in picked)
+
+    chosen = []
+    # Good and different first; then good ones that are only similar
+    # (two views of a room); never the same photo twice.
+    for limit in (SIMILAR, SAME):
+        for c in ranked:
+            if len(chosen) >= SUGGEST:
+                break
+            if c.get('good') and c not in chosen and not close(c, chosen, limit):
+                chosen.append(c)
+    # Five is the target; the rest are filled with the best of the
+    # weak ones, flagged so the card says "check them".
+    for c in ranked:
+        if len(chosen) >= SUGGEST:
+            break
+        if c not in chosen and not close(c, chosen, SAME):
+            c['weak'] = True
+            chosen.append(c)
+    # Each candidate that repeats a better one is marked, so the
+    # card can say so if it is picked by hand.
+    for i, c in enumerate(ranked):
+        for x in ranked[:i]:
+            if (c.get('_e') is not None and x.get('_e') is not None
+                    and dot(c['_e'], x['_e']) >= SAME):
+                c['same_as'] = x['uri']
+                break
+    for c in ranked:
+        c.pop('_e', None)
+    chosen_uris = {c['uri'] for c in chosen}
+    for c in ranked:
+        c['suggested'] = c['uri'] in chosen_uris
+    return ranked, chosen
+
+
+def live_suggest(live, model, prompts, taste, now):
+    """Live pages short of photos (migration 404): the same search and
+    scoring as a queued space, kept on the venue for the founder to
+    look at in Pages short of photos. Nothing goes on the page until
+    "Use these 5" is pressed there."""
+    done = 0
+    for v in live:
+        errs_before = len(report['errors'])
+        cands = candidates_for(v)
+        if not cands and len(report['errors']) > errs_before:
+            continue        # Google failed: tried again next run
+        scored = score_all(v, cands, model, prompts, taste) if cands else []
+        if scored and sum(1 for c in scored if c.get('good')) < SUGGEST:
+            more = [c for c in candidates_for(v, wide=True)
+                    if c['uri'] not in {x['uri'] for x in scored}]
+            if more:
+                scored.extend(score_all(v, more, model, prompts, taste))
+        ranked, chosen = pick_five(scored) if scored else ([], [])
+        for i, c in enumerate(chosen):
+            c['pick'] = i
+        try:
+            sb(f"venues?id=eq.{v['id']}", method='PATCH',
+               body={'live_photo_suggestions': ranked,
+                     'live_photo_suggested_at': now},
+               prefer='return=minimal')
+            done += 1
+        except Exception as e:  # noqa: BLE001
+            report['errors'].append(f"{v.get('name')}: live save {e}")
+    report['live_pages'] = done
+
+
 def suggest():
     cols = ('&select=id,name,google_place_id,website_photos,website_photos_auto,'
             'google_photo_urls,photos:g_details->photos,'
@@ -461,12 +543,23 @@ def suggest():
     todo = todo + redo
     report['spaces'] = len(todo)
     report['rescored'] = len(redo)
-    if not todo:
+    # Live pages short of photos (migration 404): a few per run.
+    try:
+        live = sb('rpc/live_photo_todo', method='POST',
+                  body={'p_limit': LIVE_PER_RUN}) or []
+    except Exception as e:  # noqa: BLE001
+        # A warning, not an error: the first run after the upload can
+        # land before the build has applied migration 404.
+        report['live_read'] = str(e)[:160]
+        live = []
+    if not todo and not live:
         return
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     model = ensure_model()
     prompts = model[1](POSITIVE + NEGATIVE) if model else None
     taste = taste_vector() if model else None
+    if live and model:
+        live_suggest(live, model, prompts, taste, now)
 
     for v in todo:
         errs_before = len(report['errors'])
@@ -516,46 +609,7 @@ def suggest():
                 scored.append(dict(c, score=round(1.0 - i * 0.05, 3),
                                    base=None, label=None, good=True))
 
-        ranked = sorted(scored, key=lambda c: -c['score'])
-
-        def close(c, picked, limit):
-            # Too like a photo already picked (Jonathan, 28 Nov 2026: no
-            # duplicates within the selected five).
-            e = c.get('_e')
-            return e is not None and any(
-                x.get('_e') is not None and dot(e, x['_e']) >= limit
-                for x in picked)
-
-        chosen = []
-        # Good and different first; then good ones that are only similar
-        # (two views of a room); never the same photo twice.
-        for limit in (SIMILAR, SAME):
-            for c in ranked:
-                if len(chosen) >= SUGGEST:
-                    break
-                if c.get('good') and c not in chosen and not close(c, chosen, limit):
-                    chosen.append(c)
-        # Five is the target; the rest are filled with the best of the
-        # weak ones, flagged so the card says "check them".
-        for c in ranked:
-            if len(chosen) >= SUGGEST:
-                break
-            if c not in chosen and not close(c, chosen, SAME):
-                c['weak'] = True
-                chosen.append(c)
-        # Each candidate that repeats a better one is marked, so the
-        # card can say so if it is picked by hand.
-        for i, c in enumerate(ranked):
-            for x in ranked[:i]:
-                if (c.get('_e') is not None and x.get('_e') is not None
-                        and dot(c['_e'], x['_e']) >= SAME):
-                    c['same_as'] = x['uri']
-                    break
-        for c in ranked:
-            c.pop('_e', None)
-        chosen_uris = {c['uri'] for c in chosen}
-        for c in ranked:
-            c['suggested'] = c['uri'] in chosen_uris
+        ranked, chosen = pick_five(scored)
 
         pasted = [u for u in (v.get('website_photos') or [])
                   if str(u).startswith('http')]
