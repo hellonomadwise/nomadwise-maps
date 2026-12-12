@@ -2048,10 +2048,16 @@ def owner_fields(v, item=None):
     # one line each. The cappuccino goes only into its own field
     # (Cappuccino Price), never as a line in More Info.
     lines = []
+    # A page with its own prices box (live products) shows the passes
+    # there already, so the lines would say the same thing twice
+    # (Jonathan, 12 Dec 2026, NODE Bali: "the prices are already
+    # set"). They are left out, and any written before are removed.
+    boxed = bool(sb(f"venue_products?venue_id=eq.{v['id']}&status=eq.live"
+                    f"&select=id&limit=1"))
     for key, label in (('day', 'Day pass'), ('week', 'Week pass'),
                        ('month', 'Month pass')):
         val = (prices.get(key) or '').strip()
-        if val:
+        if val and not boxed:
             lines.append(f'<p><strong>{label}:</strong> {html_escape(val)}</p>')
     existing = ((item or {}).get('fieldData') or {}).get('more-info-rich-text') or ''
     if desc:
