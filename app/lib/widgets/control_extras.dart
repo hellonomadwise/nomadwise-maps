@@ -42,7 +42,8 @@ class _Run {
   bool get running => status != 'completed';
   bool get failed =>
       !running && conclusion != null && conclusion != 'success' &&
-      conclusion != 'skipped';
+      conclusion != 'skipped' && conclusion != 'cancelled';
+  bool get cancelled => !running && conclusion == 'cancelled';
   bool get isLate =>
       at != null && DateTime.now().difference(at!) > job.late;
 }
@@ -89,7 +90,7 @@ class _HealthButtonState extends State<HealthButton> {
           final r = await http
               .get(
                   Uri.parse('https://api.github.com/repos/$_repo/actions/'
-                      'workflows/${j.file}/runs?per_page=1'),
+                      'workflows/${j.file}/runs?per_page=5'),
                   headers: {'Accept': 'application/vnd.github+json'})
               .timeout(const Duration(seconds: 8));
           if (r.statusCode != 200) {
@@ -98,7 +99,14 @@ class _HealthButtonState extends State<HealthButton> {
           }
           final runs = (jsonDecode(r.body)['workflow_runs'] as List?) ?? [];
           if (runs.isEmpty) continue;
-          final x = runs.first as Map;
+          // A cancelled run is not a failure: jobs that share a queue
+          // drop a waiting run when a newer one arrives, and a new push
+          // stops a build that is still going. It showed as "Failed"
+          // (Stripe plans, 11 Dec 2026). The line shows the last run
+          // that was not cancelled; only if all five were, it says so.
+          final x = runs.cast<Map>().firstWhere(
+              (m) => m['conclusion'] != 'cancelled',
+              orElse: () => runs.first as Map);
           out.add(_Run(
               j,
               x['conclusion'] as String?,
@@ -217,6 +225,10 @@ class _HealthButtonState extends State<HealthButton> {
             : r.failed
                 ? (Icons.cancel, Brand.accent,
                     'Failed ${_when(r.at)}')
+                : r.cancelled
+                    ? (Icons.schedule, Brand.inkSecondary,
+                        'Did not run ${_when(r.at)}: another job was in '
+                            'the way. Nothing failed')
                 : r.isLate
                     ? (Icons.schedule, Brand.goldTextDark,
                         'Last ran ${_when(r.at)}. GitHub sometimes starts '
