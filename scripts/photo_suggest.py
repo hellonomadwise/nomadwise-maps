@@ -90,6 +90,12 @@ FOOD = [
     'a latte with latte art filling the frame',
     'a close-up of pastries or cakes in a display case',
 ]
+# Positive sentences that are about food or drink with the place in
+# view: fine for one photo, not for several.
+FOOD_LED = [
+    'a coffee on a table in a cafe with the room visible behind it',
+    'a cafe counter with a wide display of pastries and food, the shop visible',
+]
 NEGATIVE = FOOD + [
     'a menu or price list',
     'a selfie or a portrait of a person looking at the camera',
@@ -97,9 +103,10 @@ NEGATIVE = FOOD + [
     'a blurry or very dark photo',
 ]
 TASTE_WEIGHT = 1.0    # how much the learned taste vector moves scores
-PROMPT_VERSION = 3    # bump when the brief changes: scored spaces still
+PROMPT_VERSION = 4    # bump when the brief changes: scored spaces still
                       # waiting for approval are rescored under the new one
-                      # (3: no near-identical photos chosen together)
+                      # (3: no near-identical photos chosen together;
+                      # 4: one food or drink photo at most)
 SAME = 0.95           # embeddings this close are the same photo or nearly
                       # (a crop, a resize, the same shot twice): never two
                       # of them on one page (migration 369 checks it too)
@@ -107,6 +114,13 @@ SIMILAR = 0.92        # this close is usually two views of one corner:
                       # avoided while there are other good photos
 LIVE_PER_RUN = 3      # live pages short of photos looked at per run
                       # (migration 404 stops after 100 in all)
+FOOD_MAX = 1          # food or drink photos among the five picked
+                      # (Jonathan, 13 Dec 2026: "there should be less
+                      # photos of food/drink. probably limited to only 1")
+FOOD_SOME = 0.12      # this much belief on the food and drink sentences
+                      # makes a photo count towards FOOD_MAX, even when
+                      # it is not a hard close-up (an iced coffee, a
+                      # frappe with the table behind it)
 FOOD_HARD = 0.30      # this much belief that it is a food close-up and
                       # the photo is never "good", whatever the taste
                       # bonus says; it sinks to the bottom of the list
@@ -423,8 +437,15 @@ def score_all(v, cands, model, prompts, taste):
     rows = []
     for c, e in zip(keep, embs):
         base, total, label, good = score(e, prompts, taste)
+        probs = softmax([dot(e, p) * 100 for p in prompts])
+        n_pos = len(POSITIVE)
+        food = sum(probs[n_pos:n_pos + len(FOOD)])
         scored.append(dict(c, score=round(total, 3), base=round(base, 3),
-                           label=label, good=good, pv=PROMPT_VERSION, _e=e))
+                           label=label, good=good, pv=PROMPT_VERSION,
+                           food=round(food, 3),
+                           foodish=bool(food >= FOOD_SOME or label in FOOD
+                                        or label in FOOD_LED),
+                           _e=e))
         rows.append({'uri': c['uri'], 'venue_id': v['id'],
                      'embedding': [round(x, 4) for x in e],
                      'label': label, 'base': round(base, 3)})
@@ -454,20 +475,29 @@ def pick_five(scored):
             for x in picked)
 
     chosen = []
+
+    def food_full(c):
+        # At most FOOD_MAX food or drink photos among the five; the
+        # rest show the place. Fewer than five is better than a second
+        # drink (Jonathan, 13 Dec 2026).
+        return c.get('foodish') and sum(
+            1 for x in chosen if x.get('foodish')) >= FOOD_MAX
+
     # Good and different first; then good ones that are only similar
     # (two views of a room); never the same photo twice.
     for limit in (SIMILAR, SAME):
         for c in ranked:
             if len(chosen) >= SUGGEST:
                 break
-            if c.get('good') and c not in chosen and not close(c, chosen, limit):
+            if (c.get('good') and c not in chosen and not food_full(c)
+                    and not close(c, chosen, limit)):
                 chosen.append(c)
     # Five is the target; the rest are filled with the best of the
     # weak ones, flagged so the card says "check them".
     for c in ranked:
         if len(chosen) >= SUGGEST:
             break
-        if c not in chosen and not close(c, chosen, SAME):
+        if c not in chosen and not food_full(c) and not close(c, chosen, SAME):
             c['weak'] = True
             chosen.append(c)
     # Each candidate that repeats a better one is marked, so the
