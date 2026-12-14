@@ -7476,3 +7476,11 @@ Jonathan asked how visitors use the coworking pages. 83% of visits that land on 
 Jonathan, looking at the preview: the compare line "just takes the user to the uluwatu locations page, with everything selected", and on the rows of other spaces "is it possible to have there be left and right arrows on each here, so a user could flick between photos".
 - The line now links to /locations/<slug>?type=coworking. The area page reads ?type=coworking or ?type=cafe and opens with that kind chosen (the chip shows as on, and can be taken off). No other page uses the address yet.
 - In the preview, each card in "Also in <area>" and in the cafe page's coworking row takes that page's own photos (up to 8) and gets a previous and a next arrow: 8px corners, shown on hover on a computer, always on a phone. A press changes the photo and does not open the space. Counted as nearby_photo.
+
+## 14 Dec 2026: cafe pages on a phone, one "Good to know" card under the map (compare preview)
+Jonathan, on a phone screenshot of The Cashew Tree (two round icons with no words, then a plain "Prices" list): "can we make this area better on mobile for users". Shown now / A (labelled buttons, prices card) / B (one card); he chose B: "option B is really good".
+- Behind the same switch as the compare preview (?compare=1), cafe pages, phones only (767px and under). Computers are unchanged.
+- One card, "Good to know": WiFi (speed, or "Not tested yet", with a "Test it" button that opens the same test as the WiFi card), Cappuccino, Food. A row with nothing to show is left out.
+- The WiFi card and the old Prices list are hidden on a phone when the card is there. The two round icons (the space's link and Google Maps) are hidden only when the page has its "Visit <name>" box, which already carries Get directions and Visit website.
+- Counted: good_to_know_wifi_test.
+- Also: the nearby cards say "WiFi", as the rest of the site does (they said "Wi-Fi").

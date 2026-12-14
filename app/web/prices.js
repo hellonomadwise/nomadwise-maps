@@ -2404,6 +2404,25 @@
       '.nwv2-card:hover .nwv2-pn,.nwv2-pn:focus-visible{opacity:1}',
       '.nwv2-pn:hover{background:#fff;color:#FF444F}',
       '@media (hover:none){.nwv2-pn{opacity:1}}',
+      '.nwv2-gtk{display:none}',
+      '@media (max-width:767px){' +
+        '.nwv2-gtk{display:block;margin:24px 0 8px}' +
+        '.nwv2-gtk[hidden]{display:none}' +
+        '.nwv2-gk{border:1px solid #E3E5E8;border-radius:8px;padding:2px 14px}' +
+        '.nwv2-gr{display:flex;align-items:center;gap:12px;padding:11px 0;font-family:Roboto,sans-serif}' +
+        '.nwv2-gr[hidden]{display:none}' +
+        '.nwv2-gr:not([hidden])~.nwv2-gr{border-top:1px solid #E3E5E8}' +
+        '.nwv2-gr i{flex:0 0 34px;width:34px;height:34px;border-radius:8px;background:#FFF1F2;color:#FF444F;display:flex;align-items:center;justify-content:center;font-style:normal}' +
+        '.nwv2-gr i svg{width:18px;height:18px}' +
+        '.nwv2-gr span{flex:1;min-width:0;color:#5E6670;font-size:15px;line-height:1.35}' +
+        '.nwv2-gr span small{display:block;font-size:12.5px;color:#7A828C}' +
+        '.nwv2-gr b{font-size:15.5px;font-weight:700;color:#2C2C2C;white-space:nowrap}' +
+        '.nwv2-gr b.no{font-weight:400;color:#5E6670;font-size:14.5px}' +
+        '.nwv2-gb{flex:none;border:1px solid #D1D5DB;border-radius:8px;background:#fff;color:#2C2C2C;font:500 13.5px/1 Roboto,sans-serif;padding:8px 11px;cursor:pointer;white-space:nowrap}' +
+        '.nwv2-gb:hover{color:#FF444F;border-color:#FF444F}' +
+        '.nwv2-gtk-on .left-column .nwv2-wifi,.nwv2-gtk-on .left-column .div-block-80>.modal-prices-div{display:none!important}' +
+        '.nwv2-gtk-box .left-column .div-block-80>.modal-link-circles-container{display:none!important}' +
+      '}',
       '.nwv2-cmp{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:2px;color:#2C2C2C;font-weight:500;text-decoration:none;font-size:14.5px;line-height:1.5}',
       '.nwv2-cmp:hover{color:#FF444F}',
       '.nwv2-cmp i{font-style:normal;background:#FFF1F2;color:#FF444F;border-radius:8px;padding:1px 7px;font-size:12.5px;font-weight:700}',
@@ -3038,7 +3057,7 @@
     var away = isFinite(m) ? (m < 1000 ? Math.max(50, Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1).replace(/\.0$/, '') + ' km') + ' from ' + from : '';
     var rate = s.rating ? '<span class="nwv2-rate"><i aria-hidden="true">\u2605</i> ' + esc(String(s.rating)) + (s.reviews ? ' (' + esc(String(s.reviews)) + ')' : '') + ' on Google</span>' : '';
     var w = Number(s.wifi);
-    var wifi = isFinite(w) && w >= 1 ? '<span>Wi-Fi ' + Math.round(w) + ' Mbps</span>' : '';
+    var wifi = isFinite(w) && w >= 1 ? '<span>WiFi ' + Math.round(w) + ' Mbps</span>' : '';
     var price = nearPrice(s.prices);
     return '<a class="nwv2-card" href="/coworking/' + esc(s.slug) + '" data-slug="' + esc(s.slug) + '">' +
       '<div class="nwv2-pic" aria-hidden="true">' + (s.featured ? '<em class="nwv2-ft">Featured</em>' : '') + '</div><div class="nwv2-tx"><b>' + esc(s.name) + '</b>' +
@@ -3119,6 +3138,69 @@
       el.addEventListener('click', function () { track('compare_link_click', { slug: SLUG, to: a.slug, more: n }); });
       track('compare_link_shown', { slug: SLUG, more: n });
     }).catch(function () {});
+  }
+  // Cafe page on a phone, preview: one "Good to know" card under the map
+  // (Jonathan, 14 Dec 2026, on the two round icons and the plain Prices
+  // list: "can we make this area better on mobile"; he chose the single
+  // card, "option B is really good"). WiFi, cappuccino and food share
+  // one card. The two round icons go, since Get directions and Visit
+  // website are in the Visit box at the top; they stay where a page has
+  // no Visit box. The WiFi row's button opens the same test as before.
+  function v2Know() {
+    if (!CMP || !CAFE || document.querySelector('.nwv2-gtk')) return;
+    var col = document.querySelector('.left-column .div-block-80');
+    if (!col) return;
+    var circ = col.querySelector('.modal-link-circles-container');
+    var old = col.querySelector('.modal-prices-div');
+    var food = '';
+    if (old) {
+      var cells = [].slice.call(old.querySelectorAll('.w-layout-cell')).filter(function (c) { return !(c.closest && c.closest('.w-condition-invisible')); });
+      cells.forEach(function (c, i) {
+        if (/^food price/i.test(String(c.textContent || '').trim()) && cells[i + 1]) food = String(cells[i + 1].textContent || '').replace(/\s+/g, ' ').trim();
+      });
+    }
+    if (food.length > 24) food = '';
+    var CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>';
+    var FORK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"/><path d="M17 3c-2 2-3 4-3 7h3zM17 10v11"/></svg>';
+    var sec = document.createElement('section');
+    sec.className = 'nwv2-sec nwv2-gtk';
+    sec.setAttribute('aria-label', 'Good to know');
+    sec.innerHTML = '<h2>Good to know</h2><div class="nwv2-gk">' +
+      '<div class="nwv2-gr nwv2-gw" hidden></div>' +
+      (V2.coffee ? '<div class="nwv2-gr"><i>' + CUP + '</i><span>Cappuccino</span><b>' + esc(V2.coffee) + '</b></div>' : '') +
+      (food ? '<div class="nwv2-gr"><i>' + FORK + '</i><span>Food</span><b>' + esc(food) + '</b></div>' : '') + '</div>';
+    var at = circ || old || col.querySelector('.nwv2-wifi');
+    if (at && at.parentNode === col) col.insertBefore(sec, at); else col.appendChild(sec);
+    var row = sec.querySelector('.nwv2-gw'), card = sec.querySelector('.nwv2-gk');
+    var show = function () { sec.hidden = !card.querySelector('.nwv2-gr:not([hidden])'); };
+    show();
+    document.body.classList.add('nwv2-gtk-on');
+    if (document.querySelector('.nwv2-cafebox')) document.body.classList.add('nwv2-gtk-box');
+    // The WiFi row mirrors the WiFi card, which is drawn a moment later
+    // and again after a test.
+    var tries = 0, seen = null;
+    var sync = function () {
+      var n = seen.querySelector('.nwv2-wn'), b = seen.querySelector('button'), sb = seen.querySelector('.nwv2-ws');
+      if (!n || !b) return;
+      var has = !n.classList.contains('s');
+      var sub = sb && /^Tested /.test(String(sb.textContent || '')) ? String(sb.textContent).trim() : '';
+      row.innerHTML = '<i>' + WIFI_IC + '</i><span>WiFi' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><b' + (has ? '' : ' class="no"') + '>' + esc(has ? String(n.textContent).trim() : 'Not tested yet') + '</b>' +
+        '<button type="button" class="nwv2-gb">Test it</button>';
+      row.hidden = false;
+      row.querySelector('button').addEventListener('click', function () {
+        track('good_to_know_wifi_test', { slug: SLUG });
+        var real = seen.querySelector('button');
+        if (real) real.click();
+      });
+      show();
+    };
+    var find = setInterval(function () {
+      seen = document.querySelector('.left-column .nwv2-wifi');
+      if (seen || ++tries > 40) clearInterval(find);
+      if (!seen) return;
+      sync();
+      if (window.MutationObserver) new MutationObserver(sync).observe(seen, { childList: true });
+    }, 250);
   }
   // Cafe page, preview: coworking spaces nearby, after What's here.
   function v2Cowork(name) {
@@ -4330,6 +4412,7 @@
       v2Nearby();
       v2Compare();
       v2Cowork(name);
+      v2Know();
       v2Claim();
       v2MapSoon();
       v2Wide();
