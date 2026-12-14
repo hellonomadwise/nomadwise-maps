@@ -2398,6 +2398,12 @@
       '.nwv2-card{display:block;color:#2C2C2C;text-decoration:none}',
       '.nwv2-pic{position:relative}',
       '.nwv2-ft{position:absolute;left:8px;top:8px;background:#fff;color:#2C2C2C;border-radius:8px;padding:3px 8px;font:700 11.5px/1.4 Roboto,sans-serif;font-style:normal}',
+      '.nwv2-pn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.94);color:#2C2C2C;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(20,32,50,.25);opacity:0;transition:opacity .15s}',
+      '.nwv2-pn-l{left:8px}', '.nwv2-pn-r{right:8px}',
+      '.nwv2-pn svg{width:16px;height:16px;display:block}', '.nwv2-pn-l svg{transform:rotate(180deg)}',
+      '.nwv2-card:hover .nwv2-pn,.nwv2-pn:focus-visible{opacity:1}',
+      '.nwv2-pn:hover{background:#fff;color:#FF444F}',
+      '@media (hover:none){.nwv2-pn{opacity:1}}',
       '.nwv2-cmp{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:2px;color:#2C2C2C;font-weight:500;text-decoration:none;font-size:14.5px;line-height:1.5}',
       '.nwv2-cmp:hover{color:#FF444F}',
       '.nwv2-cmp i{font-style:normal;background:#FFF1F2;color:#FF444F;border-radius:8px;padding:1px 7px;font-size:12.5px;font-weight:700}',
@@ -3038,13 +3044,54 @@
       '<div class="nwv2-pic" aria-hidden="true">' + (s.featured ? '<em class="nwv2-ft">Featured</em>' : '') + '</div><div class="nwv2-tx"><b>' + esc(s.name) + '</b>' +
       rate + wifi + (away ? '<span>' + esc(away) + '</span>' : '') + (price ? '<span class="nwv2-cp">' + esc(price) + '</span>' : '') + '</div></a>';
   }
+  // The cards' photos, fetched only when the row comes near the screen.
+  // Each card takes that page's own photos, with arrows to flick through
+  // them without leaving the page (Jonathan, 14 Dec 2026: "left and right
+  // arrows on each ... so a user could flick between photos").
   function nearPics(sec) {
+    var CH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>';
     var load = function () {
       [].slice.call(sec.querySelectorAll('a.nwv2-card')).forEach(function (a) {
-        fetch('/coworking/' + a.getAttribute('data-slug')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-          var mm = /<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i.exec(t || '') ||
-            /<meta[^>]+content="([^"]+)"[^>]+property="og:image"/i.exec(t || '');
-          if (mm && /^https:\/\//i.test(mm[1])) a.querySelector('.nwv2-pic').style.backgroundImage = 'url("' + mm[1].replace(/"/g, '%22') + '")';
+        var pic = a.querySelector('.nwv2-pic'), to = a.getAttribute('data-slug');
+        var nm = (a.querySelector('.nwv2-tx b') || {}).textContent || 'this space';
+        fetch('/coworking/' + to).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+          if (!t || !pic) return;
+          var list = [];
+          try {
+            var d = new DOMParser().parseFromString(t, 'text/html');
+            [].slice.call(d.querySelectorAll('.gallery__component img.gallery__image, .image-div-mobile .w-slide img')).forEach(function (im) {
+              var u = im.getAttribute('src') || im.getAttribute('data-src') || '';
+              if (im.closest && im.closest('.w-condition-invisible')) return;
+              if (/^https:\/\//i.test(u) && list.indexOf(u) < 0 && list.length < 8) list.push(u);
+            });
+          } catch (e) {}
+          var mm = /<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i.exec(t) ||
+            /<meta[^>]+content="([^"]+)"[^>]+property="og:image"/i.exec(t);
+          if (!list.length && mm && /^https:\/\//i.test(mm[1])) list.push(mm[1]);
+          if (!list.length) return;
+          var at = 0;
+          var show = function () { pic.style.backgroundImage = 'url("' + list[at].replace(/"/g, '%22') + '")'; };
+          show();
+          if (list.length < 2) return;
+          pic.removeAttribute('aria-hidden');
+          [[-1, 'Previous', 'l'], [1, 'Next', 'r']].forEach(function (k) {
+            var b = document.createElement('span');
+            b.className = 'nwv2-pn nwv2-pn-' + k[2];
+            b.setAttribute('role', 'button');
+            b.setAttribute('tabindex', '0');
+            b.setAttribute('aria-label', k[1] + ' photo of ' + nm);
+            b.innerHTML = CH;
+            var go = function (e) {
+              e.preventDefault(); e.stopPropagation();
+              at = (at + k[0] + list.length) % list.length;
+              show();
+              try { new Image().src = list[(at + k[0] + list.length) % list.length]; } catch (x) {}
+              track('nearby_photo', { slug: SLUG, to: to });
+            };
+            b.addEventListener('click', go);
+            b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+            pic.appendChild(b);
+          });
         }).catch(function () {});
       });
     };
@@ -3065,7 +3112,8 @@
       if (!a || !a.slug || !a.name || !(n > 0) || document.querySelector('.nwv2-cmp')) return;
       var el = document.createElement('a');
       el.className = 'nwv2-cmp';
-      el.href = '/locations/' + encodeURIComponent(a.slug);
+      // The area page opens on coworking spaces only (Jonathan, 14 Dec 2026).
+      el.href = '/locations/' + encodeURIComponent(a.slug) + '?type=coworking';
       el.innerHTML = '<i aria-hidden="true">' + n + '</i><span>Compare with ' + n + ' more coworking space' + (n === 1 ? '' : 's') + ' in ' + esc(a.name) + '</span>';
       facts.appendChild(el);
       el.addEventListener('click', function () { track('compare_link_click', { slug: SLUG, to: a.slug, more: n }); });
@@ -3311,6 +3359,7 @@
       });
       // Each card's photo is that page's own share picture, fetched only
       // when the section comes near the screen.
+      if (CMP) { nearPics(sec); return; }
       var load = function () {
         [].slice.call(sec.querySelectorAll('a.nwv2-card')).forEach(function (a) {
           fetch('/coworking/' + a.getAttribute('data-slug')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {

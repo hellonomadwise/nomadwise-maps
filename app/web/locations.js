@@ -190,6 +190,14 @@
     STRIP_ME = localStorage.getItem('nwl_strip') === '1';
   } catch (e) {}
   try { var sm = localStorage.getItem('nwl_map'); if (sm === 'big' || sm === 'off' || sm === 'normal') S.map = sm; } catch (e) {}
+  // A link can open the page on one kind of space: ...?type=coworking or
+  // ...?type=cafe. The listing page's "Compare with N more coworking
+  // spaces in <area>" uses it (Jonathan, 14 Dec 2026: it "just takes the
+  // user to the uluwatu locations page, with everything selected").
+  try {
+    var tq = /[?&]type=(coworking|cafe)(&|$)/.exec(location.search || '');
+    if (tq) S.chips[tq[1] === 'cafe' ? 'cafe' : 'coworking space'] = 1;
+  } catch (e) {}
 
   function wide() { return window.innerWidth >= 992; }
 

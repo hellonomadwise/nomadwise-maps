@@ -7471,3 +7471,8 @@ Jonathan asked how visitors use the coworking pages. 83% of visits that land on 
 - A Premium page still shows no other space and no compare line.
 - New function page_nearby_plus(slug) (same, cowork, area). page_nearby is unchanged, so the live page and the "also send your request" offer are as before.
 - Counted: compare_link_shown, compare_link_click, cowork_row_shown, nearby_click with kind "cowork".
+
+## 14 Dec 2026: compare preview, the link opens on coworking only; photo arrows on the cards
+Jonathan, looking at the preview: the compare line "just takes the user to the uluwatu locations page, with everything selected", and on the rows of other spaces "is it possible to have there be left and right arrows on each here, so a user could flick between photos".
+- The line now links to /locations/<slug>?type=coworking. The area page reads ?type=coworking or ?type=cafe and opens with that kind chosen (the chip shows as on, and can be taken off). No other page uses the address yet.
+- In the preview, each card in "Also in <area>" and in the cafe page's coworking row takes that page's own photos (up to 8) and gets a previous and a next arrow: 8px corners, shown on hover on a computer, always on a phone. A press changes the photo and does not open the space. Counted as nearby_photo.
