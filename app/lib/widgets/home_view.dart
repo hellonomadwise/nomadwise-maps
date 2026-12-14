@@ -337,6 +337,14 @@ class _HomeViewState extends State<HomeView> {
         '${pace.isEmpty ? '' : ', $pace'}';
   }
 
+  /// A month's total: for Shown in Google, listing pages ('n') plus the
+  /// country, city and area pages ('dir', tracked from 14 Dec 2026).
+  static double _tot(Map<String, dynamic>? r) => _num(r?['n']) + _num(r?['dir']);
+
+  /// The directory pages' colours on Shown in Google.
+  static const _orange = Color(0xFFE08A2E);
+  static const _orangeSoFar = Color(0xFFF2C893);
+
   /// The months that are complete; the current month so far is left out.
   List<Map<String, dynamic>> _full(String key) =>
       [for (final r in _list(key)) if (r['so_far'] != true) r];
@@ -361,7 +369,7 @@ class _HomeViewState extends State<HomeView> {
     final last = _date(r?['last_day']);
     if (r == null || m == null || last == null || last.day < 3) return null;
     final days = DateTime(m.year, m.month + 1, 0).day;
-    return _num(r['n']) * days / last.day;
+    return _tot(r) * days / last.day;
   }
 
   /// "December so far 55k (to 11 Dec), on pace for 156k".
@@ -372,7 +380,7 @@ class _HomeViewState extends State<HomeView> {
     final last = _date(r['last_day']);
     final pace = _pace(key);
     return '${m == null ? 'This month' : DateFormat('MMMM').format(m)} so far '
-        '${key == 'views' ? _whole(_num(r['n']).round()) : _short(_num(r['n']))}'
+        '${key == 'views' ? _whole(_num(r['n']).round()) : _short(_tot(r))}'
         '${last == null ? '' : ' (to ${DateFormat('d MMM').format(last)})'}'
         '${pace.isEmpty ? '' : ', $pace'}';
   }
@@ -380,8 +388,17 @@ class _HomeViewState extends State<HomeView> {
   Widget _monthsChart(String key) => HomeBarChart(
         columns: [
           for (final r in _list(key))
-            BarColumn(_monthName(r['month']),
-                [(_num(r['n']), r['so_far'] == true ? _blueSoFar : _blue)],
+            BarColumn(_monthName(r['month']), [
+              (_num(r['n']), r['so_far'] == true ? _blueSoFar : _blue),
+              if (_num(r['dir']) > 0)
+                (_num(r['dir']), r['so_far'] == true ? _orangeSoFar : _orange),
+            ],
+                split: _num(r['dir']) > 0
+                    ? [
+                        ('Listing pages', _num(r['n']), _blue),
+                        ('City and area pages', _num(r['dir']), _orange),
+                      ]
+                    : const [],
                 title: r['so_far'] == true
                     ? _soFarTitle(key, r)
                     : _monthFull(r['month']),
@@ -435,7 +452,7 @@ class _HomeViewState extends State<HomeView> {
     if (rows.isEmpty) return '';
     final last = rows.last;
     final d = _date(last['month']);
-    return '${_short(_num(last['n']))} in ${d == null ? '' : DateFormat('MMMM').format(d)}';
+    return '${_short(_tot(last))} in ${d == null ? '' : DateFormat('MMMM').format(d)}';
   }
 
   /// Where we stand before its numbers have come: the cards' shapes in
@@ -514,6 +531,7 @@ class _HomeViewState extends State<HomeView> {
       _Card(
           child: _Titled(
               title: 'Shown in Google',
+              sub: 'orange = city & area pages',
               foot: [_lastMonth('google'), _soFarFoot('google')]
                   .where((s) => s.isNotEmpty)
                   .join('\n'),
@@ -576,7 +594,7 @@ class _HomeViewState extends State<HomeView> {
                 child: tile(target > 0 ? '$now of $target' : '$now', 'claims this month')),
             SizedBox(
                 width: w,
-                child: tile(_short(_num(gLast?['n'])), 'shown in Google, ${month(gLast)}')),
+                child: tile(_short(_tot(gLast)), 'shown in Google, ${month(gLast)}')),
             SizedBox(
                 width: w,
                 child: tile(_whole(_num(vLast?['n'])), 'page views, ${month(vLast)}')),
