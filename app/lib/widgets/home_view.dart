@@ -350,12 +350,18 @@ class _HomeViewState extends State<HomeView> {
   /// "on pace for 156k": the month so far spread over the whole month,
   /// by the last day the figures reach (Google's run 2 to 3 days behind).
   String _pace(String key) {
+    final p = _paceValue(key);
+    return p == null ? '' : 'on pace for ${_short(p)}';
+  }
+
+  /// The whole month at the pace so far, once 3 days are in.
+  double? _paceValue(String key) {
     final r = _thisMonth(key);
     final m = _date(r?['month']);
     final last = _date(r?['last_day']);
-    if (r == null || m == null || last == null || last.day < 3) return '';
+    if (r == null || m == null || last == null || last.day < 3) return null;
     final days = DateTime(m.year, m.month + 1, 0).day;
-    return 'on pace for ${_short(_num(r['n']) * days / last.day)}';
+    return _num(r['n']) * days / last.day;
   }
 
   /// "December so far 55k (to 11 Dec), on pace for 156k".
@@ -378,7 +384,8 @@ class _HomeViewState extends State<HomeView> {
                 [(_num(r['n']), r['so_far'] == true ? _blueSoFar : _blue)],
                 title: r['so_far'] == true
                     ? _soFarTitle(key, r)
-                    : _monthFull(r['month'])),
+                    : _monthFull(r['month']),
+                pace: r['so_far'] == true ? _paceValue(key) : null),
         ],
         unit: key == 'google' ? 'times shown' : '',
         compare: true,
@@ -397,6 +404,7 @@ class _HomeViewState extends State<HomeView> {
                 title: r['so_far'] == true
                     ? _soFarTitle('views', r)
                     : _monthFull(r['month']),
+                pace: r['so_far'] == true ? _paceValue('views') : null,
                 split: [
                   ('Older pages', math.max(0.0, _num(r['n']) - _num(r['new'])), _blue),
                   ('New since Sep', _num(r['new']), Brand.success),
@@ -1665,8 +1673,11 @@ class BarColumn {
   final List<(double, Color)> parts;
   final String? title;
   final List<(String, double, Color)> split;
+  /// For the month so far: the whole month at its current pace, so the
+  /// hover box compares like with like (a half month is always lower).
+  final double? pace;
   const BarColumn(this.label, this.parts,
-      {this.title, this.split = const []});
+      {this.title, this.split = const [], this.pace});
   double get total => parts.fold(0.0, (s, p) => s + p.$1);
 }
 
@@ -1749,10 +1760,11 @@ class HomeBarChart extends StatelessWidget {
     }
     if (compare && i > 0) {
       final before = columns[i - 1].total;
+      final pace = columns[i].pace;
       if (before > 0) {
-        final ch = ((total - before) / before * 100).round();
+        final ch = (((pace ?? total) - before) / before * 100).round();
         spans.add(TextSpan(
-            text: '\n${ch >= 0 ? '+' : ''}$ch% on ${columns[i - 1].title ?? columns[i - 1].label}',
+            text: '\n${pace != null ? 'On pace: ' : ''}${ch >= 0 ? '+' : ''}$ch% on ${columns[i - 1].title ?? columns[i - 1].label}',
             style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
