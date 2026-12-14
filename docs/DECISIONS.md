@@ -7484,3 +7484,4 @@ Jonathan, on a phone screenshot of The Cashew Tree (two round icons with no word
 - The WiFi card and the old Prices list are hidden on a phone when the card is there. The two round icons (the space's link and Google Maps) are hidden only when the page has its "Visit <name>" box, which already carries Get directions and Visit website.
 - Counted: good_to_know_wifi_test.
 - Also: the nearby cards say "WiFi", as the rest of the site does (they said "Wi-Fi").
+- Same day, found on the live check: the Food row read the whole cell, which also holds a hidden "(click to add)" link, so it would have shown "$$(click to add)". It now reads the value alone, and shows no Food row when the value is empty.

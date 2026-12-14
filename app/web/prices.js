@@ -3156,7 +3156,15 @@
     if (old) {
       var cells = [].slice.call(old.querySelectorAll('.w-layout-cell')).filter(function (c) { return !(c.closest && c.closest('.w-condition-invisible')); });
       cells.forEach(function (c, i) {
-        if (/^food price/i.test(String(c.textContent || '').trim()) && cells[i + 1]) food = String(cells[i + 1].textContent || '').replace(/\s+/g, ' ').trim();
+        if (!/^food price/i.test(String(c.textContent || '').trim()) || !cells[i + 1]) return;
+        // The value only: the cell also holds a hidden "(click to add)"
+        // link, which shows when the value is empty.
+        var v = cells[i + 1].querySelector('.text-block-104');
+        if (!v) {
+          v = cells[i + 1].cloneNode(true);
+          [].slice.call(v.querySelectorAll('a,.w-condition-invisible')).forEach(function (x) { x.parentNode.removeChild(x); });
+        }
+        food = String(v.textContent || '').replace(/\s+/g, ' ').trim();
       });
     }
     if (food.length > 24) food = '';
