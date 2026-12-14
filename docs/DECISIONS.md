@@ -7485,3 +7485,6 @@ Jonathan, on a phone screenshot of The Cashew Tree (two round icons with no word
 - Counted: good_to_know_wifi_test.
 - Also: the nearby cards say "WiFi", as the rest of the site does (they said "Wi-Fi").
 - Same day, found on the live check: the Food row read the whole cell, which also holds a hidden "(click to add)" link, so it would have shown "$$(click to add)". It now reads the value alone, and shows no Food row when the value is empty.
+
+## 14 Dec 2026: the compare changes are live for all visitors
+Jonathan, after looking at the preview on computer and phone: "yes switch on for all visitors". CMP is now on by default in prices.js: the compare line on coworking pages, coworking spaces on cafe pages, Premium first with Featured, WiFi and photo arrows on the nearby cards, and the "Good to know" card on cafe pages on a phone. ...?compare=0 switches them off in one browser, ?compare=1 back on; setting CMP to false takes them off for everyone. A Premium page still shows no other space.

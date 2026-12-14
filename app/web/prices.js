@@ -2294,8 +2294,7 @@
     PREVIEW = localStorage.getItem('nw_preview') !== '0';
   } catch (e) {}
 
-  // "Compare" preview (Jonathan, 14 Dec 2026: "yes, go for it"). Off for
-  // visitors. ...?compare=1 turns it on in that browser, ?compare=0 off.
+  // "Compare" (Jonathan, 14 Dec 2026: "yes, go for it").
   //  - Coworking page: one line under the facts, "Compare with N more
   //    coworking spaces in <area>", leading to the area's own page. The
   //    space's page stays its own; comparing happens on the area page.
@@ -2304,12 +2303,16 @@
   //  - Every row of other spaces: Nomadwise Premium first, marked
   //    Featured, and each card shows its Wi-Fi speed.
   // A Premium page still shows no other space and no compare line.
-  var CMP = false;
+  // LIVE FOR EVERYONE from 14 Dec 2026 (Jonathan: "yes switch on for all
+  // visitors"). The switch stays as a way back: ...?compare=0 shows the
+  // page without these in that browser, ?compare=1 returns them. To take
+  // them off for all visitors, set CMP to false here.
+  var CMP = true;
   try {
     var cq = new URLSearchParams(location.search).get('compare');
     if (cq === '1') localStorage.setItem('nw_compare', '1');
-    if (cq === '0') localStorage.removeItem('nw_compare');
-    CMP = localStorage.getItem('nw_compare') === '1';
+    if (cq === '0') localStorage.setItem('nw_compare', '0');
+    CMP = localStorage.getItem('nw_compare') !== '0';
   } catch (e) {}
 
   // No flash of the old layout (Jonathan, 26 Nov 2026: "for a split
