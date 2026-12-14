@@ -478,6 +478,7 @@
     if (types.length && !types.some(function (t) { return c.feat[t]; })) return false;
     return true;
   }
+  function opened(c) { var r = DATA && DATA[c.slug]; return (r && r.pv) || 0; }
   function sorted(list) {
     var s = S.sort, l = list.slice();
     function feat(a, b) { return (b.premium ? 1 : 0) - (a.premium ? 1 : 0); }
@@ -490,11 +491,14 @@
     else if (s === 'az') by(function (c) { return c.name.toLowerCase(); }, 1);
     else if (s === 'za') by(function (c) { return c.name.toLowerCase(); }, -1);
     else if (s === 'cheap') by(function (c) { var k = coffee(c); return k && CAP && k.cur === CAP.cur ? k.n : Infinity; }, 1);
-    // Before a visitor picks a sort, Featured (Premium) spaces come first,
-    // then the page's own order (Jonathan, 7 Dec 2026). A sort the
-    // visitor picks is followed as chosen (Jonathan, 7 Dec: Featured not
-    // forced first under a chosen sort).
-    else l.sort(function (a, b) { return feat(a, b) || a.idx - b.idx; });
+    // Before a visitor picks a sort, Featured (Premium) spaces come first
+    // (Jonathan, 7 Dec 2026), then the spaces visitors open most in the
+    // last 90 days ('pv' in spaces.json), then the page's own order
+    // (Jonathan, 14 Dec 2026: Victoria visitors were scrolling past four
+    // "Price on request" offices to the cafes). A sort the visitor picks
+    // is followed as chosen (Jonathan, 7 Dec: Featured not forced first
+    // under a chosen sort).
+    else l.sort(function (a, b) { return feat(a, b) || opened(b) - opened(a) || a.idx - b.idx; });
     return l;
   }
   // The cards on show: this area's, or after "Search this area" every
@@ -507,6 +511,25 @@
       ROWS.forEach(function (r) { if (!BY[r.s] && inBox([r.a, r.o], b)) list.push(outCard(r)); });
     }
     return sorted(list.filter(match));
+  }
+  // A page with cafes only (no coworking space listed) still comes up for
+  // "<place> coworking" searches, so it says so and points to the cafe
+  // with the fastest WiFi (Jonathan, 14 Dec 2026: Koh Lanta, whose only
+  // coworking space asked to be taken off, gets most of its Google
+  // visits from "koh lanta coworking").
+  function noteSync() {
+    var el = root && root.querySelector('.nwl-note');
+    if (!el) return;
+    var on = !COUNTRY && !S.area && CARDS.length >= 2 && CARDS.every(function (c) { return c.cafe; });
+    if (on && !el.innerHTML) {
+      var best = null;
+      CARDS.forEach(function (c) { if (c.wifi > 0 && (!best || c.wifi > best.wifi)) best = c; });
+      var where = placeName || 'this area';
+      el.innerHTML = '<b>Looking for a coworking space?</b> None in ' + esc(where) + ' is listed yet. ' +
+        'These cafes are good places to work on a laptop' +
+        (best ? ', and <a href="/coworking/' + esc(best.slug) + '">' + esc(best.name) + '</a> has the fastest WiFi here, ' + Math.round(best.wifi) + ' Mbps.' : '.');
+    }
+    el.hidden = !on;
   }
   function inBox(p, b) { return p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3]; }
 
@@ -764,6 +787,7 @@
     if (cbn) { cbn.textContent = nOn ? String(nOn) : ''; cbn.hidden = !nOn; }
     var cbf = root.querySelector('.nwl-cbf');
     if (cbf) cbf.hidden = !ch || few;
+    noteSync();
     var cnt = root.querySelector('.nwl-count');
     var total = S.area ? list.length : CARDS.length;
     if (S.loc !== null && !S.area) {
@@ -837,6 +861,10 @@
     '.nwl-chip.on:hover{background:var(--rh,#E63B45);border-color:var(--rh,#E63B45)}',
     '.nwl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 16px;min-height:40px}',
     '.nwl-count{font-size:14px;color:var(--g);margin-right:auto}',
+    '.nwl-note{margin:4px 0 16px;padding:12px 14px;border:1px solid #E5E7EB;border-radius:8px;background:#FAFAFA;font-size:15px;line-height:1.5;color:var(--d)}',
+    '.nwl-note b{font-weight:600}',
+    '.nwl-note a{color:var(--d);font-weight:500;text-decoration:none}',
+    '.nwl-note a:hover{color:#FF444F}',
     '.nwl-count b{color:var(--d);font-weight:500}',
     '.nwl-clear,.nwl-back{border:0;background:none;padding:0 0 0 8px;font:500 14px Roboto,system-ui,sans-serif;color:var(--d);cursor:pointer}',
     '.nwl-clear:hover,.nwl-back:hover{color:var(--r)}',
@@ -1561,6 +1589,7 @@
       '<option value="az">Name (A/Z)</option><option value="za">Name (Z/A)</option></select>' +
       '<div class="nwl-qw">' + ico(I.search) + '<input class="nwl-q" type="search" placeholder="Search..." aria-label="Search" autocomplete="off"></div>' +
       '<button type="button" class="nwl-btn nwl-show">' + ico(I.map) + 'Show map</button></div></div>' +
+      '<p class="nwl-note" hidden></p>' +
       '<div class="nwl-body"><div class="nwl-grid"></div><aside class="nwl-mapcol" aria-label="Map"></aside></div>' +
       '<div class="nwl-about"></div>';
     grid = root.querySelector('.nwl-grid');
