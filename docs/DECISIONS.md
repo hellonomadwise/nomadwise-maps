@@ -7461,3 +7461,13 @@ Jonathan, on a suggested set with an iced coffee and a frappe as photos 4 and 5:
 
 ## 14 Dec 2026: a free claim sent twice is one claim (migration 406)
 Herb Library's free claim came in twice, ten minutes apart, from the same address for the same place, and made two cards. Rejecting the spare would have emailed "we could not confirm the claim", so it was closed by hand (status abandoned, no email). Jonathan: "yes please add that". start_claim now hands back the first claim when a free claim from the same email for the same space (same listing; for a new space the same Google place, or failing that the same name) is still waiting: the form shows its usual thank-you page and no second card, email or phone notice is made ('already': true in the reply). Tested in a rolled-back transaction: a repeat (email in other case) returned the first claim; a different space still made a new one.
+
+## 14 Dec 2026: "compare" preview on listing pages (migration 407)
+Jonathan asked how visitors use the coworking pages. 83% of visits that land on a listing leave from it, 3% use "Also in <area>", and half of listing traffic is cafe pages, which lead nowhere. He was shown three mock-ups and asked "what would trip advisor do"; decision ("yes, go for it"): the space's own page stays its own, comparing happens on the area page, and cafe pages send visitors on to coworking spaces.
+- Behind a switch, off for visitors: ...?compare=1 turns it on in that browser, ?compare=0 off.
+- Coworking page: one line under the facts, "Compare with N more coworking spaces in <area>", linking to the area's own page (/locations/<slug>). "Also in <area>" stays at the bottom, as decided on 26 Nov.
+- Cafe page: "Coworking spaces near <cafe>" after What's here, up to 3 within 5 km.
+- Every row of other spaces: Nomadwise Premium first, marked Featured; each card shows its Wi-Fi speed.
+- A Premium page still shows no other space and no compare line.
+- New function page_nearby_plus(slug) (same, cowork, area). page_nearby is unchanged, so the live page and the "also send your request" offer are as before.
+- Counted: compare_link_shown, compare_link_click, cowork_row_shown, nearby_click with kind "cowork".

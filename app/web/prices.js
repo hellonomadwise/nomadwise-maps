@@ -2294,6 +2294,24 @@
     PREVIEW = localStorage.getItem('nw_preview') !== '0';
   } catch (e) {}
 
+  // "Compare" preview (Jonathan, 14 Dec 2026: "yes, go for it"). Off for
+  // visitors. ...?compare=1 turns it on in that browser, ?compare=0 off.
+  //  - Coworking page: one line under the facts, "Compare with N more
+  //    coworking spaces in <area>", leading to the area's own page. The
+  //    space's page stays its own; comparing happens on the area page.
+  //  - Cafe page: "Coworking spaces near <cafe>" after What's here.
+  //    Cafes take no requests, so this is where their visitors go on.
+  //  - Every row of other spaces: Nomadwise Premium first, marked
+  //    Featured, and each card shows its Wi-Fi speed.
+  // A Premium page still shows no other space and no compare line.
+  var CMP = false;
+  try {
+    var cq = new URLSearchParams(location.search).get('compare');
+    if (cq === '1') localStorage.setItem('nw_compare', '1');
+    if (cq === '0') localStorage.removeItem('nw_compare');
+    CMP = localStorage.getItem('nw_compare') === '1';
+  } catch (e) {}
+
   // No flash of the old layout (Jonathan, 26 Nov 2026: "for a split
   // second it shows the old template widths, and then moves to the new
   // one"). The page's own layout arrives first and the new one is built
@@ -2378,6 +2396,12 @@
       // round the card (Jonathan, 26 Nov 2026: the boxed cards with a
       // shallow photo "look too wide somehow").
       '.nwv2-card{display:block;color:#2C2C2C;text-decoration:none}',
+      '.nwv2-pic{position:relative}',
+      '.nwv2-ft{position:absolute;left:8px;top:8px;background:#fff;color:#2C2C2C;border-radius:8px;padding:3px 8px;font:700 11.5px/1.4 Roboto,sans-serif;font-style:normal}',
+      '.nwv2-cmp{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:2px;color:#2C2C2C;font-weight:500;text-decoration:none;font-size:14.5px;line-height:1.5}',
+      '.nwv2-cmp:hover{color:#FF444F}',
+      '.nwv2-cmp i{font-style:normal;background:#FFF1F2;color:#FF444F;border-radius:8px;padding:1px 7px;font-size:12.5px;font-weight:700}',
+      '@media (min-width:768px){.nwv2-cowork .nwv2-near{grid-template-columns:repeat(3,minmax(0,1fr))}}',
       '.nwv2-pic{aspect-ratio:4/3;border-radius:8px;background:#E9ECEF center/cover no-repeat}',
       '.nwv2-card:hover .nwv2-pic{opacity:.92}',
       '.nwv2-card:hover b{text-decoration:underline}',
@@ -2992,6 +3016,87 @@
     }
     return V2.near;
   }
+  function nearbyPlus() {
+    if (!V2.plus) {
+      V2.plus = fetch(URL_ + '/rest/v1/rpc/page_nearby_plus', {
+        method: 'POST',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_slug: SLUG })
+      }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    }
+    return V2.plus;
+  }
+  // One card of another space: photo, name, rating, Wi-Fi, how far, price.
+  function nearCardHtml(s, from) {
+    var m = Number(s.metres);
+    var away = isFinite(m) ? (m < 1000 ? Math.max(50, Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1).replace(/\.0$/, '') + ' km') + ' from ' + from : '';
+    var rate = s.rating ? '<span class="nwv2-rate"><i aria-hidden="true">\u2605</i> ' + esc(String(s.rating)) + (s.reviews ? ' (' + esc(String(s.reviews)) + ')' : '') + ' on Google</span>' : '';
+    var w = Number(s.wifi);
+    var wifi = isFinite(w) && w >= 1 ? '<span>Wi-Fi ' + Math.round(w) + ' Mbps</span>' : '';
+    var price = nearPrice(s.prices);
+    return '<a class="nwv2-card" href="/coworking/' + esc(s.slug) + '" data-slug="' + esc(s.slug) + '">' +
+      '<div class="nwv2-pic" aria-hidden="true">' + (s.featured ? '<em class="nwv2-ft">Featured</em>' : '') + '</div><div class="nwv2-tx"><b>' + esc(s.name) + '</b>' +
+      rate + wifi + (away ? '<span>' + esc(away) + '</span>' : '') + (price ? '<span class="nwv2-cp">' + esc(price) + '</span>' : '') + '</div></a>';
+  }
+  function nearPics(sec) {
+    var load = function () {
+      [].slice.call(sec.querySelectorAll('a.nwv2-card')).forEach(function (a) {
+        fetch('/coworking/' + a.getAttribute('data-slug')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+          var mm = /<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i.exec(t || '') ||
+            /<meta[^>]+content="([^"]+)"[^>]+property="og:image"/i.exec(t || '');
+          if (mm && /^https:\/\//i.test(mm[1])) a.querySelector('.nwv2-pic').style.backgroundImage = 'url("' + mm[1].replace(/"/g, '%22') + '")';
+        }).catch(function () {});
+      });
+    };
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); load(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(sec);
+    } else load();
+  }
+  // Coworking page, preview: the one line that leads to the area page.
+  function v2Compare() {
+    if (!CMP || CAFE || document.querySelector('.nwv2-cmp')) return;
+    var facts = document.querySelector('.nwv2-facts');
+    if (!facts) return;
+    nearbyPlus().then(function (d) {
+      var a = d && d.area, n = a ? Number(a.more) : 0;
+      if (!a || !a.slug || !a.name || !(n > 0) || document.querySelector('.nwv2-cmp')) return;
+      var el = document.createElement('a');
+      el.className = 'nwv2-cmp';
+      el.href = '/locations/' + encodeURIComponent(a.slug);
+      el.innerHTML = '<i aria-hidden="true">' + n + '</i><span>Compare with ' + n + ' more coworking space' + (n === 1 ? '' : 's') + ' in ' + esc(a.name) + '</span>';
+      facts.appendChild(el);
+      el.addEventListener('click', function () { track('compare_link_click', { slug: SLUG, to: a.slug, more: n }); });
+      track('compare_link_shown', { slug: SLUG, more: n });
+    }).catch(function () {});
+  }
+  // Cafe page, preview: coworking spaces nearby, after What's here.
+  function v2Cowork(name) {
+    if (!CMP || !CAFE || document.querySelector('.nwv2-cowork')) return;
+    var host = document.querySelector('.left-column .div-block-80');
+    if (!host) return;
+    nearbyPlus().then(function (d) {
+      var list = d && d.cowork;
+      if (!Array.isArray(list) || !list.length || document.querySelector('.nwv2-cowork')) return;
+      var nm = String(name || '').replace(/\s+/g, ' ').trim();
+      var sec = document.createElement('section');
+      sec.className = 'nwv2-sec nwv2-cowork';
+      sec.setAttribute('aria-label', 'Coworking spaces nearby');
+      var h = '<h2>' + esc(nm && nm.length < 40 ? 'Coworking spaces near ' + nm : 'Coworking spaces nearby') + '</h2><div class="nwv2-near">';
+      list.forEach(function (s) { h += nearCardHtml(s, 'this cafe'); });
+      sec.innerHTML = h + '</div>';
+      var am = document.querySelector('.left-column .nwv2-amen-row');
+      if (am && am.parentNode) am.parentNode.insertBefore(sec, am.nextSibling); else host.appendChild(sec);
+      sec.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a.nwv2-card');
+        if (a) track('nearby_click', { slug: SLUG, to: a.getAttribute('data-slug'), kind: 'cowork' });
+      });
+      track('cowork_row_shown', { slug: SLUG, n: list.length });
+      nearPics(sec);
+    }).catch(function () {});
+  }
 
   // ------------------------------------------- new page, step 2 (preview)
   // "What do you need?": a day pass, a desk for the month, an office, a
@@ -3176,7 +3281,7 @@
     if (document.querySelector('.nwv2-nearby')) return;
     var host = document.querySelector('.left-column .div-block-80');
     if (!host) return;
-    nearbyList().then(function (list) {
+    (CMP ? nearbyPlus().then(function (d) { return (d && d.same) || []; }) : nearbyList()).then(function (list) {
       if (!Array.isArray(list) || !list.length || document.querySelector('.nwv2-nearby')) return;
       var loc = document.querySelector('.location-div');
       var area = loc ? String(loc.textContent || '').split(',')[0].replace(/\s+/g, ' ').trim() : '';
@@ -3185,6 +3290,7 @@
       sec.setAttribute('aria-label', 'Other spaces nearby');
       var h = '<h2>' + esc(area && area.length < 40 ? 'Also in ' + area : 'Also nearby') + '</h2><div class="nwv2-near">';
       list.forEach(function (s) {
+        if (CMP) { h += nearCardHtml(s, 'this space'); return; }
         var m = Number(s.metres);
         // The distance says what it is measured from (Jonathan, 26 Nov
         // 2026: "is that in context of the listing page? unclear").
@@ -4173,6 +4279,8 @@
       v2Wifi(name);
       if (!plainCafe) v2Steps(name);
       v2Nearby();
+      v2Compare();
+      v2Cowork(name);
       v2Claim();
       v2MapSoon();
       v2Wide();
