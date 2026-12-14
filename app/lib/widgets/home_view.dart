@@ -323,11 +323,62 @@ class _HomeViewState extends State<HomeView> {
     return d == null ? '' : DateFormat('MMMM y').format(d);
   }
 
+  /// The current month so far is drawn lighter (Jonathan, 14 Dec 2026:
+  /// "a running view of the current month").
+  static const _blueSoFar = Color(0xFF9DC1E3);
+  static const _greenSoFar = Color(0xFFA7D7B3);
+
+  /// "December 2026 so far, to 11 Dec, on pace for 156k".
+  String _soFarTitle(String key, Map<String, dynamic> r) {
+    final last = _date(r['last_day']);
+    final pace = _pace(key);
+    return '${_monthFull(r['month'])} so far'
+        '${last == null ? '' : ', to ${DateFormat('d MMM').format(last)}'}'
+        '${pace.isEmpty ? '' : ', $pace'}';
+  }
+
+  /// The months that are complete; the current month so far is left out.
+  List<Map<String, dynamic>> _full(String key) =>
+      [for (final r in _list(key)) if (r['so_far'] != true) r];
+
+  /// The current month so far, if the figures give it.
+  Map<String, dynamic>? _thisMonth(String key) {
+    final rows = _list(key);
+    return rows.isNotEmpty && rows.last['so_far'] == true ? rows.last : null;
+  }
+
+  /// "on pace for 156k": the month so far spread over the whole month,
+  /// by the last day the figures reach (Google's run 2 to 3 days behind).
+  String _pace(String key) {
+    final r = _thisMonth(key);
+    final m = _date(r?['month']);
+    final last = _date(r?['last_day']);
+    if (r == null || m == null || last == null || last.day < 3) return '';
+    final days = DateTime(m.year, m.month + 1, 0).day;
+    return 'on pace for ${_short(_num(r['n']) * days / last.day)}';
+  }
+
+  /// "December so far 55k (to 11 Dec), on pace for 156k".
+  String _soFarFoot(String key) {
+    final r = _thisMonth(key);
+    if (r == null) return '';
+    final m = _date(r['month']);
+    final last = _date(r['last_day']);
+    final pace = _pace(key);
+    return '${m == null ? 'This month' : DateFormat('MMMM').format(m)} so far '
+        '${key == 'views' ? _whole(_num(r['n']).round()) : _short(_num(r['n']))}'
+        '${last == null ? '' : ' (to ${DateFormat('d MMM').format(last)})'}'
+        '${pace.isEmpty ? '' : ', $pace'}';
+  }
+
   Widget _monthsChart(String key) => HomeBarChart(
         columns: [
           for (final r in _list(key))
-            BarColumn(_monthName(r['month']), [(_num(r['n']), _blue)],
-                title: _monthFull(r['month'])),
+            BarColumn(_monthName(r['month']),
+                [(_num(r['n']), r['so_far'] == true ? _blueSoFar : _blue)],
+                title: r['so_far'] == true
+                    ? _soFarTitle(key, r)
+                    : _monthFull(r['month'])),
         ],
         unit: key == 'google' ? 'times shown' : '',
         compare: true,
@@ -339,10 +390,13 @@ class _HomeViewState extends State<HomeView> {
         columns: [
           for (final r in _list('views'))
             BarColumn(_monthName(r['month']), [
-              (math.max(0.0, _num(r['n']) - _num(r['new'])), _blue),
-              (_num(r['new']), Brand.success),
+              (math.max(0.0, _num(r['n']) - _num(r['new'])),
+                  r['so_far'] == true ? _blueSoFar : _blue),
+              (_num(r['new']), r['so_far'] == true ? _greenSoFar : Brand.success),
             ],
-                title: _monthFull(r['month']),
+                title: r['so_far'] == true
+                    ? _soFarTitle('views', r)
+                    : _monthFull(r['month']),
                 split: [
                   ('Older pages', math.max(0.0, _num(r['n']) - _num(r['new'])), _blue),
                   ('New since Sep', _num(r['new']), Brand.success),
@@ -356,19 +410,20 @@ class _HomeViewState extends State<HomeView> {
   /// month's views on older pages and on pages new since Sep 2026
   /// (Jonathan, 1 Dec 2026: "% of total views for each older and new").
   String _viewsFoot() {
-    final rows = _list('views');
+    final rows = _full('views');
     if (rows.isEmpty) return '';
     final all = _num(rows.last['n']);
     final nw = _num(rows.last['new']);
-    if (all <= 0) return _lastMonth('views');
+    final now = _soFarFoot('views');
+    if (all <= 0) return [_lastMonth('views'), now].where((s) => s.isNotEmpty).join('\n');
     final newPct = (nw * 100 / all).round();
     return '${_lastMonth('views')} · older ${100 - newPct}% · '
-        'new $newPct% (${_whole(nw.round())})';
+        'new $newPct% (${_whole(nw.round())})${now.isEmpty ? '' : '\n$now'}';
   }
 
   /// "115k in October": the last full month.
   String _lastMonth(String key) {
-    final rows = _list(key);
+    final rows = _full(key);
     if (rows.isEmpty) return '';
     final last = rows.last;
     final d = _date(last['month']);
@@ -451,7 +506,9 @@ class _HomeViewState extends State<HomeView> {
       _Card(
           child: _Titled(
               title: 'Shown in Google',
-              foot: _lastMonth('google'),
+              foot: [_lastMonth('google'), _soFarFoot('google')]
+                  .where((s) => s.isNotEmpty)
+                  .join('\n'),
               child: _monthsChart('google'))),
       _Card(
           child: _Titled(
@@ -478,8 +535,8 @@ class _HomeViewState extends State<HomeView> {
     final claims = _list('claims');
     final now = claims.isEmpty ? 0 : _num(claims.last['n']).round();
     final target = _num(_map('targets')['claims_month']).round();
-    final google = _list('google');
-    final views = _list('views');
+    final google = _full('google');
+    final views = _full('views');
     final gLast = google.isEmpty ? null : google.last;
     final vLast = views.isEmpty ? null : views.last;
     String month(Map<String, dynamic>? r) {
