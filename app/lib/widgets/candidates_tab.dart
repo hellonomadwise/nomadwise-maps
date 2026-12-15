@@ -163,6 +163,14 @@ class _CandidatesTabState extends State<CandidatesTab> {
   /// One line on where candidates come from: the nightly city sweep.
   String? _sweepLine;
 
+  /// Claude's look at the places on the one-at-a-time card (migration
+  /// 408), by place: {state: waiting, answered, error or limit,
+  /// answer, error}. Asked for the place in front and the next four,
+  /// so the answer is usually there before the card is.
+  final Map<String, Map<String, dynamic>> _checks = {};
+  String _checkKey = '';
+  Timer? _checkTimer;
+
   @override
   void initState() {
     super.initState();
@@ -173,6 +181,7 @@ class _CandidatesTabState extends State<CandidatesTab> {
   @override
   void dispose() {
     _typing?.cancel();
+    _checkTimer?.cancel();
     _search.dispose();
     super.dispose();
   }
@@ -1238,6 +1247,152 @@ class _CandidatesTabState extends State<CandidatesTab> {
     ];
   }
 
+  /// Asks Claude about the place in front and the next four, once per
+  /// change of that list, then looks again every 15 seconds while an
+  /// answer is still on its way.
+  void _askChecks(List<String> ids) {
+    final key = ids.join(',');
+    if (key == _checkKey) return;
+    _checkKey = key;
+    _checkTimer?.cancel();
+    Future.microtask(() => _pollChecks(ids, key));
+  }
+
+  Future<void> _pollChecks(List<String> ids, String key) async {
+    if (!mounted || key != _checkKey) return;
+    var wait = const Duration(seconds: 15);
+    try {
+      final r = await widget.supabase.candidateChecks(ids);
+      if (!mounted) return;
+      setState(() {
+        r.forEach((k, v) {
+          if (v is Map) _checks[k] = Map<String, dynamic>.from(v);
+        });
+      });
+    } catch (_) {
+      wait = const Duration(seconds: 30);
+    }
+    if (!mounted || key != _checkKey) return;
+    final open = ids.any((id) {
+      final st = _checks[id]?['state'];
+      return st == null || st == 'waiting';
+    });
+    if (open) _checkTimer = Timer(wait, () => _pollChecks(ids, key));
+  }
+
+  /// Claude's answer on the card: green for yes, red for no, amber for
+  /// not sure, with a quote and where it came from.
+  Widget _checkBlock(Candidate c) {
+    final ch = _checks[c.placeId];
+    final state = ch?['state'];
+    Widget plain(String text, {bool spin = false}) => Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Row(children: [
+            if (spin)
+              const SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: Brand.inkMuted))
+            else
+              const Icon(Icons.info_outline, size: 16, color: Brand.inkMuted),
+            const SizedBox(width: 8),
+            Expanded(
+                child: Text(text,
+                    style: const TextStyle(
+                        fontSize: 12.5, color: Brand.inkMuted, height: 1.35))),
+          ]),
+        );
+    if (state == null || state == 'waiting') {
+      return plain('Claude is looking this place up. About a minute.',
+          spin: true);
+    }
+    if (state == 'limit') {
+      return plain('Claude has looked up 40 places today. More tomorrow.');
+    }
+    final a = ch?['answer'];
+    if (state != 'answered' || a is! Map) {
+      return plain('Claude could not look this one up.');
+    }
+    final verdict = '${a['verdict'] ?? 'unsure'}';
+    final (Color bg, Color edge, Color chip, String label) = switch (verdict) {
+      'yes' => (Brand.successTint, Brand.success, Brand.success, 'Yes'),
+      'no' => (Brand.accentTint, Brand.red, Brand.red, 'No'),
+      _ => (Brand.goldTint, Brand.gold, Brand.goldLink, 'Not sure'),
+    };
+    String text(String k) {
+      final v = a[k];
+      return v == null ? '' : '$v'.trim();
+    }
+
+    final headline = text('headline');
+    final detail = text('detail');
+    final quote = text('quote');
+    final url = text('url');
+    final host = Uri.tryParse(url)?.host.replaceFirst('www.', '') ?? '';
+    final source = [text('source'), if (host.isNotEmpty) host]
+        .where((x) => x.isNotEmpty)
+        .join(' · ');
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: edge.withValues(alpha: 0.35)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+                color: chip, borderRadius: BorderRadius.circular(6)),
+            child: Text(label,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800)),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(headline.isEmpty ? 'What Claude found' : headline,
+                style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: Brand.ink)),
+          ),
+        ]),
+        if (detail.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(detail,
+              style: const TextStyle(
+                  fontSize: 13, height: 1.4, color: Brand.inkSecondary)),
+        ],
+        if (quote.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text('"$quote"',
+              style: const TextStyle(
+                  fontSize: 13,
+                  height: 1.4,
+                  fontStyle: FontStyle.italic,
+                  color: Brand.ink)),
+        ],
+        if (source.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          InkWell(
+            onTap: url.startsWith('http') ? () => _open(url) : null,
+            child: Text(source,
+                style: const TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: Brand.red)),
+          ),
+        ],
+      ]),
+    );
+  }
+
   /// The short list as one place in front of you: the strongest left,
   /// its key facts, and Yes, No or Later.
   List<Widget> _oneAtATime() {
@@ -1305,6 +1460,7 @@ class _CandidatesTabState extends State<CandidatesTab> {
     }
     final c = short.first;
     _front = c.placeId;
+    _askChecks([for (final x in short.take(5)) x.placeId]);
     final count = moreToRead
         ? '${short.length} or more strong candidates'
         : '${short.length} strong ${short.length == 1 ? 'candidate' : 'candidates'}';
@@ -1385,6 +1541,7 @@ class _CandidatesTabState extends State<CandidatesTab> {
           ]),
           if (one) ...[
             const SizedBox(height: 12),
+            _checkBlock(c),
             ..._keyFacts(c),
           ],
           SizedBox(height: one ? 3 : 10),

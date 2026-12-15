@@ -1594,6 +1594,15 @@ class SupabaseService {
       _db.rpc('candidate_signup_dismiss',
           params: {'p_id': id, 'p_reason': reason, 'p_note': note});
 
+  /// Admin: Claude's look at candidates (migration 408). Asks for the
+  /// first five not checked yet (40 a day at most) and returns the
+  /// latest check of each: {place id: {state, answer, error}}.
+  Future<Map<String, dynamic>> candidateChecks(List<String> placeIds) async {
+    final r = await _db
+        .rpc('admin_candidate_checks', params: {'p_places': placeIds});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
   /// Admin: a candidate is not for the site; kept with its reason.
   Future<void> candidateDismiss(String placeId, String reason,
           {String? note}) =>
