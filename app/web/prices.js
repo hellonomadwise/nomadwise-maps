@@ -4003,7 +4003,12 @@
       mob.appendChild(g);
       document.body.classList.add('nwv2-hasph');
     }
-    v2TallPhotos(list);
+    // The main photos are cut from the middle, as the control centre
+    // shows them (Jonathan, 15 Dec 2026, Living On Air Kertasari: the
+    // top cut and zoom for tall photos left only the roof of a photo
+    // whose person sat at the bottom). v2TallPhotos (11 Dec, for NODE
+    // Bali's posters) is no longer called; the prices box keeps its own
+    // top cut for posters.
   }
 
   // A tall photo in a wide box was cut from its middle. Owners' posters

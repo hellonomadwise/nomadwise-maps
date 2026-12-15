@@ -8584,13 +8584,17 @@ class _OwnerScreenState extends State<OwnerScreen> {
   /// 2026): on a computer one large photo with two stacked beside it,
   /// on a phone three in a row, and a "Show all" label when there are
   /// more. It showed five, so it no longer matched the page (Jonathan,
-  /// 12 Dec 2026). A tall photo is cut from the top, as on the page.
+  /// 12 Dec 2026). Photos are cut from the middle, as on the page and in
+  /// the control centre (15 Dec 2026).
   Widget _photoGrid(List<String> photos, {double height = 130}) {
     Widget img(int i) => ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: i < photos.length
-              ? _CoverPhoto(photos[i],
-                  width: double.infinity, height: double.infinity)
+              ? Image.network(photos[i],
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(color: Brand.field))
               : Container(color: Brand.field),
         );
     if (photos.isEmpty) {
