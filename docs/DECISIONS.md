@@ -7499,3 +7499,7 @@ On the Candidates "Strongest, one at a time" card Jonathan was opening the revie
 ## 16 Dec 2026: brands that asked never to be listed (migration 409)
 
 Attendant Coffee Roasters asked to be taken off "all locations". Their pages came down the same day, but three more branches were already waiting among the candidates and the nightly search could find new ones. New table brand_blocks, matched on the start of a place's name ('attendant coffee'). Every candidate of a blocked brand is dismissed ("owner asked to be removed"), now and whenever one is found, so it never reaches the Candidates list or the Claude check; and a new space of a blocked brand cannot be made from any route. To lift a block, delete its row.
+
+## 16 Dec 2026: the site chat says yes when a business asks to come off (migration 410)
+
+After the Attendant chat ("I can't remove listings from here" read as a brush-off), the chat assistant has a rule: when someone who runs a place asks for it to be taken off, or is unhappy with how it is shown, say yes straight away, ask only for the business and the city if missing, contact details optional, say Jonathan will take it off as soon as possible. No claim link, no arguing. Wording approved by Jonathan.
