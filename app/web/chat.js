@@ -28,6 +28,77 @@
  *
  * The build fills in the two values below (scripts/export_map.py).
  */
+/* Christmas snow (Jonathan, 16 Dec 2026). Light snowfall over the page,
+ * the way thetrainline.com does it. It lives in this file because this
+ * is the one script every nomadwise.io page already loads.
+ *
+ *   SNOW_LIVE false  only where the address has ?snow=1 (kept for that
+ *                    browser tab; ?snow=0 turns it off again).
+ *   SNOW_LIVE true   every visitor, on every page except blog articles
+ *                    (/blog/...), which stay clear for reading.
+ * It stops by itself: nothing is drawn from 26 Dec 2026 on (the
+ * visitor's own clock). This block can then be deleted.
+ * Clicks pass straight through it, it starts after the page has loaded,
+ * pauses while the tab is hidden, and is skipped for anyone whose device
+ * asks for less motion.
+ */
+(function () {
+  try {
+    var SNOW_LIVE = false;
+    if (new Date() >= new Date(2026, 11, 26) || window.__nwSnow) return;
+    if (window.top !== window.self) return;
+    var q = /[?&]snow=([01])(?:&|$)/.exec(location.search), pv = null;
+    try { if (q) sessionStorage.setItem('nw_snow', q[1]); pv = sessionStorage.getItem('nw_snow'); } catch (e) { pv = q ? q[1] : null; }
+    if (pv === '0') return;
+    if (pv !== '1' && (!SNOW_LIVE || /^\/blog(\/|$)/.test(location.pathname))) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    window.__nwSnow = true;
+    var start = function () {
+      var cv = document.createElement('canvas'), cx = cv.getContext && cv.getContext('2d');
+      if (!cx) return;
+      cv.setAttribute('aria-hidden', 'true');
+      cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:950';
+      document.body.appendChild(cv);
+      var W = 0, H = 0, D = 1, F = [], last = 0, raf = 0;
+      function flake(top) {
+        var r = 1.2 + Math.random() * 2.2;
+        return { x: Math.random() * W, y: top ? -8 : Math.random() * H, r: r,
+          v: 18 + r * 11 + Math.random() * 10, a: Math.random() * 6.28, s: 0.4 + Math.random() * 0.8,
+          o: 0.45 + Math.random() * 0.4 };
+      }
+      function size() {
+        W = window.innerWidth; H = window.innerHeight; D = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0);
+        var n = Math.max(12, Math.min(60, Math.round(W / 26)));
+        while (F.length < n) F.push(flake(false));
+        F.length = n;
+      }
+      function tick(t) {
+        raf = requestAnimationFrame(tick);
+        var dt = Math.min((t - (last || t)) / 1000, 0.05); last = t;
+        cx.clearRect(0, 0, W, H);
+        for (var i = 0; i < F.length; i++) {
+          var f = F[i];
+          f.y += f.v * dt; f.a += f.s * dt; f.x += Math.sin(f.a) * 12 * dt;
+          if (f.y > H + 8) F[i] = f = flake(true);
+          cx.globalAlpha = f.o;
+          cx.fillStyle = '#FFFFFF'; cx.beginPath(); cx.arc(f.x, f.y, f.r + 0.6, 0, 6.2832); cx.fill();
+          cx.fillStyle = '#A9BDD4'; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.2832); cx.fill();
+        }
+      }
+      size();
+      window.addEventListener('resize', size);
+      document.addEventListener('visibilitychange', function () {
+        cancelAnimationFrame(raf); last = 0;
+        if (!document.hidden) raf = requestAnimationFrame(tick);
+      });
+      if (!document.hidden) raf = requestAnimationFrame(tick);
+    };
+    if (document.readyState === 'complete') setTimeout(start, 300);
+    else window.addEventListener('load', function () { setTimeout(start, 300); });
+  } catch (e) {}
+})();
+
 (function () {
   'use strict';
   var URL_ = '__NW_SUPABASE_URL__';
