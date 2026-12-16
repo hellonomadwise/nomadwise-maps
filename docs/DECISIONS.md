@@ -7495,3 +7495,7 @@ Jonathan, on Living On Air Kertasari (photo 2 showed only the thatched roof): "t
 ## 15 Dec 2026: Claude looks up each candidate ahead of Jonathan (migration 408)
 
 On the Candidates "Strongest, one at a time" card Jonathan was opening the reviews for a mention of laptops, then searching Google to see whether a place is really a coworking space. Now Claude does that first: the card asks for the place in front and the next four, Claude searches the web (one search, two at most) and reads one page at most, and the card shows Yes (green), No (red) or Not sure (amber) with a short quote and where it came from. Each place is checked once (once more after an error). At most 40 checks a day, on the Claude account, about 5 to 10 US cents each. The key facts stay below the answer. Answers the card did not wait for are read in by the candidate-check-collect job every 5 minutes.
+
+## 16 Dec 2026: brands that asked never to be listed (migration 409)
+
+Attendant Coffee Roasters asked to be taken off "all locations". Their pages came down the same day, but three more branches were already waiting among the candidates and the nightly search could find new ones. New table brand_blocks, matched on the start of a place's name ('attendant coffee'). Every candidate of a blocked brand is dismissed ("owner asked to be removed"), now and whenever one is found, so it never reaches the Candidates list or the Claude check; and a new space of a blocked brand cannot be made from any route. To lift a block, delete its row.
