@@ -7503,3 +7503,7 @@ Attendant Coffee Roasters asked to be taken off "all locations". Their pages cam
 ## 16 Dec 2026: the site chat says yes when a business asks to come off (migration 410)
 
 After the Attendant chat ("I can't remove listings from here" read as a brush-off), the chat assistant has a rule: when someone who runs a place asks for it to be taken off, or is unhappy with how it is shown, say yes straight away, ask only for the business and the city if missing, contact details optional, say Jonathan will take it off as soon as possible. No claim link, no arguing. Wording approved by Jonathan.
+
+## 16 Dec 2026: "Own or manage this space? Claim it for free or send us a message"
+
+The claim line on listing pages (prices.js v2Claim) said "Run this space? Claim it for free", which only speaks to owners who want the page. Attendant Coffee Roasters, who wanted it gone, found only the chat on About Us. Wording chosen by Jonathan; no word of removing. "Send us a message" opens the site chat (new window.nwChatOpen in chat.js, which mounts the chat on a listing page too, where the bubble no longer shows by itself); without the chat it goes to About Us.

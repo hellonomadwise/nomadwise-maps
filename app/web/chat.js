@@ -445,6 +445,15 @@
   btn.onclick = function () { toggle(!open); };
   $('.x').onclick = function () { toggle(false); };
   newBtn.onclick = fresh;
+  // "Send us a message" under a listing page's claim line (Jonathan,
+  // 16 Dec 2026, after Attendant Coffee Roasters could only find the
+  // chat on About Us): opens the chat, also on a listing page where
+  // the bubble no longer shows by itself.
+  window.nwChatOpen = function () {
+    if (!host.parentNode) document.body.appendChild(host);
+    document.body.classList.add('nwv2-chat');
+    toggle(true);
+  };
   sendBtn.onclick = function () { send(input.value); };
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey) {
