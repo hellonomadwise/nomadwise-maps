@@ -34,8 +34,8 @@
  *
  *   SNOW_LIVE false  only where the address has ?snow=1 (kept for that
  *                    browser tab; ?snow=0 turns it off again).
- *   SNOW_LIVE true   every visitor, on every page except blog articles
- *                    (/blog/...), which stay clear for reading.
+ *   SNOW_LIVE true   every visitor, on every page, blog articles included
+ *                    (Jonathan, 16 Dec 2026).
  * It stops by itself: nothing is drawn from 26 Dec 2026 on (the
  * visitor's own clock). This block can then be deleted.
  * Clicks pass straight through it, it starts after the page has loaded,
@@ -50,7 +50,7 @@
     var q = /[?&]snow=([01])(?:&|$)/.exec(location.search), pv = null;
     try { if (q) sessionStorage.setItem('nw_snow', q[1]); pv = sessionStorage.getItem('nw_snow'); } catch (e) { pv = q ? q[1] : null; }
     if (pv === '0') return;
-    if (pv !== '1' && (!SNOW_LIVE || /^\/blog(\/|$)/.test(location.pathname))) return;
+    if (pv !== '1' && !SNOW_LIVE) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     window.__nwSnow = true;
     var start = function () {
