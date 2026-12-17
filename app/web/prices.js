@@ -4237,10 +4237,11 @@
     // The SafetyWing banner: the site's own square one below 992px, the
     // wide one at the full width of this column from 992px up.
     var SW_WIDE = 'https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f2d6/6b082a12e4cbe2034361b684_0002-1992240321205237671.jpeg';
-    // Ubigi's new wide banner (740 x 420, from Simon, 17 Dec 2026), as a
-    // preview: only where the address had ?ubigi=1 (kept for that tab).
+    // Ubigi's new wide banner (740 x 420, from Simon, 17 Dec 2026), live for
+    // every visitor since 17 Dec 2026 (Jonathan: "Ubigi on"). ...?ubigi=0
+    // shows the page without it in that tab.
     try {
-      if ((function () { try { var q = /[?&]ubigi=([01])(?:&|$)/.exec(location.search); if (q) sessionStorage.setItem('nw_ubigi', q[1]); return sessionStorage.getItem('nw_ubigi') === '1'; } catch (e) { return false; } })()) {
+      if ((function () { try { var q = /[?&]ubigi=([01])(?:&|$)/.exec(location.search); if (q) sessionStorage.setItem('nw_ubigi', q[1]); return sessionStorage.getItem('nw_ubigi') !== '0'; } catch (e) { return true; } })()) {
         var ubImg = side.querySelector('.w-dyn-item a[href*="ubigi"] img');
         var ubItem = ubImg && ubImg.closest ? ubImg.closest('.w-dyn-item') : null;
         if (ubItem) {

@@ -627,10 +627,11 @@
     n.setAttribute('data-pt', k);
     // SafetyWing shows the banner already made for the page (Leonie's),
     // on its own background colour so it fills a card-sized space.
-    // Preview (17 Dec 2026): with ?ubigi=1 the Ubigi tile is Ubigi's own
+    // Live for every visitor since 17 Dec 2026 (?ubigi=0 switches it off
+    // in that tab): the Ubigi tile is Ubigi's own
     // new banner (640 x 800, from Simon), one card wide, in place of our
     // drawn tile. The link is unchanged.
-    if (k === 'ubigi' && (function () { try { var q = /[?&]ubigi=([01])(?:&|$)/.exec(location.search); if (q) sessionStorage.setItem('nw_ubigi', q[1]); return sessionStorage.getItem('nw_ubigi') === '1'; } catch (e) { return false; } })()) {
+    if (k === 'ubigi' && (function () { try { var q = /[?&]ubigi=([01])(?:&|$)/.exec(location.search); if (q) sessionStorage.setItem('nw_ubigi', q[1]); return sessionStorage.getItem('nw_ubigi') !== '0'; } catch (e) { return true; } })()) {
       n.className += ' nwl-pt-img';
       n.innerHTML = '<span class="nwl-pt-tag">Partner</span>' +
         '<img src="https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f236/6b23d0b50090032126fb3482_Ubigi_summer_640x800.png" alt="Ubigi: one eSIM for 200+ destinations" width="640" height="800" loading="lazy" decoding="async">';
