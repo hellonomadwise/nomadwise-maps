@@ -7515,3 +7515,7 @@ After The Spot asked to be renamed The Spot Lombok (a message, then five hand ed
 ## 17 Dec 2026: "Popular with people working on laptops" under a cafe's name (migration 412)
 
 Option A (under the title), soft grey like the facts below, wording 2; mock-ups approved by Jonathan. Only on cafes where we know people work there on a laptop: a WiFi speed on the page (Jonathan's rule), an owner, a Google review we read that mentions working there, or a visitor who confirmed laptops are allowed; never where laptops_allowed is false. page_wifi(slug) returns 'work'; prices.js (v2WorkLine) draws the line. 357 of 646 cafe pages on 17 Dec (86 cafes hold a WiFi speed of 0, which the page shows as no speed, so they do not count).
+
+## 18 Dec 2026: no "|" in a space's name (migration 413)
+
+Jonathan, on "FutureWard - Central | 共享辦公室出租 Coworking Space": whenever there is a | in the name, remove it. What follows a "|" on Google is keywords, not the name, so the name is what comes before the first "|" (strip_name_pipe). Used by tidy_space_name (Queue for the site) and a before-insert trigger on venues, so no route saves one. The spaces not yet on the site were tidied (JustCo 點石大樓, NICNOA & Co Glockenbach, FutureWard - Central). The 15 live pages with a "|" are renamed one by one with Jonathan's OK, through the rename path of migration 411.
