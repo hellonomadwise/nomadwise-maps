@@ -998,8 +998,11 @@
     '.nwl-pt .nwl-pt-b{align-self:flex-start;margin-top:6px;background:#FF444F;color:#fff;font-weight:500;font-size:15px;line-height:1;padding:15px 16px;border-radius:8px;transition:background .15s}',
     '.nwl-pt:hover .nwl-pt-b{background:#E63B45}',
     '.nwl-pt-ban{justify-content:space-between;min-height:0}',
-    '.nwl-pt.nwl-pt-img{min-height:0;background:none!important;justify-content:flex-start;align-self:start}',
-    '.nwl-pt-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}',
+    // The same height as the cards beside it (Jonathan, 17 Dec 2026): the
+    // banner keeps its shape at the top, and its own black foot carries on
+    // down to the bottom of the row, so nothing is cropped or stretched.
+    '.nwl-pt.nwl-pt-img{min-height:0;background:#000!important;justify-content:flex-start;align-self:stretch}',
+    '.nwl-pt-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0}',
     '.nwl-pt.nwl-pt-img .nwl-pt-tag{left:auto;right:12px;top:12px;background:rgba(11,11,11,.6)}',
     '.nwl-pt-ban .nwl-pt-hd{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 16px 6px}',
     '.nwl-pt-ban .nwl-pt-tag{position:static}',
