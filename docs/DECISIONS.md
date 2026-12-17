@@ -7507,3 +7507,7 @@ After the Attendant chat ("I can't remove listings from here" read as a brush-of
 ## 16 Dec 2026: "Own or manage this space? Claim it for free or send us a message"
 
 The claim line on listing pages (prices.js v2Claim) said "Run this space? Claim it for free", which only speaks to owners who want the page. Attendant Coffee Roasters, who wanted it gone, found only the chat on About Us. Wording chosen by Jonathan; no word of removing. "Send us a message" opens the site chat (new window.nwChatOpen in chat.js, which mounts the chat on a listing page too, where the bubble no longer shows by itself); without the chat it goes to About Us.
+
+## 17 Dec 2026: owners change their own name, we approve it (migration 411)
+
+After The Spot asked to be renamed The Spot Lombok (a message, then five hand edits on the page). Owner account, Settings > Your space: Name has Change (location stays a request). The owner types the new name and presses Send for checking; it shows "Waiting for Nomadwise approval: <name>". The control centre shows it under Owner changes (old name struck through, the new one beside it). Approve sets venues.name and asks for the page sync, which puts the name on the page's name, heading, title tag, meta description and prices heading (webflow_sync.rename_fields, only while venues.name_page_from is set); the slug stays. Reject needs a note, which reaches the owner in the usual "A quick note about your changes" email; Approve sends the usual "Your changes are on the page" email. Mock-up and wording approved by Jonathan.

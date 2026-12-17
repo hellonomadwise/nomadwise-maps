@@ -5972,6 +5972,119 @@ class _OwnerScreenState extends State<OwnerScreen> {
     }
   }
 
+  /// Change your name (Jonathan, 17 Dec 2026; migration 411): the new
+  /// name waits for Nomadwise, then goes on the page by itself. The web
+  /// address stays the same.
+  Future<void> _changeName() async {
+    final v = _venue;
+    if (v == null) return;
+    final ctl = TextEditingController(
+        text: '${v['name_requested'] ?? ''}'.trim().isNotEmpty
+            ? '${v['name_requested']}'
+            : '${v['name'] ?? ''}');
+    var sending = false;
+    String? error;
+    final sent = await _ownerDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => PopScope(
+          canPop: !sending,
+          child: AlertDialog(
+            scrollable: true,
+            title: const Text('Change your name'),
+            content: SizedBox(
+              width: 440,
+              child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TextField(
+                      controller: ctl,
+                      autofocus: true,
+                      maxLength: 80,
+                      textCapitalization: TextCapitalization.words,
+                      decoration: const InputDecoration(
+                        labelText: 'Name',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    if (error != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(error!,
+                            style: const TextStyle(
+                                fontSize: 13, color: Brand.red)),
+                      ),
+                    const SizedBox(height: 6),
+                    const Text(
+                        'Use the name on your sign and on Google. Your web '
+                        'address stays the same, so links to your page keep '
+                        'working.',
+                        style: TextStyle(
+                            fontSize: 13.5,
+                            height: 1.45,
+                            color: Brand.inkSecondary)),
+                  ]),
+            ),
+            actions: [
+              TextButton(
+                  onPressed: sending ? null : () => Navigator.pop(ctx, false),
+                  child: const Text('Cancel')),
+              FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: _edRed),
+                onPressed: sending
+                    ? null
+                    : () async {
+                        final name = ctl.text.trim();
+                        if (name.length < 2) {
+                          setD(() => error = 'Please write the new name.');
+                          return;
+                        }
+                        if (name == '${v['name'] ?? ''}'.trim() &&
+                            '${v['name_requested'] ?? ''}'.trim().isEmpty) {
+                          setD(() => error = 'That is already your name.');
+                          return;
+                        }
+                        if (_isPreview) {
+                          Navigator.pop(ctx, true);
+                          return;
+                        }
+                        setD(() {
+                          sending = true;
+                          error = null;
+                        });
+                        try {
+                          final r = await _supabase.ownerRequestName(
+                              '${v['id']}', name);
+                          v['name_requested'] = r['requested'];
+                          if (ctx.mounted) Navigator.pop(ctx, true);
+                        } catch (_) {
+                          if (!ctx.mounted) return;
+                          setD(() {
+                            sending = false;
+                            error = 'That did not send. Please try again.';
+                          });
+                        }
+                      },
+                child: Text(sending ? 'Sending' : 'Send for checking',
+                    softWrap: false),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    Future.delayed(const Duration(milliseconds: 400), ctl.dispose);
+    if (sent == true && mounted) {
+      setState(() {});
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(_isPreview
+              ? 'Preview: the owner\'s new name goes to Nomadwise for checking.'
+              : 'Sent. We check it and update your page.')));
+    }
+  }
+
   /// Test your Wi-Fi (Jonathan, 6 Nov 2026; migration 262). The owner
   /// stands in the space on its Wi-Fi: the app finds where the device
   /// is, measures the speed itself (nothing to type), and the database
@@ -9939,7 +10052,11 @@ class _OwnerScreenState extends State<OwnerScreen> {
 
   /// One line of "Your space" in Settings: what it is now, and a way to
   /// ask for a change.
-  Widget _spaceRow(String title, String now, String kind, {bool first = false}) =>
+  Widget _spaceRow(String title, String now, String kind,
+          {bool first = false,
+          String button = 'Request a change',
+          VoidCallback? onPressed,
+          String? waiting}) =>
       Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
@@ -9955,15 +10072,28 @@ class _OwnerScreenState extends State<OwnerScreen> {
               Text(now.isEmpty ? 'Not set' : now,
                   style: const TextStyle(
                       fontSize: 14.5, fontWeight: FontWeight.w600, color: Brand.ink)),
+              if (waiting != null) ...[
+                const SizedBox(height: 6),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                      color: Brand.goldTint,
+                      borderRadius: BorderRadius.circular(6)),
+                  child: Text(waiting,
+                      style: const TextStyle(
+                          fontSize: 12.5, color: Brand.goldTextDark)),
+                ),
+              ],
             ]),
           ),
           const SizedBox(width: 12),
           TextButton(
-            onPressed: () => _requestChange(kind),
+            onPressed: onPressed ?? () => _requestChange(kind),
             style: TextButton.styleFrom(
                 foregroundColor: _perfRed,
                 textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-            child: const Text('Request a change'),
+            child: Text(button),
           ),
         ]),
       );
@@ -10021,7 +10151,16 @@ class _OwnerScreenState extends State<OwnerScreen> {
                 'Nomadwise checks these before they change on your page.',
                 style: muted),
             const SizedBox(height: 8),
-            _spaceRow('Name', '${_venue?['name'] ?? ''}', 'name', first: true),
+            // The owner changes the name and we approve it (migration
+            // 411); the location stays a request.
+            _spaceRow('Name', '${_venue?['name'] ?? ''}', 'name',
+                first: true,
+                button: 'Change',
+                onPressed: _changeName,
+                waiting: '${_venue?['name_requested'] ?? ''}'.trim().isEmpty
+                    ? null
+                    : 'Waiting for Nomadwise approval: '
+                        '${_venue?['name_requested']}'),
             _spaceRow(
                 'Location',
                 [

@@ -413,6 +413,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       final heldEnqF = _supabase.enquiriesHeld();
       final releasedTotalF = _supabase.websiteReleasedCount();
       final signupsF = _supabase.candidateSignups();
+      // Owners' new names (migration 411) sit with Owner changes.
+      final namesF = _supabase.ownerNameChanges();
       final results = await Future.wait([
         _supabase.websiteInbox(),
         _supabase.websiteDrafts(),
@@ -440,6 +442,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       final heldEnq = await heldEnqF;
       final releasedTotal = await releasedTotalF;
       final signups = await signupsF;
+      final names = await namesF;
       if (!mounted) return;
       setState(() {
         _passOn = [
@@ -509,7 +512,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                             .subtract(const Duration(days: 30))) ==
                     true)
             .toList();
-        _ownerDrafts = results[17];
+        _ownerDrafts = [...names, ...results[17]];
         _updates = results[20];
         _freeOwned = results[18];
         _ownerSince = {
@@ -7864,9 +7867,180 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   /// A space marked "Not for the site": its reason, and a way back.
   // ------------------------------------------------------- owner changes
 
+  /// An owner's new name (migration 411): old name struck through, the
+  /// new one beside it, Reject or Approve. Approve puts it on the page
+  /// (name, heading, title, description line, prices heading); the web
+  /// address stays the same.
+  Widget _nameChangeCard(Map<String, dynamic> d) {
+    final busy = _nameBusy.contains('${d['venue_id']}');
+    final when = DateTime.tryParse('${d['requested_at'] ?? ''}')?.toLocal();
+    final who = '${d['owner_name'] ?? ''}'.trim();
+    final place = '${d['place'] ?? ''}'.trim();
+    final hasPage = d['has_page'] == true;
+    return Card(
+      key: ValueKey('name-${d['venue_id']}'),
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                  color: Brand.violet, borderRadius: BorderRadius.circular(6)),
+              child: Text(d['type'] == 'cafe' ? 'CAFE' : 'COWORKING',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w900)),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text('${d['name'] ?? ''}',
+                  style: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w700)),
+            ),
+          ]),
+          const SizedBox(height: 4),
+          Text(
+              [
+                if (place.isNotEmpty) place,
+                'name change from ${who.isEmpty ? 'the owner' : '$who (owner)'}',
+                if (when != null) DateFormat('d MMM, HH:mm').format(when),
+              ].join(' · '),
+              style: const TextStyle(fontSize: 12.5, color: Brand.inkMuted)),
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+                color: Brand.field, borderRadius: BorderRadius.circular(8)),
+            child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                runSpacing: 4,
+                children: [
+                  Text('${d['name'] ?? ''}',
+                      style: const TextStyle(
+                          fontSize: 14,
+                          color: Brand.inkSecondary,
+                          decoration: TextDecoration.lineThrough)),
+                  const Text('→', style: TextStyle(color: Brand.inkMuted)),
+                  Text('${d['requested'] ?? ''}',
+                      style: const TextStyle(
+                          fontSize: 15, fontWeight: FontWeight.w700)),
+                ]),
+          ),
+          const SizedBox(height: 10),
+          Text(
+              hasPage
+                  ? 'Approve changes the name on the page, its heading, the '
+                      'title in Google and the browser tab, the short '
+                      'description and the prices heading. The web address '
+                      'stays the same.'
+                  : 'Approve changes the name now; the page will carry it '
+                      'when it is made.',
+              style: const TextStyle(
+                  fontSize: 12.5, height: 1.5, color: Brand.inkSecondary)),
+          const SizedBox(height: 12),
+          Row(children: [
+            Expanded(
+              child: OutlinedButton(
+                  onPressed: busy ? null : () => _rejectName(d),
+                  style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8))),
+                  child: const Text('Reject')),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              flex: 3,
+              child: FilledButton(
+                  onPressed: busy ? null : () => _decideName(d, true),
+                  style: FilledButton.styleFrom(
+                      backgroundColor: Brand.red,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8))),
+                  child: Text(busy ? 'Saving' : 'Approve')),
+            ),
+          ]),
+        ]),
+      ),
+    );
+  }
+
+  final Set<String> _nameBusy = {};
+
+  Future<void> _decideName(Map<String, dynamic> d, bool approve,
+      {String? note}) async {
+    final id = '${d['venue_id']}';
+    setState(() => _nameBusy.add(id));
+    try {
+      await _supabase.ownerNameDecide(id, approve, note: note);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(approve
+              ? 'Approved. The page shows ${d['requested']} in a few minutes.'
+              : 'Kept the old name. Your note went to the owner.')));
+      await _load();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('That did not save: $e'),
+          backgroundColor: Brand.red));
+    } finally {
+      if (mounted) setState(() => _nameBusy.remove(id));
+    }
+  }
+
+  Future<void> _rejectName(Map<String, dynamic> d) async {
+    final ctl = TextEditingController();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Keep the old name'),
+        content: SizedBox(
+          width: 460,
+          child: TextField(
+              controller: ctl,
+              autofocus: true,
+              minLines: 3,
+              maxLines: 8,
+              maxLength: 2500,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: const InputDecoration(
+                  labelText: 'Note to the owner',
+                  alignLabelWithHint: true,
+                  hintText: 'e.g. Could you use the name as it is on your '
+                      'sign and on Google?',
+                  border: OutlineInputBorder())),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () {
+                if (ctl.text.trim().length < 3) return;
+                Navigator.pop(ctx, true);
+              },
+              child: const Text('Send')),
+        ],
+      ),
+    );
+    final note = ctl.text.trim();
+    Future.delayed(const Duration(milliseconds: 400), ctl.dispose);
+    if (ok != true) return;
+    await _decideName(d, false, note: note);
+  }
+
   /// One submitted draft: what the owner wants on the page, next to
   /// what the page has now, field by field, with the two decisions.
   Widget _ownerDraftCard(Map<String, dynamic> d) {
+    if (d['kind'] == 'name') return _nameChangeCard(d);
     final v = Map<String, dynamic>.from(d['venue'] as Map? ?? {});
     final draft = Map<String, dynamic>.from(d['draft'] as Map? ?? {});
     final oc = Map<String, dynamic>.from(v['owner_content'] as Map? ?? {});

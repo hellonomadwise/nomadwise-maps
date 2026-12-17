@@ -1051,10 +1051,12 @@ def _names_place(name, place):
                                      name or '', re.I) is not None
 
 
-def h1_label(name, area, region):
+def h1_label(name, area, region, keep=False):
     """"<name> in <area> - <region>" (or "<name> in <region>"), without
-    saying a place twice when the name already carries it."""
-    n = short_name(name, area, region)
+    saying a place twice when the name already carries it. [keep]: the
+    name exactly as the owner gave it (an owner's new name, migration
+    411), not shortened."""
+    n = (name or '').strip() if keep else short_name(name, area, region)
     if area:
         if _names_place(n, area):
             return n if _names_place(n, region) else f"{n} - {region}"
@@ -1063,6 +1065,10 @@ def h1_label(name, area, region):
         # the city again (Jonathan, 27 Nov 2026: "shouldn't say Nijmegen
         # twice").
         if _names_place(area, region):
+            return f"{n} in {area}"
+        # A kept name that carries the city ("The Spot Lombok" in
+        # Kuta, Lombok) says only the area after it.
+        if keep and _names_place(n, region):
             return f"{n} in {area}"
         return f"{n} in {area} - {region}"
     if _names_place(n, region):
@@ -1412,7 +1418,8 @@ try:
                   'call_room,monitor,office_chairs,access_24h,'
                   'swimming_pool,no_traffic_noise,low_background_music,'
                   'instagramable,vegan_friendly,pass_required,tags_pending,'
-                  'page_description,wifi_speed_mbps,wifi_owner_tested_at'
+                  'page_description,wifi_speed_mbps,wifi_owner_tested_at,'
+                  'type,name_page_from'
                   '&limit=30') or []
 except Exception as e:  # noqa: BLE001
     report.setdefault('warnings', []).append(f'listing plans read: {e}')
@@ -2233,6 +2240,35 @@ def shape_fields(fields):
     return out
 
 
+def rename_fields(v, fd, fields):
+    """An owner's new name, approved in the control centre (migration
+    411): the page's name, heading, title, description line and prices
+    heading. The slug stays, so links and Google keep the page. Only
+    run while venues.name_page_from is set, so names that differ from
+    the page for other reasons are left alone."""
+    new = (v.get('name') or '').strip()
+    old = (fd.get('name') or '').strip()
+    if not new or new == old:
+        return {}
+    area, region = fd.get('locations-label'), fd.get('region-label')
+    out = {'name': new, 'h1-label': h1_label(new, area, region, keep=True)}
+    t = str(fd.get('title-tag') or '')
+    if ':' in t:
+        out['title-tag'] = new + t[t.index(':'):]
+    else:
+        kind = 'Coworking Space' if v.get('type') == 'coworking' else 'Cafe'
+        out['title-tag'] = (f"{new}: {kind} with WiFi in {region}"
+                            if region else new)
+    meta = str(fd.get('meta-description') or '')
+    out['meta-description'] = (meta.replace(old, new) if old and old in meta
+                               else DESCRIPTION + new)
+    for f in ('more-info-rich-text', 'best-text'):
+        txt = fields.get(f, fd.get(f))
+        if isinstance(txt, str) and old and old in txt:
+            out[f] = txt.replace(old, new)
+    return out
+
+
 def sync_listing(v):
     cms = v['webflow_cms_id']
     verified = v.get('listing_tier') == 'verified'
@@ -2268,6 +2304,8 @@ def sync_listing(v):
                                         else DEFAULT_ENQUIRY_EMAIL),
         })
     fields.update(owner_fields(v, item))
+    if v.get('name_page_from'):
+        fields.update(rename_fields(v, fd, fields))
     # The owner's message and the owner mark share one field: a listing
     # sync rewrites the message and leaves the mark as the page has it
     # (owner_marks, below, is the only thing that sets or clears it).
@@ -2325,6 +2363,8 @@ for v in listing_:
                  'webflow_verified': done['verified']}
         if v.get('tags_pending') is not None:
             body_['tags_pending'] = None   # on the page now
+        if v.get('name_page_from'):
+            body_['name_page_from'] = None  # the new name is on the page
         sb(f"venues?id=eq.{v['id']}", method='PATCH', body=body_,
            prefer='return=minimal')
         report.setdefault('listings_synced', []).append(

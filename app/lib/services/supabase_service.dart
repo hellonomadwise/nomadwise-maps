@@ -432,6 +432,37 @@ class SupabaseService {
   Future<void> ownerApplyDraftKeepPhotos(String id) =>
       _db.rpc('owner_apply_draft_keep_photos', params: {'p_draft': id});
 
+  /// Owner: sends a new name for checking (migration 411). The same
+  /// name as now takes back a name that waits.
+  Future<Map<String, dynamic>> ownerRequestName(
+      String venueId, String name) async {
+    final r = await _db.rpc('owner_request_name',
+        params: {'p_venue': venueId, 'p_name': name});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  /// Admin: owners' new names waiting for us (migration 411), shaped
+  /// like Owner changes rows with kind 'name'. Empty when the call
+  /// fails, so the rest of the page still loads.
+  Future<List<Map<String, dynamic>>> ownerNameChanges() async {
+    try {
+      final r = await _db.rpc('admin_owner_name_changes');
+      return [
+        for (final x in (r as List? ?? const []))
+          if (x is Map) Map<String, dynamic>.from(x),
+      ];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  /// Admin: Approve (the page gets the new name) or Reject (the note
+  /// reaches the owner) an owner's new name.
+  Future<void> ownerNameDecide(String venueId, bool approve,
+          {String? note}) =>
+      _db.rpc('admin_owner_name_decide',
+          params: {'p_venue': venueId, 'p_approve': approve, 'p_note': note});
+
   Future<void> ownerDeclineDraft(String id, String note) =>
       _db.rpc('owner_decline_draft', params: {'p_draft': id, 'p_note': note});
 
