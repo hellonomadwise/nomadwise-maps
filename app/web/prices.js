@@ -2762,6 +2762,8 @@
       '}',
       // The cafe box. Its directions and website replace the ones in the
       // map card under it, so they are not shown twice.
+      '.nwv2-work{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-family:Roboto,sans-serif;font-size:14px;font-weight:400;line-height:1.3;color:#5C6773}',
+      '.nwv2-work svg{flex:none}',
       '.nwv2-cafebox .nwv2-cl{display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.4;color:#444B53}',
       '.nwv2-cafebox .nwv2-cl>div{display:flex;align-items:flex-start;gap:8px}',
       '.nwv2-cafebox .nwv2-cl svg{flex:0 0 16px;width:16px;height:16px;margin-top:2px;color:#FF444F}',
@@ -3811,6 +3813,22 @@
     WIFI.then(function (w) { draw(w || null); });
   }
 
+  // "Popular with people working on laptops" under a cafe's name
+  // (Jonathan, 17 Dec 2026; migration 412). Only where page_wifi says
+  // we have shown people work there; soft grey, like the facts below.
+  function v2WorkLine() {
+    if (!WIFI) return;
+    WIFI.then(function (w) {
+      if (!w || w.work !== true || document.querySelector('.nwv2-work')) return;
+      var h1 = document.querySelector('h1');
+      if (!h1 || !h1.parentNode) return;
+      var d = document.createElement('div');
+      d.className = 'nwv2-work';
+      d.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FF444F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><span>Popular with people working on laptops</span>';
+      h1.parentNode.insertBefore(d, h1.nextSibling);
+    });
+  }
+
   function v2Photos(space) {
     if (document.querySelector('.nwv2-all-ph, .nwv2-ph, .nwv2-dg')) return;
     var list = [], seen = {};
@@ -4490,6 +4508,7 @@
     tidyTags();
     realView();
     if (PREVIEW) wifiLoad();
+    v2WorkLine();
     fetch(URL_ + '/rest/v1/rpc/page_prices', {
       method: 'POST',
       headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
