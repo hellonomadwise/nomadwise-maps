@@ -2387,7 +2387,9 @@
       // Preview of Ubigi's new wide banner (17 Dec 2026): ...?ubigi=1 shows
       // it again, under SafetyWing, at the full width of the column.
       'body.nwv2:not(.nw-ubigi) .listings-5th-col .w-dyn-item:has(a[href*="ubigi"]){display:none !important}',
-      'body.nw-ubigi .listings-5th-col .w-dyn-item.nwv2-ubwide{max-width:none !important;width:100%;margin-top:16px}',
+      // Ubigi sits below the insurance banner (the Ubigi contract).
+      'body.nw-ubigi .listings-5th-col .w-dyn-list>.w-dyn-items{display:flex;flex-direction:column}',
+      'body.nw-ubigi .listings-5th-col .w-dyn-item.nwv2-ubwide{max-width:none !important;width:100%;order:9}',
       'body.nw-ubigi .nwv2-ubwide .monis-rent-banner-desktop,body.nw-ubigi .nwv2-ubwide a{display:block;width:100%;max-width:none;height:auto}',
       'body.nw-ubigi .nwv2-ubwide img{display:block;width:100%;height:auto;aspect-ratio:740/420;object-fit:cover;border-radius:8px}',
       // The "Where to stay" banner is off the new page for now (Jonathan,
