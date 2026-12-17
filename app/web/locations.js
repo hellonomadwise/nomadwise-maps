@@ -627,6 +627,15 @@
     n.setAttribute('data-pt', k);
     // SafetyWing shows the banner already made for the page (Leonie's),
     // on its own background colour so it fills a card-sized space.
+    // Preview (17 Dec 2026): with ?ubigi=1 the Ubigi tile is Ubigi's own
+    // new banner (640 x 800, from Simon), one card wide, in place of our
+    // drawn tile. The link is unchanged.
+    if (k === 'ubigi' && (function () { try { var q = /[?&]ubigi=([01])(?:&|$)/.exec(location.search); if (q) sessionStorage.setItem('nw_ubigi', q[1]); return sessionStorage.getItem('nw_ubigi') === '1'; } catch (e) { return false; } })()) {
+      n.className += ' nwl-pt-img';
+      n.innerHTML = '<span class="nwl-pt-tag">Partner</span>' +
+        '<img src="https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f236/6b23d0b50090032126fb3482_Ubigi_summer_640x800.png" alt="Ubigi: one eSIM for 200+ destinations" width="640" height="800" loading="lazy" decoding="async">';
+      return n;
+    }
     var im = k === 'safetywing' ? a.querySelector('img') : null, src = im ? (im.currentSrc || im.src) : '';
     if (src) {
       n.className += ' nwl-pt-ban';
@@ -989,6 +998,9 @@
     '.nwl-pt .nwl-pt-b{align-self:flex-start;margin-top:6px;background:#FF444F;color:#fff;font-weight:500;font-size:15px;line-height:1;padding:15px 16px;border-radius:8px;transition:background .15s}',
     '.nwl-pt:hover .nwl-pt-b{background:#E63B45}',
     '.nwl-pt-ban{justify-content:space-between;min-height:0}',
+    '.nwl-pt.nwl-pt-img{min-height:0;background:none!important;justify-content:flex-start;align-self:start}',
+    '.nwl-pt-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}',
+    '.nwl-pt.nwl-pt-img .nwl-pt-tag{left:auto;right:12px;top:12px;background:rgba(11,11,11,.6)}',
     '.nwl-pt-ban .nwl-pt-hd{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 16px 6px}',
     '.nwl-pt-ban .nwl-pt-tag{position:static}',
     '.nwl-pt-ban .nwl-pt-l{color:#8EE0DA}',

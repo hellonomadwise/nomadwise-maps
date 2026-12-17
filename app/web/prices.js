@@ -2384,7 +2384,12 @@
       // The Ubigi banner is off listing pages for now, until Ubigi send a
       // shorter one (Jonathan, 26 Nov 2026). It stays on country, region
       // and location pages. To put it back, delete the next line.
-      'body.nwv2 .listings-5th-col .w-dyn-item:has(a[href*="ubigi"]){display:none !important}',
+      // Preview of Ubigi's new wide banner (17 Dec 2026): ...?ubigi=1 shows
+      // it again, under SafetyWing, at the full width of the column.
+      'body.nwv2:not(.nw-ubigi) .listings-5th-col .w-dyn-item:has(a[href*="ubigi"]){display:none !important}',
+      'body.nw-ubigi .listings-5th-col .w-dyn-item.nwv2-ubwide{max-width:none !important;width:100%;margin-top:16px}',
+      'body.nw-ubigi .nwv2-ubwide .monis-rent-banner-desktop,body.nw-ubigi .nwv2-ubwide a{display:block;width:100%;max-width:none;height:auto}',
+      'body.nw-ubigi .nwv2-ubwide img{display:block;width:100%;height:auto;aspect-ratio:740/420;object-fit:cover;border-radius:8px}',
       // The "Where to stay" banner is off the new page for now (Jonathan,
       // 26 Nov 2026). Ubigi and SafetyWing stay.
       'body.nwv2 .listings-5th-col .w-dyn-item:has(img[src*="stay-nearby-banner"]),body.nwv2 .listings-5th-col .w-dyn-item:has(img[alt^="Where to stay"]){display:none !important}',
@@ -4212,6 +4217,21 @@
     // The SafetyWing banner: the site's own square one below 992px, the
     // wide one at the full width of this column from 992px up.
     var SW_WIDE = 'https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f2d6/6b082a12e4cbe2034361b684_0002-1992240321205237671.jpeg';
+    // Ubigi's new wide banner (740 x 420, from Simon, 17 Dec 2026), as a
+    // preview: only where the address had ?ubigi=1 (kept for that tab).
+    try {
+      if ((function () { try { var q = /[?&]ubigi=([01])(?:&|$)/.exec(location.search); if (q) sessionStorage.setItem('nw_ubigi', q[1]); return sessionStorage.getItem('nw_ubigi') === '1'; } catch (e) { return false; } })()) {
+        var ubImg = side.querySelector('.w-dyn-item a[href*="ubigi"] img');
+        var ubItem = ubImg && ubImg.closest ? ubImg.closest('.w-dyn-item') : null;
+        if (ubItem) {
+          document.body.classList.add('nw-ubigi');
+          ubItem.classList.add('nwv2-ubwide');
+          ubImg.removeAttribute('srcset'); ubImg.removeAttribute('sizes');
+          ubImg.setAttribute('src', 'https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f236/6b23d0ab0090032126fb316c_Ubigi_summer_740x420.png');
+          ubImg.setAttribute('alt', 'Ubigi: one eSIM for 200+ destinations');
+        }
+      }
+    } catch (e) {}
     var swImg = side.querySelector('.w-dyn-item a[href*="safetywing.com"] img');
     var swItem = swImg && swImg.closest ? swImg.closest('.w-dyn-item') : null;
     var swOld = swImg ? { src: swImg.getAttribute('src'), srcset: swImg.getAttribute('srcset'), sizes: swImg.getAttribute('sizes') } : null;
