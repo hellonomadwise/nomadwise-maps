@@ -8185,15 +8185,18 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       for (final u in (v['page_photos'] as List? ?? const []))
         if ('$u'.startsWith('http')) '$u'
     ];
-    final beforePhotos = pagePhotos.isNotEmpty ? pagePhotos : oldPhotos;
-    final beforeN = beforePhotos.length > 5 ? 5 : beforePhotos.length;
-    final afterN = photos.length > 5 ? 5 : photos.length;
+    // (the page's own list holds five; an owner's list can hold ten)
+    final beforePhotos = pagePhotos.isNotEmpty && oldPhotos.length <= 5
+        ? pagePhotos
+        : (oldPhotos.isNotEmpty ? oldPhotos : pagePhotos);
+    final beforeN = beforePhotos.length > 10 ? 10 : beforePhotos.length;
+    final afterN = photos.length > 10 ? 10 : photos.length;
     final photosSame = photos.isNotEmpty &&
         afterN == beforeN &&
         [for (var i = 0; i < afterN; i++) photos[i] == beforePhotos[i]]
             .every((x) => x);
-    final photosRemoved = beforePhotos.take(5).where((p) => !photos.contains(p)).length;
-    final photosAdded = photos.take(5).where((p) => !beforePhotos.contains(p)).length;
+    final photosRemoved = beforePhotos.take(10).where((p) => !photos.contains(p)).length;
+    final photosAdded = photos.take(10).where((p) => !beforePhotos.contains(p)).length;
     final fewPhotos = photos.isNotEmpty && !photosSame && afterN < 5;
     final photoMore = 5 - afterN;
     final m = Map<String, dynamic>.from(draft['mention'] as Map? ?? {});

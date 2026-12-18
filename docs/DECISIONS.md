@@ -7519,3 +7519,11 @@ Option A (under the title), soft grey like the facts below, wording 2; mock-ups 
 ## 18 Dec 2026: no "|" in a space's name (migration 413)
 
 Jonathan, on "FutureWard - Central | 共享辦公室出租 Coworking Space": whenever there is a | in the name, remove it. What follows a "|" on Google is keywords, not the name, so the name is what comes before the first "|" (strip_name_pipe). Used by tidy_space_name (Queue for the site) and a before-insert trigger on venues, so no route saves one. The spaces not yet on the site were tidied (JustCo 點石大樓, NICNOA & Co Glockenbach, FutureWard - Central). The 15 live pages with a "|" are renamed one by one with Jonathan's OK, through the rename path of migration 411.
+
+## 18 Dec 2026: candidate check room (migration 414)
+
+4 of the first 38 Claude candidate checks came back "No clear answer": each hit the 1,000 output limit before writing text. Raised to 2,000 (applied straight away; the file keeps the record).
+
+## 18 Dec 2026: owners' pages carry up to ten photos (migration 415)
+
+Agreed 11 Dec (listings/2026-12-11-owner-photos-range-and-ten.md), go given 18 Dec. Owner account: the editor's ten all go on the page (_pageMax 10; at least five kept on a page with five, _keepMin). Guidance above the photos in Jonathan's approved wording, and a nudge at save when a tall photo is among the first three ("Your first three photos will be cut to a wide shape on your page. Move a wide photo to the front?", Change the order or Save anyway). owner_first_photos keeps ten. Webflow's Images entry still holds five; page_more_photos(slug) gives photos 6 to 10 and prices.js adds them to the viewer and its "Show all N photos" buttons. The founder Edit photos page still edits five; on an owner's page it keeps the owner's photos 6 to 10 (admin_owner_photos_set). The Owner changes card compares up to ten.

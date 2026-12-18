@@ -3858,6 +3858,18 @@
     });
   }
 
+  // An owner's photos 6 to 10 (migration 415): Webflow's Images entry
+  // holds five, so the rest are read here and added to the viewer.
+  var MORE = null;
+  function moreLoad() {
+    if (MORE || !SLUG) return;
+    MORE = fetch(URL_ + '/rest/v1/rpc/page_more_photos', {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_slug: SLUG })
+    }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  }
+
   function v2Photos(space) {
     if (document.querySelector('.nwv2-all-ph, .nwv2-ph, .nwv2-dg')) return;
     var list = [], seen = {};
@@ -4064,6 +4076,23 @@
       mob.appendChild(g);
       document.body.classList.add('nwv2-hasph');
     }
+    // An owner's photos 6 to 10 join the list, and the buttons say so.
+    if (MORE) MORE.then(function (more) {
+      var added = 0;
+      (Array.isArray(more) ? more : []).forEach(function (u) {
+        u = String(u || '');
+        if (!/^https:\/\//i.test(u) || seen[u]) return;
+        seen[u] = 1;
+        list.push(u);
+        added++;
+      });
+      if (!added) return;
+      var lab = 'Show all ' + list.length + ' photos';
+      [].forEach.call(document.querySelectorAll('.nwv2-all-ph'), function (b) {
+        if (b.hasAttribute('aria-label')) { b.setAttribute('aria-label', lab); b.textContent = list.length + ' photos'; }
+        else b.textContent = lab;
+      });
+    });
     // The main photos are cut from the middle, as the control centre
     // shows them (Jonathan, 15 Dec 2026, Living On Air Kertasari: the
     // top cut and zoom for tall photos left only the roof of a photo
@@ -4539,6 +4568,7 @@
     realView();
     if (PREVIEW) wifiLoad();
     v2WorkLine();
+    moreLoad();
     fetch(URL_ + '/rest/v1/rpc/page_prices', {
       method: 'POST',
       headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },

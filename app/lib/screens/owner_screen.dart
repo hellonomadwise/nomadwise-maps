@@ -226,9 +226,12 @@ class _OwnerScreenState extends State<OwnerScreen> {
   // A page with five photos keeps five (Jonathan, 7 Dec 2026: "once they
   // have 5 images, can replace or update, but they should maintain at
   // least 5 images. so they can add more, and then select the best 5").
-  // The editor holds up to ten; the first five go on the page.
-  static const _pageMax = 5;
+  // Since 18 Dec 2026 all ten go on the page (Jonathan, 11 Dec: "maybe
+  // limit of 10"): the page shows the first three, "Show all photos"
+  // opens every one. A page with five still keeps at least five.
+  static const _pageMax = 10;
   static const _holdMax = 10;
+  static const _keepMin = 5;
   int _photoFloor = 0;
   // The slot a dragged photo is over, to show where it will land.
   int? _photoDropAt;
@@ -1126,7 +1129,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
       _photosFromPage = true;
     }
     _photoFloor =
-        (_photos.length >= _pageMax || _pagePhotos.length >= _pageMax) ? _pageMax : 0;
+        (_photos.length >= _keepMin || _pagePhotos.length >= _keepMin) ? _keepMin : 0;
     final m = Map<String, dynamic>.from(
         (d['mention'] ?? oc['mention'] ?? {}) as Map);
     _mentionKind = ['Event', 'Offer', 'Announcement'].contains(m['kind'])
@@ -1524,11 +1527,30 @@ class _OwnerScreenState extends State<OwnerScreen> {
     }
   }
 
+  /// True when the photo is clearly taller than wide (the page cuts it
+  /// to a wide shape). False when it cannot be read in time.
+  Future<bool> _isTallPhoto(String url) {
+    final c = Completer<bool>();
+    final stream = NetworkImage(url).resolve(ImageConfiguration.empty);
+    late final ImageStreamListener l;
+    l = ImageStreamListener((info, _) {
+      final w = info.image.width, h = info.image.height;
+      if (!c.isCompleted) c.complete(w > 0 && h > w * 1.15);
+      stream.removeListener(l);
+    }, onError: (_, __) {
+      if (!c.isCompleted) c.complete(false);
+      stream.removeListener(l);
+    });
+    stream.addListener(l);
+    return c.future
+        .timeout(const Duration(seconds: 4), onTimeout: () => false);
+  }
+
   /// Asked when a photo change would leave the page with fewer than
   /// five: keep some of the photos the page shows now, add more, or
   /// save anyway. Null: back to the editor.
   Future<String?> _askFewPhotos(int shown, int spare) {
-    final more = _pageMax - shown;
+    final more = _keepMin - shown;
     final keep = spare < more ? spare : more;
     return _ownerDialog<String>(
       context: context,
@@ -5402,11 +5424,11 @@ class _OwnerScreenState extends State<OwnerScreen> {
     }
     if (part == 'photos' && _photosTouched && !_isPreview) {
       final shown = _photos.take(_pageMax).length;
-      if (shown < _pageMax) {
+      if (shown < _keepMin) {
         final spare = [
           for (final u in _pagePhotos)
             if (!_photos.contains(u)) u
-        ].take(_pageMax - shown).toList();
+        ].take(_keepMin - shown).toList();
         final choice = await _askFewPhotos(shown, spare.length);
         if (!mounted || choice == null) return;
         _trk.step('few_photos', {'shown': shown, 'choice': choice}, _venueId);
@@ -5419,6 +5441,35 @@ class _OwnerScreenState extends State<OwnerScreen> {
           await _addPhotos();
           return;
         }
+      }
+    }
+    // A tall photo among the first three is cut to a wide shape on the
+    // page (Jonathan, 11 Dec 2026, after NODE Bali's posters).
+    if (part == 'photos' && _photosTouched && !_isPreview) {
+      final first = _photos.take(3).toList();
+      final tall = await Future.wait(first.map(_isTallPhoto));
+      if (!mounted) return;
+      if (tall.any((t) => t)) {
+        _trk.step('tall_photo', {'first3': tall.where((t) => t).length}, _venueId);
+        final go = await _ownerDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            content: const Text(
+                'Your first three photos will be cut to a wide shape on '
+                'your page. Move a wide photo to the front?',
+                style: TextStyle(fontSize: 15, height: 1.45)),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: const Text('Change the order')),
+              FilledButton(
+                  style: FilledButton.styleFrom(backgroundColor: _edRed),
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: const Text('Save anyway')),
+            ],
+          ),
+        );
+        if (!mounted || go != true) return;
       }
     }
     if (part == 'prices' && _pasteBusy) {
@@ -7274,20 +7325,23 @@ class _OwnerScreenState extends State<OwnerScreen> {
         ? _editFrame(
             'Photos',
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(
-                  _photoFloor > 0
-                      ? 'Your page shows five photos. New photos you add go '
-                          'to the front, and the others move back: only the '
-                          'first five go on your page, so there is no need '
-                          'to remove any. The first is the large photo at '
-                          'the top. On a phone, press and hold a photo to '
-                          'move it.'
-                      : 'Your page has room for five. New photos you add go '
-                          'to the front, and the others move back. The first '
-                          'is the large photo at the top of your page. Drag '
-                          'a photo to change the order (on a phone, press '
-                          'and hold it first), or press the star to make it '
-                          'the main one.',
+              // Wording approved by Jonathan, 11 Dec 2026.
+              const Text(
+                  'Add up to 10 photos. The first three are the ones people '
+                  'see on your page, so pick three that look different from '
+                  'each other: your main work area, another part of the '
+                  'space, and one that shows the atmosphere, such as the '
+                  'garden, cafe or pool.\n\n'
+                  'Wide photos with no text on them work best for those '
+                  'three. Posters, price cards and floor plans are welcome '
+                  'further back. Visitors see them in full when they open '
+                  'your photos.',
+                  style: muted),
+              const SizedBox(height: 6),
+              const Text(
+                  'Drag a photo to change the order (on a phone, press and '
+                  'hold it first), or press the star to make it the main '
+                  'one.',
                   style: muted),
               const SizedBox(height: 12),
               // Two across on a phone, so five photos are not a long
