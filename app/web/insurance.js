@@ -245,6 +245,10 @@
     '.nwi-faq details{border:1px solid #E3E5E8;border-radius:8px;padding:0 18px;margin-bottom:10px;background:#fff}',
     '.nwi-faq summary{cursor:pointer;font-weight:500;font-size:16px;padding:16px 0}.nwi-faq p{margin:0 0 16px;font-size:15px;color:#5E6670}',
     'body.nwins-on .quick_stack_insurance{display:none !important}',
+    /* The old page sat in a row beside a narrow 'More to explore' column;
+     * the new page takes the full width, and the menu has those links. */
+    '.nwins-host{display:block !important}',
+    '.nwins-host>._5th_column{display:none !important}',
     '@media(max-width:767px){#nwins{margin-top:0}.nwi-lead{font-size:16px}.nwi-panel{padding:18px 16px}.nwi-res{padding:18px 16px}.nwi-plans,.nwi-cards,.nwi-two{grid-template-columns:1fr}.nwi-pink{padding:20px 16px}.nwi-swipe{display:block}.nwi-t .nwi-r{width:92px}.nwi-tabs{display:flex}.nwi-tab{flex:1;padding:11px 8px;font-size:14px}.nwi-sec{margin-top:36px}}'
   ].join('');
 
@@ -267,6 +271,8 @@
       '<div class="nwi-sec nwi-faq"><h2>Questions people ask</h2>' + FAQ.map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('') + '</div>';
     old.parentNode.insertBefore(root, old);
     document.body.classList.add('nwins-on');
+    var host = document.getElementById('nwins');
+    if (host && host.parentElement) host.parentElement.classList.add('nwins-host');
     ph('ins_preview_view', {});
 
     root.addEventListener('click', function (e) {
