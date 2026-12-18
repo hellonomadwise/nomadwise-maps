@@ -173,7 +173,7 @@
   function cname(s) { return s.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ').replace('Turkey', 'T\u00fcrkiye'); }
   function curl(s) { return '/blog/best-digital-nomad-insurance-' + s; }
   function countries() {
-    var h = '<div class="nwi-pink"><h2>Where are you going?</h2><div class="nwi-search"><input id="nwi-in" type="search" autocomplete="off" placeholder="Type a country, for example Thailand" aria-label="Find a country insurance guide"></div><div id="nwi-dd" class="nwi-dd" hidden></div><div class="nwi-pop">POPULAR</div><div class="nwi-chips">';
+    var h = '<div class="nwi-pink"><h2>Where are you going?</h2><div class="nwi-search"><svg class="nwi-mag" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="nwi-in" type="search" autocomplete="off" placeholder="Type a country, for example Thailand" aria-label="Find a country insurance guide" role="combobox" aria-expanded="false" aria-controls="nwi-dd"><div id="nwi-dd" class="nwi-dd" role="listbox" hidden></div></div><div class="nwi-pop">POPULAR</div><div class="nwi-chips">';
     POP.forEach(function (s) { h += '<a class="nwi-chip" href="' + curl(s) + '" data-c="' + s + '">' + cname(s) + '</a>'; });
     h += '</div><details class="nwi-all"><summary>All ' + CTY.length + ' country guides</summary><div class="nwi-chips">';
     CTY.forEach(function (s) { h += '<a class="nwi-chip" href="' + curl(s) + '" data-c="' + s + '">' + cname(s) + '</a>'; });
@@ -230,11 +230,26 @@
     '#nwins .nwi-t .nwi-btn{padding:10px 6px;font-size:14px}',
     '.nwi-swipe{display:none;font-size:13px;color:#7A828C;margin:8px 0 0}',
     '.nwi-pink{background:#FFF1F2;border-radius:8px;padding:28px}',
-    '.nwi-search input{font:inherit;font-size:18px;width:100%;max-width:640px;border:2px solid #2C2C2C;border-radius:8px;padding:15px 16px;background:#fff;color:#2C2C2C;outline:0;-webkit-appearance:none}',
-    '.nwi-search input:focus{border-color:#FF444F}',
-    '.nwi-dd{max-width:640px;background:#fff;border:1px solid #E3E5E8;border-radius:8px;margin-top:8px;overflow:hidden}',
-    '.nwi-dd a,.nwi-dd div{display:block;padding:13px 16px;font-size:16px;color:#2C2C2C;border-bottom:1px solid #EEF0F2}.nwi-dd a:last-child{border:0}.nwi-dd a:hover,.nwi-dd a.on{background:#FFF1F2}',
-    '.nwi-dd div{color:#7A828C;font-size:14px;border:0}',
+    /* Country search (Jonathan, 18 Dec: the highlighted row was the same
+     * pink as the box behind it; "make it smoother and more premium").
+     * The list now floats over the page as a white panel with a soft
+     * shadow, the chosen row is a neutral grey, and the letters typed
+     * are shown in bold. */
+    '.nwi-search{position:relative;max-width:640px}',
+    '.nwi-mag{position:absolute;left:16px;top:18px;color:#7A828C;pointer-events:none}',
+    '.nwi-search input{font:inherit;font-size:17px;width:100%;height:56px;border:1px solid #D5D9DE;border-radius:8px;padding:0 16px 0 46px;background:#fff;color:#2C2C2C;outline:0;-webkit-appearance:none;box-shadow:0 1px 2px rgba(20,24,31,.04);transition:border-color .15s,box-shadow .15s}',
+    '.nwi-search input::placeholder{color:#8A9199}',
+    '.nwi-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}',
+    '.nwi-search input:hover{border-color:#B9BFC6}',
+    '.nwi-search input:focus{border-color:#2C2C2C;box-shadow:0 0 0 4px rgba(44,44,44,.08)}',
+    '.nwi-dd{position:absolute;left:0;right:0;top:64px;z-index:20;background:#fff;border:1px solid #E6E8EB;border-radius:8px;padding:6px;box-shadow:0 16px 40px rgba(20,24,31,.14),0 2px 6px rgba(20,24,31,.06);animation:nwi-in .14s ease-out}',
+    '@keyframes nwi-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}',
+    '@media(prefers-reduced-motion:reduce){.nwi-dd{animation:none}}',
+    '.nwi-dd a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:0 12px;border-radius:8px;font-size:16px;color:#2C2C2C;font-weight:400;transition:background-color .1s}',
+    '.nwi-dd a b{font-weight:700}',
+    '.nwi-dd a i{font-style:normal;font-size:13px;color:#8A9199;white-space:nowrap;opacity:0;transition:opacity .1s}',
+    '.nwi-dd a.on{background:#F3F4F6}.nwi-dd a.on i{opacity:1}',
+    '.nwi-dd div{padding:14px 12px;color:#5E6670;font-size:14px;line-height:1.45}',
     '.nwi-pop{margin:22px 0 8px;font-size:13px;color:#7A828C;font-weight:500;letter-spacing:.04em}',
     '.nwi-all{margin-top:16px}.nwi-all summary{cursor:pointer;font-weight:500;font-size:15px;margin-bottom:12px}',
     '.nwi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}',
@@ -302,19 +317,46 @@
     });
 
     var inp = document.getElementById('nwi-in'), dd = document.getElementById('nwi-dd');
+    var cur = 0;
+    function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function mark(name, v) {
+      var k = name.toLowerCase().indexOf(v);
+      if (k < 0) return esc(name);
+      return esc(name.slice(0, k)) + '<b>' + esc(name.slice(k, k + v.length)) + '</b>' + esc(name.slice(k + v.length));
+    }
+    function rows() { return dd.querySelectorAll('a'); }
+    function point(n) {
+      var r = rows(); if (!r.length) return;
+      cur = (n + r.length) % r.length;
+      for (var k = 0; k < r.length; k++) r[k].className = k === cur ? 'on' : '';
+    }
+    function shut() { dd.hidden = true; inp.setAttribute('aria-expanded', 'false'); }
     function show() {
       var v = inp.value.trim().toLowerCase();
-      if (!v) { dd.hidden = true; dd.innerHTML = ''; return; }
+      if (!v) { dd.innerHTML = ''; shut(); return; }
+      /* Countries that start with what was typed come first. Ones that only
+       * contain it are added from the second letter on, so one letter does
+       * not bring up a list of loosely related names. */
       var hit = CTY.filter(function (s) { return cname(s).toLowerCase().indexOf(v) === 0 || s.replace(/-/g, ' ').indexOf(v) === 0; });
-      CTY.forEach(function (s) { if (hit.indexOf(s) < 0 && cname(s).toLowerCase().indexOf(v) > 0) hit.push(s); });
-      dd.innerHTML = hit.length ? hit.slice(0, 6).map(function (s, i) { return '<a href="' + curl(s) + '" data-c="' + s + '"' + (i === 0 ? ' class="on"' : '') + '>' + cname(s) + '</a>'; }).join('')
+      if (v.length > 1) CTY.forEach(function (s) { if (hit.indexOf(s) < 0 && cname(s).toLowerCase().indexOf(v) > 0) hit.push(s); });
+      dd.innerHTML = hit.length ? hit.slice(0, 6).map(function (s) { return '<a role="option" href="' + curl(s) + '" data-c="' + s + '"><span>' + mark(cname(s), v) + '</span><i>Insurance guide</i></a>'; }).join('')
         : '<div>No guide for that country yet. The comparison above covers plans that work worldwide.</div>';
-      dd.hidden = false;
+      dd.hidden = false; inp.setAttribute('aria-expanded', 'true');
+      point(0);
     }
     inp.addEventListener('input', show);
-    inp.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { var a = dd.querySelector('a'); if (a) { ph('ins_country_pick', { country: a.getAttribute('data-c') }); location.href = a.getAttribute('href'); } }
+    inp.addEventListener('focus', function () { if (inp.value.trim()) show(); });
+    dd.addEventListener('mousemove', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null; if (!a) return;
+      var r = rows(); for (var k = 0; k < r.length; k++) if (r[k] === a && k !== cur) point(k);
     });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (dd.hidden) show(); else point(cur + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); point(cur - 1); }
+      else if (e.key === 'Escape') { shut(); }
+      else if (e.key === 'Enter') { var a = rows()[cur]; if (a && !dd.hidden) { e.preventDefault(); ph('ins_country_pick', { country: a.getAttribute('data-c') }); location.href = a.getAttribute('href'); } }
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.nwi-search')) shut(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
