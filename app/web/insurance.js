@@ -72,10 +72,10 @@
       'Emergencies on visits home: 30 days in any 90<br><span class="nwi-sm">15 days if home is the USA</span>',
       'Covers new, unexpected illness and injury only.'] },
     { k: 'insurednomads', plan: 'World Explorer', c: [
-      QUOTE, 'Up to US$2,000,000', 'A deductible you choose', '7 to 364 days, one trip', SEE,
-      'A single-trip plan. US residents get different plans.'] },
-    { k: 'imgglobal', plan: 'Patriot', c: [
-      QUOTE, 'US$50,000 to US$1,000,000<br><span class="nwi-sm">up to US$8,000,000 on Platinum</span>', 'US$0 to US$2,500, your choice', 'Renewable up to 24 months', 'Short trips home, up to 14 days in a row',
+      'Not on sale online right now<br><span class="nwi-sm">their site says new plans are coming. Read 18 Dec 2026</span>', 'Up to US$2,000,000', 'A deductible you choose', '7 to 364 days, one trip', SEE,
+      'Their site is paused while they change plans, so you cannot get a price or buy online today. Enquiries go by email.'] },
+    { k: 'imgglobal', plan: 'Patriot Lite', c: [
+      '<b>US$41.08</b><br><span class="nwi-sm">example: age 30, UK resident, 31 days in Thailand, US$50,000 limit, no deductible</span><br><span class="nwi-sm">higher limits cost more</span>', 'US$50,000 to US$1,000,000<br><span class="nwi-sm">up to US$8,000,000 on Platinum</span>', 'US$0 to US$2,500, your choice', 'Renewable up to 24 months', 'Short trips home, up to 14 days in a row',
       'Limits start at US$50,000, so check the one you choose.'] },
     { k: 'truetraveller', plan: 'Single Trip', c: [
       '<b>&pound;80.81</b><br><span class="nwi-sm">example: age 30, UK resident, 31 days, worldwide without USA and Canada</span><br><span class="nwi-sm">&pound;100.99 on Traveller, &pound;120.01 on Traveller Plus</span>', '&pound;10,000,000', '&pound;125, &pound;75 or &pound;35 per claim<br><span class="nwi-sm">True Value, Traveller, Traveller Plus</span>', 'One trip of any length, can be extended', 'No cover while at home<br><span class="nwi-sm">you can visit and resume the trip</span>',
