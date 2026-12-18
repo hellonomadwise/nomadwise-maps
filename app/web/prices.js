@@ -2511,6 +2511,14 @@
       '.nwv2-alt b{font-weight:400;white-space:nowrap}',
       '.nwv2-go{min-height:48px;margin:0;padding:10px 16px;border:0;border-radius:8px;background:#FF444F;color:#fff;font:500 16px/1.2 Roboto,sans-serif;cursor:pointer}',
       '.nwv2-go:hover{background:#E63B45}',
+      '.nwv2-row{display:flex;align-items:center;gap:12px}',
+      '.nwv2-row>.nwv2-body{flex:1;min-width:0}',
+      '.nwv2-row .nwv2-it-top{display:block}',
+      '.nwv2-row .nwv2-it-top>b,.nwv2-row .nwv2-pr{display:block}',
+      '.nwv2-pick .nwv2-res>.nwv2-row:first-child{border-top:0;padding-top:4px}',
+      '.nwv2-rq{flex:none;min-height:44px;margin:0;padding:8px 16px;border:0;border-radius:8px;background:#FF444F;color:#fff;font:500 15px/1.2 Roboto,sans-serif;cursor:pointer}',
+      '.nwv2-rq:hover{background:#E63B45}',
+      '.nwv2-rq:focus-visible{outline:2px solid #142032;outline-offset:2px}',
       '.nwv2-pick button:focus-visible,.nwv2-pick a:focus-visible{outline:2px solid #2C2C2C;outline-offset:2px}',
       '.nwv2-sure{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none;font-size:13px;line-height:1.4;color:#5E6670;text-align:left}',
       '.nwv2-sure li{display:flex;align-items:flex-start;gap:8px;margin:0;padding:0}',
@@ -3289,10 +3297,13 @@
     var first = null;
     NEEDS.forEach(function (n) { if (!first && needItems(n[0]).length) first = n[0]; });
     if (!first) return;
-    // Nothing is chosen for the visitor: they pick what they need and
-    // which option (Jonathan, 10 Dec 2026: "a selection needs to be
-    // made"). Only where there is no choice is it set for them.
-    V2.need = null; V2.err = '';
+    // The first need's prices show straight away and every option has
+    // its own Request button: one tap asks about that exact option
+    // (Jonathan, 18 Dec 2026). From 10 to 18 Dec nothing was chosen and
+    // a request took three taps; presses fell from 1.9% to 0.4% of
+    // visits and no request was sent. No option is ever picked for the
+    // visitor (10 Dec: "a selection needs to be made").
+    V2.need = first; V2.err = '';
     var box = document.createElement('section');
     box.className = 'nwv2-pick';
     box.id = 'nwv2-pick';
@@ -3344,12 +3355,8 @@
           // With more than one option each row can be picked, so the
           // request names the one the visitor wants (Jonathan, 26 Nov
           // 2026). The cheapest starts picked.
-          if (st.items.length > 1) {
-            h += '<button type="button" class="nwv2-it nwv2-opt" data-item="' + esc(it.id) + '" data-k="it-' + esc(it.id) + '" aria-pressed="' + (it === st.sel) + '">' +
-              '<span class="nwv2-rad" aria-hidden="true"></span><span>' + body + '</span></button>';
-          } else {
-            h += '<div class="nwv2-it">' + body.replace('<span class="nwv2-it-top">', '<div class="nwv2-it-top">').replace('</span></span>', '</span></div>') + '</div>';
-          }
+          h += '<div class="nwv2-it nwv2-row"><div class="nwv2-body">' + body + '</div>' +
+            '<button type="button" class="nwv2-rq" data-req="' + esc(it.id) + '" data-k="rq-' + esc(it.id) + '" aria-label="Request ' + esc(it.name) + '">Request</button></div>';
         });
         if (st.items.length > 3) h += '<a class="nwv2-all" href="#prices">See all ' + st.items.length + ' options</a>';
         // The total: only from a price the space gives per person (a
@@ -3362,20 +3369,30 @@
         }
       }
       h += '</div>' + (V2.err ? '<p class="nwv2-err" role="alert">' + esc(V2.err) + '</p>' : '') +
-        '<button type="button" class="nwv2-go" data-k="go">' + esc(st.cta) + '</button>' +
+        (st.items.length ? '' : '<button type="button" class="nwv2-go" data-k="go">' + esc(st.cta) + '</button>') +
         // Three short lines, left aligned, each with a small tick
         // (Jonathan, 26 Nov 2026: the centred paragraph looked poor).
         '<ul class="nwv2-sure"><li>' + TICK + 'Free, with no obligation</li><li>' + TICK + esc(data.space) + ' replies to you by email</li>' +
         (data.checked ? '<li>' + TICK + 'Prices from their own website, ' + esc(data.checked) + '</li>' : '') + '</ul>';
       box.innerHTML = h;
-      if (bar) bar.innerHTML = '<b>' + esc(st.cta) + '</b>';
+      if (bar) bar.innerHTML = '<b>' + (st.items.length ? 'See prices and request' : esc(st.cta)) + '</b>';
       if (focusKey) {
         var el = box.querySelector('[data-k="' + focusKey + '"]');
         if (el && !el.disabled) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
       }
     };
+    // The phone bar and the computer top bar bring the visitor to the
+    // box, with focus on the first Request button.
     V2.go = function (from) {
       var st = state();
+      if (st.items.length) {
+        track('picker_to_box', { slug: SLUG, need: V2.need, from: from || 'box' });
+        try { box.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { box.scrollIntoView(); }
+        box.classList.remove('nwv2-flash'); void box.offsetWidth; box.classList.add('nwv2-flash');
+        var rq = box.querySelector('.nwv2-rq');
+        if (rq) { try { rq.focus({ preventScroll: true }); } catch (e) {} }
+        return;
+      }
       if (!V2.need || (st.items.length > 1 && !st.sel)) {
         V2.err = !V2.need ? 'Choose what you need first.' : 'Choose one of the options above.';
         track('picker_unchosen', { slug: SLUG, need: V2.need || 'none', from: from || 'box' });
@@ -3410,6 +3427,16 @@
         V2.sel = t.getAttribute('data-item'); V2.err = '';
         track('picker_item', { slug: SLUG, need: V2.need, item: V2.sel });
         draw('it-' + V2.sel);
+      } else if (t.hasAttribute('data-req')) {
+        var id = t.getAttribute('data-req');
+        V2.sel = id; V2.err = '';
+        var rst = state();
+        track('picker_request', { slug: SLUG, need: V2.need, item: id, people: V2.people, from: 'row', matched: true,
+          row: rst.items.map(function (x) { return String(x.id); }).indexOf(String(id)) + 1 });
+        openSheet(id, 'go');
+        // The team size chosen here is carried into the request.
+        S.people = bucket(V2.people); S.peopleN = V2.people;
+        render();
       } else if (t.classList.contains('nwv2-go')) {
         V2.go('box');
       }
@@ -3878,7 +3905,7 @@
       var priceLine = g0 ? g0.title + ' from ' + g0.price + (g0.per || '') : '';
       var dirA = CAFE ? (V2.dir || '') : '';
       if (CAFE && !dirA) { var da = document.querySelector('a[href*="google.com/maps"], a[href*="maps.app.goo.gl"]'); if (da) dirA = da.getAttribute('href') || ''; }
-      var hasReq = !CAFE && !!document.querySelector('.nwv2-pick .nwv2-go, .left-column .buttons-wrapper .research-button');
+      var hasReq = !CAFE && !!document.querySelector('.nwv2-pick .nwv2-go, .nwv2-pick .nwv2-rq, .left-column .buttons-wrapper .research-button');
       // With a price list the visitor has not said what they want yet, so
       // the button takes them to "What do you need?" rather than opening a
       // request for a product they did not pick (Jonathan, 10 Dec 2026).
@@ -3958,7 +3985,7 @@
             if (pickBox) {
               try { pickBox.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { pickBox.scrollIntoView(); }
               pickBox.classList.remove('nwv2-flash'); void pickBox.offsetWidth; pickBox.classList.add('nwv2-flash');
-              var first = pickBox.querySelector('.nwv2-needs button');
+              var first = pickBox.querySelector('.nwv2-rq') || pickBox.querySelector('.nwv2-needs button');
               if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
               return;
             }
@@ -4342,7 +4369,7 @@
     var btn = bar.querySelector('button'), price = bar.querySelector('.p');
     var sync = function () {
       var go = pick.querySelector('.nwv2-go'), pr = pick.querySelector('.nwv2-pr');
-      btn.textContent = go ? go.textContent : 'Send a request';
+      btn.textContent = go ? go.textContent : (pick.querySelector('.nwv2-rq') ? 'See prices and request' : 'Send a request');
       price.innerHTML = pr ? pr.innerHTML : '';
     };
     sync();
@@ -4350,7 +4377,7 @@
     btn.addEventListener('click', function () {
       var go = pick.querySelector('.nwv2-go');
       track('topbar_request', { slug: SLUG });
-      if (go) go.click();
+      if (go) go.click(); else if (V2.go) V2.go('top');
     });
     var nav = document.querySelector('.w-nav');
     new IntersectionObserver(function (es) {
