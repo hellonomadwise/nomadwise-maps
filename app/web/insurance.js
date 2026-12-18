@@ -28,6 +28,15 @@
   if (window.__nwIns) return;
   window.__nwIns = true;
   var CHECKED = '18 Dec 2026';
+  /* V2: Leonie's desktop redesign (18 Dec 2026), design only: same copy,
+   * prices and links, new type scale, hero and order. A PREVIEW: it shows
+   * only where the address had ?insv=2 (kept for that tab; ?insv=1 turns
+   * it off again). Everyone else gets the page as it was. */
+  var V2 = (function () {
+    var q = /[?&]insv=([12])(?:&|$)/.exec(location.search), f = null;
+    try { if (q) sessionStorage.setItem('nw_insv', q[1]); f = sessionStorage.getItem('nw_insv'); } catch (e) { f = q ? q[1] : null; }
+    return f === '2';
+  })();
   var SEE = '<span class="nwi-see">See their site</span>';
   var QUOTE = 'By quote<br><span class="nwi-sm">depends on age, trip and where you live</span>';
 
@@ -67,16 +76,17 @@
     if (note) h += '<div class="nwi-pnote">' + note + '</div>';
     return h;
   }
+  var GP = ['From EUR 59.70', 'a month, by age'], SP = ['From US$62.72', 'every 4 weeks, by age'];
   var TRAVEL = [
     { k: 'genki', plan: 'Traveler', pick: 1, c: [
-      price('From EUR 59.70', 'a month, by age', [['18 to 29', 'EUR 59.70'], ['30 to 39', 'EUR 68.10'], ['40 to 49', 'EUR 89.40'], ['50 to 59', 'EUR 123.00'], ['60 to 69', 'EUR 198.30']]),
+      price(GP[0], GP[1], [['18 to 29', 'EUR 59.70'], ['30 to 39', 'EUR 68.10'], ['40 to 49', 'EUR 89.40'], ['50 to 59', 'EUR 123.00'], ['60 to 69', 'EUR 198.30']]),
       'EUR 1,000,000',
       'EUR 50 per case, not for hospital stays',
       'Up to 12 months, cancel after the first month',
       'Emergencies only, within 6 weeks of arriving',
       'Dental only after an accident. You pay and claim back, except hospital stays. USA and Canada cost extra.'] },
     { k: 'safetywing', plan: 'Essential', pick: 1, c: [
-      price('From US$62.72', 'every 4 weeks, by age', [['10 to 39', 'US$62.72'], ['40 to 49', 'US$102.76'], ['50 to 59', 'US$161.28'], ['60 to 69', 'US$218.96']]),
+      price(SP[0], SP[1], [['10 to 39', 'US$62.72'], ['40 to 49', 'US$102.76'], ['50 to 59', 'US$161.28'], ['60 to 69', 'US$218.96']]),
       'US$250,000', 'No deductible',
       'Up to 364 days at a time',
       'Emergencies on visits home: 30 days in any 90<br><span class="nwi-sm">15 days if home is the USA</span>',
@@ -127,7 +137,7 @@
       h += '</tr>';
     });
     h += '<tr><td class="nwi-r"></td>';
-    set.forEach(function (p) { h += '<td' + (p.pick ? ' class="nwi-hi"' : '') + '>' + go(p.k, 'See prices', 'table') + '</td>'; });
+    set.forEach(function (p) { h += '<td' + (p.pick ? ' class="nwi-hi"' : '') + '>' + go(p.k, 'See prices', 'table', V2 && !p.pick ? 'nwi-btn nwi-out' : 'nwi-btn') + '</td>'; });
     return h + '</tr></tbody></table></div>';
   }
 
@@ -174,7 +184,7 @@
     return h;
   }
   function picker() {
-    var h = '<div class="nwi-panel"><h2>Find the right kind of cover in 3 questions</h2>';
+    var h = V2 ? '<h2>Find the right kind of cover in 3 questions</h2><div class="nwi-panel">' : '<div class="nwi-panel"><h2>Find the right kind of cover in 3 questions</h2>';
     Q.forEach(function (q, i) {
       h += '<div class="nwi-q"><h3>' + (i + 1) + '. ' + q.q + '</h3><div class="nwi-chips">';
       q.o.forEach(function (o) { h += '<button type="button" class="nwi-chip' + (ANS[q.id] === o[0] ? ' on' : '') + '" aria-pressed="' + (ANS[q.id] === o[0]) + '" data-q="' + q.id + '" data-v="' + o[0] + '">' + o[1] + '</button>'; });
@@ -311,26 +321,105 @@
     '@media(max-width:767px){#nwins{margin-top:0}.nwi-lead{font-size:16px}.nwi-panel{padding:18px 16px}.nwi-res{padding:18px 16px}.nwi-plans,.nwi-cards,.nwi-two{grid-template-columns:1fr}.nwi-pink{padding:20px 16px}.nwi-swipe{display:block}.nwi-t .nwi-r{width:92px}.nwi-tabs{display:flex}.nwi-tab{flex:1;padding:11px 8px;font-size:14px}.nwi-sec{margin-top:36px}}'
   ].join('');
 
+
+  /* V2 look. Every rule starts with .nwi-v2 (a class on <body>), so none of
+   * it reaches the page as it is today. Corners stay 8px (house rule). */
+  var CSS2 = [
+    '.nwi-v2 .header_section,.nwi-v2 .global_padding>.section-4{display:none !important}',
+    '.nwi-v2 .nwins-host{padding-bottom:0 !important}.nwi-v2 #form-block-5{margin-bottom:0 !important}',
+    '.nwi-v2 #nwins{--t:#2C2C2C;--m:#6B7380;font-size:17px;line-height:1.6;margin:69px 0 80px}',
+    '.nwi-v2 #nwins h2{font-size:30px;line-height:1.2;margin:0 0 16px;font-weight:700}',
+    '.nwi-v2 #nwins h3{font-size:17px;font-weight:600;margin:0 0 10px}',
+    '.nwi-v2 #nwins p{font-size:17px;line-height:1.6;color:var(--t);max-width:68ch}',
+    '.nwi-v2 #nwins .nwi-sec{margin-top:80px}',
+    '.nwi-v2 .nwi-hero{display:grid;grid-template-columns:55fr 45fr;gap:48px;min-height:440px}',
+    '.nwi-v2 .nwi-hl{display:flex;flex-direction:column;justify-content:center;min-width:0}',
+    '.nwi-v2 #nwins .header_h1{font-size:40px !important;line-height:1.15;font-weight:700 !important;color:#2C2C2C !important;margin:0 0 12px;text-align:left !important;max-width:none}',
+    '.nwi-v2 #nwins .header_h2{font-size:18px !important;line-height:1.6;font-weight:400 !important;color:#2C2C2C !important;margin:0 0 24px;text-align:left !important;max-width:68ch}',
+    '.nwi-v2 .nwi-hp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 16px}',
+    '.nwi-v2 .nwi-mini{background:#FFF1F2;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}',
+    '.nwi-v2 .nwi-mini .nwi-pick{position:static;margin-bottom:8px}',
+    '.nwi-v2 .nwi-mn{font-size:20px;font-weight:700;line-height:1.25}.nwi-v2 .nwi-mn small{font-size:14px;font-weight:400;color:var(--m);margin-left:6px}',
+    '.nwi-v2 .nwi-mp{font-size:24px;font-weight:700;line-height:1.2;margin-top:6px}.nwi-v2 .nwi-mu{font-size:14px;color:var(--m);margin-bottom:12px}',
+    '.nwi-v2 #nwins .nwi-mini .nwi-btn{align-self:stretch}',
+    '.nwi-v2 #nwins .nwi-chk{font-size:14px;color:var(--m);margin:0;max-width:none}',
+    '.nwi-v2 .nwi-hr{position:relative;min-height:440px;border-radius:8px;overflow:hidden;background:#F3F4F6}',
+    '.nwi-v2 .nwi-hr img{position:absolute;left:0;top:0;width:100% !important;height:100% !important;max-width:none;object-fit:cover;display:block}',
+    '.nwi-v2 #nwins .nwi-btn{padding:10px 16px;min-height:40px;font-size:15px}',
+    '.nwi-v2 #nwins .nwi-btn2{padding:10px 16px;min-height:40px;font-size:15px}',
+    '.nwi-v2 #nwins .nwi-out{background:#fff;color:#2C2C2C;border:1px solid #C9CED4}.nwi-v2 #nwins .nwi-out:hover{background:#fff;border-color:#2C2C2C}',
+    '.nwi-v2 .nwi-tab{font-size:15px;min-height:40px;padding:8px 16px}',
+    '.nwi-v2 .nwi-t{font-size:15px;line-height:1.5}.nwi-v2 .nwi-t td{color:#2C2C2C}',
+    '.nwi-v2 .nwi-t .nwi-r{font-size:14px;color:#6B7380}',
+    '.nwi-v2 .nwi-t thead th{font-size:20px;line-height:1.25;padding-top:40px;border-top:2px solid transparent}.nwi-v2 .nwi-t thead th small{font-size:14px;color:#6B7380}',
+    '.nwi-v2 .nwi-pick{font-size:12px;padding:3px 8px}',
+    '.nwi-v2 .nwi-t .nwi-hi{background:#FFF1F2}.nwi-v2 .nwi-t thead th.nwi-hi{border-top:2px solid #FF444F}',
+    '.nwi-v2 .nwi-t td b{font-size:24px;line-height:1.2}',
+    '.nwi-v2 .nwi-ph{font-size:24px}',
+    '.nwi-v2 .nwi-pu,.nwi-v2 .nwi-pnote,.nwi-v2 .nwi-sm,.nwi-v2 .nwi-see,.nwi-v2 .nwi-pe{font-size:14px;color:#6B7380}',
+    '.nwi-v2 .nwi-pe span{font-size:12px;color:#6B7380}',
+    '.nwi-v2 .nwi-prs div{font-size:14px}.nwi-v2 .nwi-prs span{color:#6B7380}.nwi-v2 .nwi-prs b{font-size:14px !important}',
+    '.nwi-v2 .nwi-hi .nwi-prs,.nwi-v2 .nwi-hi .nwi-prs div{border-color:#F6D9DB}',
+    '.nwi-v2 #nwins .nwi-t .nwi-btn{padding:10px 8px;font-size:15px}',
+    '.nwi-v2 #nwi-fix thead th{padding-top:12px}',
+    '.nwi-v2 .nwi-panel{padding:20px 24px}',
+    '.nwi-v2 .nwi-chip{padding:8px 14px;min-height:38px;font-size:15px}',
+    '.nwi-v2 .nwi-pt,.nwi-v2 .nwi-pp small{font-size:14px;color:var(--m)}.nwi-v2 .nwi-plan li{font-size:15px}.nwi-v2 .nwi-pn{font-size:20px}',
+    '.nwi-v2 .nwi-note{font-size:15px}.nwi-v2 .nwi-fine{font-size:14px;color:var(--m)}',
+    '.nwi-v2 .nwi-pink{background:none;padding:0}.nwi-v2 .nwi-pop{font-size:14px;color:var(--m)}.nwi-v2 .nwi-all summary{font-size:17px}',
+    '.nwi-v2 .nwi-cards{gap:20px 48px;margin-top:40px}',
+    '.nwi-v2 #nwins .nwi-card{border:0;border-radius:0;padding:0;background:none}',
+    '.nwi-v2 .nwi-card b{font-size:17px;font-weight:600;margin-bottom:2px}.nwi-v2 #nwins .nwi-card:hover b{color:#FF444F}.nwi-v2 .nwi-card span{font-size:14px;color:var(--m)}',
+    '.nwi-v2 .nwi-two{gap:48px}.nwi-v2 .nwi-box{border:0;border-radius:0;padding:0}',
+    '.nwi-v2 #nwins .nwi-box p{color:var(--t);margin:0 0 12px}.nwi-v2 #nwins .nwi-box p:last-child{margin:0}',
+    '.nwi-v2 .nwi-faq details{border:0;border-bottom:1px solid #E3E5E8;border-radius:0;padding:0;margin:0;background:none}',
+    '.nwi-v2 .nwi-faq h2+details{border-top:1px solid #E3E5E8}',
+    '.nwi-v2 .nwi-faq summary{font-size:18px;font-weight:600;padding:18px 0}.nwi-v2 #nwins .nwi-faq p{margin:0 0 18px;color:var(--t)}',
+    '@media(max-width:991px){.nwi-v2 .nwi-hero{grid-template-columns:1fr;gap:24px;min-height:0}.nwi-v2 .nwi-hr{min-height:0;height:240px}.nwi-v2 #nwins .header_h1{font-size:34px !important}}',
+    '@media(max-width:767px){.nwi-v2 #nwins{font-size:16px;margin:60px 0 56px}.nwi-v2 #nwins p{font-size:16px}.nwi-v2 #nwins h2{font-size:24px}.nwi-v2 #nwins .header_h1{font-size:30px !important}.nwi-v2 #nwins .header_h2{font-size:17px !important}.nwi-v2 #nwins .nwi-sec{margin-top:56px}.nwi-v2 .nwi-hr{height:200px}.nwi-v2 .nwi-panel{padding:16px}.nwi-v2 .nwi-t thead th{font-size:17px}.nwi-v2 .nwi-ph,.nwi-v2 .nwi-t td b{font-size:20px}.nwi-v2 .nwi-two{gap:40px}.nwi-v2 .nwi-cards{gap:18px}.nwi-v2 .nwi-tab{padding:8px}}',
+    '@media(max-width:479px){.nwi-v2 .nwi-hp{grid-template-columns:1fr}}'
+  ].join('');
+
+  function mini(k, plan, pr) {
+    return '<div class="nwi-mini"><span class="nwi-pick">OUR PICK</span><div class="nwi-mn">' + esc(NAMES[k]) + '<small>' + plan + '</small></div><div class="nwi-mp">' + pr[0] + '</div><div class="nwi-mu">' + pr[1] + '</div>' + go(k, 'See prices', 'hero') + '</div>';
+  }
+
   function build() {
     var old = document.querySelector('.quick_stack_insurance') || (document.querySelector('.collection-list-wrapper-insurance') || {}).parentElement;
     var unhide = function () { var pre = document.getElementById('nwins-pre'); if (pre && pre.parentNode) pre.parentNode.removeChild(pre); };
     if (!old || document.getElementById('nwins')) { unhide(); return; }
     readLinks();
     if (!LINK.genki || !LINK.safetywing) { unhide(); return; } // never show a page without its links
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    var st = document.createElement('style'); st.textContent = CSS + (V2 ? CSS2 : ''); document.head.appendChild(st);
     var root = document.createElement('div'); root.id = 'nwins';
     var tab = 'travel';
-    root.innerHTML =
-      '<p class="nwi-lead">Travel and health insurance for living and working abroad, compared in plain English.</p>' +
-      '<p class="nwi-chk">Prices read from each provider on ' + CHECKED + ' &nbsp;&middot;&nbsp; <a href="#nwi-how">How we compare</a> &nbsp;&middot;&nbsp; <a href="#nwi-paid">How Nomadwise is paid</a></p>' +
-      '<div id="nwi-a">' + picker() + '</div>' +
-      '<div class="nwi-sec" id="nwi-b"><h2>Compare the plans side by side</h2><div class="nwi-tabs" role="tablist"><button type="button" class="nwi-tab on" data-tab="travel">Travelling, up to a year</button><button type="button" class="nwi-tab" data-tab="long">Living abroad, long term</button></div><div id="nwi-tbl">' + table(TRAVEL) + '</div><p class="nwi-swipe">Swipe sideways to see all the providers.</p></div>' +
-      '<div class="nwi-sec" id="nwi-c">' + countries() + '<div class="nwi-cards">' + MORE.map(function (m) { return '<a class="nwi-card" href="' + m[2] + '"><b>' + m[0] + '</b><span>' + m[1] + '</span></a>'; }).join('') + '</div></div>' +
-      '<div class="nwi-sec nwi-two"><div class="nwi-box" id="nwi-how"><h2>How we compare</h2><p>We read each provider\'s own prices and policy wording and put the same facts side by side: the price, the overall limit, what you pay first, how long it runs and how it treats your home country.</p><p>Every plan gets a "Keep in mind" line, because the drawback matters as much as the price. Where a provider does not state a figure, we say "See their site" and do not guess.</p></div>' +
+    var P_LEAD = '<p class="nwi-lead">Travel and health insurance for living and working abroad, compared in plain English.</p>';
+    var P_CHK = '<p class="nwi-chk">Prices read from each provider on ' + CHECKED + ' &nbsp;&middot;&nbsp; <a href="#nwi-how">How we compare</a> &nbsp;&middot;&nbsp; <a href="#nwi-paid">How Nomadwise is paid</a></p>';
+    var P_A = '<div id="nwi-a">' + picker() + '</div>';
+    var P_B = '<div class="nwi-sec" id="nwi-b"><h2>Compare the plans side by side</h2><div class="nwi-tabs" role="tablist"><button type="button" class="nwi-tab on" data-tab="travel">Travelling, up to a year</button><button type="button" class="nwi-tab" data-tab="long">Living abroad, long term</button></div><div id="nwi-tbl">' + table(TRAVEL) + '</div><p class="nwi-swipe">Swipe sideways to see all the providers.</p></div>';
+    var P_C = '<div class="nwi-sec" id="nwi-c">' + countries() + '<div class="nwi-cards">' + MORE.map(function (m) { return '<a class="nwi-card" href="' + m[2] + '"><b>' + m[0] + '</b><span>' + m[1] + '</span></a>'; }).join('') + '</div></div>';
+    var P_END = '<div class="nwi-sec nwi-two"><div class="nwi-box" id="nwi-how"><h2>How we compare</h2><p>We read each provider\'s own prices and policy wording and put the same facts side by side: the price, the overall limit, what you pay first, how long it runs and how it treats your home country.</p><p>Every plan gets a "Keep in mind" line, because the drawback matters as much as the price. Where a provider does not state a figure, we say "See their site" and do not guess.</p></div>' +
       '<div class="nwi-box" id="nwi-paid"><h2>How Nomadwise is paid</h2><p>Some links on this page are affiliate links. If you buy through one, we may earn a commission at no extra cost to you.</p><p>That keeps Nomadwise free to use. It does not change the facts we show, and providers cannot pay to alter them.</p></div></div>' +
       '<div class="nwi-sec nwi-faq"><h2>Questions people ask</h2>' + FAQ.map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('') + '</div>';
+    if (V2) {
+      /* Hero, comparison, questions, country search and topic links, then the rest. */
+      root.innerHTML = '<div class="nwi-hero"><div class="nwi-hl"><div id="nwi-h1"></div><div class="nwi-hp">' + mini('genki', 'Traveler', GP) + mini('safetywing', 'Essential', SP) + '</div>' + P_CHK + '</div><div class="nwi-hr" id="nwi-hr"></div></div>' +
+        P_B + '<div class="nwi-sec" id="nwi-a">' + picker() + '</div>' + P_C + P_END;
+    } else {
+      root.innerHTML = P_LEAD + P_CHK + P_A + P_B + P_C + P_END;
+    }
     old.parentNode.insertBefore(root, old);
     document.body.classList.add('nwins-on');
+    if (V2) {
+      /* The page's own H1, its line under it and its photo move into the new
+       * hero: the same elements and the same words, in a new place. */
+      var hs = document.querySelector('.header_section'), slot = document.getElementById('nwi-h1');
+      var h1 = hs && hs.querySelector('h1'), sub = hs && hs.querySelector('.header_h2'), pic = hs && hs.querySelector('.section_header_image');
+      if (h1) slot.appendChild(h1);
+      if (sub) slot.appendChild(sub);
+      if (pic) { pic.removeAttribute('sizes'); pic.setAttribute('sizes', '(max-width: 991px) 100vw, 520px'); pic.setAttribute('loading', 'eager'); pic.className = ''; document.getElementById('nwi-hr').appendChild(pic); }
+      document.body.classList.add('nwi-v2');
+    }
     var sbar = function () { try { document.documentElement.style.setProperty('--nwi-sb', Math.max(0, window.innerWidth - document.documentElement.clientWidth) + 'px'); } catch (e) {} };
     sbar(); window.addEventListener('resize', sbar);
     var host = document.getElementById('nwins');
