@@ -290,9 +290,10 @@
 
   function build() {
     var old = document.querySelector('.quick_stack_insurance') || (document.querySelector('.collection-list-wrapper-insurance') || {}).parentElement;
-    if (!old || document.getElementById('nwins')) return;
+    var unhide = function () { var pre = document.getElementById('nwins-pre'); if (pre && pre.parentNode) pre.parentNode.removeChild(pre); };
+    if (!old || document.getElementById('nwins')) { unhide(); return; }
     readLinks();
-    if (!LINK.genki || !LINK.safetywing) return; // never show a page without its links
+    if (!LINK.genki || !LINK.safetywing) { unhide(); return; } // never show a page without its links
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var root = document.createElement('div'); root.id = 'nwins';
     var tab = 'travel';

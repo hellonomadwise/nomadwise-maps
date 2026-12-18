@@ -28,22 +28,32 @@
  *
  * The build fills in the two values below (scripts/export_map.py).
  */
-/* The new /insurance page (web/insurance.js, 18 Dec 2026), as a PREVIEW:
- * loaded only on /insurance and only where the address had ?ins=1 (kept
- * for that browser tab; ?ins=0 turns it off). Everyone else gets the page
- * as it was. To make it live for all, drop the nw_ins check below.
+/* The new /insurance page (web/insurance.js). LIVE for everyone since
+ * 18 Dec 2026 (Jonathan: "can we put it live"). ?ins=0 shows the old page
+ * for that browser tab, ?ins=1 switches back. To turn the new page off for
+ * all visitors, set INS_LIVE to false: it then shows only with ?ins=1.
+ * The old cards are hidden straight away so they do not flash before the
+ * new page draws; if insurance.js does not arrive within 4 seconds they
+ * come back, so the page is never left empty.
  */
 (function () {
+  var INS_LIVE = true;
   try {
     if (!/^\/insurance\/?$/.test(location.pathname) || window.top !== window.self) return;
-    var q = /[?&]ins=([01])(?:&|$)/.exec(location.search);
-    if (q) sessionStorage.setItem('nw_ins', q[1]);
-    if (sessionStorage.getItem('nw_ins') !== '1') return;
+    var q = /[?&]ins=([01])(?:&|$)/.exec(location.search), f = null;
+    try { if (q) sessionStorage.setItem('nw_ins', q[1]); f = sessionStorage.getItem('nw_ins'); } catch (e) { f = q ? q[1] : null; }
+    if (f === '0' || (!INS_LIVE && f !== '1')) return;
+    var pre = document.createElement('style');
+    pre.id = 'nwins-pre';
+    pre.textContent = '.quick_stack_insurance,.container-12>._5th_column{visibility:hidden}';
+    document.head.appendChild(pre);
+    setTimeout(function () { if (!document.getElementById('nwins') && pre.parentNode) pre.parentNode.removeChild(pre); }, 4000);
     var cs = document.currentScript;
     var from = cs && cs.src ? cs.src.replace(/chat\.js.*$/, '') : 'https://nomadmaps.io/';
     var s = document.createElement('script');
     s.src = from + 'insurance.js';
     s.async = true;
+    s.onerror = function () { if (pre.parentNode) pre.parentNode.removeChild(pre); };
     document.head.appendChild(s);
   } catch (e) {}
 })();
