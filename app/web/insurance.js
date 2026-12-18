@@ -41,7 +41,13 @@
   function readLinks() {
     KEYS.forEach(function (k) {
       var a = document.querySelector('a[href*="utm_content=' + k + '-insurance-directory"]');
-      if (a) LINK[k] = a.getAttribute('href');
+      if (!a) return;
+      var h = a.getAttribute('href');
+      /* A link saved as site.com/&utm_content=... (an & where the ? belongs)
+       * lands on the provider's Not Found page: True Traveller's did, checked
+       * 18 Dec 2026. Put the ? back; nothing else in the link is touched. */
+      if (h.indexOf('?') < 0 && /^https?:\/\/[^\/]+\/&/.test(h)) h = h.replace('/&', '/?');
+      LINK[k] = h;
     });
   }
   function go(k, label, from, cls) {
@@ -72,10 +78,10 @@
       QUOTE, 'US$50,000 to US$1,000,000<br><span class="nwi-sm">up to US$8,000,000 on Platinum</span>', 'US$0 to US$2,500, your choice', 'Renewable up to 24 months', 'Short trips home, up to 14 days in a row',
       'Limits start at US$50,000, so check the one you choose.'] },
     { k: 'truetraveller', plan: 'Single Trip', c: [
-      QUOTE, '&pound;10,000,000', '&pound;125, &pound;75 or &pound;35 per claim<br><span class="nwi-sm">True Value, Traveller, Traveller Plus</span>', 'One trip of any length, can be extended', 'No cover while at home<br><span class="nwi-sm">you can visit and resume the trip</span>',
+      '<b>&pound;80.81</b><br><span class="nwi-sm">example: age 30, UK resident, 31 days, worldwide without USA and Canada</span><br><span class="nwi-sm">&pound;100.99 on Traveller, &pound;120.01 on Traveller Plus</span>', '&pound;10,000,000', '&pound;125, &pound;75 or &pound;35 per claim<br><span class="nwi-sm">True Value, Traveller, Traveller Plus</span>', 'One trip of any length, can be extended', 'No cover while at home<br><span class="nwi-sm">you can visit and resume the trip</span>',
       'Only for people who live in the UK or Europe. Bought while already away, the first 48 hours cover serious accidents only.'] },
     { k: 'worldnomads', plan: 'Standard, Explorer', c: [
-      QUOTE, '&pound;5,000,000 or &pound;10,000,000 for UK residents<br><span class="nwi-sm">US$150,000 on Explorer for US residents</span>', '&pound;100 per claim for UK residents', 'Up to 180 days for US residents, up to a year for UK residents', 'No cover while at home<br><span class="nwi-sm">UK residents can visit and resume the trip</span>',
+      '<b>&pound;148.33</b><br><span class="nwi-sm">example: age 30, UK resident, 31 days in Thailand, Standard</span><br><span class="nwi-sm">&pound;155.75 on Explorer</span>', '&pound;5,000,000 or &pound;10,000,000 for UK residents<br><span class="nwi-sm">US$150,000 on Explorer for US residents</span>', '&pound;100 per claim for UK residents', 'Up to 180 days for US residents, up to a year for UK residents', 'No cover while at home<br><span class="nwi-sm">UK residents can visit and resume the trip</span>',
       'Plans and limits change with your country of residence. UK residents must be 64 or younger.'] }
   ];
   var LONG = [
