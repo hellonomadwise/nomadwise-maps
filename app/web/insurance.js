@@ -71,7 +71,10 @@
       'Up to 364 days at a time',
       'Emergencies on visits home: 30 days in any 90<br><span class="nwi-sm">15 days if home is the USA</span>',
       'Covers new, unexpected illness and injury only.'] },
-    { k: 'insurednomads', plan: 'World Explorer', c: [
+    /* off: Insured Nomads paused online sales (their site, 18 Dec 2026: "We're
+     * making some changes"). Jonathan: "hide column until back". To bring the
+     * column back, delete `off: 1,` and put a price back in the first cell. */
+    { k: 'insurednomads', off: 1, plan: 'World Explorer', c: [
       'Not on sale online right now<br><span class="nwi-sm">their site says new plans are coming. Read 18 Dec 2026</span>', 'Up to US$2,000,000', 'A deductible you choose', '7 to 364 days, one trip', SEE,
       'Their site is paused while they change plans, so you cannot get a price or buy online today. Enquiries go by email.'] },
     { k: 'imgglobal', plan: 'Patriot Lite', c: [
@@ -101,6 +104,7 @@
       'Does not cover pre-existing conditions.'] }
   ];
   function table(set) {
+    set = set.filter(function (p) { return !p.off; });
     var h = '<div class="nwi-tw"><table class="nwi-t"><thead><tr><th class="nwi-r"></th>';
     set.forEach(function (p) {
       h += '<th' + (p.pick ? ' class="nwi-hi"' : '') + '>' + (p.pick ? '<span class="nwi-pick">OUR PICK</span>' : '') + esc(NAMES[p.k]) + '<small>' + esc(p.plan) + '</small></th>';
