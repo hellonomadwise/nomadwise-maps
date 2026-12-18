@@ -764,6 +764,46 @@ class _AdminUpgradesScreenState extends State<AdminUpgradesScreen>
   // Visitors' WiFi tests on listing pages (migration 397).
   Map<String, dynamic>? _wifiCounts;
   bool _wifiAsked = false;
+  Map<String, dynamic>? _cafeCounts;
+  bool _cafesAsked = false;
+
+  /// Cafes to check for laptops (migration 416).
+  Widget _cafesEntry() {
+    if (!_cafesAsked) {
+      _cafesAsked = true;
+      _supabase.cafesToCheck(limit: 1).then((c) {
+        if (mounted) setState(() => _cafeCounts = c);
+      }).catchError((_) {});
+    }
+    final c = _cafeCounts;
+    final total = _int(c?['total']);
+    final zero = _int(c?['zero']);
+    return _entry(
+        title: 'Cafes to check for laptops',
+        numbers: c == null
+            ? 'Counting...'
+            : '${_num(total)} cafe pages'
+                '${zero > 0 ? ', ${_num(zero)} of them with a WiFi speed of 0' : ''}',
+        what: 'Cafe pages that do not say "Popular with people working on '
+            'laptops" yet, one at a time. People work here puts the line on '
+            'the page. Not for laptops keeps it off for good. Skip brings '
+            'the cafe back in 30 days.',
+        button: OutlinedButton.icon(
+            onPressed: total > 0
+                ? () async {
+                    await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const _CafesCheckPage()));
+                    if (!mounted) return;
+                    _supabase.cafesToCheck(limit: 1).then((c) {
+                      if (mounted) setState(() => _cafeCounts = c);
+                    }).catchError((_) {});
+                  }
+                : null,
+            icon: const Icon(Icons.laptop_mac, size: 18),
+            label: const Text('Check cafes')));
+  }
 
   Widget _wifiEntry() {
     if (!_wifiAsked) {
@@ -1089,6 +1129,7 @@ class _AdminUpgradesScreenState extends State<AdminUpgradesScreen>
                               _photosEntry(Map<String, dynamic>.from(k)),
                         _coffeeEntry(),
                         _wifiEntry(),
+                        _cafesEntry(),
                         const SizedBox(height: 12),
                         const Text('EVERY CHANGE, BY WHERE IT STANDS',
                             style: TextStyle(
@@ -3268,6 +3309,219 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
   }
 }
 
+
+/// Cafes to check for laptops, one at a time (migration 416).
+class _CafesCheckPage extends StatefulWidget {
+  const _CafesCheckPage();
+  @override
+  State<_CafesCheckPage> createState() => _CafesCheckPageState();
+}
+
+class _CafesCheckPageState extends State<_CafesCheckPage> {
+  final _supabase = SupabaseService();
+  Map<String, dynamic>? _data;
+  String? _error;
+  bool _busy = false;
+  int _done = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final d = await _supabase.cafesToCheck(limit: 3);
+      if (!mounted) return;
+      setState(() {
+        _data = d;
+        _error = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = '$e');
+    }
+  }
+
+  Future<void> _answer(Map<String, dynamic> r, String answer) async {
+    setState(() => _busy = true);
+    try {
+      await _supabase.cafeCheck('${r['id']}', answer);
+      _done++;
+      await _load();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('That did not save: $e'),
+          backgroundColor: Brand.red));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Widget _link(String label, String url) => TextButton(
+        onPressed: () =>
+            launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+        style: TextButton.styleFrom(
+            foregroundColor: Brand.red,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            textStyle:
+                const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
+        child: Text(label),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final d = _data;
+    final rows = [
+      for (final x in (d?['rows'] as List? ?? const []))
+        if (x is Map) Map<String, dynamic>.from(x)
+    ];
+    final total = _int(d?['total']);
+    Widget body;
+    if (_error != null) {
+      body = Text('The list could not be read: $_error',
+          style: const TextStyle(color: Brand.red));
+    } else if (d == null) {
+      body = const Padding(
+          padding: EdgeInsets.only(top: 40),
+          child: Center(child: CircularProgressIndicator(color: Brand.red)));
+    } else if (rows.isEmpty) {
+      body = Padding(
+        padding: const EdgeInsets.only(top: 30),
+        child: Column(children: [
+          const Icon(Icons.task_alt_rounded, size: 34, color: Brand.success),
+          const SizedBox(height: 10),
+          Text(_done > 0 ? 'All done. $_done checked.' : 'Nothing to check.',
+              style:
+                  const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+        ]),
+      );
+    } else {
+      final r = rows.first;
+      final name = '${r['name'] ?? ''}';
+      final pid = '${r['place_id'] ?? ''}';
+      final rating = r['rating'];
+      final reviews = _int(r['reviews']);
+      final photo = '${r['photo'] ?? ''}';
+      final place = '${r['place'] ?? ''}';
+      body = Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Brand.border)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(
+              'Cafes to check · ${_num(total)} left'
+              '${_done > 0 ? ' · $_done done' : ''}',
+              style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: Brand.inkSecondary)),
+          const SizedBox(height: 8),
+          Text(name,
+              style:
+                  const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          Text(
+              [
+                if (place.isNotEmpty) place,
+                if (rating != null)
+                  '$rating from ${_num(reviews)} Google reviews',
+              ].join(' · '),
+              style: const TextStyle(fontSize: 12.5, color: Brand.inkMuted)),
+          if (photo.startsWith('http')) ...[
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.network(photo,
+                  height: 200,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+            ),
+          ],
+          const SizedBox(height: 6),
+          Wrap(children: [
+            _link('Our page',
+                'https://www.nomadwise.io/coworking/${r['slug']}'),
+            if (pid.isNotEmpty)
+              _link(
+                  'Google Maps',
+                  'https://www.google.com/maps/search/?api=1&query='
+                      '${Uri.encodeComponent(name)}&query_place_id=$pid'),
+            if (pid.isNotEmpty)
+              _link('Google reviews',
+                  'https://search.google.com/local/reviews?placeid=$pid'),
+          ]),
+          const SizedBox(height: 10),
+          Row(children: [
+            Expanded(
+              flex: 4,
+              child: FilledButton(
+                  onPressed: _busy ? null : () => _answer(r, 'work'),
+                  style: FilledButton.styleFrom(
+                      backgroundColor: Brand.success,
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8))),
+                  child: const Text('People work here')),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              flex: 4,
+              child: OutlinedButton(
+                  onPressed: _busy ? null : () => _answer(r, 'no'),
+                  style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8))),
+                  child: const Text('Not for laptops')),
+            ),
+            const SizedBox(width: 4),
+            Expanded(
+              flex: 2,
+              child: TextButton(
+                  onPressed: _busy ? null : () => _answer(r, 'skip'),
+                  child: const Text('Skip')),
+            ),
+          ]),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+                color: Brand.field, borderRadius: BorderRadius.circular(8)),
+            child: const Text(
+                'People work here: the page gets "Popular with people '
+                'working on laptops". Not for laptops: the line never shows; '
+                'the page stays up unless you take it down.',
+                style: TextStyle(
+                    fontSize: 12.5, height: 1.45, color: Brand.inkSecondary)),
+          ),
+          if (rows.length > 1) ...[
+            const SizedBox(height: 10),
+            Text('Next: ${rows[1]['name']}',
+                style: const TextStyle(fontSize: 12, color: Brand.inkMuted)),
+          ],
+        ]),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text('Cafes to check for laptops')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Center(
+            child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: body),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 class _WifiTestsPage extends StatefulWidget {
   const _WifiTestsPage();

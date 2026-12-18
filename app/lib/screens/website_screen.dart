@@ -4407,6 +4407,16 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                                   }
                                 }),
                             child: const Text('Edit photos')),
+                      // Edit page (migration 416): an owner's page only.
+                      if (live && owner.isNotEmpty)
+                        TextButton(
+                            onPressed: () => go(() async {
+                                  final full = await _supabase.venueFull(id);
+                                  if (full != null && mounted) {
+                                    await _editOwnerPage(full);
+                                  }
+                                }),
+                            child: const Text('Edit page')),
                       if (where != null)
                         TextButton(
                             onPressed: () => go(() => _goToGroup(where)),
@@ -10707,6 +10717,178 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('That did not save: $e'), backgroundColor: Brand.red));
+    }
+  }
+
+  /// Edit page (Jonathan, 18 Dec 2026; migration 416): the description,
+  /// contact details and, on a Premium page, the message on the page,
+  /// written where the owner's own edits go. The owner sees them in
+  /// their account and is not emailed. Prices stay in Price check.
+  Future<void> _editOwnerPage(Map<String, dynamic> v) async {
+    final oc = Map<String, dynamic>.from(v['owner_content'] as Map? ?? {});
+    final m = Map<String, dynamic>.from(oc['mention'] as Map? ?? {});
+    final verified = v['listing_tier'] == 'verified';
+    String s(dynamic x) => (x ?? '').toString();
+    final desc = TextEditingController(
+        text: s(oc['description']).isNotEmpty
+            ? s(oc['description'])
+            : s(v['page_description']));
+    final web = TextEditingController(text: s(v['website']));
+    final ig = TextEditingController(text: s(v['instagram']));
+    final wa = TextEditingController(text: s(oc['whatsapp']));
+    final em = TextEditingController(text: s(v['listing_enquiry_email']));
+    var kind = ['Event', 'Offer', 'Announcement'].contains(m['kind'])
+        ? '${m['kind']}'
+        : 'Event';
+    final mt = TextEditingController(text: s(m['title']));
+    final mb = TextEditingController(text: s(m['body']));
+    final mc = TextEditingController(text: s(m['cta']));
+    final mu = TextEditingController(text: s(m['url']));
+    String? error;
+    var saving = false;
+    InputDecoration dec(String label) => InputDecoration(
+        labelText: label,
+        isDense: true,
+        border: const OutlineInputBorder());
+    Widget gap() => const SizedBox(height: 10);
+    Widget head(String t) => Padding(
+          padding: const EdgeInsets.only(top: 6, bottom: 8),
+          child: Text(t,
+              style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: Brand.inkSecondary)),
+        );
+    final saved = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => AlertDialog(
+          scrollable: true,
+          title: Text("Edit ${v['name'] ?? 'this space'}'s page"),
+          content: SizedBox(
+            width: 560,
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  head('Description'),
+                  TextField(
+                      controller: desc,
+                      minLines: 5,
+                      maxLines: 14,
+                      maxLength: 8000,
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: const InputDecoration(
+                          border: OutlineInputBorder())),
+                  head('Contact'),
+                  TextField(controller: web, decoration: dec('Website')),
+                  gap(),
+                  TextField(controller: ig, decoration: dec('Instagram')),
+                  gap(),
+                  TextField(controller: wa, decoration: dec('WhatsApp')),
+                  gap(),
+                  TextField(
+                      controller: em, decoration: dec('Requests go to')),
+                  if (verified) ...[
+                    head('Message on the page'),
+                    DropdownButtonFormField<String>(
+                      value: kind,
+                      decoration: dec('Kind'),
+                      items: [
+                        for (final k in ['Event', 'Offer', 'Announcement'])
+                          DropdownMenuItem(value: k, child: Text(k))
+                      ],
+                      onChanged: (x) => setD(() => kind = x ?? kind),
+                    ),
+                    gap(),
+                    TextField(
+                        controller: mt,
+                        maxLength: 90,
+                        decoration: dec('Headline')),
+                    TextField(
+                        controller: mb,
+                        maxLength: 300,
+                        minLines: 2,
+                        maxLines: 4,
+                        decoration: dec('Text')),
+                    TextField(
+                        controller: mc,
+                        maxLength: 40,
+                        decoration: dec('Button')),
+                    TextField(controller: mu, decoration: dec('Button link')),
+                  ],
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                        color: Brand.field,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: const Text(
+                        'Prices stay in Price check. The owner sees your '
+                        'changes in their Owner account the next time they '
+                        'open it. They are not emailed.',
+                        style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.45,
+                            color: Brand.inkSecondary)),
+                  ),
+                  if (error != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(error!,
+                          style: const TextStyle(color: Brand.red)),
+                    ),
+                ]),
+          ),
+          actions: [
+            TextButton(
+                onPressed: saving ? null : () => Navigator.pop(ctx, false),
+                child: const Text('Cancel')),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: Brand.red),
+              onPressed: saving
+                  ? null
+                  : () async {
+                      setD(() {
+                        saving = true;
+                        error = null;
+                      });
+                      try {
+                        await _supabase.ownerPageSet('${v['id']}', {
+                          'description': desc.text.trim(),
+                          'website': web.text.trim(),
+                          'instagram': ig.text.trim(),
+                          'whatsapp': wa.text.trim(),
+                          'enquiry_email': em.text.trim(),
+                          if (verified)
+                            'mention': {
+                              'kind': kind,
+                              'title': mt.text.trim(),
+                              'body': mb.text.trim(),
+                              'cta': mc.text.trim(),
+                              'url': mu.text.trim(),
+                            },
+                        });
+                        if (ctx.mounted) Navigator.pop(ctx, true);
+                      } catch (e) {
+                        setD(() {
+                          saving = false;
+                          error = '$e'.replaceFirst('PostgrestException(message: ', '');
+                        });
+                      }
+                    },
+              child: Text(saving ? 'Saving' : 'Save to the page'),
+            ),
+          ],
+        ),
+      ),
+    );
+    for (final c in [desc, web, ig, wa, em, mt, mb, mc, mu]) {
+      Future.delayed(const Duration(milliseconds: 400), c.dispose);
+    }
+    if (saved == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Saved. The page shows it within a few minutes.')));
     }
   }
 

@@ -1634,6 +1634,27 @@ class SupabaseService {
     return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
   }
 
+  /// Admin: live cafe pages without "Popular with people working on
+  /// laptops", one at a time (migration 416): {total, zero, rows}.
+  Future<Map<String, dynamic>> cafesToCheck({int limit = 3}) async {
+    final r = await _db.rpc('admin_cafes_to_check', params: {'p_limit': limit});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  /// Admin: 'work', 'no' or 'skip' for a cafe in Cafes to check.
+  Future<void> cafeCheck(String venueId, String answer) => _db.rpc(
+      'admin_cafe_check',
+      params: {'p_venue': venueId, 'p_answer': answer});
+
+  /// Admin: Edit page (migration 416): description, contact and the
+  /// Premium message, written where the owner's own edits go.
+  Future<Map<String, dynamic>> ownerPageSet(
+      String venueId, Map<String, dynamic> p) async {
+    final r = await _db
+        .rpc('admin_owner_page_set', params: {'p_venue': venueId, 'p': p});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
   /// Admin: a candidate is not for the site; kept with its reason.
   Future<void> candidateDismiss(String placeId, String reason,
           {String? note}) =>
