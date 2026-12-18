@@ -74,7 +74,7 @@
  */
 (function () {
   try {
-    var SNOW_LIVE = true; // on for everyone (Jonathan, 16 Dec 2026)
+    var SNOW_LIVE = false; // off for everyone (Jonathan, 18 Dec 2026)
     if (new Date() >= new Date(2026, 11, 26) || window.__nwSnow) return;
     if (window.top !== window.self) return;
     var q = /[?&]snow=([01])(?:&|$)/.exec(location.search), pv = null;
