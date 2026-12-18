@@ -57,16 +57,26 @@
 
   // ---- B. The comparison ------------------------------------------------
   var ROWS = ['Price', 'Overall limit', 'You pay first', 'How long', 'Home country', 'Keep in mind'];
+  /* A price cell: the headline price, what it buys, then short rows (ages
+   * or plan levels) lined up in two columns so they can be read at a glance
+   * (Jonathan, 18 Dec: "these prices can be displayed much better"). */
+  function price(head, unit, rows, ex, note) {
+    var h = '<div class="nwi-ph">' + head + '</div><div class="nwi-pu">' + unit + '</div>';
+    if (ex) h += '<div class="nwi-pe"><span>EXAMPLE</span>' + ex + '</div>';
+    if (rows) h += '<div class="nwi-prs">' + rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div>';
+    if (note) h += '<div class="nwi-pnote">' + note + '</div>';
+    return h;
+  }
   var TRAVEL = [
     { k: 'genki', plan: 'Traveler', pick: 1, c: [
-      '<b>EUR 59.70</b><br><span class="nwi-sm">a month, ages 18 to 29</span><br><span class="nwi-sm">68.10 at 30 to 39, 89.40 at 40 to 49, 123.00 at 50 to 59, 198.30 at 60 to 69</span>',
+      price('From EUR 59.70', 'a month, by age', [['18 to 29', 'EUR 59.70'], ['30 to 39', 'EUR 68.10'], ['40 to 49', 'EUR 89.40'], ['50 to 59', 'EUR 123.00'], ['60 to 69', 'EUR 198.30']]),
       'EUR 1,000,000',
       'EUR 50 per case, not for hospital stays',
       'Up to 12 months, cancel after the first month',
       'Emergencies only, within 6 weeks of arriving',
       'Dental only after an accident. You pay and claim back, except hospital stays. USA and Canada cost extra.'] },
     { k: 'safetywing', plan: 'Essential', pick: 1, c: [
-      '<b>US$62.72</b><br><span class="nwi-sm">every 4 weeks, ages 10 to 39</span><br><span class="nwi-sm">102.76 at 40 to 49, 161.28 at 50 to 59, 218.96 at 60 to 69</span>',
+      price('From US$62.72', 'every 4 weeks, by age', [['10 to 39', 'US$62.72'], ['40 to 49', 'US$102.76'], ['50 to 59', 'US$161.28'], ['60 to 69', 'US$218.96']]),
       'US$250,000', 'No deductible',
       'Up to 364 days at a time',
       'Emergencies on visits home: 30 days in any 90<br><span class="nwi-sm">15 days if home is the USA</span>',
@@ -78,13 +88,13 @@
       'Not on sale online right now<br><span class="nwi-sm">their site says new plans are coming. Read 18 Dec 2026</span>', 'Up to US$2,000,000', 'A deductible you choose', '7 to 364 days, one trip', SEE,
       'Their site is paused while they change plans, so you cannot get a price or buy online today. Enquiries go by email.'] },
     { k: 'imgglobal', plan: 'Patriot Lite', c: [
-      '<b>US$41.08</b><br><span class="nwi-sm">example: age 30, UK resident, 31 days in Thailand, US$50,000 limit, no deductible</span><br><span class="nwi-sm">higher limits cost more</span>', 'US$50,000 to US$1,000,000<br><span class="nwi-sm">up to US$8,000,000 on Platinum</span>', 'US$0 to US$2,500, your choice', 'Renewable up to 24 months', 'Short trips home, up to 14 days in a row',
+      price('US$41.08', 'for 31 days', null, 'Age 30, UK resident, Thailand. US$50,000 limit, no deductible.', 'Higher limits cost more.'), 'US$50,000 to US$1,000,000<br><span class="nwi-sm">up to US$8,000,000 on Platinum</span>', 'US$0 to US$2,500, your choice', 'Renewable up to 24 months', 'Short trips home, up to 14 days in a row',
       'Limits start at US$50,000, so check the one you choose.'] },
     { k: 'truetraveller', plan: 'Single Trip', c: [
-      '<b>&pound;80.81</b><br><span class="nwi-sm">example: age 30, UK resident, 31 days, worldwide without USA and Canada</span><br><span class="nwi-sm">&pound;100.99 on Traveller, &pound;120.01 on Traveller Plus</span>', '&pound;10,000,000', '&pound;125, &pound;75 or &pound;35 per claim<br><span class="nwi-sm">True Value, Traveller, Traveller Plus</span>', 'One trip of any length, can be extended', 'No cover while at home<br><span class="nwi-sm">you can visit and resume the trip</span>',
+      price('From &pound;80.81', 'for 31 days', [['True Value', '&pound;80.81'], ['Traveller', '&pound;100.99'], ['Traveller Plus', '&pound;120.01']], 'Age 30, UK resident, worldwide without USA and Canada.'), '&pound;10,000,000', '&pound;125, &pound;75 or &pound;35 per claim<br><span class="nwi-sm">True Value, Traveller, Traveller Plus</span>', 'One trip of any length, can be extended', 'No cover while at home<br><span class="nwi-sm">you can visit and resume the trip</span>',
       'Only for people who live in the UK or Europe. Bought while already away, the first 48 hours cover serious accidents only.'] },
     { k: 'worldnomads', plan: 'Standard, Explorer', c: [
-      '<b>&pound;148.33</b><br><span class="nwi-sm">example: age 30, UK resident, 31 days in Thailand, Standard</span><br><span class="nwi-sm">&pound;155.75 on Explorer</span>', '&pound;5,000,000 or &pound;10,000,000 for UK residents<br><span class="nwi-sm">US$150,000 on Explorer for US residents</span>', '&pound;100 per claim for UK residents', 'Up to 180 days for US residents, up to a year for UK residents', 'No cover while at home<br><span class="nwi-sm">UK residents can visit and resume the trip</span>',
+      price('From &pound;148.33', 'for 31 days', [['Standard', '&pound;148.33'], ['Explorer', '&pound;155.75']], 'Age 30, UK resident, Thailand.'), '&pound;5,000,000 or &pound;10,000,000 for UK residents<br><span class="nwi-sm">US$150,000 on Explorer for US residents</span>', '&pound;100 per claim for UK residents', 'Up to 180 days for US residents, up to a year for UK residents', 'No cover while at home<br><span class="nwi-sm">UK residents can visit and resume the trip</span>',
       'Plans and limits change with your country of residence. UK residents must be 64 or younger.'] }
   ];
   var LONG = [
@@ -104,8 +114,9 @@
       'Does not cover pre-existing conditions.'] }
   ];
   function table(set) {
+    var nm = set === LONG ? 'long' : 'travel';
     set = set.filter(function (p) { return !p.off; });
-    var h = '<div class="nwi-tw"><table class="nwi-t"><thead><tr><th class="nwi-r"></th>';
+    var h = '<div class="nwi-tw"><table class="nwi-t" data-n="' + nm + '"><thead><tr><th class="nwi-r"></th>';
     set.forEach(function (p) {
       h += '<th' + (p.pick ? ' class="nwi-hi"' : '') + '>' + (p.pick ? '<span class="nwi-pick">OUR PICK</span>' : '') + esc(NAMES[p.k]) + '<small>' + esc(p.plan) + '</small></th>';
     });
@@ -241,6 +252,18 @@
     '.nwi-pick{position:absolute;top:8px;left:12px;background:#FF444F;color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;padding:3px 7px;border-radius:8px}',
     '.nwi-t .nwi-hi{background:#FFF8F8}.nwi-t td b{font-size:16px}.nwi-sm{color:#7A828C;font-size:13px}.nwi-see{color:#7A828C;font-size:13px}',
     '#nwins .nwi-t .nwi-btn{padding:10px 6px;font-size:14px}',
+    '.nwi-ph{font-size:18px;font-weight:700;color:#2C2C2C;line-height:1.2}',
+    '.nwi-pu{font-size:12px;color:#7A828C;margin-top:2px}',
+    '.nwi-pe{font-size:12px;color:#5E6670;line-height:1.4;margin-top:10px}',
+    '.nwi-pe span{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;color:#5E6670;background:#F3F4F6;border-radius:8px;padding:2px 6px;margin-right:6px}',
+    '.nwi-prs{margin-top:10px;border-top:1px solid #EEF0F2}',
+    '.nwi-prs div{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid #EEF0F2}',
+    '.nwi-prs span{color:#7A828C}.nwi-prs b{font-weight:500;font-size:13px !important;color:#2C2C2C;font-variant-numeric:tabular-nums;white-space:nowrap}',
+    '.nwi-hi .nwi-prs,.nwi-hi .nwi-prs div{border-color:#F3E4E5}',
+    '.nwi-pnote{font-size:12px;color:#7A828C;margin-top:8px}',
+    /* Provider names that stay in view while the table scrolls past (see fixHead). */
+    '#nwi-fix{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#2C2C2C;line-height:1.45;text-align:left;box-sizing:border-box;position:fixed;z-index:900;overflow:hidden;background:#fff;border:1px solid #E3E5E8;border-top:0;border-radius:0 0 8px 8px;box-shadow:0 10px 18px -12px rgba(20,24,31,.28);display:none}',
+    '#nwi-fix *{box-sizing:border-box}#nwi-fix table{margin:0}#nwi-fix thead th{padding-top:12px;padding-bottom:10px;border-bottom:0;vertical-align:bottom}#nwi-fix .nwi-pick{position:static;display:block;width:-moz-fit-content;width:fit-content;margin:0 0 4px}',
     '.nwi-swipe{display:none;font-size:13px;color:#7A828C;margin:8px 0 0}',
     '.nwi-pink{background:#FFF1F2;border-radius:8px;padding:28px}',
     /* Country search (Jonathan, 18 Dec: the highlighted row was the same
@@ -328,6 +351,7 @@
         tab = t.getAttribute('data-tab');
         [].forEach.call(root.querySelectorAll('.nwi-tab'), function (b) { b.classList.toggle('on', b === t); });
         document.getElementById('nwi-tbl').innerHTML = table(tab === 'long' ? LONG : TRAVEL);
+        fixReset();
         if (tab === 'long') root.querySelector('.nwi-t').classList.add('two');
         ph('ins_tab', { tab: tab });
       } else if (t.hasAttribute('data-p')) {
@@ -336,6 +360,38 @@
         ph('ins_country_pick', { country: t.getAttribute('data-c') });
       }
     });
+
+    /* The site's body does not let position:sticky work, so the row of
+     * provider names is copied into a bar fixed under the site header. It
+     * shows while the table is passing under the header and goes once the
+     * table's buttons have scrolled away (Jonathan, 18 Dec). */
+    var fixEl = document.createElement('div'); fixEl.id = 'nwi-fix'; fixEl.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(fixEl); /* not inside #nwins: its transform would capture a fixed box */
+    var fixRaf = 0;
+    function fixHead() {
+      fixRaf = 0;
+      var t = document.querySelector('#nwi-tbl .nwi-t'), w = t && t.parentNode;
+      if (!t) { fixEl.style.display = 'none'; return; }
+      var hd = document.querySelector('.nwh'), top = hd ? Math.max(0, Math.round(hd.getBoundingClientRect().bottom)) : 60;
+      var tr = t.getBoundingClientRect(), wr = w.getBoundingClientRect(), th = t.tHead.getBoundingClientRect();
+      if (th.bottom >= top || tr.bottom < top + 90) { fixEl.style.display = 'none'; return; }
+      if (fixEl.getAttribute('data-for') !== t.getAttribute('data-n')) {
+        var cols = '';
+        for (var i = 0; i < t.tHead.rows[0].cells.length; i++) cols += '<col style="width:' + t.tHead.rows[0].cells[i].getBoundingClientRect().width + 'px">';
+        fixEl.innerHTML = '<table class="nwi-t" style="min-width:0;table-layout:fixed"><colgroup>' + cols + '</colgroup><thead>' + t.tHead.innerHTML + '</thead></table>';
+        fixEl.setAttribute('data-for', t.getAttribute('data-n'));
+      }
+      var ft = fixEl.firstChild;
+      ft.style.width = tr.width + 'px';
+      ft.style.transform = 'translateX(' + (tr.left - wr.left - 1) + 'px)';
+      fixEl.style.top = top + 'px'; fixEl.style.left = wr.left + 'px'; fixEl.style.width = wr.width + 'px';
+      fixEl.style.display = 'block';
+    }
+    function fixSoon() { if (!fixRaf) fixRaf = (window.requestAnimationFrame || setTimeout)(fixHead, 16); }
+    function fixReset() { fixEl.removeAttribute('data-for'); fixSoon(); }
+    window.addEventListener('scroll', fixSoon, { passive: true });
+    window.addEventListener('resize', fixReset);
+    root.addEventListener('scroll', fixSoon, true);
 
     var inp = document.getElementById('nwi-in'), dd = document.getElementById('nwi-dd');
     var cur = 0;
