@@ -28,6 +28,26 @@
  *
  * The build fills in the two values below (scripts/export_map.py).
  */
+/* The new /insurance page (web/insurance.js, 18 Dec 2026), as a PREVIEW:
+ * loaded only on /insurance and only where the address had ?ins=1 (kept
+ * for that browser tab; ?ins=0 turns it off). Everyone else gets the page
+ * as it was. To make it live for all, drop the nw_ins check below.
+ */
+(function () {
+  try {
+    if (!/^\/insurance\/?$/.test(location.pathname) || window.top !== window.self) return;
+    var q = /[?&]ins=([01])(?:&|$)/.exec(location.search);
+    if (q) sessionStorage.setItem('nw_ins', q[1]);
+    if (sessionStorage.getItem('nw_ins') !== '1') return;
+    var cs = document.currentScript;
+    var from = cs && cs.src ? cs.src.replace(/chat\.js.*$/, '') : 'https://nomadmaps.io/';
+    var s = document.createElement('script');
+    s.src = from + 'insurance.js';
+    s.async = true;
+    document.head.appendChild(s);
+  } catch (e) {}
+})();
+
 /* Christmas snow (Jonathan, 16 Dec 2026). Light snowfall over the page,
  * the way thetrainline.com does it. It lives in this file because this
  * is the one script every nomadwise.io page already loads.

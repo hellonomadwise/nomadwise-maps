@@ -1,0 +1,311 @@
+/* The new /insurance page (Jonathan, 18 Dec 2026): "i like it all" to
+ * three mock-ups, built in this order:
+ *   A. Guide me: three questions, then a starting-point box.
+ *   B. Compare: providers side by side, Travelling / Living abroad.
+ *   C. Where are you going: search over the country insurance guides.
+ * then how we compare, how Nomadwise is paid, and a short FAQ.
+ *
+ * chat.js loads this file only on /insurance and only as a PREVIEW:
+ * where the address had ?ins=1 (kept for that tab; ?ins=0 turns it off).
+ * The old page is untouched for everyone else. To go live, change the
+ * check in chat.js.
+ *
+ * Rules that must hold:
+ *  - Every price and limit here was read from the provider on 18 Dec 2026
+ *    (Genki from Genki's own price tool, the rest from each provider's own
+ *    site). Where the provider does not state a figure, the cell says
+ *    "See their site". Nothing is estimated and nothing is converted.
+ *  - Provider links are READ FROM THE OLD CARDS on the page, so each link
+ *    and its tag stays exactly as it is in Webflow. No link is built here.
+ *  - It describes plans; it never tells a reader what to buy ("a starting
+ *    point, not personal advice").
+ *  - Genki and SafetyWing are "Our picks" (Jonathan, 18 Dec 2026).
+ *  - Look: 8px corners, red #FF444F buttons, a chosen option is white
+ *    with a thin red outline, pink #FFF1F2 boxes, no teal, no underlines.
+ */
+(function () {
+  'use strict';
+  if (window.__nwIns) return;
+  window.__nwIns = true;
+  var CHECKED = '18 Dec 2026';
+  var SEE = '<span class="nwi-see">See their site</span>';
+  var QUOTE = 'By quote<br><span class="nwi-sm">depends on age, trip and where you live</span>';
+
+  function ph(ev, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(ev, props || {}); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // Provider links, read from the old cards so the tags stay exact.
+  var KEYS = ['genki', 'safetywing', 'insurednomads', 'imgglobal', 'truetraveller', 'worldnomads'];
+  var NAMES = { genki: 'Genki', safetywing: 'SafetyWing', insurednomads: 'Insured Nomads', imgglobal: 'IMG Global', truetraveller: 'True Traveller', worldnomads: 'World Nomads' };
+  var LINK = {};
+  function readLinks() {
+    KEYS.forEach(function (k) {
+      var a = document.querySelector('a[href*="utm_content=' + k + '-insurance-directory"]');
+      if (a) LINK[k] = a.getAttribute('href');
+    });
+  }
+  function go(k, label, from, cls) {
+    if (!LINK[k]) return '';
+    return '<a class="' + (cls || 'nwi-btn') + '" href="' + esc(LINK[k]) + '" target="_blank" rel="noopener sponsored" data-p="' + k + '" data-from="' + from + '">' + label + '</a>';
+  }
+
+  // ---- B. The comparison ------------------------------------------------
+  var ROWS = ['Price', 'Overall limit', 'You pay first', 'How long', 'Home country', 'Keep in mind'];
+  var TRAVEL = [
+    { k: 'genki', plan: 'Traveler', pick: 1, c: [
+      '<b>EUR 59.70</b><br><span class="nwi-sm">a month, ages 18 to 29</span>',
+      'EUR 1,000,000',
+      'EUR 50 per case, not for hospital stays',
+      'Up to 12 months, cancel after the first month',
+      'Emergencies only, within 6 weeks of arriving',
+      'Dental only after an accident. You pay and claim back, except hospital stays. USA and Canada cost extra.'] },
+    { k: 'safetywing', plan: 'Essential', pick: 1, c: [
+      '<b>US$62.72</b><br><span class="nwi-sm">every 4 weeks, ages 10 to 39</span>',
+      SEE, SEE,
+      'Up to 364 days at a time',
+      'Up to 30 days of medical cover',
+      'Covers new, unexpected illness and injury only.'] },
+    { k: 'insurednomads', plan: 'World Explorer', c: [
+      QUOTE, 'Up to US$2,000,000', 'A deductible you choose', '7 to 364 days, one trip', SEE,
+      'A single-trip plan. US residents get different plans.'] },
+    { k: 'imgglobal', plan: 'Patriot', c: [
+      QUOTE, 'US$50,000 to US$1,000,000<br><span class="nwi-sm">up to US$8,000,000 on Platinum</span>', 'US$0 to US$2,500, your choice', 'Renewable up to 24 months', SEE,
+      'Limits start at US$50,000, so check the one you choose.'] },
+    { k: 'truetraveller', plan: 'Single Trip', c: [
+      QUOTE, 'Up to &pound;10,000,000<br><span class="nwi-sm">depends on the policy</span>', '&pound;75 per claim on the Traveller policy', 'One trip of any length, can be extended', SEE,
+      'Only for people who live in the UK or Europe.'] },
+    { k: 'worldnomads', plan: 'Standard, Explorer', c: [
+      QUOTE, 'Depends on where you live', SEE, 'Up to 180 days for US residents, up to a year elsewhere', SEE,
+      'Plans and limits change with your country of residence.'] }
+  ];
+  var LONG = [
+    { k: 'genki', plan: 'Native', pick: 1, c: [
+      '<b>From EUR 135</b><br><span class="nwi-sm">a month at 18, rises with age</span>',
+      'EUR 1,000,000 a year<br><span class="nwi-sm">EUR 3,500,000 on Premium</span>',
+      'EUR 0, 500 or 1,000 a year, your choice',
+      'Ongoing. New members up to age 55',
+      'Basic: 182 days after you arrive. Premium: no extra limit',
+      'Basic has no dental. Waiting periods of 3 to 12 months for dental, maternity, mental health and preventive care.'] },
+    { k: 'safetywing', plan: 'Complete', pick: 1, c: [
+      '<b>US$177.50</b><br><span class="nwi-sm">a month, ages 18 to 39</span>',
+      'US$1,500,000',
+      SEE,
+      'Ongoing. Sign up until age 64',
+      'No cover restrictions at home',
+      'Does not cover pre-existing conditions.'] }
+  ];
+  function table(set) {
+    var h = '<div class="nwi-tw"><table class="nwi-t"><thead><tr><th class="nwi-r"></th>';
+    set.forEach(function (p) {
+      h += '<th' + (p.pick ? ' class="nwi-hi"' : '') + '>' + (p.pick ? '<span class="nwi-pick">OUR PICK</span>' : '') + esc(NAMES[p.k]) + '<small>' + esc(p.plan) + '</small></th>';
+    });
+    h += '</tr></thead><tbody>';
+    ROWS.forEach(function (r, i) {
+      h += '<tr><td class="nwi-r">' + r + '</td>';
+      set.forEach(function (p) { h += '<td' + (p.pick ? ' class="nwi-hi"' : '') + '>' + p.c[i] + '</td>'; });
+      h += '</tr>';
+    });
+    h += '<tr><td class="nwi-r"></td>';
+    set.forEach(function (p) { h += '<td' + (p.pick ? ' class="nwi-hi"' : '') + '>' + go(p.k, 'See prices', 'table') + '</td>'; });
+    return h + '</tr></tbody></table></div>';
+  }
+
+  // ---- A. The three questions -------------------------------------------
+  var Q = [
+    { id: 'len', q: 'How long will you be away?', o: [['u3', 'Under 3 months'], ['u12', '3 to 12 months'], ['y1', 'A year or more'], ['open', 'No end date']] },
+    { id: 'visa', q: 'Do you need it for a visa or residence permit?', o: [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']] },
+    { id: 'age', q: 'Your age', o: [['a', '18 to 29'], ['b', '30 to 39'], ['c', '40 to 49'], ['d', '50 or over']] }
+  ];
+  var ANS = {};
+  var PR = {
+    traveler: { a: ['EUR 59.70', 'a month, ages 18 to 29'], b: ['EUR 68.10', 'a month, ages 30 to 39'], c: ['EUR 89.40', 'a month, ages 40 to 49'], d: ['EUR 123.00', 'a month, ages 50 to 59'] },
+    essential: { a: ['US$62.72', 'every 4 weeks, ages 10 to 39'], b: ['US$62.72', 'every 4 weeks, ages 10 to 39'] },
+    native: { a: ['From EUR 135', 'a month, Basic, rises with age'], b: ['From EUR 165', 'a month, Basic, rises with age'], c: ['From EUR 210', 'a month, Basic, rises with age'], d: ['From EUR 324', 'a month, Basic, up to age 55'] },
+    complete: { a: ['US$177.50', 'a month, ages 18 to 39'], b: ['US$177.50', 'a month, ages 18 to 39'], c: ['US$253.50', 'a month, ages 40 to 49'], d: ['US$380.50', 'a month, ages 50 to 59'] }
+  };
+  function plan(k, name, kind, pr, facts, guide) {
+    var p = pr || ['See the price for your age', ''];
+    return '<div class="nwi-plan"><div class="nwi-pn">' + name + '</div><div class="nwi-pt">' + kind + '</div>' +
+      '<div class="nwi-pp">' + p[0] + (p[1] ? ' <small>' + p[1] + '</small>' : '') + '</div><ul>' +
+      facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
+      go(k, 'See ' + name, 'picker') + '<a class="nwi-btn2" href="' + guide + '">Read our ' + NAMES[k] + ' guide</a></div>';
+  }
+  function result() {
+    if (!ANS.len || !ANS.visa || !ANS.age) return '';
+    var long = ANS.len === 'y1' || ANS.len === 'open' || ANS.visa === 'yes';
+    var a = ANS.age, h = '<div class="nwi-res"><div class="nwi-k">A STARTING POINT FOR YOU</div>';
+    if (long) {
+      h += '<h2>International health insurance</h2><p>Ongoing cover that includes routine care, for people settling abroad or staying a year or more.</p><div class="nwi-plans">' +
+        plan('genki', 'Genki Native', 'International health insurance', PR.native[a], ['Up to EUR 1,000,000 a year on Basic, EUR 3,500,000 on Premium', 'Choose EUR 0, 500 or 1,000 to pay first each year', 'New members up to age 55'], '/blog/genki-insurance-review') +
+        plan('safetywing', 'SafetyWing Complete', 'Nomad Insurance, full health cover', PR.complete[a], ['US$1,500,000 overall limit', 'No cover restrictions in your home country', 'Sign up until age 64, then renew for as long as you like'], '/blog/safetywing-insurance-essential-complete') + '</div>';
+      if (ANS.visa === 'yes') h += '<div class="nwi-note"><b>For a visa or permit:</b> each authority decides what it accepts, and no insurer can promise acceptance. Check the rules for your permit first. Our country guides say what each one asks for.</div>';
+    } else {
+      h += '<h2>Travel medical insurance</h2><p>Cover for new illness and injury while you move around, paid as you go and easy to stop.</p><div class="nwi-plans">' +
+        plan('genki', 'Genki Traveler', 'Travel health insurance', PR.traveler[a], ['Up to EUR 1,000,000 cover', 'EUR 50 per case, not for hospital stays', 'Up to 12 months, cancel after the first month'], '/blog/genki-insurance-review') +
+        plan('safetywing', 'SafetyWing Essential', 'Nomad Insurance, travel medical', PR.essential[a], ['Up to 364 days at a time', 'Up to 30 days of medical cover in your home country', 'Lost luggage, travel delays, emergency evacuation'], '/blog/safetywing-insurance-essential-complete') + '</div>';
+      if (ANS.visa === 'unsure') h += '<div class="nwi-note"><b>Not sure about a visa?</b> Many permits ask for full health insurance, not travel insurance. Find your country below to see what it asks for.</div>';
+    }
+    if (a === 'd') h += '<div class="nwi-note">Prices rise with age. Genki Native takes new members up to 55 and SafetyWing Complete up to 64.</div>';
+    h += '<div class="nwi-fine">This is a starting point, not personal advice. Prices read on ' + CHECKED + '. Check the policy wording before you buy. <a href="/blog/travel-insurance-vs-digital-nomad-insurance">Travel insurance or nomad insurance: which one do I need?</a></div></div>';
+    return h;
+  }
+  function picker() {
+    var h = '<div class="nwi-panel"><h2>Find the right kind of cover in 3 questions</h2>';
+    Q.forEach(function (q, i) {
+      h += '<div class="nwi-q"><h3>' + (i + 1) + '. ' + q.q + '</h3><div class="nwi-chips">';
+      q.o.forEach(function (o) { h += '<button type="button" class="nwi-chip' + (ANS[q.id] === o[0] ? ' on' : '') + '" aria-pressed="' + (ANS[q.id] === o[0]) + '" data-q="' + q.id + '" data-v="' + o[0] + '">' + o[1] + '</button>'; });
+      h += '</div></div>';
+    });
+    return h + '<div id="nwi-res">' + result() + '</div></div>';
+  }
+
+  // ---- C. Country guides (the insurance articles in the sitemap) ---------
+  var CTY = 'albania antigua argentina australia bali barbados brazil canada chile colombia costa-rica croatia cyprus czech-republic dubai ecuador egypt estonia georgia germany greece hungary iceland india indonesia japan kenya malaysia malta mexico montenegro morocco netherlands new-zealand norway panama peru philippines poland portugal romania serbia singapore south-korea spain sri-lanka taiwan thailand turkey uruguay vietnam'.split(' ');
+  var POP = ['thailand', 'bali', 'dubai', 'germany', 'colombia', 'mexico', 'portugal', 'vietnam'];
+  var MORE = [
+    ['Already abroad?', 'Which plans let you sign up after you have left home.', '/blog/travel-insurance-already-abroad'],
+    ['Travel or nomad insurance?', 'The difference, and which one fits your trip.', '/blog/travel-insurance-vs-digital-nomad-insurance'],
+    ['Several countries in one trip', 'Cover that follows you across borders.', '/blog/best-multi-country-travel-insurance-digital-nomads'],
+    ['On a budget', 'The lower-cost plans and what they leave out.', '/blog/best-budget-travel-insurance-digital-nomads'],
+    ['Long term in South-East Asia', 'For stays of many months in the region.', '/blog/best-long-term-travel-insurance-southeast-asia'],
+    ['Cover for your laptop', 'Which plans insure your work kit.', '/blog/best-digital-nomad-insurance-laptop-coverage']
+  ];
+  function cname(s) { return s.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ').replace('Turkey', 'T\u00fcrkiye'); }
+  function curl(s) { return '/blog/best-digital-nomad-insurance-' + s; }
+  function countries() {
+    var h = '<div class="nwi-pink"><h2>Where are you going?</h2><div class="nwi-search"><input id="nwi-in" type="search" autocomplete="off" placeholder="Type a country, for example Thailand" aria-label="Find a country insurance guide"></div><div id="nwi-dd" class="nwi-dd" hidden></div><div class="nwi-pop">POPULAR</div><div class="nwi-chips">';
+    POP.forEach(function (s) { h += '<a class="nwi-chip" href="' + curl(s) + '" data-c="' + s + '">' + cname(s) + '</a>'; });
+    h += '</div><details class="nwi-all"><summary>All ' + CTY.length + ' country guides</summary><div class="nwi-chips">';
+    CTY.forEach(function (s) { h += '<a class="nwi-chip" href="' + curl(s) + '" data-c="' + s + '">' + cname(s) + '</a>'; });
+    return h + '</div></details></div>';
+  }
+
+  var FAQ = [
+    ['Can I buy insurance after I have already left home?', 'Often, yes. SafetyWing says Essential can be bought before you leave or after you have left. World Nomads says you can buy while travelling. True Traveller also sells to people already travelling, with no medical cover for the first 48 hours except a serious accident. <a href="/blog/travel-insurance-already-abroad">Read the already abroad guide.</a>'],
+    ['Will this be accepted for a visa or residence permit?', 'It depends on the permit. Each authority decides, and insurers say they cannot promise acceptance. Many permits ask for full health insurance for the whole stay, not travel insurance. Our country guides set out what each one asks for.'],
+    ['What is the difference between travel medical and health insurance?', 'Travel medical insurance covers new illness and injury while you are on the move, usually for up to a year at a time. International health insurance is ongoing and adds routine care, with waiting periods for some treatments. <a href="/blog/travel-insurance-vs-digital-nomad-insurance">Read the full comparison.</a>'],
+    ['Why do the prices here differ from the price I am quoted?', 'Prices rise with age and change with where you travel, above all for the USA. The figures here were read from each provider on ' + CHECKED + ' for the ages shown. The provider\'s own quote is the one that counts.']
+  ];
+
+  var CSS = [
+    '#nwins{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#2C2C2C;text-align:left;width:min(1120px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);margin:8px 0 56px;line-height:1.45;box-sizing:border-box}',
+    '#nwins *{box-sizing:border-box}',
+    '#nwins h2{font-size:22px;line-height:1.25;margin:0 0 16px;font-weight:700;color:#2C2C2C}',
+    '#nwins h3{font-size:15px;margin:0 0 10px;font-weight:500;color:#2C2C2C}',
+    '#nwins a{text-decoration:none}',
+    '.nwi-lead{font-size:17px;color:#5E6670;margin:0 0 4px;max-width:680px}',
+    '.nwi-chk{font-size:13px;color:#7A828C;margin:0 0 22px}.nwi-chk a{color:#2C2C2C;font-weight:500}.nwi-chk a:hover,.nwi-fine a:hover,.nwi-faq a:hover{color:#FF444F}',
+    '.nwi-panel{border:1px solid #E3E5E8;border-radius:8px;padding:26px 28px;background:#fff}',
+    '.nwi-q{margin-bottom:20px}.nwi-chips{display:flex;flex-wrap:wrap;gap:10px}',
+    '.nwi-chip{font:inherit;font-size:15px;border:1px solid #D5D9DE;border-radius:8px;padding:11px 16px;background:#fff;color:#2C2C2C;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}',
+    '.nwi-chip:hover{border-color:#2C2C2C}.nwi-chip.on{border-color:#FF444F;color:#FF444F}',
+    '.nwi-res{margin-top:6px;background:#FFF1F2;border-radius:8px;padding:22px 24px}',
+    '.nwi-k{font-size:12px;letter-spacing:.06em;color:#FF444F;font-weight:700;margin-bottom:6px}',
+    '#nwins .nwi-res h2{margin-bottom:6px}.nwi-res p{margin:0 0 16px;color:#5E6670;font-size:15px}',
+    '.nwi-plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}',
+    '.nwi-plan{background:#fff;border:1px solid #E3E5E8;border-radius:8px;padding:18px;display:flex;flex-direction:column}',
+    '.nwi-pn{font-weight:700;font-size:17px}.nwi-pt{color:#7A828C;font-size:13px;margin:2px 0 12px}',
+    '.nwi-pp{font-size:24px;font-weight:700;line-height:1.2}.nwi-pp small{display:block;font-size:13px;font-weight:400;color:#7A828C;margin-top:3px}',
+    '.nwi-plan ul{margin:14px 0 16px;padding:0;list-style:none;flex:1}.nwi-plan li{font-size:14px;margin:6px 0;padding-left:22px;position:relative}',
+    '.nwi-plan li:before{content:"";position:absolute;left:2px;top:5px;width:10px;height:6px;border-left:2px solid #FF444F;border-bottom:2px solid #FF444F;transform:rotate(-45deg)}',
+    '#nwins .nwi-btn{display:block;text-align:center;background:#FF444F;color:#fff;border-radius:8px;padding:13px 14px;font-weight:500;font-size:16px;min-height:44px}',
+    '#nwins .nwi-btn:hover{background:#E63B45}',
+    '#nwins .nwi-btn2{display:block;text-align:center;border:1px solid #D5D9DE;border-radius:8px;padding:12px 14px;font-weight:500;font-size:15px;margin-top:8px;color:#2C2C2C;background:#fff}',
+    '#nwins .nwi-btn2:hover{border-color:#2C2C2C}',
+    '.nwi-note{background:#fff;border:1px solid #E3E5E8;border-radius:8px;padding:12px 14px;font-size:14px;margin-top:14px}',
+    '.nwi-fine{font-size:13px;color:#7A828C;margin-top:14px}.nwi-fine a,.nwi-faq a{color:#2C2C2C;font-weight:500}',
+    '.nwi-sec{margin-top:44px}',
+    '.nwi-tabs{display:inline-flex;border:1px solid #D5D9DE;border-radius:8px;overflow:hidden;margin-bottom:16px}',
+    '.nwi-tab{font:inherit;font-size:15px;padding:11px 18px;color:#5E6670;background:#fff;border:0;cursor:pointer;min-height:44px}.nwi-tab.on{background:#2C2C2C;color:#fff;font-weight:500}',
+    '.nwi-tw{border:1px solid #E3E5E8;border-radius:8px;overflow-x:auto;background:#fff;-webkit-overflow-scrolling:touch}',
+    '.nwi-t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;table-layout:fixed;min-width:880px}',
+    '.nwi-t.two{min-width:460px}',
+    '.nwi-t th,.nwi-t td{padding:12px;border-bottom:1px solid #EEF0F2;text-align:left;vertical-align:top;font-weight:400}',
+    '.nwi-t tr:last-child td{border-bottom:0}',
+    '.nwi-t .nwi-r{width:112px;color:#7A828C;font-size:13px;font-weight:500;position:sticky;left:0;background:#fff;z-index:1}',
+    '.nwi-t thead th{font-size:15px;font-weight:700;padding-top:32px;position:relative;border-bottom:1px solid #E3E5E8}',
+    '.nwi-t thead th small{display:block;font-weight:400;color:#7A828C;font-size:12px;margin-top:2px}',
+    '.nwi-pick{position:absolute;top:8px;left:12px;background:#FF444F;color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;padding:3px 7px;border-radius:8px}',
+    '.nwi-t .nwi-hi{background:#FFF8F8}.nwi-t td b{font-size:16px}.nwi-sm{color:#7A828C;font-size:13px}.nwi-see{color:#7A828C;font-size:13px}',
+    '#nwins .nwi-t .nwi-btn{padding:10px 6px;font-size:14px}',
+    '.nwi-swipe{display:none;font-size:13px;color:#7A828C;margin:8px 0 0}',
+    '.nwi-pink{background:#FFF1F2;border-radius:8px;padding:28px}',
+    '.nwi-search input{font:inherit;font-size:18px;width:100%;max-width:640px;border:2px solid #2C2C2C;border-radius:8px;padding:15px 16px;background:#fff;color:#2C2C2C;outline:0;-webkit-appearance:none}',
+    '.nwi-search input:focus{border-color:#FF444F}',
+    '.nwi-dd{max-width:640px;background:#fff;border:1px solid #E3E5E8;border-radius:8px;margin-top:8px;overflow:hidden}',
+    '.nwi-dd a,.nwi-dd div{display:block;padding:13px 16px;font-size:16px;color:#2C2C2C;border-bottom:1px solid #EEF0F2}.nwi-dd a:last-child{border:0}.nwi-dd a:hover,.nwi-dd a.on{background:#FFF1F2}',
+    '.nwi-dd div{color:#7A828C;font-size:14px;border:0}',
+    '.nwi-pop{margin:22px 0 8px;font-size:13px;color:#7A828C;font-weight:500;letter-spacing:.04em}',
+    '.nwi-all{margin-top:16px}.nwi-all summary{cursor:pointer;font-weight:500;font-size:15px;margin-bottom:12px}',
+    '.nwi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}',
+    '#nwins .nwi-card{display:block;border:1px solid #E3E5E8;border-radius:8px;padding:18px;color:#2C2C2C;background:#fff}#nwins .nwi-card:hover{border-color:#2C2C2C}',
+    '.nwi-card b{display:block;font-size:16px;margin-bottom:4px}.nwi-card span{font-size:14px;color:#5E6670}',
+    '.nwi-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}',
+    '.nwi-box{border:1px solid #E3E5E8;border-radius:8px;padding:22px 24px}.nwi-box p{margin:0 0 10px;font-size:15px;color:#5E6670}.nwi-box p:last-child{margin:0}',
+    '.nwi-faq details{border:1px solid #E3E5E8;border-radius:8px;padding:0 18px;margin-bottom:10px;background:#fff}',
+    '.nwi-faq summary{cursor:pointer;font-weight:500;font-size:16px;padding:16px 0}.nwi-faq p{margin:0 0 16px;font-size:15px;color:#5E6670}',
+    'body.nwins-on .quick_stack_insurance{display:none !important}',
+    '@media(max-width:767px){#nwins{margin-top:0}.nwi-lead{font-size:16px}.nwi-panel{padding:18px 16px}.nwi-res{padding:18px 16px}.nwi-plans,.nwi-cards,.nwi-two{grid-template-columns:1fr}.nwi-pink{padding:20px 16px}.nwi-swipe{display:block}.nwi-t .nwi-r{width:92px}.nwi-tabs{display:flex}.nwi-tab{flex:1;padding:11px 8px;font-size:14px}.nwi-sec{margin-top:36px}}'
+  ].join('');
+
+  function build() {
+    var old = document.querySelector('.quick_stack_insurance') || (document.querySelector('.collection-list-wrapper-insurance') || {}).parentElement;
+    if (!old || document.getElementById('nwins')) return;
+    readLinks();
+    if (!LINK.genki || !LINK.safetywing) return; // never show a page without its links
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    var root = document.createElement('div'); root.id = 'nwins';
+    var tab = 'travel';
+    root.innerHTML =
+      '<p class="nwi-lead">Travel and health insurance for living and working abroad, compared in plain English.</p>' +
+      '<p class="nwi-chk">Prices read from each provider on ' + CHECKED + ' &nbsp;&middot;&nbsp; <a href="#nwi-how">How we compare</a> &nbsp;&middot;&nbsp; <a href="#nwi-paid">How Nomadwise is paid</a></p>' +
+      '<div id="nwi-a">' + picker() + '</div>' +
+      '<div class="nwi-sec" id="nwi-b"><h2>Compare the plans side by side</h2><div class="nwi-tabs" role="tablist"><button type="button" class="nwi-tab on" data-tab="travel">Travelling, up to a year</button><button type="button" class="nwi-tab" data-tab="long">Living abroad, long term</button></div><div id="nwi-tbl">' + table(TRAVEL) + '</div><p class="nwi-swipe">Swipe sideways to see all the providers.</p></div>' +
+      '<div class="nwi-sec" id="nwi-c">' + countries() + '<div class="nwi-cards">' + MORE.map(function (m) { return '<a class="nwi-card" href="' + m[2] + '"><b>' + m[0] + '</b><span>' + m[1] + '</span></a>'; }).join('') + '</div></div>' +
+      '<div class="nwi-sec nwi-two"><div class="nwi-box" id="nwi-how"><h2>How we compare</h2><p>We read each provider\'s own prices and policy wording and put the same facts side by side: the price, the overall limit, what you pay first, how long it runs and how it treats your home country.</p><p>Every plan gets a "Keep in mind" line, because the drawback matters as much as the price. Where a provider does not state a figure, we say "See their site" and do not guess.</p></div>' +
+      '<div class="nwi-box" id="nwi-paid"><h2>How Nomadwise is paid</h2><p>Some links on this page are affiliate links. If you buy through one, we may earn a commission at no extra cost to you.</p><p>That keeps Nomadwise free to use. It does not change the facts we show, and providers cannot pay to alter them.</p></div></div>' +
+      '<div class="nwi-sec nwi-faq"><h2>Questions people ask</h2>' + FAQ.map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('') + '</div>';
+    old.parentNode.insertBefore(root, old);
+    document.body.classList.add('nwins-on');
+    ph('ins_preview_view', {});
+
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-q],[data-tab],[data-p],[data-c]') : null;
+      if (!t) return;
+      if (t.hasAttribute('data-q')) {
+        ANS[t.getAttribute('data-q')] = t.getAttribute('data-v');
+        ph('ins_picker_answer', { question: t.getAttribute('data-q'), answer: t.getAttribute('data-v') });
+        var y = window.pageYOffset;
+        document.getElementById('nwi-a').innerHTML = picker();
+        window.scrollTo(0, y);
+        if (ANS.len && ANS.visa && ANS.age) ph('ins_picker_result', { len: ANS.len, visa: ANS.visa, age: ANS.age });
+      } else if (t.hasAttribute('data-tab')) {
+        tab = t.getAttribute('data-tab');
+        [].forEach.call(root.querySelectorAll('.nwi-tab'), function (b) { b.classList.toggle('on', b === t); });
+        document.getElementById('nwi-tbl').innerHTML = table(tab === 'long' ? LONG : TRAVEL);
+        if (tab === 'long') root.querySelector('.nwi-t').classList.add('two');
+        ph('ins_tab', { tab: tab });
+      } else if (t.hasAttribute('data-p')) {
+        ph('ins_provider_click', { provider: t.getAttribute('data-p'), from: t.getAttribute('data-from') });
+      } else if (t.hasAttribute('data-c')) {
+        ph('ins_country_pick', { country: t.getAttribute('data-c') });
+      }
+    });
+
+    var inp = document.getElementById('nwi-in'), dd = document.getElementById('nwi-dd');
+    function show() {
+      var v = inp.value.trim().toLowerCase();
+      if (!v) { dd.hidden = true; dd.innerHTML = ''; return; }
+      var hit = CTY.filter(function (s) { return cname(s).toLowerCase().indexOf(v) === 0 || s.replace(/-/g, ' ').indexOf(v) === 0; });
+      CTY.forEach(function (s) { if (hit.indexOf(s) < 0 && cname(s).toLowerCase().indexOf(v) > 0) hit.push(s); });
+      dd.innerHTML = hit.length ? hit.slice(0, 6).map(function (s, i) { return '<a href="' + curl(s) + '" data-c="' + s + '"' + (i === 0 ? ' class="on"' : '') + '>' + cname(s) + '</a>'; }).join('')
+        : '<div>No guide for that country yet. The comparison above covers plans that work worldwide.</div>';
+      dd.hidden = false;
+    }
+    inp.addEventListener('input', show);
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { var a = dd.querySelector('a'); if (a) { ph('ins_country_pick', { country: a.getAttribute('data-c') }); location.href = a.getAttribute('href'); } }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
