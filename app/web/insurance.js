@@ -29,13 +29,25 @@
   window.__nwIns = true;
   var CHECKED = '18 Dec 2026';
   /* V2: Leonie's desktop redesign (18 Dec 2026), design only: same copy,
-   * prices and links, new type scale, hero and order. A PREVIEW: it shows
-   * only where the address had ?insv=2 (kept for that tab; ?insv=1 turns
-   * it off again). Everyone else gets the page as it was. */
+   * prices and links, new type scale, hero and order. LIVE for every visitor
+   * (Jonathan, 18 Dec: "Can you set it live"). ?insv=1 shows the earlier
+   * layout for that browser tab; ?insv=2 switches back. */
   var V2 = (function () {
     var q = /[?&]insv=([12])(?:&|$)/.exec(location.search), f = null;
     try { if (q) sessionStorage.setItem('nw_insv', q[1]); f = sessionStorage.getItem('nw_insv'); } catch (e) { f = q ? q[1] : null; }
-    return f === '2';
+    return f !== '1';
+  })();
+  /* The old picture banner is hidden as early as this file runs, so it is
+   * not drawn for a moment before the new hero takes its place. A script in
+   * the page head may already have done it under the same id. */
+  (function () {
+    try {
+      var hp = document.getElementById('nwins-hp');
+      if (!V2) { if (hp && hp.parentNode) hp.parentNode.removeChild(hp); return; }
+      if (hp) return;
+      hp = document.createElement('style'); hp.id = 'nwins-hp'; hp.textContent = '.header_section{display:none}';
+      document.head.appendChild(hp);
+    } catch (e) {}
   })();
   var SEE = '<span class="nwi-see">See their site</span>';
   var QUOTE = 'By quote<br><span class="nwi-sm">depends on age, trip and where you live</span>';
@@ -386,7 +398,7 @@
 
   function build() {
     var old = document.querySelector('.quick_stack_insurance') || (document.querySelector('.collection-list-wrapper-insurance') || {}).parentElement;
-    var unhide = function () { var pre = document.getElementById('nwins-pre'); if (pre && pre.parentNode) pre.parentNode.removeChild(pre); };
+    var unhide = function () { ['nwins-pre', 'nwins-hp'].forEach(function (id) { var pre = document.getElementById(id); if (pre && pre.parentNode) pre.parentNode.removeChild(pre); }); };
     if (!old || document.getElementById('nwins')) { unhide(); return; }
     readLinks();
     if (!LINK.genki || !LINK.safetywing) { unhide(); return; } // never show a page without its links
