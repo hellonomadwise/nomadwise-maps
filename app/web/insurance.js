@@ -61,22 +61,22 @@
       'Dental only after an accident. You pay and claim back, except hospital stays. USA and Canada cost extra.'] },
     { k: 'safetywing', plan: 'Essential', pick: 1, c: [
       '<b>US$62.72</b><br><span class="nwi-sm">every 4 weeks, ages 10 to 39</span><br><span class="nwi-sm">102.76 at 40 to 49, 161.28 at 50 to 59, 218.96 at 60 to 69</span>',
-      'US$250,000', SEE,
+      'US$250,000', 'No deductible',
       'Up to 364 days at a time',
-      'Up to 30 days of medical cover',
+      'Emergencies on visits home: 30 days in any 90<br><span class="nwi-sm">15 days if home is the USA</span>',
       'Covers new, unexpected illness and injury only.'] },
     { k: 'insurednomads', plan: 'World Explorer', c: [
       QUOTE, 'Up to US$2,000,000', 'A deductible you choose', '7 to 364 days, one trip', SEE,
       'A single-trip plan. US residents get different plans.'] },
     { k: 'imgglobal', plan: 'Patriot', c: [
-      QUOTE, 'US$50,000 to US$1,000,000<br><span class="nwi-sm">up to US$8,000,000 on Platinum</span>', 'US$0 to US$2,500, your choice', 'Renewable up to 24 months', SEE,
+      QUOTE, 'US$50,000 to US$1,000,000<br><span class="nwi-sm">up to US$8,000,000 on Platinum</span>', 'US$0 to US$2,500, your choice', 'Renewable up to 24 months', 'Short trips home, up to 14 days in a row',
       'Limits start at US$50,000, so check the one you choose.'] },
     { k: 'truetraveller', plan: 'Single Trip', c: [
-      QUOTE, 'Up to &pound;10,000,000<br><span class="nwi-sm">depends on the policy</span>', '&pound;75 per claim on the Traveller policy', 'One trip of any length, can be extended', SEE,
-      'Only for people who live in the UK or Europe.'] },
+      QUOTE, '&pound;10,000,000', '&pound;125, &pound;75 or &pound;35 per claim<br><span class="nwi-sm">True Value, Traveller, Traveller Plus</span>', 'One trip of any length, can be extended', 'No cover while at home<br><span class="nwi-sm">you can visit and resume the trip</span>',
+      'Only for people who live in the UK or Europe. Bought while already away, the first 48 hours cover serious accidents only.'] },
     { k: 'worldnomads', plan: 'Standard, Explorer', c: [
-      QUOTE, 'Depends on where you live', SEE, 'Up to 180 days for US residents, up to a year elsewhere', SEE,
-      'Plans and limits change with your country of residence.'] }
+      QUOTE, '&pound;5,000,000 or &pound;10,000,000 for UK residents<br><span class="nwi-sm">US$150,000 on Explorer for US residents</span>', '&pound;100 per claim for UK residents', 'Up to 180 days for US residents, up to a year for UK residents', 'No cover while at home<br><span class="nwi-sm">UK residents can visit and resume the trip</span>',
+      'Plans and limits change with your country of residence. UK residents must be 64 or younger.'] }
   ];
   var LONG = [
     { k: 'genki', plan: 'Native', pick: 1, c: [
