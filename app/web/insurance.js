@@ -188,7 +188,7 @@
   ];
 
   var CSS = [
-    '#nwins{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#2C2C2C;text-align:left;width:min(1152px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);margin:8px 0 56px;line-height:1.45;box-sizing:border-box}',
+    '#nwins{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#2C2C2C;text-align:left;width:min(1152px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(calc(-50% - var(--nwi-sb,0px) / 2));margin:8px 0 56px;line-height:1.45;box-sizing:border-box}',
     '#nwins *{box-sizing:border-box}',
     '#nwins h2{font-size:22px;line-height:1.25;margin:0 0 16px;font-weight:700;color:#2C2C2C}',
     '#nwins h3{font-size:15px;margin:0 0 10px;font-weight:500;color:#2C2C2C}',
@@ -266,7 +266,12 @@
     '.nwins-host>._5th_column{display:none !important}',
     /* Same width as the new header and footer (1200 box, 24 padding), and the
      * picture banner above follows it (Jonathan, 18 Dec: 'width needs to be the new width'). */
-    '@media(min-width:992px){body.nwins-on .header_section .section_container_large{max-width:1152px !important;width:calc(100vw - 48px) !important}}',
+    /* Edge to edge with the header: its logo starts and its last link ends
+     * exactly where this page and the banner do. The header centres in the
+     * window without the scrollbar and the page with it, so --nwi-sb (the
+     * scrollbar's width, set below) takes out that half-scrollbar shift. */
+    '@media(min-width:768px){#nwins{width:min(1152px,calc(100vw - 48px - var(--nwi-sb,0px)))}}',
+    '@media(min-width:992px){body.nwins-on .header_section .section_container_large{max-width:1152px !important;width:calc(100vw - 48px - var(--nwi-sb,0px)) !important;position:relative;left:calc(var(--nwi-sb,0px) / -2)}}',
     '@media(max-width:767px){#nwins{margin-top:0}.nwi-lead{font-size:16px}.nwi-panel{padding:18px 16px}.nwi-res{padding:18px 16px}.nwi-plans,.nwi-cards,.nwi-two{grid-template-columns:1fr}.nwi-pink{padding:20px 16px}.nwi-swipe{display:block}.nwi-t .nwi-r{width:92px}.nwi-tabs{display:flex}.nwi-tab{flex:1;padding:11px 8px;font-size:14px}.nwi-sec{margin-top:36px}}'
   ].join('');
 
@@ -289,6 +294,8 @@
       '<div class="nwi-sec nwi-faq"><h2>Questions people ask</h2>' + FAQ.map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('') + '</div>';
     old.parentNode.insertBefore(root, old);
     document.body.classList.add('nwins-on');
+    var sbar = function () { try { document.documentElement.style.setProperty('--nwi-sb', Math.max(0, window.innerWidth - document.documentElement.clientWidth) + 'px'); } catch (e) {} };
+    sbar(); window.addEventListener('resize', sbar);
     var host = document.getElementById('nwins');
     if (host && host.parentElement) host.parentElement.classList.add('nwins-host');
     ph('ins_preview_view', {});
