@@ -53,15 +53,15 @@
   var ROWS = ['Price', 'Overall limit', 'You pay first', 'How long', 'Home country', 'Keep in mind'];
   var TRAVEL = [
     { k: 'genki', plan: 'Traveler', pick: 1, c: [
-      '<b>EUR 59.70</b><br><span class="nwi-sm">a month, ages 18 to 29</span>',
+      '<b>EUR 59.70</b><br><span class="nwi-sm">a month, ages 18 to 29</span><br><span class="nwi-sm">68.10 at 30 to 39, 89.40 at 40 to 49, 123.00 at 50 to 59, 198.30 at 60 to 69</span>',
       'EUR 1,000,000',
       'EUR 50 per case, not for hospital stays',
       'Up to 12 months, cancel after the first month',
       'Emergencies only, within 6 weeks of arriving',
       'Dental only after an accident. You pay and claim back, except hospital stays. USA and Canada cost extra.'] },
     { k: 'safetywing', plan: 'Essential', pick: 1, c: [
-      '<b>US$62.72</b><br><span class="nwi-sm">every 4 weeks, ages 10 to 39</span>',
-      SEE, SEE,
+      '<b>US$62.72</b><br><span class="nwi-sm">every 4 weeks, ages 10 to 39</span><br><span class="nwi-sm">102.76 at 40 to 49, 161.28 at 50 to 59, 218.96 at 60 to 69</span>',
+      'US$250,000', SEE,
       'Up to 364 days at a time',
       'Up to 30 days of medical cover',
       'Covers new, unexpected illness and injury only.'] },
@@ -114,14 +114,15 @@
   var Q = [
     { id: 'len', q: 'How long will you be away?', o: [['u3', 'Under 3 months'], ['u12', '3 to 12 months'], ['y1', 'A year or more'], ['open', 'No end date']] },
     { id: 'visa', q: 'Do you need it for a visa or residence permit?', o: [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']] },
-    { id: 'age', q: 'Your age', o: [['a', '18 to 29'], ['b', '30 to 39'], ['c', '40 to 49'], ['d', '50 or over']] }
+    { id: 'age', q: 'Your age', o: [['a', '18 to 29'], ['b', '30 to 39'], ['c', '40 to 49'], ['d', '50 to 59'], ['e', '60 or over']] }
   ];
   var ANS = {};
   var PR = {
-    traveler: { a: ['EUR 59.70', 'a month, ages 18 to 29'], b: ['EUR 68.10', 'a month, ages 30 to 39'], c: ['EUR 89.40', 'a month, ages 40 to 49'], d: ['EUR 123.00', 'a month, ages 50 to 59'] },
-    essential: { a: ['US$62.72', 'every 4 weeks, ages 10 to 39'], b: ['US$62.72', 'every 4 weeks, ages 10 to 39'] },
-    native: { a: ['From EUR 135', 'a month, Basic, rises with age'], b: ['From EUR 165', 'a month, Basic, rises with age'], c: ['From EUR 210', 'a month, Basic, rises with age'], d: ['From EUR 324', 'a month, Basic, up to age 55'] },
-    complete: { a: ['US$177.50', 'a month, ages 18 to 39'], b: ['US$177.50', 'a month, ages 18 to 39'], c: ['US$253.50', 'a month, ages 40 to 49'], d: ['US$380.50', 'a month, ages 50 to 59'] }
+    traveler: { a: ['EUR 59.70', 'a month, ages 18 to 29'], b: ['EUR 68.10', 'a month, ages 30 to 39'], c: ['EUR 89.40', 'a month, ages 40 to 49'], d: ['EUR 123.00', 'a month, ages 50 to 59'], e: ['EUR 198.30', 'a month, ages 60 to 69'] },
+    /* SafetyWing's own pricing calculator, read 18 Dec 2026 (4-week billing, no add-ons). */
+    essential: { a: ['US$62.72', 'every 4 weeks, ages 10 to 39'], b: ['US$62.72', 'every 4 weeks, ages 10 to 39'], c: ['US$102.76', 'every 4 weeks, ages 40 to 49'], d: ['US$161.28', 'every 4 weeks, ages 50 to 59'], e: ['US$218.96', 'every 4 weeks, ages 60 to 69'] },
+    native: { a: ['From EUR 135', 'a month, Basic, rises with age'], b: ['From EUR 165', 'a month, Basic, rises with age'], c: ['From EUR 210', 'a month, Basic, rises with age'], d: ['From EUR 324', 'a month at 50, Basic. New members up to 55'], e: ['Not open at 60 or over', 'new members up to age 55'] },
+    complete: { a: ['US$177.50', 'a month, ages 18 to 39'], b: ['US$177.50', 'a month, ages 18 to 39'], c: ['US$253.50', 'a month, ages 40 to 49'], d: ['US$380.50', 'a month, ages 50 to 59'], e: ['US$681.50', 'a month, ages 60 and over. Sign up until 64'] }
   };
   function plan(k, name, kind, pr, facts, guide) {
     var p = pr || ['See the price for your age', ''];
@@ -145,7 +146,9 @@
         plan('safetywing', 'SafetyWing Essential', 'Nomad Insurance, travel medical', PR.essential[a], ['Up to 364 days at a time', 'Up to 30 days of medical cover in your home country', 'Lost luggage, travel delays, emergency evacuation'], '/blog/safetywing-insurance-essential-complete') + '</div>';
       if (ANS.visa === 'unsure') h += '<div class="nwi-note"><b>Not sure about a visa?</b> Many permits ask for full health insurance, not travel insurance. Find your country below to see what it asks for.</div>';
     }
-    if (a === 'd') h += '<div class="nwi-note">Prices rise with age. Genki Native takes new members up to 55 and SafetyWing Complete up to 64.</div>';
+    if (long && a === 'd') h += '<div class="nwi-note">Genki Native takes new members up to age 55 and SafetyWing Complete up to 64.</div>';
+    if (long && a === 'e') h += '<div class="nwi-note">Genki Native takes new members up to age 55, so it is not open to join at 60 or over. SafetyWing Complete takes new members up to 64.</div>';
+    if (!long && a === 'e') h += '<div class="nwi-note">Both plans take travellers up to age 69.</div>';
     h += '<div class="nwi-fine">This is a starting point, not personal advice. Prices read on ' + CHECKED + '. Check the policy wording before you buy. <a href="/blog/travel-insurance-vs-digital-nomad-insurance">Travel insurance or nomad insurance: which one do I need?</a></div></div>';
     return h;
   }
@@ -208,9 +211,9 @@
     '.nwi-pp{font-size:24px;font-weight:700;line-height:1.2}.nwi-pp small{display:block;font-size:13px;font-weight:400;color:#7A828C;margin-top:3px}',
     '.nwi-plan ul{margin:14px 0 16px;padding:0;list-style:none;flex:1}.nwi-plan li{font-size:14px;margin:6px 0;padding-left:22px;position:relative}',
     '.nwi-plan li:before{content:"";position:absolute;left:2px;top:5px;width:10px;height:6px;border-left:2px solid #FF444F;border-bottom:2px solid #FF444F;transform:rotate(-45deg)}',
-    '#nwins .nwi-btn{display:block;text-align:center;background:#FF444F;color:#fff;border-radius:8px;padding:13px 14px;font-weight:500;font-size:16px;min-height:44px}',
+    '#nwins .nwi-btn{display:flex;align-items:center;justify-content:center;line-height:1.2;text-align:center;background:#FF444F;color:#fff;border-radius:8px;padding:13px 14px;font-weight:500;font-size:16px;min-height:44px}',
     '#nwins .nwi-btn:hover{background:#E63B45}',
-    '#nwins .nwi-btn2{display:block;text-align:center;border:1px solid #D5D9DE;border-radius:8px;padding:12px 14px;font-weight:500;font-size:15px;margin-top:8px;color:#2C2C2C;background:#fff}',
+    '#nwins .nwi-btn2{display:flex;align-items:center;justify-content:center;line-height:1.2;text-align:center;border:1px solid #D5D9DE;border-radius:8px;padding:12px 14px;font-weight:500;font-size:15px;margin-top:8px;color:#2C2C2C;background:#fff}',
     '#nwins .nwi-btn2:hover{border-color:#2C2C2C}',
     '.nwi-note{background:#fff;border:1px solid #E3E5E8;border-radius:8px;padding:12px 14px;font-size:14px;margin-top:14px}',
     '.nwi-fine{font-size:13px;color:#7A828C;margin-top:14px}.nwi-fine a,.nwi-faq a{color:#2C2C2C;font-weight:500}',
