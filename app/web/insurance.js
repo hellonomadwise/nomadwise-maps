@@ -367,6 +367,11 @@
     '.nwi-v2 .nwi-t thead th{font-size:20px;line-height:1.25;padding-top:40px;border-top:2px solid transparent}.nwi-v2 .nwi-t thead th small{font-size:14px;color:#6B7380}',
     '.nwi-v2 .nwi-pick{font-size:12px;padding:3px 8px}',
     '.nwi-v2 .nwi-t .nwi-hi{background:#FFF1F2}.nwi-v2 .nwi-t thead th.nwi-hi{border-top:2px solid #FF444F}',
+    /* On iPhones the label column, which stays put while the table is swiped,
+     * left hairline gaps at its edges where the pink pick columns and their red
+     * top line showed through (Jonathan's screenshot, 20 Dec). A white edge on
+     * both sides and a white top line close them. */
+    '.nwi-v2 .nwi-t .nwi-r{box-shadow:-6px 0 0 #fff,2px 0 0 #fff;z-index:2}.nwi-v2 .nwi-t thead th.nwi-r{border-top-color:#fff}',
     '.nwi-v2 .nwi-t td b{font-size:24px;line-height:1.2}',
     '.nwi-v2 .nwi-ph{font-size:24px}',
     '.nwi-v2 .nwi-pu,.nwi-v2 .nwi-pnote,.nwi-v2 .nwi-sm,.nwi-v2 .nwi-see,.nwi-v2 .nwi-pe{font-size:14px;color:#6B7380}',
