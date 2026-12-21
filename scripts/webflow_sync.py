@@ -1499,6 +1499,94 @@ except Exception as e:  # noqa: BLE001
         f'tested wifi speeds read: {str(e)[:160]}')
     wifi_ = []
 
+# Area pages with no live space (migration 417): the page shows the
+# nearest spaces, so it needs to know where the area is. Looked up once
+# on Google: the Geocoding API (Essentials, $5 per 1,000 list price),
+# or Text Search with only the place's position if Geocoding is refused
+# for this key. An answer more than 40 km from the middle of the
+# region's spaces is a wrong match ("Spinningfields" is listed under
+# London): kept as 'far' and not used. Nothing is asked twice.
+AREA_FAR_KM = 40
+
+
+def _area_lookup(q, use_geocode):
+    """(lat, lng, source) for a place name, or None. Raises
+    PermissionError when the Geocoding API is refused for this key."""
+    if use_geocode:
+        url = ('https://maps.googleapis.com/maps/api/geocode/json?' +
+               urllib.parse.urlencode({'address': q, 'key': PLACES_KEY}))
+        with urllib.request.urlopen(url, timeout=20) as r:
+            j = json.loads(r.read().decode())
+        st = j.get('status')
+        if st == 'REQUEST_DENIED':
+            raise PermissionError(j.get('error_message') or st)
+        res = j.get('results') or []
+        if st != 'OK' or not res:
+            return None
+        loc = (res[0].get('geometry') or {}).get('location') or {}
+        if loc.get('lat') is None:
+            return None
+        return loc['lat'], loc['lng'], 'geocode'
+    j = _call('https://places.googleapis.com/v1/places:searchText',
+              {'X-Goog-Api-Key': PLACES_KEY,
+               'X-Goog-FieldMask': 'places.location',
+               'Content-Type': 'application/json'},
+              method='POST', body={'textQuery': q, 'maxResultCount': 1}) or {}
+    pl = (j.get('places') or [{}])[0].get('location') or {}
+    if pl.get('latitude') is None:
+        return None
+    return pl['latitude'], pl['longitude'], 'textsearch'
+
+
+def fill_area_centres(rows):
+    use_geocode, done = True, []
+    for a in rows:
+        q = ', '.join(x for x in (a.get('name'), a.get('region'),
+                                  a.get('country')) if x)
+        try:
+            try:
+                hit = _area_lookup(q, use_geocode)
+            except PermissionError as e:
+                report.setdefault('area_centres', []).append(
+                    f'geocoding refused ({str(e)[:100]}), using Text Search')
+                use_geocode = False
+                hit = _area_lookup(q, False)
+        except Exception as e:  # noqa: BLE001
+            report.setdefault('warnings', []).append(
+                f"area centre {a.get('slug')}: {str(e)[:160]}")
+            if 'daily Google limit' in str(e) or 'paused' in str(e):
+                break
+            continue
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        patch = {'centre_source': 'none', 'centre_at': now}
+        if hit:
+            lat, lng, src = hit
+            far = (a.get('rlat') is not None and a.get('rlng') is not None and
+                   _km(lat, lng, a['rlat'], a['rlng']) > AREA_FAR_KM)
+            patch['centre_source'] = 'far' if far else src
+            if not far:
+                patch['lat'], patch['lng'] = lat, lng
+        try:
+            sb(f"webflow_locations?id=eq.{urllib.parse.quote(str(a['id']))}",
+               method='PATCH', body=patch, prefer='return=minimal')
+            done.append(f"{a.get('slug')}: {patch['centre_source']}")
+        except Exception as e:  # noqa: BLE001
+            report.setdefault('warnings', []).append(
+                f"area centre save {a.get('slug')}: {str(e)[:160]}")
+    if done:
+        report.setdefault('area_centres', []).extend(done)
+
+
+try:
+    centres_ = sb('rpc/area_centres_needed', method='POST',
+                  body={'p_limit': 80}) or []
+except Exception as e:  # noqa: BLE001
+    report.setdefault('warnings', []).append(
+        f'area centres read: {str(e)[:160]}')
+    centres_ = []
+if centres_ and PLACES_KEY:
+    fill_area_centres(centres_)
+
 if PUSH_ONLY and not queued and not requests_ and not retire_ and not listing_ \
         and not snap_ and not upgrades_ and not marks_ and not liveloc_ \
         and not coffee_ and not wifi_:

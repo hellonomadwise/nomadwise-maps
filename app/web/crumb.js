@@ -12,6 +12,24 @@
 // uses them breaks; if anything here fails they simply stay visible.
 // Adds BreadcrumbList data for Google.
 (function () {
+  // Area, region and country pages sit inside a Webflow form ("Email
+  // Form") that holds the filters and the old search box. Enter in that
+  // box sent the whole form to hello@ as an email, eleven times so far
+  // (Leonie, 21 Dec 2026: "when does this form actually happen?"). It is
+  // never sent now. Other forms on the page (the newsletter) are not
+  // touched: only a form holding the page's filters is stopped.
+  try {
+    if (/^\/(locations|region|country)\/[a-z0-9-]+\/?$/i.test(location.pathname || '')) {
+      window.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (f && f.querySelector && f.querySelector('.filters_container, [fs-cmsfilter-field]') &&
+            !f.querySelector('input[type=email], input[name=email_address], input[name=email]')) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      }, true);
+    }
+  } catch (eF) {}
   // The new location page (web/locations.js, design D, 1 Dec 2026).
   //
   // NWL_LIVE is the one switch for everyone:

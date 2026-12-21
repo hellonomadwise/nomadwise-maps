@@ -49,7 +49,9 @@ def fill_chat_box(web_dir, url, key):
     # And the breadcrumb on nomadwise.io (web/crumb.js), which looks up a
     # listing's area.
     # And the Coworking Global page (web/global.js), whose search finds areas.
-    for name in ('chat.js', 'prices.js', 'c.js', 'crumb.js', 'global.js', os.path.join('stop', 'stop.js')):
+    # And the area pages (web/locations.js): where an area with no space
+    # yet is, and the searches typed there (migration 417).
+    for name in ('chat.js', 'prices.js', 'c.js', 'crumb.js', 'global.js', 'locations.js', os.path.join('stop', 'stop.js')):
         path = os.path.join(web_dir, name)
         try:
             if not url or not key or not os.path.exists(path):

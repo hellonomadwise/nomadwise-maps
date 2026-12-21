@@ -69,6 +69,21 @@
     var cs = document.currentScript;
     if (cs && cs.src && /locations\.js/.test(cs.src)) BASE = cs.src.replace(/locations\.js.*$/, '');
   } catch (e) {}
+  // The database's public address and key, written in by the build
+  // (scripts/export_map.py): where an area with no space yet is, and
+  // the searches typed on the page (migration 417).
+  var SB = '__NW_SUPABASE_URL__', SBK = '__NW_SUPABASE_KEY__';
+  var HAS_SB = SB.indexOf('__') !== 0 && SBK.indexOf('__') !== 0;
+  function rpc(fn, body) {
+    if (!HAS_SB) return Promise.resolve(null);
+    return fetch(SB + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (x) { return x ? JSON.parse(x) : null; })
+      .catch(function () { return null; });
+  }
   var LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
   // The map background. One line to change when a quieter style is chosen.
   // {r} asks for CARTO's sharp @2x tiles on high-resolution screens
@@ -169,6 +184,14 @@
   var AREAS = [];        // region pages: {name, n}, biggest first
   var ASLUG = {};        // region pages: area name -> its location page slug
   var PRE = null;        // region pages: every card, read from all the list's pages
+  // An area page with no space listed yet (Jonathan, 21 Dec 2026, e.g.
+  // Tottenham Court Road): the nearest spaces instead, each with how far
+  // it is. NEAR is the area {lat, lng, name}; null on every other page.
+  var NEAR = null, NEAR_TRIED = false, SPJ = null;
+  function spacesJson() {
+    if (!SPJ) SPJ = fetch(BASE + 'data/spaces.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return SPJ;
+  }
   try { if (sessionStorage.getItem('nwl_pin') === 'cap') S.pin = 'cap'; } catch (e) {}
   // Opening hours go by today's day of the week (monday is 0).
   var DAY = (new Date().getDay() + 6) % 7, HRS = {};
@@ -298,9 +321,57 @@
     });
   }
 
+  // The list block of an area page whose list is empty: the sibling of
+  // the chips row that holds Webflow's "no items" box. Null otherwise.
+  function emptyBlock() {
+    if (GROUP || document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]')) return null;
+    var f = document.querySelector('.filters_container');
+    if (!f || !f.parentNode) return null;
+    var kids = f.parentNode.children;
+    for (var i = 0; i < kids.length; i++) {
+      // The block's first list is the one that holds the space cards.
+      var l = kids[i] !== f && kids[i].querySelector('.w-dyn-list');
+      if (l && l.querySelector(':scope > .w-dyn-empty') && !l.querySelector('.w-dyn-item')) return kids[i];
+    }
+    return null;
+  }
+  function km(a1, o1, a2, o2) {
+    var rad = Math.PI / 180, da = (a2 - a1) * rad, dO = (o2 - o1) * rad;
+    var h = Math.sin(da / 2) * Math.sin(da / 2) + Math.cos(a1 * rad) * Math.cos(a2 * rad) * Math.sin(dO / 2) * Math.sin(dO / 2);
+    return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  // Up to 12 spaces within 3 km, nearest first; where fewer than six
+  // are that close, the six nearest within 25 km.
+  function nearCards(rows, c) {
+    var all = rows.filter(function (r) { return r && r.s && typeof r.a === 'number' && typeof r.o === 'number'; })
+      .map(function (r) { return { r: r, d: km(c.lat, c.lng, r.a, r.o) }; })
+      .sort(function (x, y) { return x.d - y.d; });
+    var pick = all.filter(function (x) { return x.d <= 3; }).slice(0, 12);
+    if (pick.length < 6) pick = all.filter(function (x) { return x.d <= 25; }).slice(0, 6);
+    return pick.map(function (x, i) {
+      var r = x.r, feat = {};
+      (r.k || '').split('').forEach(function (ch) { if (LETTER[ch]) feat[LETTER[ch]] = 1; });
+      if (r.q === 1) feat['pass required'] = 1;
+      feat[r.t === 'f' ? 'cafe' : 'coworking space'] = 1;
+      return { slug: r.s, name: r.n, cafe: r.t === 'f', feat: feat, idx: i, area: '', lname: r.ln || '', km: x.d,
+        img: '', srcset: '', wifi: r.w || 0, rating: r.r || 0, reviews: r.v || 0, premium: r.m === 1 };
+    });
+  }
+  // How far a nearby space is: walking minutes, at about 80 metres a
+  // minute on streets a fifth longer than the straight line; further
+  // than 45 minutes, in kilometres.
+  function walkText(d) {
+    var m = Math.max(1, Math.round(d * 1.2 * 1000 / 80));
+    if (m <= 45) return m + ' min walk';
+    return (d < 10 ? (Math.round(d * 10) / 10) : Math.round(d)) + ' km away';
+  }
+  function andList(a) {
+    return a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+
   // --------------------------------------------------------------- the data
   function loadData() {
-    fetch(BASE + 'data/spaces.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    spacesJson().then(function (j) {
       var rows = j && j.spaces;
       if (!Array.isArray(rows) || !rows.length) return;
       DATA = {}; ROWS = [];
@@ -498,6 +569,8 @@
     // "Price on request" offices to the cafes). A sort the visitor picks
     // is followed as chosen (Jonathan, 7 Dec: Featured not forced first
     // under a chosen sort).
+    // Nearby spaces on an empty area page: nearest first.
+    else if (NEAR) l.sort(function (a, b) { return a.idx - b.idx; });
     else l.sort(function (a, b) { return feat(a, b) || opened(b) - opened(a) || a.idx - b.idx; });
     return l;
   }
@@ -520,6 +593,19 @@
   function noteSync() {
     var el = root && root.querySelector('.nwl-note');
     if (!el) return;
+    if (NEAR) {
+      if (!el.innerHTML) {
+        var names = [];
+        CARDS.forEach(function (c) { if (c.lname && names.indexOf(c.lname) < 0 && names.length < 3) names.push(c.lname); });
+        var close = CARDS[0] && CARDS[0].km * 1.2 * 1000 / 80 <= 20;
+        el.classList.add('nwl-near');
+        el.innerHTML = '<b>No spaces listed in ' + esc(placeName) + ' yet.</b> These are the nearest' +
+          (names.length ? (close ? ', a few minutes away in ' : ', in ') + esc(andList(names)) : '') +
+          '. Each card shows how far it is.';
+      }
+      el.hidden = !!S.area;
+      return;
+    }
     var on = !COUNTRY && !S.area && CARDS.length >= 2 && CARDS.every(function (c) { return c.cafe; });
     if (on && !el.innerHTML) {
       var best = null;
@@ -580,7 +666,7 @@
   // pages (Jonathan, 9 Dec 2026: on the map "it isn't easy to see what
   // region or location a space is").
   function placeOf(c) {
-    if (c.out) return c.lname || '';
+    if (c.out || c.km != null) return c.lname || '';
     if (COUNTRY) return c.lname && c.area && c.lname.toLowerCase() !== c.area.toLowerCase() ? c.lname + ', ' + c.area : (c.lname || c.area || '');
     if (REGION) return c.area || '';
     return '';
@@ -595,6 +681,7 @@
       '<div class="nwl-ph">' + photoTag(c, i < 6) + (c.premium ? '<span class="nwl-feat">Featured</span>' : '') + '</div>' +
       '<div class="nwl-type">' + kindLine(c) + '</div>' +
       '<h3 class="nwl-name">' + esc(c.name) + '</h3>' +
+      (c.km != null ? '<div class="nwl-walk">' + walkText(c.km) + '</div>' : '') +
       '<div class="nwl-facts">' + facts(c) + '</div>' +
       '<div class="nwl-facts nwl-hrs">' + hoursLine(c) + '</div>' +
       '<div class="nwl-price">' + (pl || '&nbsp;') + '</div>' +
@@ -681,6 +768,7 @@
       '<div class="nwl-mph">' + photoTag(c, true) + '</div><div class="nwl-mt">' +
       '<div class="nwl-type">' + kindLine(c) + '</div>' +
       '<div class="nwl-mn">' + esc(c.name) + '</div>' +
+      (c.km != null ? '<div class="nwl-walk">' + walkText(c.km) + '</div>' : '') +
       '<div class="nwl-facts">' + facts(c) + '</div>' +
       (hoursLine(c) ? '<div class="nwl-facts nwl-hrs">' + hoursLine(c) + '</div>' : '') +
       (pl ? '<div class="nwl-price">' + pl + '</div>' : '') + '</div></a>';
@@ -807,8 +895,8 @@
         (sl ? ' <a class="nwl-alink" href="/' + (COUNTRY ? 'region' : 'locations') + '/' + esc(sl) + '">See the ' + esc(S.loc) + ' page</a>' : '');
     } else cnt.innerHTML = S.area
       ? '<b>' + list.length + '</b> ' + (list.length === 1 ? 'space' : 'spaces') + ' in this part of the map <button type="button" class="nwl-back">Back to ' + esc(placeName || 'this area') + '</button>'
-      : (list.length === total ? '<b>' + total + '</b> ' + (total === 1 ? 'space' : 'spaces')
-        : '<b>' + list.length + '</b> of ' + total + ' spaces' + ' <button type="button" class="nwl-clear">Clear filters</button>');
+      : (list.length === total ? '<b>' + total + '</b> ' + (NEAR ? 'nearby ' : '') + (total === 1 ? 'space' : 'spaces')
+        : '<b>' + list.length + '</b> of ' + total + (NEAR ? ' nearby' : '') + ' spaces' + ' <button type="button" class="nwl-clear">Clear filters</button>');
     if (!list.length) {
       grid.innerHTML = noneHtml();
       placeTiles(0);
@@ -873,6 +961,8 @@
     '.nwl-count{font-size:14px;color:var(--g);margin-right:auto}',
     '.nwl-note{margin:4px 0 16px;padding:12px 14px;border:1px solid #E5E7EB;border-radius:8px;background:#FAFAFA;font-size:15px;line-height:1.5;color:var(--d)}',
     '.nwl-note b{font-weight:600}',
+    '.nwl-note.nwl-near{background:#FFF1F2;border-color:#FFE0E3}',
+    '.nwl-walk{margin:2px 0 6px;font:500 13px/1.3 Roboto,system-ui,sans-serif;color:var(--r)}',
     '.nwl-note a{color:var(--d);font-weight:500;text-decoration:none}',
     '.nwl-note a:hover{color:#FF444F}',
     '.nwl-count b{color:var(--d);font-weight:500}',
@@ -922,6 +1012,8 @@
     '.nwl-card .nwl-ph{margin:var(--i) var(--i) 0;border-radius:8px}',
     '.nwl-card .nwl-type{margin:12px var(--p) 2px}',
     '.nwl-card .nwl-name{margin:0 var(--p) 8px;font-size:17px}',
+    '.nwl-card .nwl-walk{margin:-4px var(--p) 8px}',
+    '.nwl-mini .nwl-walk{margin:0 0 2px}',
     '.nwl-card .nwl-facts{margin-left:var(--p);margin-right:var(--p)}',
     '.nwl-card .nwl-price{margin:8px var(--p) 0}',
     '.nwl-card .nwl-tags{margin:10px var(--p) var(--p)}',
@@ -1538,7 +1630,8 @@
   function build() {
     var filters = COUNTRY ? (document.querySelector('.coworking_filters_container') || document.querySelector('.filters_container')) : document.querySelector('.filters_container');
     var first = document.querySelector(COUNTRY ? '.w-dyn-item a[href*="/coworking/"]' : '.w-dyn-item a.card-wrapper[href*="/coworking/"]');
-    if (!filters || !first) return false;
+    var nearBlock = NEAR ? emptyBlock() : null;
+    if (!filters || (!first && !nearBlock)) return false;
     CARDS = PRE || readCards();
     if (COUNTRY && !CARDS.length) return false;
     if (GROUP) {
@@ -1561,7 +1654,7 @@
 
     // The old block that holds the list: the sibling of the chips row
     // that contains the cards.
-    var block = first;
+    var block = first || nearBlock;
     while (block && block.parentNode !== filters.parentNode) block = block.parentNode;
     if (!block) return false;
 
@@ -1871,13 +1964,37 @@
       track('location_open_at', { time: S.at ? clock(S.at.t) : '', kind: S.at ? (S.at.m === 'f' ? 'from' : 'until') : '' });
       render();
     });
-    var q = root.querySelector('.nwl-q'), qt = 0;
+    var q = root.querySelector('.nwl-q'), qt = 0, lt = 0, lastLog = '';
+    // Every search is kept (migration 417, Jonathan, 21 Dec 2026): once
+    // the visitor stops typing for a moment, or presses Enter, with how
+    // many spaces it found. Not every letter, and the same words once.
+    function logQ(now) {
+      clearTimeout(lt);
+      var v = clean(q.value);
+      if (v.length < 2 || v.toLowerCase() === lastLog) return;
+      lt = setTimeout(function () {
+        if (clean(q.value) !== v) return;
+        lastLog = v.toLowerCase();
+        var n = shown().length;
+        track('location_search', { q: v, results: n, empty_area: !!NEAR });
+        rpc('page_search_log', { p_kind: REGION ? 'region' : COUNTRY ? 'country' : 'location', p_slug: LOC, p_q: v, p_results: n, p_empty: !!NEAR });
+      }, now ? 0 : 1500);
+    }
     q.addEventListener('input', function () {
       clearTimeout(qt);
       qt = setTimeout(function () { S.q = clean(q.value).toLowerCase(); render(); }, 120);
+      logQ(false);
     });
     // The whole page sits inside a Webflow form: Enter must not send it.
-    q.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+    q.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      clearTimeout(qt);
+      S.q = clean(q.value).toLowerCase();
+      render();
+      logQ(true);
+      q.blur();
+    });
     // Hover a card: its pin lights.
     grid.addEventListener('mouseover', function (e) { var c = e.target.closest('.nwl-card'); if (c) setHot(c.getAttribute('data-s')); });
     grid.addEventListener('mouseleave', function () { setHot(null); });
@@ -1986,7 +2103,7 @@
       // heading ("... in Indonesia"), else from the address.
       var h1 = document.querySelector('h1'), hm = h1 && /\bin\s+([^,:|]+)\s*$/i.exec(clean(h1.textContent));
       placeName = hm ? hm[1] : LOC.charAt(0).toUpperCase() + LOC.slice(1).replace(/-/g, ' ');
-      fetch(BASE + 'data/spaces.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      spacesJson().then(function (j) {
         PRE = countryCards((j && j.spaces) || []);
         if (!PRE.length) { show(); return; }
         start();
@@ -1998,12 +2115,23 @@
       catch (e) { show(); }
       return;
     }
+    if (!GROUP && !PRE && !NEAR_TRIED && emptyBlock()) {
+      NEAR_TRIED = true;
+      Promise.all([rpc('page_area_centre', { p_slug: LOC }), spacesJson()]).then(function (res) {
+        var c = res[0], j = res[1];
+        var cards = c && typeof c.lat === 'number' && typeof c.lng === 'number' ? nearCards((j && j.spaces) || [], c) : [];
+        if (!cards.length) { show(); return; }
+        NEAR = c; placeName = c.name || ''; PRE = cards;
+        start();
+      }).catch(function () { show(); });
+      return;
+    }
     try {
       var drawn = build();
       show();
       if (!drawn) return;
       loadData();
-      track('location_preview_view', { spaces: CARDS.length, areas: AREAS.length, phone: !wide() });
+      track('location_preview_view', { spaces: CARDS.length, areas: AREAS.length, phone: !wide(), empty_area: !!NEAR });
     } catch (e) {
       off();
       show();
@@ -2016,7 +2144,8 @@
     (function wait() {
       // Country pages draw from the spaces file and their cards carry
       // another class, so they need not wait.
-      if (COUNTRY || document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') || tries++ > 40) start();
+      // An area with no space has nothing to wait for either.
+      if (COUNTRY || document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') || emptyBlock() || tries++ > 40) start();
       else setTimeout(wait, 100);
     })();
   }

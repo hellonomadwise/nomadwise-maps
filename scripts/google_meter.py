@@ -68,6 +68,8 @@ PRICE_USD = {
     'Nearby Search Pro': 32, 'Nearby Search Enterprise': 35,
     'Nearby Search Enterprise + Atmosphere': 40,
     'Autocomplete Requests': 2.83,
+    # The Geocoding API (area centres, migration 417).
+    'Geocoding': 5,
 }
 _budget = {'spent': 0.0, 'limit': None, 'fx': 0.75, 'paused': []}
 _run_gbp = 0.0
@@ -96,6 +98,8 @@ def _tier(mask):
 
 def bill_line(url, mask):
     """The Google bill's name for this call, or None if not Places."""
+    if 'maps.googleapis.com/maps/api/geocode/' in url:
+        return 'Geocoding'
     if 'places.googleapis.com' not in url:
         return None
     path = url.split('places.googleapis.com/v1/', 1)[-1].split('?', 1)[0]
