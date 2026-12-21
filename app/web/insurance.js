@@ -92,11 +92,14 @@
   var TRAVEL = [
     { k: 'genki', plan: 'Traveler', pick: 1, c: [
       price(GP[0], GP[1], [['18 to 29', 'EUR 59.70'], ['30 to 39', 'EUR 68.10'], ['40 to 49', 'EUR 89.40'], ['50 to 59', 'EUR 123.00'], ['60 to 69', 'EUR 198.30']]),
-      'EUR 1,000,000',
+      /* Genki's Traveler conditions, read 21 Dec 2026: overall limit EUR 500,000
+       * (was 1,000,000), and Mexico has its own EUR 250,000 limit plus limits
+       * per hospital day and per surgery. */
+      'EUR 500,000<br><span class="nwi-sm">EUR 250,000 in Mexico</span>',
       'EUR 50 per case, not for hospital stays',
       'Up to 12 months, cancel after the first month',
       'Emergencies only, within 6 weeks of arriving',
-      'Dental only after an accident. You pay and claim back, except hospital stays. USA and Canada cost extra.'] },
+      'Dental only after an accident. You pay and claim back, except hospital stays. USA and Canada cost extra. In Mexico there are also limits per hospital day and per surgery.'] },
     { k: 'safetywing', plan: 'Essential', pick: 1, c: [
       price(SP[0], SP[1], [['10 to 39', 'US$62.72'], ['40 to 49', 'US$102.76'], ['50 to 59', 'US$161.28'], ['60 to 69', 'US$218.96']]),
       'US$250,000', 'No deductible',
@@ -202,7 +205,7 @@
       if (ANS.visa === 'yes') h += '<div class="nwi-note"><b>For a visa or permit:</b> each authority decides what it accepts, and no insurer can promise acceptance. Check the rules for your permit first. Our country guides say what each one asks for.</div>';
     } else {
       h += '<h2>Travel medical insurance</h2><p>Cover for new illness and injury while you move around, paid as you go and easy to stop.</p><div class="nwi-plans">' +
-        plan('genki', 'Genki Traveler', 'Travel health insurance', PR.traveler[a], ['Up to EUR 1,000,000 cover', 'EUR 50 per case, not for hospital stays', 'Up to 12 months, cancel after the first month'], '/blog/genki-insurance-review') +
+        plan('genki', 'Genki Traveler', 'Travel health insurance', PR.traveler[a], ['Up to EUR 500,000 cover, EUR 250,000 in Mexico', 'EUR 50 per case, not for hospital stays', 'Up to 12 months, cancel after the first month'], '/blog/genki-insurance-review') +
         plan('safetywing', 'SafetyWing Essential', 'Nomad Insurance, travel medical', PR.essential[a], ['Up to 364 days at a time', 'Up to 30 days of medical cover in your home country', 'Lost luggage, travel delays, emergency evacuation'], '/blog/safetywing-insurance-essential-complete') + '</div>';
       if (ANS.visa === 'unsure') h += '<div class="nwi-note"><b>Not sure about a visa?</b> Many permits ask for full health insurance, not travel insurance. Find your country below to see what it asks for.</div>';
     }
