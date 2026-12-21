@@ -1008,10 +1008,12 @@ class _CandidatesTabState extends State<CandidatesTab> {
         ]),
       );
 
-  /// City by city: the areas with candidates, busiest first.
+  /// City by city: the areas with candidates. Cities where we look
+  /// thin come first, outlined in red (Jonathan, 21 Dec 2026), then
+  /// the busiest. Under the row, why the chosen city is worth filling.
   Widget _areaRow() {
     Widget chip(String label, int count, bool on, VoidCallback onTap,
-            {bool muted = false}) =>
+            {bool muted = false, bool thin = false}) =>
         Padding(
           padding: const EdgeInsets.only(right: 6),
           child: ChoiceChip(
@@ -1020,7 +1022,12 @@ class _CandidatesTabState extends State<CandidatesTab> {
             onSelected: (_) => onTap(),
             selectedColor: Brand.violet,
             backgroundColor: Brand.surface,
-            side: BorderSide(color: on ? Brand.violet : Brand.border),
+            side: BorderSide(
+                color: on
+                    ? Brand.violet
+                    : thin
+                        ? Brand.red
+                        : Brand.border),
             labelStyle: TextStyle(
                 fontFamily: 'Roboto',
                 fontSize: 12.5,
@@ -1033,17 +1040,40 @@ class _CandidatesTabState extends State<CandidatesTab> {
             label: Text('$label  $count'),
           ),
         );
+    String? line;
+    for (final a in _areas) {
+      if (a.area == _area) line = a.needLine;
+    }
+    final anyThin = _areas.any((a) => a.needPoints > 0);
     // Arrows at either end on a laptop, where a mouse cannot swipe
     // (Jonathan, 5 Oct 2026).
-    return ArrowScrollRow(
+    final row = ArrowScrollRow(
         height: 44,
         padding: const EdgeInsets.only(bottom: 8),
         children: [
           chip('Everywhere', _total, _area == null, () => _pickArea(null)),
           for (final a in _areas)
             chip(a.area, a.count, _area == a.area, () => _pickArea(a.area),
-                muted: !a.hasPage),
+                muted: !a.hasPage, thin: a.needPoints > 0),
         ]);
+    final note = line ??
+        (_area == null && anyThin
+            ? 'Red outline: cities people find in Google where we list '
+                'few spaces. They come first.'
+            : null);
+    if (note == null) return row;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      row,
+      Padding(
+        padding: const EdgeInsets.fromLTRB(2, 0, 2, 10),
+        child: Text(note,
+            style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                color: line != null ? Brand.red : Brand.inkMuted,
+                height: 1.4)),
+      ),
+    ]);
   }
 
   Widget _emptyView() => Padding(

@@ -82,6 +82,17 @@ class Candidate {
   /// friendly cafe", "cafe to work from", both or neither.
   final List<String> workPhrases;
 
+  /// How thin its city looks on the site (Jonathan, 21 Dec 2026), from
+  /// the weekly where-to-add snapshot: 0 to 3, and the numbers behind
+  /// it: Google impressions over 28 days for the city page and its
+  /// listings, spaces listed, coworking spaces listed, and the share
+  /// of the city page's searches that are about coworking.
+  final int needPoints;
+  final int? needImp;
+  final int? needSpaces;
+  final int? needCoworking;
+  final double? needCwShare;
+
   const Candidate({
     required this.placeId,
     required this.name,
@@ -115,6 +126,11 @@ class Candidate {
     this.mentions = 0,
     this.mentionSources = const [],
     this.workPhrases = const [],
+    this.needPoints = 0,
+    this.needImp,
+    this.needSpaces,
+    this.needCoworking,
+    this.needCwShare,
   });
 
   static List<String> _strings(dynamic x) => [
@@ -157,6 +173,11 @@ class Candidate {
         mentionSources: _strings(j['mention_sources']),
         workPhrases: _strings(j['work_phrases']),
         priority: (j['priority'] as num?)?.toInt() ?? 0,
+        needPoints: (j['need_points'] as num?)?.toInt() ?? 0,
+        needImp: (j['need_imp'] as num?)?.toInt(),
+        needSpaces: (j['need_spaces'] as num?)?.toInt(),
+        needCoworking: (j['need_coworking'] as num?)?.toInt(),
+        needCwShare: num.tryParse('${j['need_cw_share'] ?? ''}')?.toDouble(),
       );
 
   /// True when the site has a city page this place would sit under.
@@ -246,7 +267,9 @@ class Candidate {
       (coworking ? 4 : 0) +
       2 * workPhrases.length +
       (power > 0 ? 1 : 0) +
-      (wifi > 0 ? 1 : 0);
+      (wifi > 0 ? 1 : 0) +
+      // a city where we look thin comes first (21 Dec 2026)
+      3 * needPoints;
 
   /// What speaks for it from outside its own reviews, in plain words:
   /// who names it, and what Google's search returns it for.
@@ -347,7 +370,21 @@ class Candidate {
     if (sameName > 1 && !saidShared) {
       out.add(('One of $sameName places with this name here', false));
     }
-    if (gapPoints > 0) {
+    if (needPoints > 0 && needImp != null && needSpaces != null) {
+      final city = (regionName ?? area).trim();
+      final share = needCwShare;
+      final cw = share != null && share >= .5 && coworking
+          ? ', ${(share * 100).round()}% of searches for coworking'
+          : '';
+      out.add((
+        '$city needs more: shown in Google ${thousands(needImp!)} times '
+            'in 4 weeks, $needSpaces ${needSpaces == 1 ? 'space' : 'spaces'} '
+            'listed$cw',
+        true
+      ));
+    }
+    // (the thin-city line above says it with this week's numbers)
+    if (gapPoints > 0 && needPoints == 0) {
       final listed = cityListed == 0
           ? 'no coworking spaces'
           : cityListed == 1
@@ -411,6 +448,13 @@ class CandidateArea {
   final int? coworkingListed;
   final int? cafesListed;
 
+  /// How thin the city looks (0 to 3), with its Google impressions and
+  /// clicks over 28 days and the spaces listed (21 Dec 2026).
+  final int needPoints;
+  final int? needImp;
+  final int? needClk;
+  final int? needSpaces;
+
   const CandidateArea({
     required this.area,
     required this.count,
@@ -420,6 +464,10 @@ class CandidateArea {
     this.difficulty,
     this.coworkingListed,
     this.cafesListed,
+    this.needPoints = 0,
+    this.needImp,
+    this.needClk,
+    this.needSpaces,
   });
 
   factory CandidateArea.fromJson(Map<String, dynamic> j) => CandidateArea(
@@ -431,7 +479,23 @@ class CandidateArea {
         difficulty: (j['difficulty'] as num?)?.toInt(),
         coworkingListed: (j['coworking_listed'] as num?)?.toInt(),
         cafesListed: (j['cafes_listed'] as num?)?.toInt(),
+        needPoints: (j['need_points'] as num?)?.toInt() ?? 0,
+        needImp: (j['need_imp'] as num?)?.toInt(),
+        needClk: (j['need_clk'] as num?)?.toInt(),
+        needSpaces: (j['need_spaces'] as num?)?.toInt(),
       );
+
+  /// One line on why the city is worth filling, or null when it does
+  /// not look thin.
+  String? get needLine {
+    final imp = needImp, sp = needSpaces;
+    if (needPoints <= 0 || imp == null || sp == null) return null;
+    final clk = needClk ?? 0;
+    return '$area looks thin: shown in Google ${Candidate.thousands(imp)} '
+        'times in 4 weeks${clk > 0 ? ', $clk clicks' : ''}, '
+        '$sp ${sp == 1 ? 'space' : 'spaces'} listed, '
+        '$count ${count == 1 ? 'candidate' : 'candidates'} here.';
+  }
 
   /// The same area with a different number waiting.
   CandidateArea withCount(int n) => CandidateArea(
@@ -443,6 +507,10 @@ class CandidateArea {
         difficulty: difficulty,
         coworkingListed: coworkingListed,
         cafesListed: cafesListed,
+        needPoints: needPoints,
+        needImp: needImp,
+        needClk: needClk,
+        needSpaces: needSpaces,
       );
 
   /// One line on what the search numbers say about this city, or null
