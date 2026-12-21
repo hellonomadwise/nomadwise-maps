@@ -2753,7 +2753,9 @@
       // shown, instead of a two-column icon list with "Show all". Red is
       // the only accent, no teal.
       '.nwv2-sure svg{color:#FF444F}',
-      '.nwv2-all-ph{left:12px;right:auto;border:0;background:rgba(44,44,44,.92);color:#fff}',
+      // The label sits bottom right, on the lower small photo, where the eye
+      // looks for it (Jonathan, 21 Dec 2026). It keeps the dark look.
+      '.nwv2-all-ph{border:0;background:rgba(44,44,44,.92);color:#fff}',
       // Phone photo row: a small "5 photos" tag in the corner of the
       // last photo, so the first photo is clear (Jonathan, 8 Dec 2026).
       '@media (max-width:767px){.nwv2-all-ph{left:8px;right:auto}.nwv2-ph .nwv2-all-ph{left:auto;right:6px;bottom:6px;min-height:0;padding:4px 8px;font-size:12px}}',
