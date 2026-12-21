@@ -178,14 +178,15 @@
       go(k, 'See ' + name, 'picker') + '<a class="nwi-btn2" href="' + guide + '">Read our ' + NAMES[k] + ' guide</a></div>';
   }
   /* Genki's own price calculator, opened on request under the result.
-   * A PREVIEW (Jonathan, 21 Dec 2026): it shows only where the address had
-   * ?gw=1 (kept for that tab; ?gw=0 turns it off). It is loaded only when
-   * the reader opens it, set to the age they picked. Genki's widget puts its
+   * LIVE for every visitor (Jonathan, 21 Dec 2026: "do all three"); before
+   * that it was a preview behind ?gw=1. ?gw=0 turns it off for that tab. To
+   * go back to preview only, change `f !== '0'` to `f === '1'` below. It is
+   * loaded only when the reader opens it, set to the age they picked. Genki's widget puts its
    * own label on its links, so with=nomadwise is what credits the sale. */
   var GW = (function () {
     var q = /[?&]gw=([01])(?:&|$)/.exec(location.search), f = null;
     try { if (q) sessionStorage.setItem('nw_gw', q[1]); f = sessionStorage.getItem('nw_gw'); } catch (e) { f = q ? q[1] : null; }
-    return f === '1';
+    return f !== '0';
   })();
   var GW_AGE = { a: '0-29', b: '30-39', c: '40-49', d: '50-59', e: '60-69' };
   function calc(long, a) {
