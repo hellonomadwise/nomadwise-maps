@@ -599,9 +599,10 @@
         CARDS.forEach(function (c) { if (c.lname && names.indexOf(c.lname) < 0 && names.length < 3) names.push(c.lname); });
         var close = CARDS[0] && CARDS[0].km * 1.2 * 1000 / 80 <= 20;
         el.classList.add('nwl-near');
-        el.innerHTML = '<b>No spaces listed in ' + esc(placeName) + ' yet.</b> These are the nearest' +
+        var one = CARDS.length === 1;
+        el.innerHTML = '<b>No spaces listed in ' + esc(placeName) + ' yet.</b> ' + (one ? 'This is the nearest' : 'These are the nearest') +
           (names.length ? (close ? ', a few minutes away in ' : ', in ') + esc(andList(names)) : '') +
-          '. Each card shows how far it is.';
+          (one ? '. The card shows how far it is.' : '. Each card shows how far it is.');
       }
       el.hidden = !!S.area;
       return;
