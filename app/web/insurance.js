@@ -174,6 +174,23 @@
       facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
       go(k, 'See ' + name, 'picker') + '<a class="nwi-btn2" href="' + guide + '">Read our ' + NAMES[k] + ' guide</a></div>';
   }
+  /* Genki's own price calculator, opened on request under the result.
+   * A PREVIEW (Jonathan, 21 Dec 2026): it shows only where the address had
+   * ?gw=1 (kept for that tab; ?gw=0 turns it off). It is loaded only when
+   * the reader opens it, set to the age they picked. Genki's widget puts its
+   * own label on its links, so with=nomadwise is what credits the sale. */
+  var GW = (function () {
+    var q = /[?&]gw=([01])(?:&|$)/.exec(location.search), f = null;
+    try { if (q) sessionStorage.setItem('nw_gw', q[1]); f = sessionStorage.getItem('nw_gw'); } catch (e) { f = q ? q[1] : null; }
+    return f === '1';
+  })();
+  var GW_AGE = { a: '0-29', b: '30-39', c: '40-49', d: '50-59', e: '60-69' };
+  function calc(long, a) {
+    if (!GW || (long && a === 'e')) return '';
+    var src = 'https://widgets.genki.world/calculator?with=nomadwise&theme=light&product=' + (long ? 'native' : 'traveler') +
+      (long ? '' : '&traveler.age-group=' + GW_AGE[a]) + '&utm_content=insurance-directory-widget';
+    return '<div class="nwi-gw"><button type="button" class="nwi-btn2 nwi-gwb" data-src="' + src + '" aria-expanded="false">Open Genki\'s price calculator</button><div class="nwi-gwf" hidden></div></div>';
+  }
   function result() {
     if (!ANS.len || !ANS.visa || !ANS.age) return '';
     var long = ANS.len === 'y1' || ANS.len === 'open' || ANS.visa === 'yes';
@@ -192,6 +209,7 @@
     if (long && a === 'd') h += '<div class="nwi-note">Genki Native takes new members up to age 55 and SafetyWing Complete up to 64.</div>';
     if (long && a === 'e') h += '<div class="nwi-note">Genki Native takes new members up to age 55, so it is not open to join at 60 or over. SafetyWing Complete takes new members up to 64.</div>';
     if (!long && a === 'e') h += '<div class="nwi-note">Both plans take travellers up to age 69.</div>';
+    h += calc(long, a);
     h += '<div class="nwi-fine">This is a starting point, not personal advice. Prices read on ' + CHECKED + '. Check the policy wording before you buy. <a href="/blog/travel-insurance-vs-digital-nomad-insurance">Travel insurance or nomad insurance: which one do I need?</a></div></div>';
     return h;
   }
@@ -259,6 +277,7 @@
     '#nwins .nwi-btn2{display:flex;align-items:center;justify-content:center;line-height:1.2;text-align:center;border:1px solid #D5D9DE;border-radius:8px;padding:12px 14px;font-weight:500;font-size:15px;margin-top:8px;color:#2C2C2C;background:#fff}',
     '#nwins .nwi-btn2:hover{border-color:#2C2C2C}',
     '.nwi-note{background:#fff;border:1px solid #E3E5E8;border-radius:8px;padding:12px 14px;font-size:14px;margin-top:14px}',
+    '.nwi-gw{margin-top:16px}#nwins .nwi-gwb{width:auto;display:inline-flex;background:#fff;font-family:inherit;cursor:pointer;margin-top:0}#nwins .nwi-gwb:hover{border-color:#2C2C2C}.nwi-gwf{margin-top:12px;background:#fff;border-radius:8px;overflow:hidden}.nwi-gwf iframe{display:block;width:100%;height:720px;border:0}@media(min-width:900px){.nwi-gwf iframe{height:340px}}',
     '.nwi-fine{font-size:13px;color:#7A828C;margin-top:14px}.nwi-fine a,.nwi-faq a{color:#2C2C2C;font-weight:500}',
     '.nwi-sec{margin-top:44px}',
     '.nwi-tabs{display:inline-flex;border:1px solid #D5D9DE;border-radius:8px;overflow:hidden;margin-bottom:16px}',
@@ -445,6 +464,19 @@
     ph('ins_preview_view', {});
 
     root.addEventListener('click', function (e) {
+      var gw = e.target.closest && e.target.closest('.nwi-gwb');
+      if (gw) {
+        var box = gw.parentNode.querySelector('.nwi-gwf'), open = gw.getAttribute('aria-expanded') === 'true';
+        if (!open && !box.firstChild) {
+          var fr = document.createElement('iframe');
+          fr.title = 'Genki price calculator'; fr.setAttribute('scrolling', 'no'); fr.src = gw.getAttribute('data-src');
+          box.appendChild(fr);
+          ph('ins_widget_open', { len: ANS.len, visa: ANS.visa, age: ANS.age });
+        }
+        box.hidden = open; gw.setAttribute('aria-expanded', open ? 'false' : 'true');
+        gw.textContent = open ? 'Open Genki\'s price calculator' : 'Close the calculator';
+        return;
+      }
       var t = e.target.closest ? e.target.closest('[data-q],[data-tab],[data-p],[data-c]') : null;
       if (!t) return;
       if (t.hasAttribute('data-q')) {
