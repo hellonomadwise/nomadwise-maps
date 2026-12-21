@@ -963,8 +963,9 @@ class _CandidatesTabState extends State<CandidatesTab> {
         const SizedBox(height: 6),
         Text(
             _sort == 'best'
-                ? 'Weighs searches for the name, coworking spaces in '
-                    'cities where we list few, and what the reviews say.'
+                ? 'Pages under 7 spaces come first, the one Google shows '
+                    'most at the top. Then searches for the name, cities '
+                    'where we look thin, and what the reviews say.'
                 : 'By Google searches a month for the name. The most '
                     'searched are often hotels and chains, so read the '
                     'reason on each card. A brand with several places '
@@ -1128,6 +1129,10 @@ class _CandidatesTabState extends State<CandidatesTab> {
         if (lb < 0) return 1;
         return la - lb;
       }
+      // pages under 7 spaces first, the one Google shows most at the
+      // top (Jonathan, 21 Dec 2026)
+      final u = (b.shortImp ?? -1) - (a.shortImp ?? -1);
+      if (u != 0) return u;
       final s = b.strength - a.strength;
       return s != 0 ? s : at[a.placeId]! - at[b.placeId]!;
     });

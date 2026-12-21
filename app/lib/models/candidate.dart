@@ -93,6 +93,14 @@ class Candidate {
   final int? needCoworking;
   final double? needCwShare;
 
+  /// The area page (else the city page) it would go on, when that
+  /// page lists under 7 spaces and Google already shows it: visitors
+  /// open about twice as many listings from 7 up (21 Dec 2026).
+  final String? shortName;
+  final String? shortKind;
+  final int? shortSpaces;
+  final int? shortImp;
+
   const Candidate({
     required this.placeId,
     required this.name,
@@ -131,6 +139,10 @@ class Candidate {
     this.needSpaces,
     this.needCoworking,
     this.needCwShare,
+    this.shortName,
+    this.shortKind,
+    this.shortSpaces,
+    this.shortImp,
   });
 
   static List<String> _strings(dynamic x) => [
@@ -178,6 +190,10 @@ class Candidate {
         needSpaces: (j['need_spaces'] as num?)?.toInt(),
         needCoworking: (j['need_coworking'] as num?)?.toInt(),
         needCwShare: num.tryParse('${j['need_cw_share'] ?? ''}')?.toDouble(),
+        shortName: j['short_name'] as String?,
+        shortKind: j['short_kind'] as String?,
+        shortSpaces: (j['short_spaces'] as num?)?.toInt(),
+        shortImp: (j['short_imp'] as num?)?.toInt(),
       );
 
   /// True when the site has a city page this place would sit under.
@@ -370,7 +386,20 @@ class Candidate {
     if (sameName > 1 && !saidShared) {
       out.add(('One of $sameName places with this name here', false));
     }
-    if (needPoints > 0 && needImp != null && needSpaces != null) {
+    final sp = shortSpaces, si = shortImp, sn = (shortName ?? '').trim();
+    if (sn.isNotEmpty && sp != null && si != null) {
+      final listed = sp == 0
+          ? 'no spaces'
+          : '$sp ${sp == 1 ? 'space' : 'spaces'}';
+      out.add((
+        'Under 7: the $sn page lists $listed and was shown in Google '
+            '${thousands(si)} times in 4 weeks. Pages work best from 7',
+        true
+      ));
+    }
+    // (when the short page is the city page, the line above says it)
+    if (needPoints > 0 && needImp != null && needSpaces != null &&
+        shortKind != 'region') {
       final city = (regionName ?? area).trim();
       final share = needCwShare;
       final cw = share != null && share >= .5 && coworking
