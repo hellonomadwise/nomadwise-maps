@@ -1547,7 +1547,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     } catch (e) {
       if (!mounted) return false;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('That did not save: $e'),
+          duration: const Duration(seconds: 8),
+          content: Text(areaRefusal(e)),
           backgroundColor: Brand.red));
       return false;
     }
@@ -16062,7 +16063,8 @@ class _NewLocationPageState extends State<_NewLocationPage> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('That did not save: $e'),
+            duration: const Duration(seconds: 8),
+            content: Text(areaRefusal(e)),
             backgroundColor: Brand.red));
       }
     } finally {
@@ -16528,4 +16530,17 @@ class _AskClaudeDialogState extends State<_AskClaudeDialog> {
       ],
     );
   }
+}
+
+/// A new area refused by the database (migration 418: a near-copy of an
+/// area's name, or a space far from its city) says why in plain words;
+/// anything else keeps the usual "That did not save" with the detail.
+String areaRefusal(Object e) {
+  final s = '$e';
+  final m = RegExp(r'message: (.*?)(, code: |\)$)').firstMatch(s);
+  final msg = m?.group(1) ?? '';
+  if (msg.startsWith('Did you mean') || msg.contains('Is the city right')) {
+    return msg;
+  }
+  return 'That did not save: $s';
 }
