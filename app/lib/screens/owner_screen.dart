@@ -8056,7 +8056,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
     'cozy': 'Cozy',
     'quiet_space': 'Quiet Space',
     'good_for_calls': 'Good for Calls',
-    'call_room': 'Skype Room',
+    'call_room': 'Call Room',
     'monitor': 'Monitor Available',
     'office_chairs': 'Office Chairs',
     'access_24h': '24 Hour Access',

@@ -238,7 +238,7 @@
       seen[slug] = 1;
       var feat = {}, typeName = '';
       [].forEach.call(it.querySelectorAll('[fs-cmsfilter-field]'), function (f) {
-        var k = clean(f.getAttribute('fs-cmsfilter-field')).toLowerCase(), t = clean(f.textContent).toLowerCase();
+        var k = tagKey(clean(f.getAttribute('fs-cmsfilter-field'))), t = tagKey(clean(f.textContent));
         if (TYPES[k]) { if (TYPES[t]) typeName = t; return; }
         if (k && t === k) feat[k] = 1;
       });
@@ -266,6 +266,10 @@
     });
     return out;
   }
+  // Skype closed in May 2025: visitors see "Call Room". The page's own
+  // word may be either, so both read as the one feature, whose key stays
+  // 'skype room' (saved links and filters keep working).
+  function tagKey(t) { t = String(t || '').toLowerCase(); return t === 'call room' ? 'skype room' : t; }
   function readChips() {
     var out = [], seen = {};
     // Country pages keep their feature filters in their own block; their
@@ -274,7 +278,8 @@
     [].forEach.call(document.querySelectorAll(sel), function (l) {
       var f = l.querySelector('[fs-cmsfilter-field]');
       var name = clean(f ? f.getAttribute('fs-cmsfilter-field') : '');
-      var key = name.toLowerCase();
+      var key = tagKey(name);
+      if (key === 'skype room') name = 'Call Room';
       if (!name || seen[key] || !l.querySelector('input[type=checkbox]')) return;
       seen[key] = 1;
       out.push({ name: name, key: key });
@@ -651,7 +656,7 @@
     return keys.slice(0, 2).map(function (k) {
       var nm = k;
       CHIPS.forEach(function (ch) { if (ch.key === k) nm = ch.name; });
-      if (nm === k) nm = k.charAt(0).toUpperCase() + k.slice(1);
+      if (nm === k) nm = k === 'skype room' ? 'Call Room' : k.charAt(0).toUpperCase() + k.slice(1);
       return '<span class="nwl-tag">' + ico(TAG_ICON[k] || I.check) + esc(nm) + '</span>';
     }).join('');
   }
@@ -1720,7 +1725,7 @@
       '<button type="button" class="nwl-mb nwl-hide">' + ico(I.x) + 'Hide map</button></div>' +
       '<button type="button" class="nwl-btn nwl-area" hidden>' + ico(I.search) + 'Search this area</button>' +
       '<div class="nwl-mbar"><div class="nwl-psw" hidden role="group" aria-label="What the pins show"><span class="nwl-pl">Pins show</span>' +
-      '<span class="nwl-seg"><button type="button" data-p="wifi" class="on">Wi-Fi speed</button><button type="button" data-p="cap">Cappuccino</button></span></div>' +
+      '<span class="nwl-seg"><button type="button" data-p="wifi" class="on">WiFi speed</button><button type="button" data-p="cap">Cappuccino</button></span></div>' +
       '<div class="nwl-key"><span><i></i><span class="nwl-kt">Coworking<em> space</em></span></span><span><i class="f"></i>Cafe</span></div></div>';
     mapEl = mapBox.querySelector('.nwl-map');
     root.querySelector('.nwl-mapcol').appendChild(mapBox);

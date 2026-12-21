@@ -102,6 +102,12 @@
   if (kick && total && cities.length) {
     kick.textContent = fmt(total) + ' cafes and coworking spaces in ' + cities.length + ' cities';
   }
+  // The intro's round number follows the same total ("Over 1,500 ..."),
+  // so the two never disagree.
+  var sub = page.querySelector('.cg-sub');
+  if (sub && total >= 1000 && /^Over [\d,]+ /.test(sub.textContent)) {
+    sub.textContent = sub.textContent.replace(/^Over [\d,]+ /, 'Over ' + fmt(Math.floor((total - 1) / 100) * 100) + ' ');
+  }
   var heading = page.querySelector('[data-cg=countries] h2');
   if (heading && lands.length) heading.textContent = 'All ' + lands.length + ' countries';
 

@@ -2092,6 +2092,8 @@
           var tx = tags[i].querySelector('.modal-filtertag-tagtext');
           if (!tx) continue;
           if (tags[i].classList.contains('w-condition-invisible')) continue;
+          // Skype closed in May 2025: the tag says "Call Room".
+          if (/^\s*skype room\s*$/i.test(tx.textContent || '')) tx.textContent = 'Call Room';
           var k = String(tx.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
           if (!k || k === 'no' || k === 'none' || k === 'n/a' || seen[k]) tags[i].style.display = 'none';
           else seen[k] = 1;
@@ -2130,8 +2132,13 @@
     var D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     var say = function (v) { return /24\s*hours/i.test(v) ? '24 hours' : v; };
     var open = [], vals = [];
+    // Some pages carry "Temporarily Closed" or "Permanently Closed" as
+    // their hours: never "Open every day, Temporarily Closed" (Quinn, 21
+    // Dec 2026).
+    var shut = rows.filter(function (r) { return /^(temporarily|permanently)\s+closed$/i.test(r); });
+    if (shut.length === rows.length) return /^permanently/i.test(shut[0]) ? 'Permanently closed' : 'Temporarily closed';
     rows.forEach(function (r, k) {
-      if (/^closed$/i.test(r)) return;
+      if (/^((temporarily|permanently)\s+)?closed$/i.test(r)) return;
       open.push(k);
       if (vals.indexOf(r) < 0) vals.push(r);
     });
@@ -3462,12 +3469,12 @@
     if (!host) return;
     (CMP ? nearbyPlus().then(function (d) { return (d && d.same) || []; }) : nearbyList()).then(function (list) {
       if (!Array.isArray(list) || !list.length || document.querySelector('.nwv2-nearby')) return;
-      var loc = document.querySelector('.location-div');
-      var area = loc ? String(loc.textContent || '').split(',')[0].replace(/\s+/g, ' ').trim() : '';
       var sec = document.createElement('section');
       sec.className = 'nwv2-sec nwv2-nearby';
       sec.setAttribute('aria-label', 'Other spaces nearby');
-      var h = '<h2>' + esc(area && area.length < 40 ? 'Also in ' + area : 'Also nearby') + '</h2><div class="nwv2-near">';
+      // The list is the nearest spaces of the same kind, and some sit in
+      // the next area along, so the heading names no area (21 Dec 2026).
+      var h = '<h2>' + (CAFE ? 'More cafes nearby' : 'More coworking spaces nearby') + '</h2><div class="nwv2-near">';
       list.forEach(function (s) {
         if (CMP) { h += nearCardHtml(s, 'this space'); return; }
         var m = Number(s.metres);
