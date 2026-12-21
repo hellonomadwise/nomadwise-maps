@@ -1587,6 +1587,70 @@ except Exception as e:  # noqa: BLE001
 if centres_ and PLACES_KEY:
     fill_area_centres(centres_)
 
+# ------------------------------------------------- word fixes
+# Quinn's find-and-replace corrections (migration 420): any collection,
+# one Webflow read and one write per item, then the item is published
+# again if it was live. Nothing is written when the old text is gone.
+def text_fixes():
+    try:
+        rows = sb('webflow_text_fixes?status=eq.pending&order=id.asc&limit=60') or []
+    except Exception as e:  # noqa: BLE001
+        report.setdefault('warnings', []).append(f'word fixes read: {str(e)[:160]}')
+        return
+    groups = {}
+    for r in rows:
+        groups.setdefault((r['collection_id'], r['item_id']), []).append(r)
+    tally = {'done': 0, 'not_found': 0, 'failed': 0}
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    for (coll, item_id), fixes in groups.items():
+        results, err = [], None
+        try:
+            item = wf(f'/v2/collections/{coll}/items/{item_id}') or {}
+            fd = item.get('fieldData') or {}
+            if not item.get('id'):
+                raise ValueError('item not found')
+            new_fd, before = {}, {}
+            for r in fixes:
+                cur = new_fd.get(r['field'], fd.get(r['field']))
+                cur = '' if cur is None else str(cur)
+                n = cur.count(r['old_text']) if r['old_text'] else 0
+                if n == 0:
+                    results.append((r, 'not_found', 0, None))
+                    continue
+                before.setdefault(r['field'], cur)
+                new_fd[r['field']] = cur.replace(r['old_text'], r['new_text'])
+                results.append((r, 'done', n, before[r['field']]))
+            if new_fd:
+                wf_write(f'/v2/collections/{coll}/items/{item_id}', 'PATCH',
+                         {'fieldData': new_fd})
+                time.sleep(1.1)
+                if not item.get('isDraft') and not item.get('isArchived') \
+                        and item.get('lastPublished'):
+                    wf_write(f'/v2/collections/{coll}/items/publish', 'POST',
+                             {'itemIds': [item_id]})
+                    time.sleep(1.1)
+        except Exception as e:  # noqa: BLE001
+            results = [(r, 'failed', None, None) for r in fixes]
+            err = str(e)[:300]
+        seen = set()
+        for r, st, n, prev in results:
+            body = {'status': st, 'replaced': n, 'done_at': now, 'error': err}
+            if prev is not None and r['field'] not in seen:
+                body['previous_value'] = prev
+                seen.add(r['field'])
+            try:
+                sb(f"webflow_text_fixes?id=eq.{r['id']}", method='PATCH', body=body)
+            except Exception:  # noqa: BLE001
+                pass
+            tally[st] += 1
+        time.sleep(1.1)
+    if rows:
+        report['word_fixes'] = tally
+
+
+if PUSH_ONLY:
+    text_fixes()
+
 if PUSH_ONLY and not queued and not requests_ and not retire_ and not listing_ \
         and not snap_ and not upgrades_ and not marks_ and not liveloc_ \
         and not coffee_ and not wifi_:
