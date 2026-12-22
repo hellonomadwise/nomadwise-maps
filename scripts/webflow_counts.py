@@ -89,7 +89,7 @@ def all_items(collection):
 def live_region_ids():
     out, offset = [], 0
     while True:
-        rows = sb('venues?select=webflow_region_id&website_status=eq.released'
+        rows = sb('venues?select=webflow_region_id&website_status=eq.released&type=neq.coliving'
                   '&website_retired_at=is.null&webflow_slug=not.is.null'
                   f'&webflow_region_id=not.is.null&order=id&limit=1000&offset={offset}') or []
         out += [r['webflow_region_id'] for r in rows]

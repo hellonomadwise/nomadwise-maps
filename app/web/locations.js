@@ -236,12 +236,13 @@
       var slug = (a.getAttribute('href') || '').split('?')[0].replace(/\/$/, '').split('/').pop().toLowerCase();
       if (!slug || seen[slug]) return;
       seen[slug] = 1;
-      var feat = {}, typeName = '';
+      var feat = {}, typeName = '', home = false;
       [].forEach.call(it.querySelectorAll('[fs-cmsfilter-field]'), function (f) {
         var k = tagKey(clean(f.getAttribute('fs-cmsfilter-field'))), t = tagKey(clean(f.textContent));
-        if (TYPES[k]) { if (TYPES[t]) typeName = t; return; }
+        if (TYPES[k]) { if (TYPES[t]) typeName = t; else if (t === 'coliving') home = true; return; }
         if (k && t === k) feat[k] = 1;
       });
+      if (home) return; // a coliving home has its own box
       if (typeName) feat[typeName] = 1;
       var img = it.querySelector('img.directory_listing_image') || it.querySelector('.blog38_image-wrapper img:not([src$=".svg"])');
       var wf = it.querySelector('[fs-cmssort-field="WiFi Rating"]:not(.premium-tag-text)');
@@ -396,6 +397,7 @@
       if (at) at.hidden = !rows.some(function (r) { return r.h; });
       render();
       if (hasPins()) { root.classList.remove('nwl-nomap'); fabSync(); wantMap(); prevWant(); }
+      loadHomes(j);
     }).catch(function () {});
   }
   function hasPins() { return CARDS.some(function (c) { return pos(c); }); }
@@ -810,6 +812,110 @@
     }).catch(function () {});
   }
 
+  // ---------------------------------------------------- coliving homes
+  // Homes to rent a room in (Jonathan, 22 Dec 2026): a box of their own
+  // after the first four spaces and pins of their own on the map. They
+  // are never among the page's spaces, so counts, sorting and filters
+  // stay about places to work. Any feature filter or search takes them
+  // away; an area chip keeps that area's homes. ?coliving=1 also shows
+  // homes that are not on the site yet (their links open the preview).
+  var HOMES = [], homeBox = null, homeKey = '', homeSeen = false;
+  var BED = 'M3 18v-7h18v7M3 14.5h18M6 11V7h12v4', CAL = 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M4 10h16M8 3v4M16 3v4';
+  var HPREV = /[?&]coliving=1(&|$)/.test(location.search || '');
+  function loadHomes(j) {
+    if (COUNTRY) return;
+    function set(l) {
+      HOMES = (Array.isArray(l) ? l : []).filter(function (h) { return h && h.n && (REGION ? h.g : h.l) === LOC; });
+      if (HOMES.length) render(true);
+    }
+    if (HPREV) rpc('coliving_list', { p_preview: true }).then(set);
+    else set(j && j.homes);
+  }
+  function plain(t) { return String(t || '').toLowerCase().replace(/[\u2018\u2019]/g, "'"); }
+  function homesOn() {
+    if (!HOMES.length || Object.keys(S.chips).length || S.q || S.at || S.cap !== null) return [];
+    if (S.area) return HOMES.filter(function (h) { return inBox([h.a, h.o], S.area); });
+    return S.loc === null ? HOMES : HOMES.filter(function (h) { return plain(h.ln) === plain(S.loc); });
+  }
+  function homeHref(h) { return h.s ? '/coworking/' + h.s : '/coworking/spain-barcelona-singular-cowork-gracia?coliving=' + h.k; }
+  function homeFree(h) {
+    if (!h.f) return '';
+    var d = new Date(), iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    if (h.f <= iso) return 'Room available now';
+    var p = h.f.split('-');
+    return 'Next room free ' + (+p[2]) + ' ' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[1] - 1] + ' ' + p[0];
+  }
+  function homePrice(h) {
+    if (h.p == null) return 'Ask for prices';
+    var c = { EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[h.c];
+    return '<b>From ' + (c || esc(h.c) + ' ') + num(Math.round(h.p)) + '</b> a month, bills included';
+  }
+  function homePic(h) {
+    return h.ph ? '<img src="' + esc(String(h.ph).replace(/\/fit\/w_\d+,h_\d+/, '/fit/w_800,h_600')) + '" alt="' + esc(h.n) + '" loading="lazy" decoding="async">' : '';
+  }
+  function homeText(h) {
+    return '<div class="nwl-type">Coliving' + (h.ln && (REGION || S.loc !== null) ? ' \u00b7 ' + esc(h.ln) : '') + '</div><div class="nwl-hn">' + esc(h.n) + '</div>' +
+      (h.b ? '<div class="nwl-hf">' + ico(BED) + h.b + ' bedrooms</div>' : '') +
+      (h.f ? '<div class="nwl-hf">' + ico(CAL) + homeFree(h) + '</div>' : '') + '<div class="nwl-hp">' + homePrice(h) + '</div>';
+  }
+  function placeHomes() {
+    var key = root && root.querySelector('.nwl-hkey'), l = homesOn();
+    if (key) key.hidden = !l.length;
+    if (homeBox && homeBox.parentNode) homeBox.parentNode.removeChild(homeBox);
+    var cards = grid ? grid.querySelectorAll('.nwl-card') : [];
+    if (!l.length || !cards.length) return;
+    var where = S.loc !== null ? S.loc : placeName, k = where + '|' + l.map(function (h) { return h.k; }).join();
+    if (!homeBox) {
+      homeBox = document.createElement('section');
+      homeBox.className = 'nwl-homes';
+      homeBox.addEventListener('click', function (e) {
+        var a = e.target.closest('.nwl-home');
+        if (a) track('location_coliving_click', { home: a.getAttribute('data-h'), position: +a.getAttribute('data-n') + 1, from: 'box' });
+      });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (homeSeen || !es.some(function (x) { return x.isIntersecting; })) return;
+          homeSeen = true; io.disconnect(); track('location_coliving_seen', { homes: HOMES.length });
+        }, { threshold: 0.3 });
+        io.observe(homeBox);
+      }
+    }
+    if (k !== homeKey) {
+      homeKey = k;
+      homeBox.setAttribute('aria-label', 'Coliving');
+      homeBox.innerHTML = '<h2>Coliving' + (where ? ' in ' + esc(where) : '') + '</h2><p>Rent a room by the month, with places to work nearby.</p><div class="nwl-hrow">' +
+        l.map(function (h, i) { return '<a class="nwl-home" href="' + esc(homeHref(h)) + '" data-h="' + esc(h.k) + '" data-n="' + i + '"><div class="nwl-hph">' + homePic(h) + '</div>' + homeText(h) + '</a>'; }).join('') + '</div>';
+    }
+    // After whole rows only, so the list keeps no gap above the box.
+    var cols = 1;
+    try { cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length; } catch (e) {}
+    var at = cards[Math.min(cols === 3 ? 3 : 4, cards.length) - 1];
+    grid.insertBefore(homeBox, at.nextSibling);
+  }
+  function homePins(layer, small) {
+    var L = window.L;
+    homesOn().forEach(function (h) {
+      if (typeof h.a !== 'number' || typeof h.o !== 'number') return;
+      var z = small ? 20 : 28;
+      var m = L.marker([h.a, h.o], {
+        icon: L.divIcon({ className: 'nwl-hpin' + (small ? ' sm' : ''), html: ico(BED), iconSize: [z, z], iconAnchor: [z / 2, z / 2] }),
+        title: small ? '' : h.n, interactive: !small, keyboard: false, zIndexOffset: 850
+      });
+      if (!small) m.on('click', function () {
+        track('location_coliving_pin', { home: h.k, phone: !wide() });
+        setHot(null);
+        if (popup) map.closePopup(popup);
+        popup = L.popup({ closeButton: false, className: 'nwl-pop', offset: [0, -8], autoPanPadding: [16, 60], minWidth: 100, maxWidth: 320 })
+          .setLatLng([h.a, h.o]).setContent('<a class="nwl-hpop" href="' + esc(homeHref(h)) + '"><div class="nwl-hph">' + homePic(h) + '</div>' + homeText(h) + '</a>');
+        autoUntil = Date.now() + 900;
+        popup.openOn(map);
+        var el = popup.getElement();
+        if (el) el.addEventListener('click', function () { track('location_coliving_click', { home: h.k, from: 'map' }); });
+      });
+      m.addTo(layer);
+    });
+  }
+
   // ----------------------------------------------------------------- render
   function chipsHtml() {
     var live = CHIPS.filter(function (ch) {
@@ -914,6 +1020,7 @@
       placeTiles(list.length);
       placePrev();
     }
+    placeHomes();
     wantPhotos(grid);
     if (strip) {
       strip.innerHTML = list.filter(function (c) { return pos(c); }).map(function (c) { return miniHtml(c); }).join('');
@@ -1239,6 +1346,22 @@
     '.nwl-prev:active .nwl-pgo{background:#E63B45}',
     // Smaller dots, so a busy area still reads as a map.
     '.nwl-prev .nwl-pin i{width:14px;height:14px;margin:4px;border-width:2px}',
+    // Coliving: its own box, and white pins with a red bed.
+    '.nwl-homes{grid-column:1/-1;min-width:0;background:#F7F8FA;border:1px solid var(--b);border-radius:8px;padding:22px 20px 20px}',
+    '.nwl-homes h2{margin:0 0 4px;font:700 22px/1.3 Roboto,system-ui,sans-serif;color:var(--d)}',
+    '.nwl-homes p{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--g)}',
+    '.nwl-hrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px 20px}',
+    '.nwl-home{display:flex;flex-direction:column;min-width:0;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);text-decoration:none;padding:12px 12px 14px;transition:box-shadow .15s ease,border-color .15s ease}',
+    '.nwl-home:hover{border-color:#C9CED4;box-shadow:0 6px 20px rgba(31,35,40,.1)}.nwl-home:hover .nwl-hn,.nwl-hpop:hover .nwl-hn{color:var(--r)}',
+    '.nwl-hph{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#EEF0F2;margin:0 0 12px}.nwl-hph img{width:100%;height:100%;object-fit:cover;display:block}',
+    '.nwl-hn{margin:2px 0 8px;font:500 17px/1.3 Roboto,system-ui,sans-serif}',
+    '.nwl-hf{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;line-height:1.35;color:#444B53}.nwl-hf .nwl-i{color:#FF444F}',
+    '.nwl-hp{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#5B6470}.nwl-hp b{font-size:17px;font-weight:700;color:#2C2C2C}',
+    '.nwl-hpin{display:flex!important;align-items:center;justify-content:center;background:#fff;border:2px solid #FF444F;border-radius:8px;color:#FF444F;box-shadow:0 1px 4px rgba(0,0,0,.35)}.nwl-hpin:hover{background:#FFF1F2}',
+    '.nwl-hpin.sm .nwl-i{width:12px;height:12px}',
+    '.nwl-hpop{display:block;width:264px;padding:10px 10px 12px;color:#2C2C2C!important;text-decoration:none;font-family:Roboto,system-ui,sans-serif}.nwl-hpop .nwl-hph{aspect-ratio:16/9}',
+    '.nwl-hkey .nwl-i{color:#FF444F;width:14px;height:14px}',
+    '@media (max-width:599px){.nwl-homes{padding:18px 0 16px 14px}.nwl-homes h2{font-size:19px}.nwl-homes p{padding-right:14px;font-size:14px}.nwl-hrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 14px 4px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nwl-hrow::-webkit-scrollbar{display:none}.nwl-home{flex:0 0 250px;scroll-snap-align:start}.nwl-home:only-child{flex:1 1 auto}}',
     '.nwl-prev[hidden]{display:none!important}',
     '@media (min-width:992px){.nwl-prev{display:none!important}}'
   ].join('\n');
@@ -1367,6 +1490,7 @@
         interactive: false, keyboard: false, zIndexOffset: t ? 500 : 0
       }).addTo(pLayer);
     });
+    homePins(pLayer, true);
   }
   function homeMap() {
     var home = (!wide() && S.sheet) ? sheet.querySelector('.nwl-sh-map') : root.querySelector('.nwl-mapcol');
@@ -1562,6 +1686,7 @@
         g.forEach(function (x) { PINS[x.c.slug] = cm; });
       }
     });
+    homePins(pinLayer, false);
   }
   function pinEl(slug) { var m = PINS[slug]; return m && m.getElement ? m.getElement() : null; }
   function setHot(slug) {
@@ -1726,7 +1851,7 @@
       '<button type="button" class="nwl-btn nwl-area" hidden>' + ico(I.search) + 'Search this area</button>' +
       '<div class="nwl-mbar"><div class="nwl-psw" hidden role="group" aria-label="What the pins show"><span class="nwl-pl">Pins show</span>' +
       '<span class="nwl-seg"><button type="button" data-p="wifi" class="on">WiFi speed</button><button type="button" data-p="cap">Cappuccino</button></span></div>' +
-      '<div class="nwl-key"><span><i></i><span class="nwl-kt">Coworking<em> space</em></span></span><span><i class="f"></i>Cafe</span></div></div>';
+      '<div class="nwl-key"><span><i></i><span class="nwl-kt">Coworking<em> space</em></span></span><span><i class="f"></i>Cafe</span><span class="nwl-hkey" hidden>' + ico(BED) + 'Coliving</span></div></div>';
     mapEl = mapBox.querySelector('.nwl-map');
     root.querySelector('.nwl-mapcol').appendChild(mapBox);
 
@@ -2028,6 +2153,7 @@
       rt = setTimeout(function () {
         var now = wide();
         widen();
+        placeHomes();
         if (now !== was) {
           was = now;
           if (now && S.sheet) openSheet(false);

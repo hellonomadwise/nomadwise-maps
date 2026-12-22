@@ -187,6 +187,22 @@ def pack_hours(hours):
     return days[0] if len(set(days)) == 1 else '|'.join(days)
 
 
+def coliving_homes(url, key):
+    """The coliving homes on the site (migration 422), for their own box
+    and pins on the region and area pages. An error means none."""
+    try:
+        req = urllib.request.Request(
+            f'{url}/rest/v1/rpc/coliving_list', data=b'{}', method='POST',
+            headers={'apikey': key, 'Authorization': f'Bearer {key}',
+                     'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            homes = json.loads(r.read().decode('utf-8'))
+        return homes if isinstance(homes, list) else []
+    except (urllib.error.URLError, ValueError, OSError) as e:
+        print(f'coliving homes left out: {e}')
+        return []
+
+
 def export_spaces(web_dir, url, key):
     """The spaces behind the location pages on nomadwise.io
     (web/locations.js, migration 377): where each one is, its rating,
@@ -216,7 +232,8 @@ def export_spaces(web_dir, url, key):
             if packed:
                 row['h'] = packed
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        text = json.dumps({'spaces': rows}, separators=(',', ':'), ensure_ascii=False)
+        text = json.dumps({'spaces': rows, 'homes': coliving_homes(url, key)},
+                          separators=(',', ':'), ensure_ascii=False)
         with open(out, 'w', encoding='utf-8') as f:
             f.write(text)
         print(f'spaces file: {len(rows)} spaces, {len(text.encode("utf-8"))} bytes -> {out}')
