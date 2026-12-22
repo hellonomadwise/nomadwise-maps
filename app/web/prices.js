@@ -3526,7 +3526,7 @@
     // Jonathan, 16 Dec 2026: a way to reach us for an owner who does
     // not want to claim (one who wanted the page gone found only the
     // chat on About Us). "Send us a message" opens the chat.
-    p.innerHTML = 'Own or manage this space? <a href="' + esc(link.getAttribute('href')) +
+    p.innerHTML = 'Own or manage this ' + (COLIVE ? 'home' : 'space') + '? <a href="' + esc(link.getAttribute('href')) +
       '">Claim it for free</a> or <a href="https://www.nomadwise.io/about-us" class="nwv2-msg">send us a message</a>';
     p.querySelector('.nwv2-msg').addEventListener('click', function (e) {
       if (typeof window.nwChatOpen !== 'function') return;

@@ -32,6 +32,7 @@ window.__nwColiving = function (raw, A) {
     '.nwc-f{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}.nwc-f label{margin:0;min-width:0;font-size:13px;font-weight:600}.nwc-f .w{grid-column:1/-1}.nwc-f input,.nwc-f select,.nwc-f textarea{display:block;width:100%;height:46px;margin:6px 0 0;padding:0 12px;border:1px solid #E3E5E8;border-radius:8px;background:#fff;font:400 16px/1.3 Roboto,sans-serif;color:#2C2C2C}.nwc-f textarea{height:70px;padding:10px 12px}' +
     '.nwc-d .nwv2-go{width:100%}.nwc-d .nwc-e{margin:10px 0 0;color:#C62832;font-weight:500}.nwc-d a{color:#2C2C2C;font-weight:500}.nwc-pv{position:relative;z-index:5;padding:9px 16px;background:#2C2C2C;color:#fff;text-align:center;font:400 13px/1.4 Roboto,sans-serif}' +
     '.nwc-page .left-column .modal-more-div,.nwc-page .left-column .modal-filtertag-div,.nwc-page .left-column .div-block-77,.nwc-page .left-column .buttons-wrapper,.nwc-page .nwp-bar,.nwc-page .nwv2-hrs,.nwc-page .nwv2-hrs-card,.nwc-page .nwv2-work,.nwc-page .cafe-coworking-wrapper,.nwc-page .google-rating-wrapper{display:none !important}' +
+    '.nwc-d,.nwc-d *{box-sizing:border-box}.nwc-kind{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 4px;font-size:15px;color:#2C2C2C}.nwc-kind span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:8px;background:#FFF1F2;font-weight:500}.nwc-kind svg{flex:0 0 17px;width:17px;height:17px;color:#FF444F}.nwc-f label small{display:block;margin:6px 0 0;font-size:12.5px;font-weight:400;color:#5B636E}' +
     '.nwc-bar{display:none}@media (min-width:768px){#rooms.nwc{padding-top:28px}}@media (max-width:767px){.nwc h2{font-size:17px}.nwc ul.nwc-in{grid-template-columns:1fr}.nwc-t{border:0;border-radius:0;overflow:visible}.nwc-t .nwc-hd{display:none}.nwc-r{display:block;margin:0 0 12px;padding:16px;border:1px solid #E3E5E8 !important;border-radius:8px}.nwc-r>div{padding:0;border:0 !important}.nwc-all .nwc-x{display:block}.nwc-x{display:none}' +
     '.nwc-pr{margin:12px 0 0;padding:12px 14px 4px !important;border-radius:8px 8px 0 0;background:#F7F8FA}.nwc-pr b{display:inline;font-size:22px}.nwc-bt{padding:8px 14px 14px !important;border-radius:0 0 8px 8px;background:#F7F8FA}.nwc-f{grid-template-columns:1fr}.nwc-d{padding:20px 16px}' +
     '.nwc-bar{position:fixed;left:0;right:0;bottom:0;z-index:1001;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E3E5E8;font:400 13px/1.35 Roboto,sans-serif;color:#5B636E}.nwc-bar b{display:block;font-size:16px;color:#2C2C2C}.nwc-bar .nwv2-go{white-space:nowrap}body.nwc-page{padding-bottom:76px;--nw-chat-lift:66px}}';
@@ -45,14 +46,21 @@ window.__nwColiving = function (raw, A) {
     D.body.insertBefore(pv, D.body.firstChild);
     // The page underneath is another space's: its rating and hours go.
     all('.google-rating-wrapper,.left-column .div-block-77,.listings-5th-col .place_wrapper').forEach(function (e) { e.remove(); });
-    var h1 = q('.div-block-136 h1') || q('h1'); if (h1) h1.textContent = name + ' in ' + c.area + ' - ' + c.city;
-    all('span.nwbc-c').forEach(function (e) { e.textContent = name; });
+    var h1 = q('.div-block-136 h1') || q('h1'); if (h1) h1.textContent = name + ': Coliving in ' + c.area + ', ' + c.city;
+    [0, 1500, 4000, 8000].forEach(function (ms) { setTimeout(function () { all('span.nwbc-c').forEach(function (e) { e.textContent = name; }); }, ms); });
     all('.gallery__component img.gallery__image, .image-div-mobile .w-slide img').forEach(function (im, i) {
       var P = c.photos || []; if (!P.length) return; im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = P[i % P.length]; im.alt = name;
     });
     all('.map-div-main iframe,.map-div-mobile iframe').forEach(function (f) { f.src = 'https://www.google.com/maps?q=' + raw.lat + ',' + raw.lng + '&z=16&output=embed'; });
   }
   A.facts(raw);
+  // Says what this is before anything else (Jonathan, 22 Dec 2026).
+  var fx = q('.nwv2-facts');
+  if (fx) {
+    var kd = D.createElement('div'); kd.className = 'nwc-kind';
+    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>Your own room in a shared home';
+    fx.insertBefore(kd, fx.firstChild);
+  }
   A.photos(name);
 
   var priced = R.filter(function (r) { return r.price != null; }).sort(function (a, b) { return a.price - b.price; });
@@ -97,7 +105,7 @@ window.__nwColiving = function (raw, A) {
     var opt = function (t) { return '<option>' + t + '</option>'; };
     o.innerHTML = '<div class="nwc-d" role="dialog" aria-modal="true" aria-label="Ask about a room"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><h2>Ask about a room</h2><p>We pass it on to ' + esc(name) + ', and they reply to you by email.</p>' +
       '<form novalidate><div class="nwc-f"><label class="w">Room<select name="r"><option value="">Any room</option>' + R.map(function (r, n) { return '<option value="' + n + '">' + esc(r.name + ', ' + cash(r) + ' a month') + '</option>'; }).join('') + '</select></label>' +
-      '<label>Move-in date<input name="d" type="date" min="' + iso + '"></label><label>How long<select name="l">' + opt((c.min_stay || 30) + ' days to 3 months') + opt('3 to 6 months') + opt('More than 6 months') + '</select></label>' +
+      '<label>Move-in date<input name="d" type="date" min="' + iso + '"></label><label>How long<select name="l">' + '<option value="">Choose</option>' + opt('1 to 3 months') + opt('3 to 6 months') + opt('More than 6 months') + opt('Not sure yet') + '</select>' + (stay ? '<small>' + esc(stay) + '</small>' : '') + '</label>' +
       '<label>Your name<input name="n" autocomplete="name"></label><label>Your email<input name="e" type="email" autocomplete="email"></label><label class="w">Anything else (optional)<textarea name="m"></textarea></label></div>' +
       '<button type="submit" class="nwv2-go">Send request</button><p class="nwc-e" role="alert" hidden></p><p style="margin:10px 0 0">Free, with no obligation. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.</p></form></div>';
     D.body.appendChild(o);
@@ -117,6 +125,7 @@ window.__nwColiving = function (raw, A) {
       e.preventDefault(); if (busy) return; say('');
       S.name = el.n.value.trim(); S.email = el.e.value.trim(); S.news = false;
       if (!el.d.value || el.d.value < iso) return say('Please pick your move-in date.', el.d);
+      if (!el.l.value) return say('Please choose how long you would like to stay.', el.l);
       if (!S.name) return say('Please add your name.', el.n);
       if (!A.emailOk(S.email)) return say("That email doesn't look quite right.", el.e);
       if (A.preview) return done('This is where the request would send', 'This is a preview, so nothing was sent to ' + name + ' or saved.');

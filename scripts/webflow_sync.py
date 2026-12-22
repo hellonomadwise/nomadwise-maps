@@ -1159,6 +1159,8 @@ def build_fields(v, region, loc, country, slug_, embed_key):
     if is_col:
         city, area = rf.get('name-label'), lf.get('name-label')
         fields['title-tag'] = f"{v['name']}: Coliving in {city}"
+        fields['h1-label'] = (f"{v['name']}: Coliving in "
+                              f"{area + ', ' if area else ''}{city}")
         fields['meta-description'] = (
             f"{v['name']} is a coliving home in "
             f"{area + ', ' if area else ''}{city}. See its rooms, monthly "
