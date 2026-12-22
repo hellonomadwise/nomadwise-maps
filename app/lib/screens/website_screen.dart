@@ -4422,6 +4422,16 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                         TextButton(
                             onPressed: () => go(() => _goToGroup(where)),
                             child: const Text('Show in list')),
+                      // Jonathan, 22 Dec 2026: "i should have a way of
+                      // marking a space as temp or perm closed". Gecko
+                      // had closed, but Google matched it to an ATM, so
+                      // it never reached Quality > Closed.
+                      if (live)
+                        TextButton(
+                            onPressed: () => go(() => _markClosed(v)),
+                            style: TextButton.styleFrom(
+                                foregroundColor: Brand.red),
+                            child: const Text('Closed?')),
                       TextButton(
                           onPressed: () => go(() => _editPlan(v)),
                           child: const Text('Listing plan')),
@@ -8848,6 +8858,113 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               DateTime.now().toUtc().toIso8601String()
         },
         'Retiring. The card updates once the page is off the site.');
+  }
+
+  /// "Closed?" on a space in search: temporarily closed until a day
+  /// (the owner's own setting, migration 250: on the page at once),
+  /// open again, or closed for good (the page is retired, as from
+  /// Quality > Closed, and the space leaves the map).
+  Future<void> _markClosed(Map<String, dynamic> v) async {
+    final id = '${v['id']}';
+    final name = '${v['name'] ?? 'This space'}';
+    final full = await _supabase.venueFull(id);
+    if (!mounted) return;
+    final reopens = DateTime.tryParse('${full?['owner_reopens_on'] ?? ''}');
+    final tempNow = reopens != null && reopens.isAfter(DateTime.now());
+    final choice = await showDialog<String>(
+        context: context,
+        builder: (_) => SimpleDialog(
+              title: Text('Has $name closed?'),
+              children: [
+                if (tempNow)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                    child: Text(
+                        'Marked temporarily closed. Opens again on '
+                        '${DateFormat('d MMM y').format(reopens!)}.',
+                        style: const TextStyle(
+                            fontSize: 13, color: Brand.inkSecondary)),
+                  ),
+                SimpleDialogOption(
+                    onPressed: () => Navigator.pop(context, 'temp'),
+                    child: Text(tempNow
+                        ? 'Change the day it opens again'
+                        : 'Temporarily closed (pick the day it opens again)')),
+                if (tempNow)
+                  SimpleDialogOption(
+                      onPressed: () => Navigator.pop(context, 'open'),
+                      child: const Text('It is open again now')),
+                SimpleDialogOption(
+                    onPressed: () => Navigator.pop(context, 'gone'),
+                    child: const Text('Closed for good (take the page off)',
+                        style: TextStyle(
+                            color: Brand.red, fontWeight: FontWeight.w600))),
+                SimpleDialogOption(
+                    onPressed: () => Navigator.pop(context, null),
+                    child: const Text('Cancel')),
+              ],
+            ));
+    if (!mounted || choice == null) return;
+    if (choice == 'temp' || choice == 'open') {
+      DateTime? day;
+      if (choice == 'temp') {
+        final now = DateTime.now();
+        day = await showDatePicker(
+            context: context,
+            helpText: 'Opens again on',
+            initialDate: tempNow ? reopens! : now.add(const Duration(days: 14)),
+            firstDate: now.add(const Duration(days: 1)),
+            lastDate: now.add(const Duration(days: 365)));
+        if (day == null || !mounted) return;
+      }
+      try {
+        await _supabase.ownerSetClosed(id, day);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(day == null
+                ? '$name is shown as open again.'
+                : '$name shows as temporarily closed until '
+                    '${DateFormat('d MMM').format(day)}, then goes back to '
+                    'normal by itself.')));
+        await _load();
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('That did not save: $e'),
+            backgroundColor: Brand.red));
+      }
+      return;
+    }
+    final ok = await showDialog<bool>(
+        context: context,
+        builder: (_) => AlertDialog(
+              title: Text('$name has closed for good?'),
+              content: DialogBody(child: Text(
+                  'It is marked permanently closed and leaves the map. The '
+                  'page /coworking/${v['webflow_slug'] ?? ''} comes off '
+                  'nomadwise.io within a few minutes, the same as Retire in '
+                  'Quality > Closed. It then waits there for the redirect '
+                  'and sitemap steps. Nothing is deleted.')),
+              actions: [
+                TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('Not now')),
+                FilledButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    child: const Text('Closed for good')),
+              ],
+            ));
+    if (ok != true) return;
+    const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    await _update(
+        v,
+        {
+          'business_status': 'CLOSED_PERMANENTLY',
+          'opening_hours': {for (final d in days) d: 'Permanently Closed'},
+          'website_retire_requested_at':
+              DateTime.now().toUtc().toIso8601String(),
+        },
+        'Retiring $name. It is in Quality > Closed for the last steps.');
   }
 
   Future<void> _stillOpen(Map<String, dynamic> v) => _update(
