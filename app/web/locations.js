@@ -173,6 +173,7 @@
 
   // ------------------------------------------------------------------ state
   var CARDS = [];        // the spaces of this page, from the Webflow cards
+  var HELD = [];         // cards with no kind: see readCards
   var FEW = false;       // true on a page with one to three spaces
   var BY = {};           // slug -> card
   var CHIPS = [];        // {name, key}
@@ -236,10 +237,10 @@
       var slug = (a.getAttribute('href') || '').split('?')[0].replace(/\/$/, '').split('/').pop().toLowerCase();
       if (!slug || seen[slug]) return;
       seen[slug] = 1;
-      var feat = {}, typeName = '', home = false;
+      var feat = {}, typeName = '', home = false, typed = false;
       [].forEach.call(it.querySelectorAll('[fs-cmsfilter-field]'), function (f) {
         var k = tagKey(clean(f.getAttribute('fs-cmsfilter-field'))), t = tagKey(clean(f.textContent));
-        if (TYPES[k]) { if (TYPES[t]) typeName = t; else if (t === 'coliving') home = true; return; }
+        if (TYPES[k]) { typed = true; if (TYPES[t]) typeName = t; else if (t === 'coliving') home = true; return; }
         if (k && t === k) feat[k] = 1;
       });
       if (home) return; // a coliving home has its own box
@@ -255,7 +256,10 @@
         var rg = it.querySelector('[fs-cmsfilter-field="regions"]');
         if (rg) placeName = clean(rg.textContent);
       }
-      out.push({
+      // Webflow leaves the kind blank on a coliving home's card (seen
+      // live, 22 Dec 2026). A card with no kind waits until spaces.json,
+      // which holds cafes and coworking spaces only, says it is one.
+      (typed && !typeName ? HELD : out).push({
         slug: slug, name: nm, cafe: typeName === 'cafe', feat: feat, idx: base + idx,
         area: ln ? clean(ln.textContent) : '',
         img: img ? (img.getAttribute('src') || '') : '', srcset: img ? (img.getAttribute('srcset') || '') : '',
@@ -387,6 +391,15 @@
         if (typeof r.a === 'number' && typeof r.o === 'number') ROWS.push(r);
       });
       HRS = {};
+      var had = CARDS.length;
+      HELD.forEach(function (c) {
+        var r = DATA[c.slug];
+        if (!r || BY[c.slug]) return;
+        c.cafe = r.t === 'f';
+        c.feat[c.cafe ? 'cafe' : 'coworking space'] = 1;
+        BY[c.slug] = c; CARDS.push(c);
+      });
+      if (CARDS.length !== had) countAreas();
       ASLUG = {};
       CARDS.forEach(function (c) {
         var r = DATA[c.slug], to = r && (COUNTRY ? r.g : r.l);
@@ -1757,6 +1770,13 @@
     loadLeaflet();
   }
 
+  function countAreas() {
+    if (!GROUP) return;
+    var cnt0 = {};
+    CARDS.forEach(function (c) { if (c.area) cnt0[c.area] = (cnt0[c.area] || 0) + 1; });
+    AREAS = Object.keys(cnt0).map(function (k) { return { name: k, n: cnt0[k] }; })
+      .sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); });
+  }
   // ------------------------------------------------------------------ build
   function build() {
     var filters = COUNTRY ? (document.querySelector('.coworking_filters_container') || document.querySelector('.filters_container')) : document.querySelector('.filters_container');
@@ -1765,12 +1785,7 @@
     if (!filters || (!first && !nearBlock)) return false;
     CARDS = PRE || readCards();
     if (COUNTRY && !CARDS.length) return false;
-    if (GROUP) {
-      var cnt0 = {};
-      CARDS.forEach(function (c) { if (c.area) cnt0[c.area] = (cnt0[c.area] || 0) + 1; });
-      AREAS = Object.keys(cnt0).map(function (k) { return { name: k, n: cnt0[k] }; })
-        .sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); });
-    }
+    countAreas();
     // A page with one, two or three spaces opens with the expanded map, so the
     // map and the nearby pins fill the page (Jonathan, 2 Dec 2026). A visitor's
     // own choice on these small pages is remembered apart from the big pages.
