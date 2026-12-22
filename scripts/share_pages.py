@@ -186,7 +186,8 @@ def _title(name, place):
 
 
 def venue_card(v, page_photos=None):
-    kind = 'Coworking space' if v.get('type') == 'coworking' else 'Cafe'
+    kind = ('Coliving' if v.get('type') == 'coliving' else
+            'Coworking space' if v.get('type') == 'coworking' else 'Cafe')
     city = _clean(v.get('city'), 40)
     country = _clean(v.get('country'), 40)
     where = ', '.join(x for x in (city, country) if x)

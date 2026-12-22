@@ -1,0 +1,137 @@
+/* The coliving listing page (Jonathan, 22 Dec 2026). prices.js loads this
+   only for a coliving home and hands over its own page helpers as A. */
+window.__nwColiving = function (raw, A) {
+  'use strict';
+  var c = raw.coliving, esc = A.esc, S = A.S, D = document, R = c.rooms || [], name = raw.space;
+  var q = function (s, r) { return (r || D).querySelector(s); }, all = function (s) { return [].slice.call(D.querySelectorAll(s)); };
+  var I = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+  var IC = { size: I('<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>'), bath: I('<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/>'),
+    cal: I('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'), clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    bed: I('<path d="M3 18v-6h18v6M3 15h18M5 12V7h14v5"/>'), ok: I('<path d="M5 12.5l4.5 4.5L19 7.5"/>') };
+  var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var now = new Date(), iso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  var day = function (d) { var p = String(d).split('-'); return +p[2] + ' ' + M[p[1] - 1] + ' ' + p[0]; };
+  var free = function (r) { return !r.free_from ? '' : r.free_from <= iso ? 'Available now' : 'Free from ' + day(r.free_from); };
+  var cash = function (r) { return r.price == null ? 'Ask' : (r.currency === 'EUR' ? '\u20ac' : r.currency + ' ') + Number(r.price).toLocaleString('en-GB'); };
+  var host = q('.left-column .div-block-80'); if (!host) return;
+
+  A.styles();
+  var st = D.createElement('style');
+  st.textContent = '.nwc{font-family:Roboto,sans-serif;color:#2C2C2C;margin:0 0 28px}.nwc h2{margin:0 0 12px;font:700 20px/1.3 Roboto,sans-serif}.nwc p{margin:0 0 10px;font-size:15px;line-height:1.6;color:#444B53}' +
+    '.nwc svg{flex:0 0 16px;width:16px;height:16px;color:#FF444F}.nwc ul,.nwc-key ul{list-style:none;margin:0;padding:0}.nwc li,.nwc-key li{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;line-height:1.45}' +
+    '.nwc-key svg{flex:0 0 16px;width:16px;height:16px;color:#FF444F}.nwc-key .nwv2-pr b{font-size:26px}.nwc-key li{margin:0 0 8px}' +
+    '.nwc-tags{display:flex;flex-wrap:wrap;gap:8px}.nwc-tags span{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#FFF1F2;font-size:14px;font-weight:500}' +
+    '.nwc ul.nwc-in{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;border:1px solid #E3E5E8;border-radius:8px;padding:16px 18px 10px}' +
+    '.nwc-t{border:1px solid #E3E5E8;border-radius:8px;overflow:hidden}.nwc-r{display:grid;grid-template-columns:minmax(0,1fr) 116px 100px;border-top:1px solid #EEF0F2}.nwc-r:first-child{border-top:0}' +
+    '.nwc-r>div{padding:14px 16px}.nwc-r>div+div{border-left:1px solid #EEF0F2}.nwc-hd>div{padding:10px 16px;background:#F7F8FA;font-size:12.5px;font-weight:700;color:#5B636E}' +
+    '.nwc-r h3{margin:0 0 8px;font:700 15.5px/1.35 Roboto,sans-serif}.nwc-pr b{display:block;font-size:20px;font-weight:700}.nwc-pr small{font-size:12.5px;color:#5B636E}' +
+    '.nwc-b,.nwc-more{min-height:44px;width:100%;border:1px solid #FF444F;border-radius:8px;background:#fff;color:#FF444F;font:500 14.5px/1.2 Roboto,sans-serif;cursor:pointer}.nwc-b:hover{background:#FFF1F2}' +
+    '.nwc-more{margin:12px 0 0;border-color:#E3E5E8;color:#2C2C2C}.nwc-more:hover{color:#FF444F}.nwc-x{display:none}.nwc-all .nwc-x{display:grid}.nwc .nwc-n{margin:10px 0 0;font-size:12.5px;color:#5B636E}' +
+    '.nwc-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45);font-family:Roboto,sans-serif;color:#2C2C2C}.nwc-d{position:relative;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:24px;border-radius:8px;background:#fff}' +
+    '.nwc-d h2{margin:0 40px 4px 0;font:700 20px/1.3 Roboto,sans-serif}.nwc-d p{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#5B636E}.nwc-c{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#2C2C2C}' +
+    '.nwc-f{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}.nwc-f label{margin:0;min-width:0;font-size:13px;font-weight:600}.nwc-f .w{grid-column:1/-1}.nwc-f input,.nwc-f select,.nwc-f textarea{display:block;width:100%;height:46px;margin:6px 0 0;padding:0 12px;border:1px solid #E3E5E8;border-radius:8px;background:#fff;font:400 16px/1.3 Roboto,sans-serif;color:#2C2C2C}.nwc-f textarea{height:70px;padding:10px 12px}' +
+    '.nwc-d .nwv2-go{width:100%}.nwc-d .nwc-e{margin:10px 0 0;color:#C62832;font-weight:500}.nwc-d a{color:#2C2C2C;font-weight:500}.nwc-pv{position:relative;z-index:5;padding:9px 16px;background:#2C2C2C;color:#fff;text-align:center;font:400 13px/1.4 Roboto,sans-serif}' +
+    '.nwc-page .left-column .modal-more-div,.nwc-page .left-column .modal-filtertag-div,.nwc-page .left-column .div-block-77,.nwc-page .left-column .buttons-wrapper,.nwc-page .nwp-bar,.nwc-page .nwv2-hrs,.nwc-page .nwv2-hrs-card,.nwc-page .nwv2-work,.nwc-page .cafe-coworking-wrapper,.nwc-page .google-rating-wrapper{display:none !important}' +
+    '.nwc-bar{display:none}@media (max-width:767px){.nwc h2{font-size:17px}.nwc ul.nwc-in{grid-template-columns:1fr}.nwc-t{border:0;border-radius:0;overflow:visible}.nwc-t .nwc-hd{display:none}.nwc-r{display:block;margin:0 0 12px;padding:16px;border:1px solid #E3E5E8 !important;border-radius:8px}.nwc-r>div{padding:0;border:0 !important}.nwc-all .nwc-x{display:block}.nwc-x{display:none}' +
+    '.nwc-pr{margin:12px 0 0;padding:12px 14px 4px !important;border-radius:8px 8px 0 0;background:#F7F8FA}.nwc-pr b{display:inline;font-size:22px}.nwc-bt{padding:8px 14px 14px !important;border-radius:0 0 8px 8px;background:#F7F8FA}.nwc-f{grid-template-columns:1fr}.nwc-d{padding:20px 16px}' +
+    '.nwc-bar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E3E5E8;font:400 13px/1.35 Roboto,sans-serif;color:#5B636E}.nwc-bar b{display:block;font-size:16px;color:#2C2C2C}.nwc-bar .nwv2-go{white-space:nowrap}body.nwc-page{padding-bottom:76px}}';
+  D.head.appendChild(st);
+  D.body.classList.add('nwc-page', 'nwv2');
+  ['.div-block-136', '.left-column'].forEach(function (s) { var e = q(s); if (e) e.classList.add('nwv2'); });
+
+  if (A.preview) {
+    var pv = D.createElement('div'); pv.className = 'nwc-pv';
+    pv.textContent = 'Preview of ' + name + '. This page is not live, and requests do not send.';
+    D.body.insertBefore(pv, D.body.firstChild);
+    // The page underneath is another space's: its rating and hours go.
+    all('.google-rating-wrapper,.left-column .div-block-77,.listings-5th-col .place_wrapper').forEach(function (e) { e.remove(); });
+    var h1 = q('.div-block-136 h1') || q('h1'); if (h1) h1.textContent = name + ' in ' + c.area + ' - ' + c.city;
+    all('.gallery__component img.gallery__image, .image-div-mobile .w-slide img').forEach(function (im, i) {
+      var P = c.photos || []; if (!P.length) return; im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = P[i % P.length]; im.alt = name;
+    });
+    all('.map-div-main iframe,.map-div-mobile iframe').forEach(function (f) { f.src = 'https://www.google.com/maps?q=' + raw.lat + ',' + raw.lng + '&z=16&output=embed'; });
+  }
+  A.facts(raw);
+  A.photos(name);
+
+  var priced = R.filter(function (r) { return r.price != null; }).sort(function (a, b) { return a.price - b.price; });
+  var from = priced.length ? 'From ' + cash(priced[0]) : 'Ask for prices', next = R.filter(function (r) { return r.free_from; })[0];
+  var stay = c.min_stay ? 'Minimum stay ' + c.min_stay + ' days' : '';
+  var li = function (k, t) { return t ? '<li>' + IC[k] + '<span>' + esc(t) + '</span></li>' : ''; };
+  var pick = D.createElement('section');
+  pick.className = 'nwv2-pick nwc-key'; pick.id = 'nwv2-pick'; pick.setAttribute('aria-label', 'Ask about a room');
+  pick.innerHTML = '<div class="nwv2-pr"><b>' + esc(from) + '</b> a month, bills included</div><ul>' + li('clock', stay) +
+    li('cal', next ? (next.free_from <= iso ? 'A room is available now' : 'Next room free ' + day(next.free_from)) : '') + li('bed', c.bedrooms ? c.bedrooms + ' bedrooms in the home' : '') +
+    '</ul><button type="button" class="nwv2-go">Ask about a room</button>';
+  host.insertBefore(pick, host.firstChild);
+
+  var sec = D.createElement('section'); sec.className = 'nwc nwp'; sec.id = 'rooms';
+  var rows = R.map(function (r, i) {
+    return '<div class="nwc-r' + (i > 4 ? ' nwc-x' : '') + '"><div><h3>' + esc(r.name) + '</h3><ul>' + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) +
+      '</ul></div><div class="nwc-pr"><b>' + esc(cash(r)) + '</b> <small>a month</small></div><div class="nwc-bt"><button type="button" class="nwc-b" data-i="' + i + '" aria-label="Ask about ' + esc(r.name) + '">Ask</button></div></div>';
+  }).join('');
+  sec.innerHTML = (c.shared.length ? '<section class="nwc"><h2>Shared spaces</h2><div class="nwc-tags">' + c.shared.map(function (t) { return '<span>' + IC.ok + esc(t) + '</span>'; }).join('') + '</div></section>' : '') +
+    (c.about ? '<section class="nwc"><h2>About ' + esc(name) + '</h2><p>' + esc(c.about) + '</p>' + (c.stay_note ? '<p>' + esc(c.stay_note) + '</p>' : '') + '</section>' : '') +
+    (c.included.length ? '<section class="nwc"><h2>Included in the rent</h2><ul class="nwc-in">' + c.included.map(function (t) { return li('ok', t); }).join('') + '</ul></section>' : '') +
+    '<section class="nwc"><h2>Rooms and prices</h2><div class="nwc-t"><div class="nwc-r nwc-hd"><div>Room</div><div>Price</div><div></div></div>' + rows + '</div>' +
+    (R.length > 5 ? '<button type="button" class="nwc-more">Show all ' + R.length + ' rooms</button>' : '') +
+    '<p class="nwc-n">Prices from ' + esc(c.source) + ', checked ' + day(c.checked_on) + '. Bills included.</p></section>';
+  host.insertBefore(sec, pick.nextSibling);
+  var more = q('.nwc-more', sec);
+  if (more) more.addEventListener('click', function () { var on = sec.classList.toggle('nwc-all'); more.textContent = on ? 'Show fewer rooms' : 'Show all ' + R.length + ' rooms'; });
+  sec.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.nwc-b'); if (b) open(b.getAttribute('data-i'), b); });
+  q('.nwv2-go', pick).addEventListener('click', function () { open('', this); });
+  A.V2.go = function () { open('', null); };
+  var bar = D.createElement('div'); bar.className = 'nwc-bar';
+  bar.innerHTML = '<div><b>' + esc(from) + '</b>a month, bills included</div><button type="button" class="nwv2-go">Ask about a room</button>';
+  D.body.appendChild(bar); q('button', bar).addEventListener('click', function () { open('', this); });
+
+  [function () { A.steps(name); }, A.nearby, A.claim, A.mapSoon, A.wide].forEach(function (f) { try { f(); } catch (e) {} });
+  setTimeout(function () { D.body.classList.add('nwv2-chat'); }, 30000);
+  A.track('coliving_view', { slug: A.slug, preview: A.preview, rooms: R.length });
+
+  function open(i, btn) {
+    if (q('.nwc-ov')) return;
+    var o = D.createElement('div'), busy = false; o.className = 'nwc-ov';
+    var opt = function (t) { return '<option>' + t + '</option>'; };
+    o.innerHTML = '<div class="nwc-d" role="dialog" aria-modal="true" aria-label="Ask about a room"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><h2>Ask about a room</h2><p>We pass it on to ' + esc(name) + ', and they reply to you by email.</p>' +
+      '<form novalidate><div class="nwc-f"><label class="w">Room<select name="r"><option value="">Any room</option>' + R.map(function (r, n) { return '<option value="' + n + '">' + esc(r.name + ', ' + cash(r) + ' a month') + '</option>'; }).join('') + '</select></label>' +
+      '<label>Move-in date<input name="d" type="date" min="' + iso + '"></label><label>How long<select name="l">' + opt((c.min_stay || 30) + ' days to 3 months') + opt('3 to 6 months') + opt('More than 6 months') + '</select></label>' +
+      '<label>Your name<input name="n" autocomplete="name"></label><label>Your email<input name="e" type="email" autocomplete="email"></label><label class="w">Anything else (optional)<textarea name="m"></textarea></label></div>' +
+      '<button type="submit" class="nwv2-go">Send request</button><p class="nwc-e" role="alert" hidden></p><p style="margin:10px 0 0">Free, with no obligation. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.</p></form></div>';
+    D.body.appendChild(o);
+    var f = q('form', o), err = q('.nwc-e', o), el = f.elements;
+    el.r.value = i; el.n.value = S.name || ''; el.e.value = S.email || ''; el.r.focus();
+    A.track('coliving_ask_open', { slug: A.slug, room: i === '' ? 'any' : R[i].name });
+    var shut = function () { if (busy) return; D.removeEventListener('keydown', key); o.remove(); if (btn && btn.focus) btn.focus(); };
+    var key = function (e) {
+      if (e.key === 'Escape') shut();
+      if (e.key === 'Tab') { var t = [].slice.call(o.querySelectorAll('button,input,select,textarea,a')), a = D.activeElement; if (e.shiftKey && a === t[0]) { e.preventDefault(); t[t.length - 1].focus(); } else if (!e.shiftKey && a === t[t.length - 1]) { e.preventDefault(); t[0].focus(); } }
+    };
+    D.addEventListener('keydown', key);
+    o.addEventListener('mousedown', function (e) { if (e.target === o) shut(); }); q('.nwc-c', o).addEventListener('click', shut);
+    var say = function (t, x) { err.textContent = t; err.hidden = !t; if (x) x.focus(); };
+    var done = function (t, p) { busy = false; q('h2', o).textContent = t; q('.nwc-d>p', o).textContent = p; f.remove(); q('.nwc-c', o).focus(); };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); if (busy) return; say('');
+      S.name = el.n.value.trim(); S.email = el.e.value.trim(); S.news = false;
+      if (!el.d.value || el.d.value < iso) return say('Please pick your move-in date.', el.d);
+      if (!S.name) return say('Please add your name.', el.n);
+      if (!A.emailOk(S.email)) return say("That email doesn't look quite right.", el.e);
+      if (A.preview) return done('This is where the request would send', 'This is a preview, so nothing was sent to ' + name + ' or saved.');
+      var r = R[el.r.value], form = D.getElementById('wf-form-Research-Form'), box = form && form.closest('.w-form'), sorry = 'Sorry, that did not send. Please email spaces@nomadwise.io.';
+      if (!box) return say(sorry);
+      A.fillForm(form, window, ['Asking about: ' + (r ? r.name + ' (' + cash(r) + ' a month)' : 'Any room'), 'Starting: ' + day(el.d.value), 'Staying: ' + el.l.value].concat(el.m.value.trim() ? ['', el.m.value.trim()] : [], ['', '(Sent from the room list on the page.)']).join('\n'));
+      if (form.checkValidity && !form.checkValidity()) return say('Please check your name and email address.', el.e);
+      var ok = q('.w-form-done', box), bad = q('.w-form-fail', box), t0 = Date.now(), on = function (x) { return x && getComputedStyle(x).display !== 'none'; };
+      if (ok) ok.style.display = 'none'; if (bad) bad.style.display = 'none'; form.style.display = '';
+      busy = true; q('.nwv2-go', f).textContent = 'Sending';
+      try { form.requestSubmit(form.querySelector('[type="submit"]') || undefined); } catch (x) { busy = false; return say(sorry); }
+      (function wait() {
+        if (on(ok)) { A.track('coliving_request_sent', { slug: A.slug, room: r ? r.name : 'any', stay: el.l.value }); return done('Request sent', 'We pass it on to ' + name + '. They reply to you at ' + S.email + '.'); }
+        if (on(bad) || Date.now() - t0 > 60000) { busy = false; q('.nwv2-go', f).textContent = 'Send request'; return say(sorry); }
+        setTimeout(wait, 300);
+      })();
+    });
+  }
+};

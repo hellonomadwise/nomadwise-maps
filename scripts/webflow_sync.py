@@ -268,12 +268,34 @@ def hours_of(f):
     return h or None
 
 
+_COLIVING = {}
+
+
+def option_coliving():
+    """The "Coliving" choice of the page's kind, added by hand in
+    Webflow (22 Dec 2026), so its id is read rather than written here.
+    None until the choice exists."""
+    if 'id' not in _COLIVING:
+        _COLIVING['id'] = None
+        try:
+            for fl in (wf(f'/v2/collections/{COLLECTION_ID}') or {}).get('fields') or []:
+                if fl.get('slug') == 'cafe-or-coworking':
+                    for o in (fl.get('validations') or {}).get('options') or []:
+                        if str(o.get('name') or '').strip().lower() == 'coliving':
+                            _COLIVING['id'] = o.get('id')
+        except Exception as e:  # noqa: BLE001
+            report.setdefault('warnings', []).append(f'coliving choice: {e}')
+    return _COLIVING['id']
+
+
 def venue_type(f, fallback=None):
     opt = f.get('cafe-or-coworking')
     if opt == OPTION_CAFE:
         return 'cafe'
     if opt == OPTION_COWORKING:
         return 'coworking'
+    if fallback == 'coliving' or (opt and opt == option_coliving()):
+        return 'coliving'
     return fallback
 
 
@@ -1081,13 +1103,16 @@ def build_fields(v, region, loc, country, slug_, embed_key):
     rf, lf, cf = region['fieldData'], (loc['fieldData'] if loc else {}), \
         country['fieldData']
     is_cow = v.get('type') == 'coworking'
-    kind = 'Coworking Space' if is_cow else 'Cafe'
+    is_col = v.get('type') == 'coliving'
+    kind = ('Coliving' if is_col else 'Coworking Space' if is_cow
+            else 'Cafe')
     pid = v['google_place_id']
     fields = {
         'name': v['name'],
         'slug': slug_,
         'google-place-id': pid,
-        'cafe-or-coworking': OPTION_COWORKING if is_cow else OPTION_CAFE,
+        'cafe-or-coworking': (option_coliving() if is_col else
+                              OPTION_COWORKING if is_cow else OPTION_CAFE),
         'country': country['id'],
         'region-2': region['id'],
         'locations': loc['id'] if loc else None,
@@ -1131,6 +1156,13 @@ def build_fields(v, region, loc, country, slug_, embed_key):
         'nofollow': 'nofollow',
     }
     fields.update(day_fields(v))
+    if is_col:
+        city, area = rf.get('name-label'), lf.get('name-label')
+        fields['title-tag'] = f"{v['name']}: Coliving in {city}"
+        fields['meta-description'] = (
+            f"{v['name']} is a coliving home in "
+            f"{area + ', ' if area else ''}{city}. See its rooms, monthly "
+            'prices, minimum stay and what is included in the rent.')
     fields = {k: val for k, val in fields.items() if val is not None}
     where = lf.get('name-label') or rf.get('name-label')
     return fields, where, kind, cf.get('name')
@@ -2408,7 +2440,8 @@ def rename_fields(v, fd, fields):
     if ':' in t:
         out['title-tag'] = new + t[t.index(':'):]
     else:
-        kind = 'Coworking Space' if v.get('type') == 'coworking' else 'Cafe'
+        kind = ('Coliving' if v.get('type') == 'coliving' else
+                'Coworking Space' if v.get('type') == 'coworking' else 'Cafe')
         out['title-tag'] = (f"{new}: {kind} with WiFi in {region}"
                             if region else new)
     meta = str(fd.get('meta-description') or '')
@@ -3722,6 +3755,13 @@ if queued:
                 k: note.get(k) for k in ('verdict', 'location_id',
                                          'location', 'why', 'alt')
                 if note.get(k) is not None}
+
+        if v.get('type') == 'coliving' and not option_coliving():
+            save_prepared(v, dict(prepared, error='needs_coliving_choice',
+                                  why='Add "Coliving" to the "Cafe or '
+                                      'Coworking Space" field in Webflow '
+                                      'first.'))
+            continue
 
         if v.get('website_approved_at'):
             # Approved in the app: what the founder saw is what is

@@ -7910,7 +7910,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                   color: Brand.violet, borderRadius: BorderRadius.circular(6)),
-              child: Text(d['type'] == 'cafe' ? 'CAFE' : 'COWORKING',
+              child: Text(d['type'] == 'cafe' ? 'CAFE' : d['type'] == 'coliving' ? 'COLIVING' : 'COWORKING',
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 10.5,
@@ -11245,7 +11245,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                         style: const TextStyle(
                             fontWeight: FontWeight.w700, fontSize: 15)),
                     Text(
-                        '${v['type'] == 'coworking' ? 'Coworking space' : 'Cafe'}'
+                        '${v['type'] == 'coworking' ? 'Coworking space' : v['type'] == 'coliving' ? 'Coliving' : 'Cafe'}'
                         '${_placeLine(v).isNotEmpty ? ' · ${_placeLine(v)}' : ''}'
                         '  ·  tap to open',
                         style: const TextStyle(
@@ -13435,6 +13435,7 @@ class _EditVenuePageState extends State<_EditVenuePage> {
                   ButtonSegment(value: 'cafe', label: Text('Cafe')),
                   ButtonSegment(
                       value: 'coworking', label: Text('Coworking space')),
+                  ButtonSegment(value: 'coliving', label: Text('Coliving')),
                 ],
                 selected: {_type},
                 onSelectionChanged: (s) => setState(() => _type = s.first),

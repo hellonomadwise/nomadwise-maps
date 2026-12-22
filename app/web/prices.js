@@ -3056,7 +3056,7 @@
     return '';
   }
 
-  var CAFE = false;
+  var CAFE = false, COLIVE = false;
   var V2 = { map: null, sel: null, need: null, people: 1, go: null, near: null, place: null, fit: null, addr: '', dir: '' };
   // The team size from their last request in this visit.
   (function () { var m = memGet(); if (m && +m.pn > 0) V2.people = Math.max(1, Math.min(50, Math.round(+m.pn))); })();
@@ -3467,16 +3467,16 @@
     if (document.querySelector('.nwv2-nearby')) return;
     var host = document.querySelector('.left-column .div-block-80');
     if (!host) return;
-    (CMP ? nearbyPlus().then(function (d) { return (d && d.same) || []; }) : nearbyList()).then(function (list) {
+    (CMP && !COLIVE ? nearbyPlus().then(function (d) { return (d && d.same) || []; }) : nearbyList()).then(function (list) {
       if (!Array.isArray(list) || !list.length || document.querySelector('.nwv2-nearby')) return;
       var sec = document.createElement('section');
       sec.className = 'nwv2-sec nwv2-nearby';
       sec.setAttribute('aria-label', 'Other spaces nearby');
       // The list is the nearest spaces of the same kind, and some sit in
       // the next area along, so the heading names no area (21 Dec 2026).
-      var h = '<h2>' + (CAFE ? 'More cafes nearby' : 'More coworking spaces nearby') + '</h2><div class="nwv2-near">';
+      var h = '<h2>' + (COLIVE ? 'Places to work nearby' : CAFE ? 'More cafes nearby' : 'More coworking spaces nearby') + '</h2><div class="nwv2-near">';
       list.forEach(function (s) {
-        if (CMP) { h += nearCardHtml(s, 'this space'); return; }
+        if (CMP) { h += nearCardHtml(s, COLIVE ? 'this home' : 'this space'); return; }
         var m = Number(s.metres);
         // The distance says what it is measured from (Jonathan, 26 Nov
         // 2026: "is that in context of the listing page? unclear").
@@ -4570,6 +4570,27 @@
     if (!left) rt.style.display = 'none';
   }
 
+  // A coliving home (22 Dec 2026): its layout is a file of its own,
+  // read only on those pages. ...?coliving=<key> on any listing page
+  // shows a home that is not on the site yet, and sends nothing.
+  var COLKEY = '';
+  try { COLKEY = (new URLSearchParams(location.search).get('coliving') || '').toLowerCase().replace(/[^a-z0-9-]/g, ''); } catch (e) {}
+  function coliving(raw) {
+    COLIVE = true;
+    var s = document.createElement('script');
+    s.src = 'https://nomadmaps.io/coliving.js';
+    s.onerror = preShow;
+    s.onload = function () {
+      try {
+        window.__nwColiving(raw, { preview: !!COLKEY, slug: SLUG, esc: esc, track: track, money: money, S: S, V2: V2,
+          fillForm: fillForm, emailOk: EMAIL_OK, styles: v2Styles, facts: v2Facts, photos: v2Photos, steps: v2Steps,
+          nearby: v2Nearby, claim: v2Claim, mapSoon: v2MapSoon, wide: v2Wide });
+      } catch (e) {}
+      preShow();
+    };
+    document.head.appendChild(s);
+  }
+
   function start() {
     if (AREA || FRAMED) return;
     ratingLabel();
@@ -4581,9 +4602,10 @@
     fetch(URL_ + '/rest/v1/rpc/page_prices', {
       method: 'POST',
       headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_slug: SLUG })
+      body: JSON.stringify({ p_slug: COLKEY ? 'preview:' + COLKEY : SLUG })
     }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (raw) {
+        if (raw && raw.coliving) { coliving(raw); return; }
         if (raw && raw.closed) showClosed(raw.closed);
         if (raw && raw.space) SPACE = String(raw.space);
         if (raw && raw.show) {
