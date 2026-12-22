@@ -294,7 +294,7 @@
     '.send{background:' + RED + ';color:#fff;border:0;border-radius:10px;padding:0 14px;height:40px;font-weight:700;font-size:14px;cursor:pointer}' +
     '.send:disabled{opacity:.5;cursor:default}' +
     '.note{font-size:11px;color:#5C6773;padding:0 12px 9px;background:#fff;line-height:1.35}' +
-    '@media (max-width:520px){.panel{right:0;left:0;bottom:0;width:100%;max-width:100%;height:85vh;max-height:85vh;border-radius:16px 16px 0 0}.btn{right:14px;bottom:14px}}' +
+    '@media (max-width:520px){.panel{right:0;left:0;bottom:0;width:100%;max-width:100%;height:85vh;max-height:85vh;border-radius:16px 16px 0 0}.btn{right:14px;bottom:calc(14px + var(--nw-chat-lift,0px))}}' +
     '</style>' +
     '<button class="btn" aria-label="Chat with Nomadwise"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg><i class="dot"></i></button>' +
     '<div class="panel" role="dialog" aria-label="Chat with Nomadwise">' +
