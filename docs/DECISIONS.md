@@ -7563,3 +7563,7 @@ Jonathan: "if the max is $18, go ahead and systematically do them all. I want to
 ## 23 Dec 2026: our own copies of coliving photos (migration 434)
 
 webflow_homes.py keeps WebP copies of every non-Haaus home's photos and room photos in web-photos, so a page does not lose them when the home redoes its site; coliving_homes.photos_from says where each came from and its size there. Room prices in pounds and dollars show their signs.
+
+## 23 Dec 2026: coliving rooms priced by the night or week (migration 435)
+
+Many homes publish a price a night at their monthly rate (Ecoisleta: 35.50 euros a night on a stay of a month). coliving_rooms.per is month (as before), week or night, and pages show the price as the home writes it: "35.50 euros a night". Never multiplied into a month. In coliving_list 'p' stays the lowest MONTHLY price; a home with none gives 'q' and 'u2' (the lowest other price and its unit), so anything that only knows 'p' says "Ask for prices" rather than a wrong month price.
