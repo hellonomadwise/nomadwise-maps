@@ -1367,7 +1367,7 @@
     // Coliving: its own box, and white pins with a red bed.
     '.nwl-homes{grid-column:1/-1;min-width:0;background:#F7F8FA;border:1px solid var(--b);border-radius:8px;padding:22px 20px 20px}',
     '.nwl-homes h2{margin:0 0 4px;font:700 22px/1.3 Roboto,system-ui,sans-serif;color:var(--d)}',
-    '.nwl-homes .nwl-hx{display:none}.nwl-homes.all .nwl-hx{display:block}.nwl-hall{display:block;margin:18px 0 0;padding:11px 18px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 15px/1.3 Roboto,system-ui,sans-serif;cursor:pointer}.nwl-hall:hover{border-color:var(--d)}.nwl-homes.all .nwl-hall{display:none}',
+    '.nwl-homes .nwl-hx{display:none}.nwl-homes.all .nwl-hx{display:flex}.nwl-hall{display:block;margin:18px 0 0;padding:11px 18px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 15px/1.3 Roboto,system-ui,sans-serif;cursor:pointer}.nwl-hall:hover{border-color:var(--d)}.nwl-homes.all .nwl-hall{display:none}',
     '.nwl-homes p{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--g)}',
     '.nwl-hrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 60px) / 4)),1fr));gap:16px 20px}.nwl-home .nwl-type,.nwl-hpop .nwl-type{margin-top:0}',
     '.nwl-home{display:flex;flex-direction:column;min-width:0;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);text-decoration:none;padding:12px 12px 14px;transition:box-shadow .15s ease,border-color .15s ease}',
