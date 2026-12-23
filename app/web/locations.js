@@ -1523,6 +1523,12 @@
     // the frame and more of their labels show (Jonathan, 6 Dec 2026, on
     // Gili Air). The + and - buttons still move a whole step.
     map = L.map(mapEl, { zoomControl: true, attributionControl: true, scrollWheelZoom: true, zoomSnap: 0.5, zoomDelta: 1 });
+    // The map box grows and shrinks as the page settles; without this the
+    // part added later stays grey (seen on Barcelona, 23 Dec 2026).
+    if ('ResizeObserver' in window) {
+      var boxT = null;
+      new ResizeObserver(function () { clearTimeout(boxT); boxT = setTimeout(function () { if (!map) return; autoUntil = Date.now() + 400; map.invalidateSize({ pan: false }); }, 80); }).observe(mapEl);
+    }
     L.tileLayer(TILES, { maxZoom: 19, attribution: TILES_BY }).addTo(map);
     pinLayer = L.layerGroup().addTo(map);
     fit(false);

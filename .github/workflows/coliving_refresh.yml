@@ -1,0 +1,42 @@
+name: Coliving rooms (weekly)
+
+# Reads every coliving room's own page again, puts right prices, sizes
+# and free dates, and emails Jonathan what changed. Mondays 06:40 UTC.
+# "Run workflow" with dry ticked reads only: nothing is saved or sent.
+
+on:
+  schedule:
+    - cron: '40 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Read only, change nothing'
+        default: 'false'
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: coliving-refresh
+  cancel-in-progress: false
+
+jobs:
+  rooms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the rooms again
+        id: read
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry }}
+        run: python3 scripts/coliving_refresh.py
+      # The city pages take "from" prices and free dates from the build.
+      - name: Refresh the city pages
+        if: steps.read.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/build.yml/dispatches -f ref=main
