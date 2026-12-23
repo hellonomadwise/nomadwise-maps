@@ -22,6 +22,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -91,6 +92,14 @@ def parse(page):
     except (KeyError, ValueError):
         return None
     return {'price': p, 'size': s, 'free': d}
+
+
+def plain(url):
+    """The room's own name in an address, without accents: their site opens
+    comerc1 and comerç1 alike."""
+    ref = urllib.parse.unquote(html.unescape(url).rsplit('/', 1)[1]).lower()
+    return ''.join(c for c in unicodedata.normalize('NFD', ref)
+                   if not unicodedata.combining(c))
 
 
 def read(url):
@@ -210,13 +219,13 @@ def main():
     hold = why_hold(rooms, seen, patches)
 
     # Rooms on their site map that we do not have.
-    known = {urllib.parse.unquote(r['source_url'].rsplit('/', 1)[1]).lower() for r in rooms}
+    known = {plain(r['source_url']) for r in rooms}
     fresh = set()
     _, index = get(SITE + '/sitemap.xml')
     for sm in re.findall(r'<loc>([^<]*room-details[^<]*)</loc>', index):
         _, xml = get(sm.replace('http:', 'https:'))
         for u in re.findall(r'<loc>([^<]*/room-details/[^<]+)</loc>', xml):
-            ref = urllib.parse.unquote(html.unescape(u).rsplit('/', 1)[1]).lower()
+            ref = plain(u)
             if ref not in known:
                 fresh.add(ref)
 
