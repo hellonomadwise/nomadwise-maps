@@ -192,6 +192,56 @@ def rating(v):
     return f'{float(r_):.1f} / ({int(c_)})' if r_ and c_ else None
 
 
+def keep_photos(shots, limit=150):
+    """Our own copies of a new home's photos, and of its rooms' photos
+    (Jonathan, 23 Dec 2026: "high quality in terms of images"). A page that
+    loads pictures from the home's own site loses them the day that site
+    is redone. WebP under 90 KB, as everywhere else; where each came from
+    and how big it was is kept in photos_from. Haaus is left as it is: its
+    rooms are read again every week and compared with its own links."""
+    homes = sb('coliving_homes?source_name=neq.haaus.eu&select=venue_id,photos_from') or []
+    if not homes:
+        return
+    ids = ','.join(h['venue_id'] for h in homes)
+    was = {h['venue_id']: h.get('photos_from') or {} for h in homes}
+    venues = sb(f'venues?id=in.({ids})&select=id,name,website_photos') or []
+    rooms = sb(f'coliving_rooms?venue_id=in.({ids})&select=id,venue_id,ref,photos') or []
+    left = [limit]
+
+    def ours(urls, hint, notes):
+        out, changed = [], False
+        for u in urls or []:
+            if shots.is_web_ready(u) or not str(u).startswith('http') or left[0] <= 0:
+                out.append(u)
+                continue
+            left[0] -= 1
+            before = len(shots.log)
+            link = shots.convert(u, hint)
+            fact = shots.log[before] if len(shots.log) > before else {}
+            if link != u:
+                notes[link.rsplit('/', 1)[-1]] = {'from': u, 'size': fact.get('source_size')}
+                changed = True
+            else:
+                report['errors'].append(f"photo kept as it was: {u[:100]} {fact.get('error', '')}"[:220])
+            out.append(link)
+        return out, changed
+    for v in venues:
+        notes = dict(was.get(v['id']) or {})
+        new, moved = ours(v.get('website_photos'), v['name'], notes)
+        if moved:
+            sb(f"venues?id=eq.{v['id']}", 'PATCH', {'website_photos': new})
+        for r in rooms:
+            if r['venue_id'] != v['id']:
+                continue
+            got, ch = ours(r.get('photos'), f"{v['name']} {r.get('ref') or ''}", notes)
+            if ch:
+                sb(f"coliving_rooms?id=eq.{r['id']}", 'PATCH', {'photos': got})
+                moved = True
+        if moved:
+            sb(f"coliving_homes?venue_id=eq.{v['id']}", 'PATCH', {'photos_from': notes})
+            report['photos_kept'] = report.get('photos_kept', 0) + 1
+
+
 def take_down(v):
     """The old copy under /coworking/: off the site and archived."""
     cms = v['webflow_cms_id']
@@ -223,6 +273,11 @@ def main():
         places = {p['id']: p for p in sb('coliving_places_shown?select=*&limit=2000') or []}
     except RuntimeError as x:
         report['errors'].append(f'places: {str(x)[:200]}')
+    shots = web_photos.WebPhotos(SUPABASE_URL, SERVICE_KEY)
+    try:
+        keep_photos(shots)
+    except Exception as x:  # noqa: BLE001
+        report['errors'].append(f'photo copies: {str(x)[:200]}')
     venues = sb('venues?type=eq.coliving&website_status=in.(released,published_hidden)&webflow_slug=not.is.null'
                 '&website_retired_at=is.null&select=id,name,website,website_photos,website_status,website_prepared,'
                 'webflow_slug,webflow_cms_id,webflow_region_id,webflow_location_id,google_rating_snapshot,'
@@ -232,7 +287,6 @@ def main():
     for r in sb('coliving_rooms?status=eq.live&select=venue_id,name,size_m2,price,currency,bathroom,free_from,ref'
                 '&order=price.asc.nullslast,ref.asc&limit=5000') or []:
         rooms.setdefault(r['venue_id'], []).append(r)
-    shots = web_photos.WebPhotos(SUPABASE_URL, SERVICE_KEY)
     now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()  # noqa: E731
     for v in venues:
         h = homes.get(v['id'])

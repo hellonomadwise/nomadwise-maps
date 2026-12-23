@@ -7559,3 +7559,7 @@ Jonathan: "nomadmaps control centre needs updating, so that it's possible to fli
 ## 23 Dec 2026: coliving checks are held by money, not by days (migration 433)
 
 Jonathan: "if the max is $18, go ahead and systematically do them all. I want to get to at least 100 coliving spaces listed, fully fleshed out and accurate and high quality in terms of images etc." The 15 a day is gone. sync_settings 'coliving_checks' holds spend_cap_usd (20.79: $18 on top of the $2.79 already spent); a check that could pass it is refused. The runner (cron coliving-check-hourly, now every three minutes) keeps ten out at once and stops itself when all are answered or the money is used. KoHub turned down: its founder asked on 21 Nov 2026 not to be listed.
+
+## 23 Dec 2026: our own copies of coliving photos (migration 434)
+
+webflow_homes.py keeps WebP copies of every non-Haaus home's photos and room photos in web-photos, so a page does not lose them when the home redoes its site; coliving_homes.photos_from says where each came from and its size there. Room prices in pounds and dollars show their signs.
