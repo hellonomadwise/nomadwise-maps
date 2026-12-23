@@ -444,7 +444,7 @@ $('h1').textContent=FRONT?'Coliving for Digital Nomads':'Coliving in Barcelona, 
 $('sub').textContent=FRONT?'Rent a room by the month in a shared home, with places to work nearby.':'Rent a room by the month in a shared home, with cafes and coworking spaces nearby.';
 $('bc').innerHTML=FRONT?'<b>Coliving</b>':'<a href="?page=front">Coliving</a>'+ico('M9 6l6 6l-6 6')+'<b>Barcelona</b>';
 var W='https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f2d6/';
-$('extra').innerHTML=FRONT?'<h2>Coliving by city</h2><p class="s">Every home, with its rooms, prices and free dates.</p><div class="row4">'+['Barcelona','Ericeira','Madeira'].map(function(c){var a=ALL.filter(function(h){return h.g===c}),f=a.filter(function(h){return h.r.some(function(r){return r.p})})[0]||a[0],p=[].concat.apply([],a.map(function(h){return h.r.map(function(r){return +r.p||0})})).filter(Boolean);
+$('extra').innerHTML=FRONT?'<h2>Coliving by city</h2><p class="s">Every home, with its rooms, prices and free dates.</p><div class="row4">'+['Barcelona','Ericeira','Madeira'].map(function(c){var a=ALL.filter(function(h){return h.g===c}),f=a.filter(function(h){return h.n==='Haaus Urgell'})[0]||a[0],p=[].concat.apply([],a.map(function(h){return h.r.map(function(r){return +r.p||0})})).filter(Boolean);
   return '<a class="nwl-card" '+(c==='Barcelona'?'href="?page=barcelona"':'data-city="'+c+'" href="#"')+'><div class="nwl-ph">'+pic(f)+'</div><div class="nwl-type">'+(c==='Barcelona'?'Spain':'Portugal')+'</div><h3 class="nwl-name">'+c+'</h3><div class="nwl-hf">'+ico(BED)+a.length+(a.length===1?' home':' homes')+'</div><div class="nwl-hp" style="margin-bottom:14px">'+(p.length?'<b>From '+eur(Math.min.apply(null,p))+'</b> a month':'Ask for prices')+'</div></a>'}).join('')+'</div>'
  :'<h2>Places to work in Barcelona</h2><p class="s">Cafes and coworking spaces near these homes, with WiFi speeds.</p><div class="row4">'+[
  ['Cafe · L’Eixample Dreta','Laie Llibreria Cafe','4.4','3,166','No pass needed','6667f760b582b98acf72815a_laiellibreriabarcelona-50-6667eaccb2958.webp','laie-llibreria-cafe'],
@@ -471,6 +471,6 @@ $('big').onclick=function(){mode(root.classList.contains('nwl-m-big')?'normal':'
 $('fab').onclick=function(){$('sheet').hidden=false;mk('map2');if(maps.map2){maps.map2.m.invalidateSize();pins(list(),true)}};$('sx').onclick=function(){$('sheet').hidden=true};
 if(P.get('mv'))S.mv=$('mv').value=P.get('mv');if(P.get('cap')){S.cap=+P.get('cap');$('capi').value=S.cap}
 if(innerWidth>991)mk('map');draw(true);
-var fl=document.querySelector('.nwl-flt');addEventListener('scroll',function(){fl.classList.toggle('stuck',innerWidth>991&&fl.getBoundingClientRect().top<=62)},{passive:true});
+var fl=document.querySelector('.nwl-flt');function top_(){root.style.setProperty('--nwl-top',(61+fl.offsetHeight+4)+'px');if(maps.map)maps.map.m.invalidateSize()}top_();addEventListener('resize',top_);document.addEventListener('click',function(){setTimeout(top_,0)});if(maps.map)setTimeout(function(){top_();pins(list(),true)},400);addEventListener('scroll',function(){fl.classList.toggle('stuck',innerWidth>991&&fl.getBoundingClientRect().top<=62)},{passive:true});
 })();
 </script></body></html>
