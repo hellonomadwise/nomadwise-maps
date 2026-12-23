@@ -281,10 +281,10 @@ body{margin:0;background:#fff;font-family:Roboto,system-ui,sans-serif;color:#2C2
 .hd .w{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 84px}
 .hd img{height:36px;display:block}.hd nav a{color:#2C2C2C;text-decoration:none;font:500 14px Roboto;margin-left:32px}.hd nav a:hover{color:#FF444F}
 .burger{display:none;width:44px;height:44px;border:1px solid #E3E5E8;border-radius:8px;align-items:center;justify-content:center}
-.hero{background:linear-gradient(#fff,#FAFAFA);margin-bottom:32px}.hero .w{padding:32px 0 34px}
-.bc{display:flex;align-items:center;gap:10px;font-size:14px;color:#5B6470;margin:0 0 38px;min-height:32px}.bc a{color:#5B6470;text-decoration:none}.bc a:hover{color:#FF444F}.bc b{font-weight:500;color:#2C2C2C}.bc .nwl-i{width:13px;height:13px;color:#A4ABB3}
-.hero h1{margin:0;font:900 36px/1.2 Roboto;color:#101010}.hero p{margin:8px 0 0;font:300 16px/1.45 Roboto;color:#5D5D5D}
-.nwl{max-width:min(1320px,calc(100vw - 96px));--nwl-nav:61px;--nwl-top:76px}
+.hero{background:linear-gradient(#fff,#FAFAFA);margin-bottom:16px}.hero .w{padding:18px 0 16px}
+.bc{display:flex;align-items:center;gap:10px;font-size:14px;color:#5B6470;margin:0 0 8px;min-height:20px}.bc:empty{display:none}.bc a{color:#5B6470;text-decoration:none}.bc a:hover{color:#FF444F}.bc b{font-weight:500;color:#2C2C2C}.bc .nwl-i{width:13px;height:13px;color:#A4ABB3}
+.hero h1{margin:0;font:900 32px/1.2 Roboto;color:#101010}.hero p{margin:4px 0 0;font:300 16px/1.45 Roboto;color:#5D5D5D}
+.nwl{max-width:min(1320px,calc(100vw - 96px));--nwl-nav:61px;--nwl-top:76px}@media(min-width:992px){.nwl .nwl-chips{margin-bottom:10px}.nwl .nwl-bar{margin-bottom:12px}}
 .fit{margin:-2px 12px 8px;font:500 13px/1.3 Roboto;color:#FF444F}
 .nwl-card .nwl-hf{margin:0 12px 6px}.nwl-card .nwl-hp{margin:4px 12px 0}.nwl-card .nwl-tags:empty{margin:0 0 14px}
 .nwl-card .nwl-type{margin-top:12px}
@@ -295,7 +295,7 @@ body{margin:0;background:#fff;font-family:Roboto,system-ui,sans-serif;color:#2C2
 .nwl-lab b{cursor:pointer}.nwl-hpop .nwl-type{margin-top:0}
 .ft{border-top:1px solid #E3E5E8;margin-top:24px;padding:24px 0 40px;font-size:13px;color:#5B6470}
 .pt{position:relative;display:block;border-radius:8px;overflow:hidden;background:#0B0B0B;align-self:stretch}.pt img{display:block;width:100%;height:100%;object-fit:cover}.pt span{position:absolute;right:12px;top:12px;font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;background:rgba(11,11,11,.6);color:#fff}
-@media(max-width:991px){.w{max-width:none;margin:0 16px}.hd .w{padding:0;height:68px}.hd nav{display:none}.burger{display:flex}.hero .w{padding:10px 0 16px}.hero{margin-bottom:16px}.bc{margin-bottom:12px}.hero h1{font-size:20px}.hero p{font-size:14px;margin-top:4px}.nwl{max-width:100vw}.row4{display:flex;overflow-x:auto;gap:12px;margin-right:-16px;padding-right:16px;scrollbar-width:none}.row4>*{flex:0 0 250px}.pt img{aspect-ratio:4/5;height:auto}}
+@media(max-width:991px){.w{max-width:none;margin:0 16px}.hd .w{padding:0;height:68px}.hd nav{display:none}.burger{display:flex}.hero .w{padding:10px 0 16px}.hero{margin-bottom:12px}.bc{margin-bottom:6px}.hero h1{font-size:20px}.hero p{font-size:14px;margin-top:4px}.nwl{max-width:100vw}.row4{display:flex;overflow-x:auto;gap:12px;margin-right:-16px;padding-right:16px;scrollbar-width:none}.row4>*{flex:0 0 250px}.pt img{aspect-ratio:4/5;height:auto}}
 @media(min-width:600px) and (max-width:991px){.hero h1{font-size:28px}}
 </style></head><body>
 <div class="mk"><div><span>Mock-up</span><a href="?page=front" data-pg="front">Front page</a><a href="?page=barcelona" data-pg="barcelona">Barcelona page</a></div></div>
@@ -410,15 +410,15 @@ function card(h,i){var n=rooms(h).length;return '<a class="nwl-card" target="_bl
  (h.md?'<div class="nwl-hf">'+ico(I.clock)+'Minimum stay '+h.md+' days</div>':'')+'<div class="nwl-hp">'+price(h)+'</div><div class="nwl-tags">'+tags(h)+'</div></a>'}
 var PT=['https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f236/6b23d0b50090032126fb3482_Ubigi_summer_640x800.png'];
 function chips(){return CH.filter(function(c){return H.some(function(h){return c.home?c.home(h):h.r.some(c.room)})}).map(function(c){var on=!!S.chips[c.k];return '<button type="button" class="nwl-chip'+(on?' on':'')+'" data-k="'+c.k+'" aria-pressed="'+on+'">'+ico(on?I.check:c.i)+c.n+'</button>'}).join('')}
-var open=false;
+var open=false,AM=9;
 function areas(){var c={};H.forEach(function(h){var k=FRONT?h.g:h.l;if(k)c[k]=(c[k]||0)+1});
  var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]||(a<b?-1:1)}),x='<button type="button" class="nwl-ach'+(S.loc===null?' on':'')+'" data-a="">'+(FRONT?'All cities':'All areas')+' <i>'+H.length+'</i></button>';
- ks.forEach(function(k,i){x+='<button type="button" class="nwl-ach'+(i>8&&S.loc!==k&&!open?' nwl-ax':'')+(S.loc===k?' on':'')+'" data-a="'+esc(k)+'">'+esc(k)+' <i>'+c[k]+'</i></button>'});
- if(ks.length>9)x+='<button type="button" class="nwl-ach nwl-amore">'+(open?'Fewer areas':'+'+(ks.length-9)+' more')+'</button>';return x}
+ ks.forEach(function(k,i){x+='<button type="button" class="nwl-ach'+(i>=AM&&S.loc!==k&&!open?' nwl-ax':'')+(S.loc===k?' on':'')+'" data-a="'+esc(k)+'">'+esc(k)+' <i>'+c[k]+'</i></button>'});
+ if(ks.length>AM)x+='<button type="button" class="nwl-ach nwl-amore">'+(open?'Fewer areas':'+'+(ks.length-AM)+' more')+'</button>';return x}
 var maps={};
 function draw(fit){
  var l=list(),nr=l.reduce(function(a,h){return a+rooms(h).length},0);
- $('areas').innerHTML=areas();$('chips').innerHTML=$('chips2').innerHTML=chips();
+ AM=9;$('areas').innerHTML=areas();if(innerWidth>991&&!open)while(AM>3&&$('areas').offsetHeight>40){AM--;$('areas').innerHTML=areas()}$('chips').innerHTML=$('chips2').innerHTML=chips();
  $('count').innerHTML='<b>'+l.length+'</b> '+(l.length===1?'home':'homes')+(filtering()&&l.length?', <b>'+nr+'</b> '+(nr===1?'room fits':'rooms fit'):'');
  $('cap').classList.toggle('on',S.cap!==null);$('cap').textContent=S.cap===null?'Monthly price':'Up to '+eur(S.cap);$('capv').textContent=S.cap===null?'Any price':eur(S.cap);
  $('mv').classList.toggle('on',!!S.mv);
@@ -442,7 +442,7 @@ function pins(l,fit){Object.keys(maps).forEach(function(id){var M=maps[id],m=M.m
 document.querySelectorAll('[data-pg]').forEach(function(a){a.classList.toggle('on',(a.dataset.pg==='front')===FRONT)});
 $('h1').textContent=FRONT?'Coliving for Digital Nomads':'Coliving in Barcelona, Spain';
 $('sub').textContent=FRONT?'Rent a room by the month in a shared home, with places to work nearby.':'Rent a room by the month in a shared home, with cafes and coworking spaces nearby.';
-$('bc').innerHTML=FRONT?'<b>Coliving</b>':'<a href="?page=front">Coliving</a>'+ico('M9 6l6 6l-6 6')+'<b>Barcelona</b>';
+$('bc').innerHTML=FRONT?'':'<a href="?page=front">Coliving</a>'+ico('M9 6l6 6l-6 6')+'<b>Barcelona</b>';
 var W='https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f2d6/';
 $('extra').innerHTML=FRONT?'<h2>Coliving by city</h2><p class="s">Every home, with its rooms, prices and free dates.</p><div class="row4">'+['Barcelona','Ericeira','Madeira'].map(function(c){var a=ALL.filter(function(h){return h.g===c}),f=a.filter(function(h){return h.n==='Haaus Urgell'})[0]||a[0],p=[].concat.apply([],a.map(function(h){return h.r.map(function(r){return +r.p||0})})).filter(Boolean);
   return '<a class="nwl-card" '+(c==='Barcelona'?'href="?page=barcelona"':'data-city="'+c+'" href="#"')+'><div class="nwl-ph">'+pic(f)+'</div><div class="nwl-type">'+(c==='Barcelona'?'Spain':'Portugal')+'</div><h3 class="nwl-name">'+c+'</h3><div class="nwl-hf">'+ico(BED)+a.length+(a.length===1?' home':' homes')+'</div><div class="nwl-hp" style="margin-bottom:14px">'+(p.length?'<b>From '+eur(Math.min.apply(null,p))+'</b> a month':'Ask for prices')+'</div></a>'}).join('')+'</div>'
