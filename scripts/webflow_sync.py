@@ -3813,6 +3813,8 @@ if queued:
         old = v.get('website_prepared') or {}
         place = col_places.get(v['id']) if v.get('type') == 'coliving' else None
         if place and not place.get('region_id'):
+            if v.get('google_place_id'):
+                v = fresh_google(v)  # its rating, as every other home
             coliving_without_region(v, place)
             continue
         if not v.get('google_place_id') and not (
