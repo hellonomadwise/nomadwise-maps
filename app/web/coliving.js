@@ -34,6 +34,12 @@ window.__nwColiving = function (raw, A) {
     '.nwc-page .left-column .modal-more-div,.nwc-page .left-column .modal-filtertag-div,.nwc-page .left-column .div-block-77,.nwc-page .left-column .buttons-wrapper,.nwc-page .nwp-bar,.nwc-page .nwv2-hrs,.nwc-page .nwv2-hrs-card,.nwc-page .nwv2-work,.nwc-page .cafe-coworking-wrapper,.nwc-page .google-rating-wrapper{display:none !important}' +
     '.nwc-d,.nwc-d *{box-sizing:border-box}.nwc-kind{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 4px;font-size:15px;color:#2C2C2C}.nwc-kind span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:8px;background:#FFF1F2;font-weight:500}.nwc-kind svg{flex:0 0 17px;width:17px;height:17px;color:#FF444F}.nwc-f label small{display:block;margin:6px 0 0;font-size:12.5px;font-weight:400;color:#5B636E}' +
     '.nwv2-stick .nwv2-claim{text-align:left!important;padding:0 19px;line-height:1.6}.nwv2-claim a:first-of-type::before{content:"\\A";white-space:pre}' +
+    '.nwc-in1{display:flex;gap:16px}.nwc-tx{min-width:0}.nwc-ph{position:relative;flex:0 0 172px;height:129px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#EEF0F2;cursor:pointer}.nwc-ph img{width:100%;height:100%;object-fit:cover;display:block}.nwc-ph i,.nwc-ct{position:absolute;right:8px;bottom:8px;padding:4px 8px;border-radius:8px;background:rgba(44,44,44,.88);color:#fff;font:500 12px/1.4 Roboto,sans-serif}.nwc-ph:hover i{background:#FF444F}' +
+    '.nwc-g{max-width:1000px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px}.nwc-big{position:relative;aspect-ratio:4/3;max-height:62vh;width:100%;border-radius:8px;overflow:hidden;background:#EEF0F2}.nwc-big img{width:100%;height:100%;object-fit:cover;display:block}.nwc-ct{right:12px;bottom:12px;font-size:13px}' +
+    '.nwc-ar{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:8px;background:#fff;color:#2C2C2C;display:flex;align-items:center;justify-content:center;cursor:pointer}.nwc-ar svg{width:20px;height:20px}.nwc-ar:hover{color:#FF444F}.nwc-ar.nx{right:12px}.nwc-ar.pv{left:12px}' +
+    '.nwc-th{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 0}.nwc-th button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#EEF0F2;aspect-ratio:4/3;cursor:pointer}.nwc-th button.on{border-color:#FF444F}.nwc-th img{width:100%;height:100%;object-fit:cover;display:block}' +
+    '.nwc-gt{padding:36px 8px 8px 0}.nwc-gt h2{margin:0 0 14px}.nwc-gt ul{list-style:none;margin:0;padding:0}.nwc-gt li{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:15px}.nwc-gt li svg{flex:0 0 17px;width:17px;height:17px;color:#FF444F}.nwc-gpr{margin:18px 0 14px;font-size:14px;color:#5B636E}.nwc-gpr b{font-size:26px;color:#2C2C2C}' +
+    '@media (max-width:767px){.nwc-in1{display:block}.nwc-ph{display:block;width:calc(100% + 32px);height:auto;aspect-ratio:16/10;margin:-16px -16px 14px;border-radius:8px 8px 0 0}.nwc-g{display:block;padding:12px}.nwc-g .nwc-c{top:20px;right:20px;z-index:2;border-radius:8px;background:#fff;line-height:1}.nwc-big{max-height:none}.nwc-gt{padding:16px 4px 4px}.nwc-gt h2{margin:0 0 12px}.nwc-gpr{margin:14px 0 12px}}' +
     '.nwc-bar{display:none}@media (min-width:768px){#rooms.nwc{padding-top:28px}}@media (max-width:767px){.nwc h2{font-size:17px}.nwc ul.nwc-in{grid-template-columns:1fr}.nwc-t{border:0;border-radius:0;overflow:visible}.nwc-t .nwc-hd{display:none}.nwc-r{display:block;margin:0 0 12px;padding:16px;border:1px solid #E3E5E8 !important;border-radius:8px}.nwc-r>div{padding:0;border:0 !important}.nwc-all .nwc-x{display:block}.nwc-x{display:none}' +
     '.nwc-pr{margin:12px 0 0;padding:12px 14px 4px !important;border-radius:8px 8px 0 0;background:#F7F8FA}.nwc-pr b{display:inline;font-size:22px}.nwc-bt{padding:8px 14px 14px !important;border-radius:0 0 8px 8px;background:#F7F8FA}.nwc-f{grid-template-columns:1fr}.nwc-d{padding:20px 16px}' +
     '.nwc-bar{position:fixed;left:0;right:0;bottom:0;z-index:1001;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E3E5E8;font:400 13px/1.35 Roboto,sans-serif;color:#5B636E}.nwc-bar b{display:block;font-size:16px;color:#2C2C2C}.nwc-bar .nwv2-go{white-space:nowrap}body.nwc-page{padding-bottom:76px;--nw-chat-lift:66px}}';
@@ -75,10 +81,13 @@ window.__nwColiving = function (raw, A) {
     '</ul><button type="button" class="nwv2-go">Ask about a room</button>';
   host.insertBefore(pick, host.firstChild);
 
+  // Wix keeps the full photo; ask it for the size we show.
+  var pic = function (u, w, h) { return /static\.wixstatic\.com\/media\/[^\/]+$/.test(u) ? u + '/v1/fill/w_' + w + ',h_' + h + ',q_85/room.jpg' : u; };
+  var shots = function (r) { return Array.isArray(r.photos) ? r.photos : []; };
   var sec = D.createElement('section'); sec.className = 'nwc nwp'; sec.id = 'rooms';
   var rows = R.map(function (r, i) {
-    return '<div class="nwc-r' + (i > 4 ? ' nwc-x' : '') + '"><div><h3>' + esc(r.name) + '</h3><ul>' + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) +
-      '</ul></div><div class="nwc-pr"><b>' + esc(cash(r)) + '</b> <small>a month</small></div><div class="nwc-bt"><button type="button" class="nwc-b" data-i="' + i + '" aria-label="Ask about ' + esc(r.name) + '">Ask</button></div></div>';
+    return '<div class="nwc-r' + (i > 4 ? ' nwc-x' : '') + '"><div class="nwc-in1">' + (shots(r).length ? '<button type="button" class="nwc-ph" data-i="' + i + '" aria-label="See photos of ' + esc(r.name) + '"><img src="' + esc(pic(shots(r)[0], 688, 516)) + '" alt="' + esc(r.name) + ' at ' + esc(name) + '" loading="lazy" decoding="async"><i>' + shots(r).length + (shots(r).length === 1 ? ' photo' : ' photos') + '</i></button>' : '') + '<div class="nwc-tx"><h3>' + esc(r.name) + '</h3><ul>' + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) +
+      '</ul></div></div><div class="nwc-pr"><b>' + esc(cash(r)) + '</b> <small>a month</small></div><div class="nwc-bt"><button type="button" class="nwc-b" data-i="' + i + '" aria-label="Ask about ' + esc(r.name) + '">Ask</button></div></div>';
   }).join('');
   sec.innerHTML = (c.shared.length ? '<section class="nwc"><h2>Shared spaces</h2><div class="nwc-tags">' + c.shared.map(function (t) { return '<span>' + IC.ok + esc(t) + '</span>'; }).join('') + '</div></section>' : '') +
     (c.about ? '<section class="nwc"><h2>About ' + esc(name) + '</h2><p>' + esc(c.about) + '</p>' + (c.stay_note ? '<p>' + esc(c.stay_note) + '</p>' : '') + '</section>' : '') +
@@ -89,7 +98,7 @@ window.__nwColiving = function (raw, A) {
   host.insertBefore(sec, pick.nextSibling);
   var more = q('.nwc-more', sec);
   if (more) more.addEventListener('click', function () { var on = sec.classList.toggle('nwc-all'); more.textContent = on ? 'Show fewer rooms' : 'Show all ' + R.length + ' rooms'; });
-  sec.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.nwc-b'); if (b) open(b.getAttribute('data-i'), b); });
+  sec.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.nwc-b'); if (b) return open(b.getAttribute('data-i'), b); var g = e.target.closest && e.target.closest('.nwc-ph'); if (g) gallery(+g.getAttribute('data-i'), g); });
   q('.nwv2-go', pick).addEventListener('click', function () { open('', this); });
   A.V2.go = function () { open('', null); };
   var bar = D.createElement('div'); bar.className = 'nwc-bar';
@@ -99,6 +108,46 @@ window.__nwColiving = function (raw, A) {
   [function () { A.steps(name); }, A.nearby, A.claim, A.mapSoon, A.wide].forEach(function (f) { try { f(); } catch (e) {} });
   setTimeout(function () { D.body.classList.add('nwv2-chat'); }, 30000);
   A.track('coliving_view', { slug: A.slug, preview: A.preview, rooms: R.length });
+
+  // One room's photos, large, with its facts and the button beside them.
+  function gallery(i, btn) {
+    if (q('.nwc-ov')) return;
+    var r = R[i], P = shots(r), n = 0, o = D.createElement('div'), x0 = null; o.className = 'nwc-ov';
+    var arrow = function (d) { return '<button type="button" class="nwc-ar ' + (d > 0 ? 'nx' : 'pv') + '" aria-label="' + (d > 0 ? 'Next' : 'Previous') + ' photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (d > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7') + '"/></svg></button>'; };
+    o.innerHTML = '<div class="nwc-d nwc-g" role="dialog" aria-modal="true" aria-label="Photos of ' + esc(r.name) + '"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><div class="nwc-gp"><div class="nwc-big"><img alt=""><span class="nwc-ct"></span>' + (P.length > 1 ? arrow(-1) + arrow(1) : '') + '</div>' +
+      (P.length > 1 ? '<div class="nwc-th">' + P.map(function (u, k) { return '<button type="button" data-k="' + k + '" aria-label="Photo ' + (k + 1) + '"><img src="' + esc(pic(u, 240, 180)) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div class="nwc-gt"><h2>' + esc(r.name) + '</h2><ul>' + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) + li('clock', stay) + '</ul><div class="nwc-gpr"><b>' + esc(cash(r)) + '</b> a month, bills included</div><button type="button" class="nwv2-go">Ask about this room</button></div></div>';
+    D.body.appendChild(o);
+    var big = q('.nwc-big img', o), th = [].slice.call(o.querySelectorAll('.nwc-th button'));
+    var show = function (k) {
+      n = (k + P.length) % P.length;
+      big.src = pic(P[n], 1280, 960); big.alt = r.name + ', photo ' + (n + 1);
+      q('.nwc-ct', o).textContent = (n + 1) + ' of ' + P.length;
+      th.forEach(function (b, z) { b.classList.toggle('on', z === n); });
+    };
+    var shut = function () { D.removeEventListener('keydown', key); o.remove(); if (btn && btn.focus) btn.focus(); };
+    var key = function (e) {
+      if (e.key === 'Escape') shut();
+      if (e.key === 'ArrowRight') show(n + 1);
+      if (e.key === 'ArrowLeft') show(n - 1);
+      if (e.key === 'Tab') { var t = [].slice.call(o.querySelectorAll('button')), a = D.activeElement; if (e.shiftKey && a === t[0]) { e.preventDefault(); t[t.length - 1].focus(); } else if (!e.shiftKey && a === t[t.length - 1]) { e.preventDefault(); t[0].focus(); } }
+    };
+    D.addEventListener('keydown', key);
+    o.addEventListener('mousedown', function (e) { if (e.target === o) shut(); });
+    o.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('nwc-c')) shut();
+      else if (b.classList.contains('nx')) show(n + 1);
+      else if (b.classList.contains('pv')) show(n - 1);
+      else if (b.hasAttribute('data-k')) show(+b.getAttribute('data-k'));
+      else { shut(); open(String(i), btn); }
+    });
+    var area = q('.nwc-big', o);
+    area.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    area.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 40) show(n + (d < 0 ? 1 : -1)); });
+    show(0); q('.nwc-c', o).focus();
+    A.track('coliving_photos_open', { slug: A.slug, room: r.name });
+  }
 
   function open(i, btn) {
     if (q('.nwc-ov')) return;
