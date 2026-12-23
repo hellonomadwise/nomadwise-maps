@@ -6902,7 +6902,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       ));
     }
 
-    return Padding(
+    // The full width, so it starts at the left like the steps below.
+    return Container(
+      width: double.infinity,
       padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
       child: Wrap(
         spacing: 6,
