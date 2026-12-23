@@ -12,6 +12,9 @@ on:
       dry:
         description: 'Read only, change nothing'
         default: 'false'
+      limit:
+        description: 'With dry: only about this many rooms'
+        default: ''
 
 permissions:
   contents: read
@@ -33,6 +36,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           DRY_RUN: ${{ github.event.inputs.dry }}
+          LIMIT: ${{ github.event.inputs.limit }}
         run: python3 scripts/coliving_refresh.py
       # The city pages take "from" prices and free dates from the build.
       - name: Refresh the city pages

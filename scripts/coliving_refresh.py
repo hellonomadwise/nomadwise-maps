@@ -51,6 +51,8 @@ def get(url, tries=4):
             if e.code in (404, 410):
                 return 404, ''
             WHY[f'http {e.code}'] = WHY.get(f'http {e.code}', 0) + 1
+            if WHY[f'http {e.code}'] == 1:
+                print('refused:', e.code, dict(e.headers), e.read(300))
             asked = e.headers.get('Retry-After') or ''
             wait = min(120, int(asked)) if asked.isdigit() else wait
         except Exception as e:  # noqa: BLE001
@@ -186,6 +188,8 @@ def main():
     rooms = [r for r in sb('coliving_rooms?select=id,venue_id,ref,name,price,size_m2,'
                            'free_from,status,source_url&order=ref&limit=1000')
              if r['venue_id'] in name and r['source_url']]
+    if os.environ.get('LIMIT') and dry:          # a quick look at how the site answers
+        rooms = rooms[::max(1, len(rooms) // int(os.environ['LIMIT']))]
     if not rooms:
         sys.exit('no rooms found')
 
