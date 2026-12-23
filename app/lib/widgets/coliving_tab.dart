@@ -221,8 +221,9 @@ class _ColivingTabState extends State<ColivingTab> {
   }
 
   static String _hint(String stage) => switch (stage) {
-        'ready' => 'These meet every must-have. Open one to see its rooms, '
-            'then approve it or turn it down.',
+        'ready' => 'These meet the must-haves (room size may still be to '
+            'confirm). Open one to see its rooms, then approve it or turn '
+            'it down.',
         'checked' => 'Something is missing or still to confirm. Open one to '
             'see what, and ask the home or decide.',
         'found' => 'Not looked at yet. Tick the ones Claude should check: it '
