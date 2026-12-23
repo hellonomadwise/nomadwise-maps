@@ -850,7 +850,7 @@
     if (S.area) return HOMES.filter(function (h) { return inBox([h.a, h.o], S.area); });
     return S.loc === null ? HOMES : HOMES.filter(function (h) { return plain(h.ln) === plain(S.loc); });
   }
-  function homeHref(h) { return h.s ? '/coworking/' + h.s : '/coworking/spain-barcelona-singular-cowork-gracia?coliving=' + h.k; }
+  function homeHref(h) { return h.u ? h.u : h.s ? '/coworking/' + h.s : '/coworking/spain-barcelona-singular-cowork-gracia?coliving=' + h.k; }
   function homeFree(h) {
     if (!h.f) return '';
     var d = new Date(), iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);

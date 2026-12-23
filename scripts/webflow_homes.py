@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Coliving homes -> the Coliving collection in Webflow (nomadwise.io/
+coliving/<slug>; Jonathan, 23 Dec 2026).
+
+Nomad Maps is the source. For every home that is on the site, or approved
+and waiting, this writes one Webflow item: heading, Google title and
+description, breadcrumb, five photos, website, and the page's words (about
+the home, what is shared and included, its rooms and prices), so search
+engines read the same facts the layout shows. An item is written only when
+something changed, and photos only when the photos changed.
+
+  * sync_settings 'coliving_address' {"live": false}: the collection is not
+    on the site yet. Items are made ready and nothing is published.
+  * {"live": true}: homes marked released are kept published, a home whose
+    Publish was pressed goes live, and the old copy of a home under
+    /coworking/ is taken down once its new page is up (kept as an archived
+    item, nothing is deleted).
+
+Runs after scripts/webflow_sync.py, which picks each home's region and
+address. Ends in a second when there is nothing to do.
+"""
+import datetime
+import hashlib
+import html
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import web_photos  # noqa: E402
+
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '').rstrip('/')
+SERVICE_KEY = os.environ.get('SUPABASE_SERVICE_ROLE_KEY', '')
+TOKEN = os.environ.get('WEBFLOW_API_TOKEN', '')
+HOMES = '6b2c399696085d6c04986f73'
+OLD, OLD_IMAGES = '65fa86d0e0379bf78d52448d', '65fa86d0e0379bf78d52451b'
+REGIONS, LOCATIONS = '660a67b0318bdc118b67a3e5', '65fa86d0e0379bf78d52451c'
+COUNTRIES = '660a654b9f17e25bfb2500bd'
+MIN_PHOTOS = 3
+MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+report = {'made': [], 'changed': [], 'published': [], 'moved': [], 'same': 0, 'errors': []}
+e = html.escape
+
+
+def call(url, headers, method='GET', body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(
+                    url, data=data, method=method,
+                    headers=dict(headers, **{'Content-Type': 'application/json'})), timeout=60) as r:
+                t = r.read().decode()
+                return json.loads(t) if t else None
+        except urllib.error.HTTPError as x:
+            if x.code == 429 and attempt < 3:
+                time.sleep(15 * (attempt + 1))
+                continue
+            raise RuntimeError(f'{x.code} {x.read().decode()[:300]}') from None
+
+
+def sb(path, method='GET', body=None):
+    return call(f'{SUPABASE_URL}/rest/v1/{path}',
+                {'apikey': SERVICE_KEY, 'Authorization': f'Bearer {SERVICE_KEY}',
+                 'Prefer': 'return=minimal' if method == 'PATCH' else 'return=representation'}, method, body)
+
+
+def wf(path, method='GET', body=None):
+    time.sleep(0.6)     # well under Webflow's limit a minute
+    return call('https://api.webflow.com/v2' + path,
+                {'Authorization': f'Bearer {TOKEN}', 'accept': 'application/json'}, method, body)
+
+
+_items = {}
+
+
+def fields_of(coll, item):
+    if not item:
+        return {}
+    if item not in _items:
+        _items[item] = (wf(f'/collections/{coll}/items/{item}') or {}).get('fieldData') or {}
+    return _items[item]
+
+
+def day(d):
+    y, m, dd = str(d)[:10].split('-')
+    return f'{int(dd)} {MONTHS[int(m) - 1]} {y}'
+
+
+def money(p, cur):
+    n = float(p)
+    t = f'{n:,.0f}' if n == int(n) else f'{n:,.2f}'
+    return ('€' if cur == 'EUR' else '£' if cur == 'GBP' else '$' if cur == 'USD' else f'{cur} ') + t
+
+
+def words(v, h, rooms):
+    """The page's words, the same facts the layout draws."""
+    out = []
+
+    def ul(title, items):
+        if items:
+            out.append(f'<h2>{e(title)}</h2><ul>' + ''.join(f'<li>{e(str(x))}</li>' for x in items) + '</ul>')
+    if h.get('about'):
+        out.append(f"<h2>About {e(v['name'])}</h2><p>{e(h['about'])}</p>"
+                   + (f"<p>{e(h['stay_note'])}</p>" if h.get('stay_note') else ''))
+    if h.get('min_stay_days'):
+        out.append(f"<p>Minimum stay {h['min_stay_days']} days.</p>")
+    ul('Shared spaces', h.get('shared'))
+    ul('Included in the rent', h.get('included'))
+    lines = []
+    for r in rooms:
+        bits = [r['name']]
+        if r.get('size_m2'):
+            bits.append(f"{float(r['size_m2']):g} m²")
+        if r.get('bathroom'):
+            bits.append(r['bathroom'][:1].lower() + r['bathroom'][1:])
+        bits.append(money(r['price'], r['currency']) + ' a month' if r.get('price') is not None
+                    else 'price on request')
+        lines.append(', '.join(bits))
+    ul('Rooms and prices', lines)
+    if lines:
+        note = h.get('price_note') or ''
+        out.append(f"<p>Prices from {e(h.get('source_name') or 'the home')}"
+                   + (f", checked {day(h['checked_on'])}" if h.get('checked_on') else '') + '.'
+                   + (f' {e(note)}' if note else '') + '</p>')
+    return ''.join(out)
+
+
+def build(v, h, rooms):
+    rf = fields_of(REGIONS, v['webflow_region_id'])
+    lf = fields_of(LOCATIONS, v.get('webflow_location_id'))
+    country = rf.get('country') or lf.get('country')
+    cf = fields_of(COUNTRIES, country)
+    city, area = rf.get('name-label'), lf.get('name-label')
+    if not (city and cf.get('name')):
+        raise RuntimeError('no city or country in Webflow')
+    where = (f'{area}, ' if area else '') + city
+    n = v['name']
+    says = n if n.strip().lower().endswith('coliving') else f'{n}: Coliving'
+    flag = (cf.get('flag-icon') or {}).get('url')
+    pic = f'<img src="{e(flag)}" alt="" width="20" height="15"> ' if flag else ''
+    trail = [f"<a href=\"/country/{e(cf['slug'])}\">{pic}{e(cf.get('label') or cf['name'])}</a>",
+             f"<a href=\"/region/{e(rf['slug'])}\">{e(city)}</a>"]
+    if area:
+        trail.append(f"<a href=\"/locations/{e(lf['slug'])}\">{e(area)}</a>")
+    r_, c_ = v.get('google_rating_snapshot'), v.get('google_reviews_snapshot')
+    f = {'name': n, 'slug': v['webflow_slug'],
+         'h1-label': f'{says} in {where}', 'title-tag': f'{says} in {city}',
+         'meta-description': f'{n} is a coliving home in {where}. See its rooms, monthly prices, '
+                             'minimum stay and what is included in the rent.',
+         'breadcrumb': '<p>' + ' / '.join(trail + [e(n)]) + '</p>',
+         'body': words(v, h, rooms),
+         'google-rating': f'{float(r_):.1f} / ({int(c_)})' if r_ and c_ else None,
+         'website': v.get('website') or None,
+         'country': country, 'region': v['webflow_region_id'],
+         'location': v.get('webflow_location_id') or None}
+    return f, f'{n} in {where}'
+
+
+def take_down(v):
+    """The old copy under /coworking/: off the site and archived."""
+    cms = v['webflow_cms_id']
+    old = (wf(f'/collections/{OLD}/items/{cms}') or {}).get('fieldData') or {}
+    for coll, item in ((OLD, cms), (OLD_IMAGES, old.get('image-reference'))):
+        if not item:
+            continue
+        try:
+            wf(f'/collections/{coll}/items/{item}/live', 'DELETE')
+        except RuntimeError as x:
+            if not str(x).startswith(('404', '409')):
+                raise
+        wf(f'/collections/{coll}/items/{item}', 'PATCH', {'isArchived': True, 'isDraft': True})
+    sb(f"venues?id=eq.{v['id']}", 'PATCH', {'webflow_cms_id': None})
+
+
+def main():
+    if not (SUPABASE_URL and SERVICE_KEY and TOKEN):
+        print('webflow homes: a key is missing, nothing done')
+        return 0
+    setting = sb('sync_settings?key=eq.coliving_address&select=value') or []
+    if not setting:
+        print('webflow homes: waiting for migration 431')
+        return 0
+    live = (setting[0]['value'] or {}).get('live') is True
+    venues = sb('venues?type=eq.coliving&website_status=in.(released,published_hidden)&webflow_slug=not.is.null'
+                '&website_retired_at=is.null&select=id,name,website,website_photos,website_status,website_prepared,'
+                'webflow_slug,webflow_cms_id,webflow_region_id,webflow_location_id,google_rating_snapshot,'
+                'google_reviews_snapshot,website_publish_requested_at&order=name') or []
+    homes = {h['venue_id']: h for h in sb('coliving_homes?select=*') or []}
+    rooms = {}
+    for r in sb('coliving_rooms?status=eq.live&select=venue_id,name,size_m2,price,currency,bathroom,free_from,ref'
+                '&order=price.asc.nullslast,ref.asc&limit=5000') or []:
+        rooms.setdefault(r['venue_id'], []).append(r)
+    shots = web_photos.WebPhotos(SUPABASE_URL, SERVICE_KEY)
+    now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()  # noqa: E731
+    for v in venues:
+        h = homes.get(v['id'])
+        if not h or not v.get('webflow_region_id'):
+            continue
+        try:
+            f, alt = build(v, h, rooms.get(v['id'], []))
+            urls = [u for u in v.get('website_photos') or [] if str(u).startswith('http')][:5]
+            if len(urls) < MIN_PHOTOS:
+                raise RuntimeError(f'only {len(urls)} photos')
+            digest = lambda x: hashlib.sha256(json.dumps(x, sort_keys=True).encode()).hexdigest()[:24]  # noqa: E731
+            fh, ph = digest(f), digest(urls)
+            item = h.get('webflow_item_id')
+            if ph != h.get('webflow_photo_hash') or not item:
+                for n in range(1, 6):
+                    f[f'image-{n}'] = ({'url': shots.convert(urls[n - 1], v['webflow_slug']),
+                                        'alt': alt if n == 1 else f'{alt}, photo {n}'}
+                                       if n <= len(urls) else None)
+            wrote = False
+            if not item:
+                item = (wf(f'/collections/{HOMES}/items', 'POST',
+                           {'isDraft': v['website_status'] != 'released', 'isArchived': False,
+                            'fieldData': {k: x for k, x in f.items() if x is not None}}) or {}).get('id')
+                if not item:
+                    raise RuntimeError('Webflow gave no id')
+                sb(f"coliving_homes?venue_id=eq.{v['id']}", 'PATCH', {'webflow_item_id': item})
+                report['made'].append(v['name'])
+                wrote = True
+            elif fh != h.get('webflow_hash') or ph != h.get('webflow_photo_hash'):
+                wf(f'/collections/{HOMES}/items/{item}', 'PATCH', {'fieldData': f})
+                report['changed'].append(v['name'])
+                wrote = True
+            if wrote:
+                sb(f"coliving_homes?venue_id=eq.{v['id']}", 'PATCH',
+                   {'webflow_hash': fh, 'webflow_photo_hash': ph, 'webflow_synced_at': now()})
+            else:
+                report['same'] += 1
+            asked = v['website_status'] == 'published_hidden' and v.get('website_publish_requested_at')
+            if v['website_status'] == 'published_hidden' and not asked:
+                # Ready to go live: the app shows Publish.
+                prep = dict(v.get('website_prepared') or {})
+                if not (prep.get('webflow_check') or {}).get('ok'):
+                    prep['webflow_check'] = {'ok': True, 'issues': [], 'photos': len(urls),
+                                             'listing_name': v['name'], 'checked_at': now()}
+                    sb(f"venues?id=eq.{v['id']}", 'PATCH', {'website_prepared': prep})
+                continue
+            if not live:
+                continue
+            if wrote or asked or not h.get('webflow_live_at'):
+                wf(f'/collections/{HOMES}/items/publish', 'POST', {'itemIds': [item]})
+                sb(f"coliving_homes?venue_id=eq.{v['id']}", 'PATCH', {'webflow_live_at': now()})
+                report['published'].append(v['name'])
+            if asked:
+                prep = dict(v.get('website_prepared') or {})
+                prep['webflow_check'] = {'ok': True, 'issues': [], 'photos': len(urls), 'published': True,
+                                         'published_at': now(), 'checked_at': now()}
+                sb(f"venues?id=eq.{v['id']}", 'PATCH',
+                   {'website_status': 'released', 'website_synced_at': now(),
+                    'website_publish_requested_at': None, 'website_prepared': prep})
+            if v.get('webflow_cms_id'):
+                take_down(v)
+                report['moved'].append(v['name'])
+        except Exception as x:  # noqa: BLE001
+            report['errors'].append(f"{v['name']}: {str(x)[:250]}")
+    print(json.dumps(report, indent=1, ensure_ascii=False))
+    return 1 if report['errors'] else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

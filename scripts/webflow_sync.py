@@ -518,6 +518,11 @@ if not PUSH_ONLY:
         elif cms_id in by_cms:
             venue, how = by_cms[cms_id], 'matched_by_cms_id'
 
+        if (f.get('cafe-or-coworking') and f.get('cafe-or-coworking') == option_coliving()
+                or venue and venue.get('type') == 'coliving'):
+            # A coliving home has its own collection since 23 Dec 2026
+            # (scripts/webflow_homes.py); its old copy here says nothing.
+            continue
         if venue and (venue.get('id') is None or venue['id'] in claimed):
             # Already handled this run (a second Webflow item pointing at
             # the same place, or a place queued for insertion just above).
@@ -595,6 +600,7 @@ if not PUSH_ONLY:
     # Previously imported venues whose Webflow item is gone entirely.
     gone = [v for v in venues
             if v.get('webflow_cms_id') and v['webflow_cms_id'] not in seen_cms
+            and v.get('type') != 'coliving'
             and v.get('website_status') not in ('removed', 'retired')]
 
     # ------------------------------------------------------------- writes
@@ -643,7 +649,7 @@ if not PUSH_ONLY:
                 r'<loc>\s*https?://(?:www\.)?nomadwise\.io/'
                 + path + r'/([^<\s]+?)\s*</loc>', xml))
 
-        in_map = slugs_under('coworking')
+        in_map = slugs_under('coworking') | slugs_under('coliving')
         report['sitemap_entries'] = len(in_map)
         if in_map:
             released = sb_all('venues?website_status=eq.released'
@@ -1196,7 +1202,8 @@ def preview_of(v, fields, region, loc, country_name, kind, photos):
              ('24h access', '24hr-member-access')]
     return {
         'slug': fields['slug'],
-        'url': f"https://www.nomadwise.io/coworking/{fields['slug']}",
+        'url': 'https://www.nomadwise.io/' + ('coliving' if v.get('type') == 'coliving'
+                                              else 'coworking') + f"/{fields['slug']}",
         'region': region['fieldData'].get('name-label'),
         'region_id': region['id'],
         'location': (loc['fieldData'].get('name-label') if loc else None),
@@ -1256,7 +1263,7 @@ report['awaiting_approval'] = []
 if PUSH_ONLY:
     try:
         hidden = sb_all('venues?website_status=eq.published_hidden'
-                        '&webflow_cms_id=not.is.null'
+                        '&webflow_cms_id=not.is.null&type=neq.coliving'
                         '&select=id,name,webflow_cms_id')
     except Exception as e:  # noqa: BLE001
         report['errors'].append(f'hidden read: {e}')
@@ -1382,7 +1389,7 @@ def publish_draft(v, check):
 if PUSH_ONLY:
     try:
         drafts = sb_all('venues?website_status=eq.published_hidden'
-                        '&webflow_cms_id=not.is.null'
+                        '&webflow_cms_id=not.is.null&type=neq.coliving'
                         '&select=id,name,webflow_cms_id,webflow_slug,'
                         'google_place_id,website_prepared,'
                         'website_publish_requested_at')
@@ -3768,13 +3775,6 @@ if queued:
                                          'location', 'why', 'alt')
                 if note.get(k) is not None}
 
-        if v.get('type') == 'coliving' and not option_coliving():
-            save_prepared(v, dict(prepared, error='needs_coliving_choice',
-                                  why='Add "Coliving" to the "Cafe or '
-                                      'Coworking Space" field in Webflow '
-                                      'first.'))
-            continue
-
         if v.get('website_approved_at'):
             # Approved in the app: what the founder saw is what is
             # made (fresh facts, the same slug and place). Never
@@ -3809,6 +3809,19 @@ if queued:
                         fields.get('discount-available-2'), True)
             except Exception:  # noqa: BLE001
                 pass
+            if v.get('type') == 'coliving':
+                # The page itself is made in the Coliving collection by
+                # scripts/webflow_homes.py, which runs straight after this.
+                sb(f"venues?id=eq.{v['id']}", method='PATCH',
+                   body={'webflow_slug': slug_, 'website_prepared': prepared,
+                         'webflow_region_id': region['id'],
+                         'webflow_location_id': loc['id'] if loc else None,
+                         'website_status': 'published_hidden',
+                         'website_synced_at': now},
+                   prefer='return=minimal')
+                report['created_on_site'].append(
+                    {'name': v['name'], 'slug': slug_, 'photos': len(photos)})
+                continue
             try:
                 create_listing(v, fields, slug_, where)
             except urllib.error.HTTPError as e:

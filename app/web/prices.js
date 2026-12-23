@@ -27,7 +27,9 @@
   var KEY = '__NW_SUPABASE_KEY__';
   if (URL_.indexOf('__') === 0 || KEY.indexOf('__') === 0) return;
   if (window.__nwPrices) return;
-  var m = /^\/coworking\/([a-z0-9-]+)\/?$/i.exec(location.pathname || '');
+  // A coliving home has its own address, /coliving/<slug>, and a lighter
+  // Webflow page (23 Dec 2026); the layout is coliving.js on both.
+  var m = /^\/(?:coworking|coliving)\/([a-z0-9-]+)\/?$/i.exec(location.pathname || '');
   // An area page ("Meeting rooms in Shoreditch", /workspace/<slug>):
   // each Request button opens this same pop-up on the area page itself,
   // for that space and price (Jonathan, 22 Nov 2026). Sending goes
@@ -3895,7 +3897,7 @@
   function v2Photos(space) {
     if (document.querySelector('.nwv2-all-ph, .nwv2-ph, .nwv2-dg')) return;
     var list = [], seen = {};
-    [].slice.call(document.querySelectorAll('.gallery__component img.gallery__image, .image-div-mobile .w-slide img')).forEach(function (im) {
+    [].slice.call(document.querySelectorAll('.gallery__component img.gallery__image, .image-div-mobile .w-slide img, [data-cl=photos] > img')).forEach(function (im) {
       var s = im.getAttribute('src') || '';
       if (!/^https:\/\//i.test(s) || seen[s]) return;
       if (im.classList.contains('w-dyn-bind-empty') || (im.closest && im.closest('.w-condition-invisible'))) return;
@@ -4063,7 +4065,7 @@
     // photos): our own grid over the slider's place.
     var host = (grid && grid.parentElement) || document.querySelector('.div-block-212');
     var gridOff = !grid || grid.classList.contains('w-condition-invisible');
-    if (host && gridOff && host.querySelector('.w-slider')) {
+    if (host && gridOff && (host.querySelector('.w-slider') || host.getAttribute('data-cl') === 'photos')) {
       var dg = document.createElement('div');
       dg.className = 'nwv2-dg n' + n;
       var dh = '';

@@ -16,6 +16,24 @@ window.__nwColiving = function (raw, A) {
   // A home that prices by quote (Luzia, 23 Dec 2026) says so; nothing is ever worked out from a nightly price.
   var pm = function (r) { return r.price == null ? '' : ' a month'; };
   var host = q('.left-column .div-block-80'); if (!host) return;
+  // A home's own page (/coliving/<slug>, 23 Dec 2026) carries its name,
+  // photos and words from Webflow; the parts the shared layout works on
+  // are added here: the map, the claim link and the website row.
+  var OWN = !A.preview && !!q('[data-cl=page]'), side = q('.listings-5th-col.directory');
+  if (OWN) {
+    var mapAt = 'https://www.google.com/maps?q=' + raw.lat + ',' + raw.lng + '&z=16&output=embed';
+    ['map-div-main', 'map-div-mobile'].forEach(function (k) {
+      var m = D.createElement('div'); m.className = k;
+      m.innerHTML = '<div><iframe title="Map of ' + esc(name) + '" loading="lazy" width="100%" style="border:0;display:block;width:100%" src="' + esc(mapAt) + '"></iframe></div>';
+      host.appendChild(m);
+    });
+    var cl = q('.claim-line-sidebar a'); if (cl) cl.href = 'https://nomadmaps.io/?claim=' + encodeURIComponent(A.slug) + '&from=' + encodeURIComponent(location.pathname);
+    var web = q('[data-cl=site]'), wh = web ? web.getAttribute('href') || '' : '';
+    if (side && /^https?:/i.test(wh)) {
+      var pw = D.createElement('div'); pw.className = 'place_wrapper';
+      pw.innerHTML = '<div class="modal-link-circles-container-5th"><a href="' + esc(wh) + '" rel="nofollow noopener"></a></div>'; side.appendChild(pw);
+    }
+  }
 
   A.styles();
   var st = D.createElement('style');
@@ -44,9 +62,10 @@ window.__nwColiving = function (raw, A) {
     '@media (max-width:767px){.nwc-in1{display:block}.nwc-ph{display:block;width:calc(100% + 32px);height:auto;aspect-ratio:16/10;margin:-16px -16px 14px;border-radius:8px 8px 0 0}.nwc-g{display:block;padding:12px}.nwc-g .nwc-c{top:20px;right:20px;z-index:2;border-radius:8px;background:#fff;line-height:1}.nwc-big{max-height:none}.nwc-gt{padding:16px 4px 4px}.nwc-gt h2{margin:0 0 12px}.nwc-gpr{margin:14px 0 12px}}' +
     '.nwc-bar{display:none}@media (min-width:768px){#rooms.nwc{padding-top:28px}}@media (max-width:767px){.nwc h2{font-size:17px}.nwc ul.nwc-in{grid-template-columns:1fr}.nwc-t{border:0;border-radius:0;overflow:visible}.nwc-t .nwc-hd{display:none}.nwc-r{display:block;margin:0 0 12px;padding:16px;border:1px solid #E3E5E8 !important;border-radius:8px}.nwc-r>div{padding:0;border:0 !important}.nwc-all .nwc-x{display:block}.nwc-x{display:none}' +
     '.nwc-pr{margin:12px 0 0;padding:12px 14px 4px !important;border-radius:8px 8px 0 0;background:#F7F8FA}.nwc-pr b{display:inline;font-size:22px}.nwc-bt{padding:8px 14px 14px !important;border-radius:0 0 8px 8px;background:#F7F8FA}.nwc-f{grid-template-columns:1fr}.nwc-d{padding:20px 16px}' +
-    '.nwc-bar{position:fixed;left:0;right:0;bottom:0;z-index:1001;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E3E5E8;font:400 13px/1.35 Roboto,sans-serif;color:#5B636E}.nwc-bar b{display:block;font-size:16px;color:#2C2C2C}.nwc-bar .nwv2-go{white-space:nowrap}body.nwc-page{padding-bottom:76px;--nw-chat-lift:66px}}';
+    '.nwc-bar{position:fixed;left:0;right:0;bottom:0;z-index:1001;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E3E5E8;font:400 13px/1.35 Roboto,sans-serif;color:#5B636E}.nwc-bar b{display:block;font-size:16px;color:#2C2C2C}.nwc-bar .nwv2-go{white-space:nowrap}body.nwc-page{padding-bottom:76px;--nw-chat-lift:66px}}' +
+    '.nwc-own [data-cl=photos]>img,.nwc-own [data-cl=site]{display:none!important}';
   D.head.appendChild(st);
-  D.body.classList.add('nwc-page', 'nwv2');
+  D.body.classList.add('nwc-page', 'nwv2'); if (OWN) D.body.classList.add('nwc-own');
   ['.div-block-136', '.left-column'].forEach(function (s) { var e = q(s); if (e) e.classList.add('nwv2'); });
 
   if (A.preview) {
@@ -111,6 +130,22 @@ window.__nwColiving = function (raw, A) {
   D.body.appendChild(bar); q('button', bar).addEventListener('click', function () { open('', this); });
 
   [function () { A.steps(name); }, A.nearby, A.claim, A.mapSoon, A.wide].forEach(function (f) { try { f(); } catch (e) {} });
+  // The partner banners: the same ones, in the same order, as the nearest
+  // cafe or coworking page in the same country, read from that page.
+  if (OWN && side && c.near) fetch('/coworking/' + c.near).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    var b = t && new DOMParser().parseFromString(t, 'text/html').querySelector('.listings-5th-col .w-dyn-list[data-advert-slot]:not(.is-hidden)');
+    if (!b) return;
+    b = D.importNode(b, true);
+    var big = window.matchMedia && matchMedia('(min-width:992px)').matches;
+    var wide = function (host, cls, src, alt) {
+      var im = b.querySelector('.w-dyn-item a[href*="' + host + '"] img'); if (!im) return;
+      im.closest('.w-dyn-item').classList.add(cls); im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = src; if (alt) im.alt = alt;
+      if (host === 'ubigi') D.body.classList.add('nw-ubigi');
+    };
+    wide('ubigi', 'nwv2-ubwide', 'https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f236/6b23d0ab0090032126fb316c_Ubigi_summer_740x420.png', 'Ubigi: one eSIM for 200+ destinations');
+    if (big) wide('safetywing.com', 'nwv2-widead', 'https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f2d6/6b082a12e4cbe2034361b684_0002-1992240321205237671.jpeg');
+    side.appendChild(b);
+  }).catch(function () {});
   setTimeout(function () { D.body.classList.add('nwv2-chat'); }, 30000);
   A.track('coliving_view', { slug: A.slug, preview: A.preview, rooms: R.length });
 
@@ -186,6 +221,7 @@ window.__nwColiving = function (raw, A) {
       if (A.preview) return done('This is where the request would send', 'This is a preview, so nothing was sent to ' + name + ' or saved.');
       var r = R[el.r.value], form = D.getElementById('wf-form-Research-Form'), box = form && form.closest('.w-form'), sorry = 'Sorry, that did not send. Please email spaces@nomadwise.io.';
       if (!box) return say(sorry);
+      var lf = OWN && form.querySelector('[name="Listing"]'); if (lf) lf.value = name;
       A.fillForm(form, window, ['Asking about: ' + (r ? r.name + (r.price == null ? '' : ' (' + cash(r) + ' a month)') : 'Any room'), 'Starting: ' + day(el.d.value), 'Staying: ' + el.l.value].concat(el.m.value.trim() ? ['', el.m.value.trim()] : [], ['', '(Sent from the room list on the page.)']).join('\n'));
       if (form.checkValidity && !form.checkValidity()) return say('Please check your name and email address.', el.e);
       var ok = q('.w-form-done', box), bad = q('.w-form-fail', box), t0 = Date.now(), on = function (x) { return x && getComputedStyle(x).display !== 'none'; };

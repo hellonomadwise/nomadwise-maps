@@ -189,7 +189,7 @@
   // the blog articles on the list kept in Nomad Maps.
   var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
   var core = path === '/' || path === '/about-us' ||
-    /^\/(coworking|country|region|locations)\/[^\/]+$/.test(path);
+    /^\/(coworking|coliving|country|region|locations)\/[^\/]+$/.test(path);
   var BLOG = !core && /^\/blog\/[a-z0-9-]+$/.test(path.toLowerCase());
   if (!core && !BLOG) return;
   window.__nwChat = true;
@@ -559,7 +559,7 @@
   // visitor who already has a chat going still sees it, so no
   // conversation is cut off.
   function mount() {
-    if (!state.token && /^\/coworking\/[a-z0-9-]+\/?$/i.test(location.pathname || '')) return;
+    if (!state.token && /^\/(coworking|coliving)\/[a-z0-9-]+\/?$/i.test(location.pathname || '')) return;
     document.body.appendChild(host);
     // A chat from the last day: one quiet look for anything new.
     var s = null;

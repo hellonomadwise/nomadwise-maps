@@ -208,7 +208,7 @@
     if (document.querySelector('.nwbc')) return;
     var path = location.pathname.replace(/\/$/, '');
     var listing = /^\/coworking\//.test(path);
-    var area = /^\/workspace\//.test(path);
+    var area = /^\/(workspace|coliving)\//.test(path);
     var wrap = area ? document.querySelector('[data-aw=crumb]')
       : document.querySelector('.product-pagination-wrap,.product-pagination-wrap-listings');
     if (!wrap) return;

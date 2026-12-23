@@ -38,6 +38,9 @@ SITE_ID = '64b6780f84d27e4bfd91f236'
 # The pop-up form on the Coworking template (Webflow's element id; the
 # form's own id changes with every publish, this one does not).
 FORM_ELEMENT_ID = '969a5db0-5224-a7b6-8a5e-1c5fadb9567a'
+# The same form on the coliving pages (/coliving/<slug>, 23 Dec 2026).
+HOME_FORM_ELEMENT_ID = '35a35f74-c3cd-9c98-80d9-9b84ca8a3820'
+POPUP_FORMS = (FORM_ELEMENT_ID, HOME_FORM_ELEMENT_ID)
 
 report = {'started': datetime.datetime.now(datetime.timezone.utc).isoformat(),
           'read': 0, 'filed': {}, 'contacts_checked': 0, 'contacts_found': 0,
@@ -135,12 +138,15 @@ else:
         report['errors'].append(f'known read: {str(e)[:200]}')
     offset, invalid = 0, 0
     popup_ids = set()  # every pop-up submission seen, so Outreach skips them
-    while offset < 5000:
+    forms = list(POPUP_FORMS)
+    while forms and offset < 5000:
         try:
             page = wf(f'/sites/{SITE_ID}/form_submissions',
-                      {'elementId': FORM_ELEMENT_ID, 'limit': 100, 'offset': offset})
+                      {'elementId': forms[0], 'limit': 100, 'offset': offset})
         except Exception as e:  # noqa: BLE001
             msg = str(e)
+            if forms[0] == HOME_FORM_ELEMENT_ID and msg.startswith(('400', '404')):
+                break   # the coliving pages are not on the site yet
             if msg.startswith('403') or msg.startswith('401'):
                 report['errors'].append(
                     'Webflow refused to list form submissions: the API token '
@@ -182,7 +188,8 @@ else:
         total = ((page or {}).get('pagination') or {}).get('total') or 0
         offset += 100
         if len(subs) < 100 or offset >= total:
-            break
+            forms.pop(0)
+            offset = 0
     new_ones = report['read'] - report['filed'].get('known', 0)
     if new_ones >= 3 and invalid == new_ones:
         report['errors'].append(
@@ -225,7 +232,7 @@ if WEBFLOW_TOKEN:
             low = form_name.lower()
             # The pop-up is a nomad writing to a space, filed above, and
             # never a contact here.
-            if (FORM_ELEMENT_ID in (s_.get('elementId'), s_.get('formElementId'))
+            if (s_.get('elementId') in POPUP_FORMS or s_.get('formElementId') in POPUP_FORMS
                     or s_.get('id') in popup_ids or s_.get('id') in known
                     or 'research' in low):
                 continue
