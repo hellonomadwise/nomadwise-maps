@@ -882,6 +882,9 @@
       homeBox = document.createElement('section');
       homeBox.className = 'nwl-homes';
       homeBox.addEventListener('click', function (e) {
+        // Four homes first, so the places to work are never pushed far
+        // down (30 homes in Barcelona, 23 Dec 2026).
+        if (e.target.closest('.nwl-hall')) { homeBox.classList.add('all'); track('location_coliving_all', { homes: homeBox.querySelectorAll('.nwl-home').length }); return; }
         var a = e.target.closest('.nwl-home');
         if (a) track('location_coliving_click', { home: a.getAttribute('data-h'), position: +a.getAttribute('data-n') + 1, from: 'box' });
       });
@@ -897,7 +900,9 @@
       homeKey = k;
       homeBox.setAttribute('aria-label', 'Coliving');
       homeBox.innerHTML = '<h2>Coliving' + (where ? ' in ' + esc(where) : '') + '</h2><p>Rent a room by the month, with places to work nearby.</p><div class="nwl-hrow">' +
-        l.map(function (h, i) { return '<a class="nwl-home" href="' + esc(homeHref(h)) + '" data-h="' + esc(h.k) + '" data-n="' + i + '"><div class="nwl-hph">' + homePic(h) + '</div>' + homeText(h) + '</a>'; }).join('') + '</div>';
+        l.map(function (h, i) { return '<a class="nwl-home' + (i > 3 && l.length > 5 ? ' nwl-hx' : '') + '" href="' + esc(homeHref(h)) + '" data-h="' + esc(h.k) + '" data-n="' + i + '"><div class="nwl-hph">' + homePic(h) + '</div>' + homeText(h) + '</a>'; }).join('') + '</div>' +
+        (l.length > 5 ? '<button type="button" class="nwl-hall">Show all ' + l.length + ' coliving homes</button>' : '');
+      homeBox.classList.remove('all');
     }
     // After whole rows only, so the list keeps no gap above the box.
     var cols = 1;
@@ -1362,6 +1367,7 @@
     // Coliving: its own box, and white pins with a red bed.
     '.nwl-homes{grid-column:1/-1;min-width:0;background:#F7F8FA;border:1px solid var(--b);border-radius:8px;padding:22px 20px 20px}',
     '.nwl-homes h2{margin:0 0 4px;font:700 22px/1.3 Roboto,system-ui,sans-serif;color:var(--d)}',
+    '.nwl-homes .nwl-hx{display:none}.nwl-homes.all .nwl-hx{display:block}.nwl-hall{display:block;margin:18px 0 0;padding:11px 18px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 15px/1.3 Roboto,system-ui,sans-serif;cursor:pointer}.nwl-hall:hover{border-color:var(--d)}.nwl-homes.all .nwl-hall{display:none}',
     '.nwl-homes p{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--g)}',
     '.nwl-hrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 60px) / 4)),1fr));gap:16px 20px}.nwl-home .nwl-type,.nwl-hpop .nwl-type{margin-top:0}',
     '.nwl-home{display:flex;flex-direction:column;min-width:0;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);text-decoration:none;padding:12px 12px 14px;transition:box-shadow .15s ease,border-color .15s ease}',
