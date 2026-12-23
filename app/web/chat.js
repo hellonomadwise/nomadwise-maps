@@ -141,7 +141,7 @@
  * ?nlp=0 shows Kit's own wording in that tab either way. */
 (function () {
   try {
-    var NLP_LIVE = false;
+    var NLP_LIVE = true; // live for every visitor (Jonathan, 23 Dec 2026: "go live")
     if (!/^\/(locations|region|country)\/[^\/]+\/?$/i.test(location.pathname || '') || window.top !== window.self) return;
     var q = /[?&]nlp=([01])(?:&|$)/.exec(location.search), f = null;
     try { if (q) sessionStorage.setItem('nw_nlp', q[1]); f = sessionStorage.getItem('nw_nlp'); } catch (e) { f = q ? q[1] : null; }
