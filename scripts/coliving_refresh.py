@@ -32,9 +32,14 @@ MONTHS = {m: i + 1 for i, m in enumerate(
     'jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 
 
-def get(url, tries=3):
-    """(status, text). 404 is an answer; anything else is tried again."""
+WHY = {}      # what went wrong, counted, for the log
+
+
+def get(url, tries=4):
+    """(status, text). 404 is an answer; anything else is tried again,
+    waiting longer each time or as long as the site asks."""
     for n in range(tries):
+        wait = 5 * (n + 1)
         try:
             r = urllib.request.Request(url, headers={
                 'User-Agent': 'Mozilla/5.0 (compatible; NomadwiseBot/1.0; '
@@ -45,9 +50,13 @@ def get(url, tries=3):
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
                 return 404, ''
-        except Exception:  # noqa: BLE001
-            pass
-        time.sleep(2 * (n + 1))
+            WHY[f'http {e.code}'] = WHY.get(f'http {e.code}', 0) + 1
+            asked = e.headers.get('Retry-After') or ''
+            wait = min(120, int(asked)) if asked.isdigit() else wait
+        except Exception as e:  # noqa: BLE001
+            k = type(e).__name__
+            WHY[k] = WHY.get(k, 0) + 1
+        time.sleep(wait)
     return 0, ''
 
 
@@ -87,7 +96,17 @@ def read(url):
     code, page = get(url)
     if code == 404:
         return 'gone'
-    return parse(page) if code == 200 else None
+    if code != 200:
+        return None
+    got = parse(page)
+    if got is None:
+        k = f'read but not understood ({len(page)} long)'
+        WHY[k] = WHY.get(k, 0) + 1
+        if len(WHY) < 6:
+            t = words(page)
+            print('not understood:', url, t[:200], '...', t[-1500:-1100])
+    time.sleep(1)       # an easy pace: this is a guest on their site
+    return got
 
 
 def day(iso):
@@ -170,7 +189,7 @@ def main():
     if not rooms:
         sys.exit('no rooms found')
 
-    with cf.ThreadPoolExecutor(5) as ex:
+    with cf.ThreadPoolExecutor(2) as ex:
         first = dict(zip([r['id'] for r in rooms], ex.map(lambda r: read(r['source_url']), rooms)))
     seen, patches, says, unsure = {}, {}, {}, []
     for r in rooms:
@@ -227,6 +246,7 @@ def main():
     out = {'rooms': len(rooms), 'homes': len(name), 'changed': 0 if hold else len(rows),
            'hold': hold, 'rows': rows, 'look': look, 'dry': dry}
     print(json.dumps(out, ensure_ascii=False, indent=1))
+    print('trouble:', WHY or 'none')
     if not dry:
         print(sb('rpc/coliving_refresh_note', 'POST', {'p': out}))
     if os.environ.get('GITHUB_OUTPUT'):
