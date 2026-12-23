@@ -19,11 +19,28 @@ import '../services/site_pages.dart';
 ///
 /// Approving puts nothing on the website: it marks the home as one to
 /// set up, and its page still goes through Ready to approve.
+///
+/// Since 23 Dec 2026 the control centre's Coworking & cafes / Coliving
+/// switch shows each step in its own row of the control centre: then
+/// [stage] is the step to show, and this tab draws no row of its own.
 class ColivingTab extends StatefulWidget {
   final SupabaseService supabase;
-  final void Function(int count) onCount;
 
-  const ColivingTab({super.key, required this.supabase, required this.onCount});
+  /// The step to show, chosen in the control centre's row; null: this
+  /// tab's own row of steps.
+  final String? stage;
+
+  /// How many homes are at each step, after every load.
+  final void Function(Map<String, int> counts)? onCounts;
+
+  const ColivingTab(
+      {super.key,
+      required this.supabase,
+      this.stage,
+      this.onCounts});
+
+  /// The steps, in order: (key, label).
+  static const stages = _stages;
 
   @override
   State<ColivingTab> createState() => _ColivingTabState();
@@ -90,6 +107,13 @@ class _ColivingTabState extends State<ColivingTab> {
   }
 
   @override
+  void didUpdateWidget(covariant ColivingTab old) {
+    super.didUpdateWidget(old);
+    // Another step chosen in the control centre's row: nothing ticked.
+    if (old.stage != widget.stage) _chosen.clear();
+  }
+
+  @override
   void dispose() {
     _timer?.cancel();
     super.dispose();
@@ -119,7 +143,7 @@ class _ColivingTabState extends State<ColivingTab> {
               .$1;
         }
       });
-      widget.onCount(_in('ready').length + _in('checked').length);
+      widget.onCounts?.call({for (final s in _stages) s.$1: _in(s.$1).length});
       // Answers take a minute or two: look again while any is out.
       _timer?.cancel();
       if (_homes.any((h) => h['checking'] == true)) {
@@ -184,13 +208,16 @@ class _ColivingTabState extends State<ColivingTab> {
                 onPressed: _load, child: const Text('Try again'))),
       ]);
     }
-    final list = _in(_stage);
+    final outer = widget.stage;
+    final stage = outer ?? _stage;
+    final list = _in(stage);
     return RefreshIndicator(
       onRefresh: _load,
       child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(14, 4, 14, 30),
           children: [
+            if (outer == null)
             Wrap(spacing: 6, runSpacing: 6, children: [
               for (final s in _stages)
                 ChoiceChip(
@@ -205,11 +232,11 @@ class _ColivingTabState extends State<ColivingTab> {
             ]),
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 10, 4, 10),
-              child: Text(_hint(_stage),
+              child: Text(_hint(stage),
                   style: const TextStyle(
                       fontSize: 12.5, height: 1.4, color: Brand.inkSecondary)),
             ),
-            if (_stage == 'found' && list.isNotEmpty) _checkBar(list),
+            if (stage == 'found' && list.isNotEmpty) _checkBar(list),
             if (list.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 24, horizontal: 4),
@@ -230,7 +257,7 @@ class _ColivingTabState extends State<ColivingTab> {
         'found' => 'Not looked at yet. Tick the ones Claude should check: it '
             'reads each home\'s own website against our criteria.',
         'approved' => 'You said yes. Their rooms and photos are set up next, '
-            'then the page comes to Ready to approve under Pages.',
+            'then the page comes to Page to approve.',
         'live' => 'On nomadwise.io now.',
         _ => 'Kept here so they are not suggested again.',
       };
@@ -285,7 +312,7 @@ class _ColivingTabState extends State<ColivingTab> {
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if (_stage == 'found' && !checking)
+              if ((widget.stage ?? _stage) == 'found' && !checking)
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: SizedBox(

@@ -251,8 +251,27 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   /// Live pages with no Location still to decide (migration 173).
   int _noLocationCount = 0;
 
-  /// Coliving homes waiting for a yes or no (migration 426).
-  int _colivingCount = 0;
+  /// Pages shows cafes and coworking spaces ('work') or coliving homes
+  /// ('coliving'): the switch under Owners · Pages (Jonathan, 23 Dec
+  /// 2026: "flick between adding coworking/cafe spaces and coliving
+  /// spaces").
+  String _kind = 'work';
+
+  /// Coliving homes at each step (ColivingTab.stages), for the row.
+  Map<String, int> _colCounts = {};
+
+  /// Bumped when a home is added by hand, so the list reads again.
+  int _colivingRev = 0;
+
+  /// A space belongs to the kind on show.
+  bool _kindOk(Map<String, dynamic> v) =>
+      _kind == 'coliving' ? v['type'] == 'coliving' : v['type'] != 'coliving';
+
+  /// The groups that are coliving steps (ColivingTab.stages).
+  static String _colKey(String stage) => 'col_$stage';
+
+  /// Groups only cafes and coworking spaces have.
+  static const _workOnly = {'sitemap', 'released', 'candidates'};
 
   /// Clean-up, day by day (migration 354): one row a day for the chart
   /// above the Closed and No Location lists.
@@ -409,6 +428,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   Future<void> _load({bool light = false}) async {
     final firstLoad = _inbox == null;
     if ((!light || firstLoad) && _loadTries == 0) {
+      _loadColCounts();
       _loadClaudeLoc();
       _loadSiteChecks();
       _loadPhotoChecks();
@@ -4963,7 +4983,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     ('owners', 'Owners', ['paid', 'enquiries', 'owner']),
     ('pages', 'Pages',
         ['fresh', 'preparing', 'region', 'ready', 'drafts', 'sitemap', 'released',
-          'candidates', 'coliving']),
+          'candidates', 'col_found', 'col_checked', 'col_ready',
+          'col_approved', 'col_live', 'col_turned_down']),
     ('cleanup', 'Clean-up', ['closed', 'hidden', 'nolocation']),
   ];
 
@@ -5001,13 +5022,35 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         _ => _closed.length,
       };
 
+  /// Whether everything waiting in a step is a coliving home.
+  bool _onlyHomesIn(String key) {
+    final g = _groups();
+    final list = switch (key) {
+      'fresh' => g.fresh,
+      'preparing' => g.preparing,
+      'region' => g.needsRegion,
+      'ready' => g.ready,
+      'drafts' => [..._drafts, ..._approvedTonight],
+      _ => const <Map<String, dynamic>>[],
+    };
+    return list.isNotEmpty && list.every((v) => v['type'] == 'coliving');
+  }
+
   void _goToGroup(String key) {
     // Closed, Not for the site and No Location are in Page upgrades.
     if (_sectionOf(key) == 'cleanup') {
       _showUpgrades('cleanup', key);
       return;
     }
-    setState(() => _groupKey = key);
+    setState(() {
+      _groupKey = key;
+      // A step from the Today line or Next up: the side whose work it
+      // is. One both sides have opens cafes and coworking, unless only
+      // coliving homes wait there.
+      _kind = key.startsWith('col_') || _onlyHomesIn(key)
+          ? 'coliving'
+          : 'work';
+    });
     if (_tabScroll.hasClients) _tabScroll.jumpTo(0);
   }
 
@@ -6761,6 +6804,238 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     );
   }
 
+
+  /// How many coliving homes are at each step, for the Coliving switch
+  /// before its list has been opened.
+  Future<void> _loadColCounts() async {
+    try {
+      final r = await _supabase.colivingBoard();
+      final homes = r['homes'] is List ? r['homes'] as List : const [];
+      final c = <String, int>{for (final s in ColivingTab.stages) s.$1: 0};
+      for (final h in homes) {
+        if (h is Map && c.containsKey('${h['stage']}')) {
+          c['${h['stage']}'] = c['${h['stage']}']! + 1;
+        }
+      }
+      if (mounted && '$c' != '$_colCounts') setState(() => _colCounts = c);
+    } catch (_) {}
+  }
+
+  /// Under Owners · Pages: Coworking & cafes or Coliving (Jonathan,
+  /// 23 Dec 2026, from the mock-up he approved). Each with what waits
+  /// there; on the Coliving side, + Add a home.
+  Widget _kindSwitch(
+      String kind,
+      ({
+        List<Map<String, dynamic>> ready,
+        List<Map<String, dynamic>> needsRegion,
+        List<Map<String, dynamic>> preparing,
+        List<Map<String, dynamic>> fresh
+      }) g) {
+    bool col(Map<String, dynamic> v) => v['type'] == 'coliving';
+    int n(List<Map<String, dynamic>> l, bool want) =>
+        l.where((v) => col(v) == want).length;
+    final work = n(g.fresh, false) + n(g.needsRegion, false) +
+        n(g.ready, false) + n([..._drafts, ..._approvedTonight], false);
+    final homes = (_colCounts['ready'] ?? 0) + (_colCounts['checked'] ?? 0) +
+        n(g.fresh, true) + n(g.needsRegion, true) + n(g.ready, true) +
+        n([..._drafts, ..._approvedTonight], true);
+    Widget pill(String k, IconData icon, String label, int count) {
+      final on = k == kind;
+      return _tapArea(GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          if (on) return;
+          setState(() {
+            _kind = k;
+            if (k == 'coliving') {
+              final first = ['ready', 'checked', 'approved', 'found']
+                  .firstWhere((s) => (_colCounts[s] ?? 0) > 0,
+                      orElse: () => 'found');
+              _groupKey = n(g.ready, true) > 0 ? 'ready' : _colKey(first);
+            } else {
+              const steps = ['fresh', 'preparing', 'region', 'ready', 'drafts'];
+              final have = <String, int>{
+                'fresh': n(g.fresh, false),
+                'preparing': n(g.preparing, false),
+                'region': n(g.needsRegion, false),
+                'ready': n(g.ready, false),
+                'drafts': n([..._drafts, ..._approvedTonight], false),
+              };
+              _groupKey = steps.firstWhere((s) => (have[s] ?? 0) > 0,
+                  orElse: () => 'fresh');
+            }
+          });
+          if (_tabScroll.hasClients) _tabScroll.jumpTo(0);
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: on ? Brand.ink : Brand.surface,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: on ? Brand.ink : Brand.border),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, size: 16, color: on ? Colors.white : Brand.inkSecondary),
+            const SizedBox(width: 7),
+            Text(label,
+                style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: on ? Colors.white : Brand.inkSecondary)),
+            if (count > 0) ...[
+              const SizedBox(width: 7),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                decoration: BoxDecoration(
+                    color: on ? Colors.white.withValues(alpha: .22) : Brand.field,
+                    borderRadius: BorderRadius.circular(9)),
+                child: Text('$count',
+                    style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        color: on ? Colors.white : Brand.inkSecondary)),
+              ),
+            ],
+          ]),
+        ),
+      ));
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          pill('work', Icons.work_outline, 'Coworking & cafes', work),
+          pill('coliving', Icons.home_outlined, 'Coliving', homes),
+          if (kind == 'coliving')
+            OutlinedButton.icon(
+              onPressed: _addColivingHome,
+              icon: const Icon(Icons.add, size: 16),
+              label: const Text('Add a home'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Brand.accent,
+                side: const BorderSide(color: Brand.accent),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                textStyle:
+                    const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// + Add a home: a coliving home seen somewhere, into Found for
+  /// Claude to check like the others (migration 432).
+  Future<void> _addColivingHome() async {
+    final name = TextEditingController();
+    final town = TextEditingController();
+    final country = TextEditingController();
+    final web = TextEditingController();
+    String? err;
+    var busy = false;
+    final added = await showDialog<String>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, set) {
+          Future<void> save() async {
+            if (name.text.trim().isEmpty) {
+              set(() => err = 'Add the name of the home.');
+              return;
+            }
+            set(() {
+              busy = true;
+              err = null;
+            });
+            try {
+              await _supabase.colivingAdd(
+                  name: name.text.trim(),
+                  town: town.text.trim().isEmpty ? null : town.text.trim(),
+                  country:
+                      country.text.trim().isEmpty ? null : country.text.trim(),
+                  website: web.text.trim().isEmpty ? null : web.text.trim());
+              if (ctx.mounted) Navigator.pop(ctx, name.text.trim());
+            } catch (e) {
+              final s = '$e';
+              final m = RegExp(r'message: (.*?)(, code: |\)$)').firstMatch(s);
+              if (!ctx.mounted) return;
+              set(() {
+                busy = false;
+                err = m?.group(1) ?? 'That did not save: $s';
+              });
+            }
+          }
+
+          InputDecoration box(String label, [String? hint]) => InputDecoration(
+                labelText: label,
+                hintText: hint,
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                isDense: true,
+              );
+          return AlertDialog(
+            title: const Text('Add a coliving home'),
+            content: SizedBox(
+              width: 420,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                const Text(
+                    'It goes into Found. Tick it there and Claude reads its '
+                    'website against our criteria, like the others.',
+                    style: TextStyle(
+                        fontSize: 13, height: 1.4, color: Brand.inkSecondary)),
+                const SizedBox(height: 14),
+                TextField(
+                    controller: name,
+                    autofocus: true,
+                    decoration: box('Name')),
+                const SizedBox(height: 10),
+                TextField(controller: town, decoration: box('Town or city')),
+                const SizedBox(height: 10),
+                TextField(controller: country, decoration: box('Country')),
+                const SizedBox(height: 10),
+                TextField(
+                    controller: web,
+                    keyboardType: TextInputType.url,
+                    decoration: box('Website', 'Its own website, if you have it'),
+                    onSubmitted: (_) => busy ? null : save()),
+                if (err != null) ...[
+                  const SizedBox(height: 10),
+                  Text(err!,
+                      style: const TextStyle(fontSize: 13, color: Brand.red)),
+                ],
+              ]),
+            ),
+            actions: [
+              TextButton(
+                  onPressed: busy ? null : () => Navigator.pop(ctx),
+                  child: const Text('Cancel')),
+              FilledButton(
+                  onPressed: busy ? null : save,
+                  child: Text(busy ? 'Adding…' : 'Add to Found')),
+            ],
+          );
+        },
+      ),
+    );
+    if (added == null || !mounted) return;
+    setState(() {
+      _kind = 'coliving';
+      _groupKey = _colKey('found');
+      _colivingRev++;
+    });
+    _loadColCounts();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('$added is in Found. Tick it there to have Claude '
+            'check it.')));
+  }
+
   /// Something to press that is not a Material button: a pointing
   /// hand over all of it, and its words left out of text selection.
   Widget _tapArea(Widget child) => MouseRegion(
@@ -6772,7 +7047,27 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   /// upgrades instead (Closed, No Location, Not for the site), on its
   /// own: no "Next up", To do line or Owners · Pages switch.
   Widget _pipeline({bool nextUpBeside = false, bool cleanup = false}) {
-    final g = _groups();
+    final gAll = _groups();
+    // Cafes and coworking spaces, or coliving homes (the switch under
+    // Owners · Pages, 23 Dec 2026). A coliving step shows the coliving
+    // side; Sitemap, Released and Candidates are the other side's.
+    final asked = cleanup ? _cleanKey : _groupKey;
+    final kind = cleanup
+        ? 'work'
+        : asked != null && asked.startsWith('col_')
+            ? 'coliving'
+            : asked != null && _workOnly.contains(asked)
+                ? 'work'
+                : _kind;
+    bool ok(Map<String, dynamic> v) =>
+        cleanup || (kind == 'coliving' ? v['type'] == 'coliving' : v['type'] != 'coliving');
+    final g = (
+      ready: gAll.ready.where(ok).toList(),
+      needsRegion: gAll.needsRegion.where(ok).toList(),
+      preparing: gAll.preparing.where(ok).toList(),
+      fresh: gAll.fresh.where(ok).toList(),
+    );
+    final inWebflow = _drafts.where(ok).length + _approvedTonight.where(ok).length;
     final groups = <({String key, String label, int count, Color color,
         String hint, String empty})>[
       // Owners first: the people waiting on us (Jonathan, 29 Sep).
@@ -6843,14 +7138,17 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         hint: '',
         empty: ''
       ),
-      (
-        key: 'coliving',
-        label: 'Coliving',
-        count: _colivingCount,
-        color: Brand.violet,
-        hint: '',
-        empty: ''
-      ),
+      // The coliving homes' steps (ColivingTab), shown when the switch
+      // says Coliving.
+      for (final s in ColivingTab.stages)
+        (
+          key: _colKey(s.$1),
+          label: s.$2,
+          count: _colCounts[s.$1] ?? 0,
+          color: s.$1 == 'ready' ? Brand.accent : Brand.violet,
+          hint: '',
+          empty: ''
+        ),
       (
         key: 'fresh',
         label: 'New spaces',
@@ -6886,7 +7184,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       ),
       (
         key: 'ready',
-        label: 'Ready to approve',
+        label: kind == 'coliving' ? 'Page to approve' : 'Ready to approve',
         count: g.ready.length,
         color: Brand.accent,
         hint: 'Check the proposal, then Approve. Within about ten minutes '
@@ -6897,7 +7195,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       (
         key: 'drafts',
         label: 'In Webflow',
-        count: _drafts.length + _approvedTonight.length,
+        count: inWebflow,
         color: Brand.inkSecondary,
         hint: 'Approved. The draft and its Images entry are created within '
             'minutes, then it is yours to finish in Webflow: words, publish.',
@@ -7105,12 +7403,13 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             }
           },
         ),
-      'coliving' => ColivingTab(
-          key: const ValueKey('coliving-tab'),
+      final String k when k.startsWith('col_') => ColivingTab(
+          key: ValueKey('coliving-tab-$_colivingRev'),
           supabase: _supabase,
-          onCount: (n) {
-            if (mounted && n != _colivingCount) {
-              setState(() => _colivingCount = n);
+          stage: k.substring(4),
+          onCounts: (c) {
+            if (mounted && '$c' != '$_colCounts') {
+              setState(() => _colCounts = c);
             }
           },
         ),
@@ -7199,9 +7498,25 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) => _tabScrolled());
     final section = _sectionOf(key);
-    final shown = groups
-        .where((x) => _sectionOf(x.key) == section)
-        .toList();
+    // Coliving: the home's steps, then its page's, in one row (only
+    // the steps the page side has work in when they are the other
+    // side's too).
+    const colOrder = ['col_found', 'col_checked', 'col_ready', 'col_approved',
+      'fresh', 'preparing', 'region', 'ready', 'drafts', 'col_live',
+      'col_turned_down'];
+    final shown = kind == 'coliving' && section == 'pages'
+        ? [
+            for (final k in colOrder)
+              ...groups.where((x) =>
+                  x.key == k &&
+                  (!const {'fresh', 'preparing', 'region'}.contains(k) ||
+                      x.count > 0 ||
+                      k == key))
+          ]
+        : groups
+            .where((x) =>
+                _sectionOf(x.key) == section && !x.key.startsWith('col_'))
+            .toList();
     // Another group starts at the top of its list, so the card and the
     // To do line are back.
     if (_topAwayKey != key) {
@@ -7233,12 +7548,13 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             curve: Curves.easeOut,
             alignment: Alignment.topCenter,
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              if (!nextUpBeside && !belt) _nextUpCard(g),
-              if (!away && !belt) _todayStrip(g),
+              if (!nextUpBeside && !belt) _nextUpCard(gAll),
+              if (!away && !belt) _todayStrip(gAll),
             ]),
           ),
         ),
-        if (!belt) _sectionSwitch(g, section),
+        if (!belt) _sectionSwitch(gAll, section),
+        if (!belt && section == 'pages') _kindSwitch(kind, gAll),
       ] else ...[
         const SizedBox(height: 4),
         // The chart of the list on show. On a phone it leaves with the
@@ -12578,8 +12894,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   // -------------------------------------------------------------- drafts
 
   Widget _draftsTab() {
-    final approved = _approvedTonight;
-    if (_drafts.isEmpty && approved.isEmpty) {
+    // Only the kind the switch shows (cafes and coworking, or coliving).
+    final approved = _approvedTonight.where(_kindOk).toList();
+    final drafts = _drafts.where(_kindOk).toList();
+    if (drafts.isEmpty && approved.isEmpty) {
       return _empty(Icons.edit_note_outlined, 'No drafts waiting',
           'Approved spaces appear here until you publish their page in '
               'Webflow.');
@@ -12629,15 +12947,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                   ]),
             )),
       ],
-      if (_drafts.isNotEmpty) ...[
-        _section('IN WEBFLOW, NOT RELEASED', _drafts.length,
+      if (drafts.isNotEmpty) ...[
+        _section('IN WEBFLOW, NOT RELEASED', drafts.length,
             'A page is here for a moment on its way live, or because its '
             'check found something to fix (it says what). Publish puts the '
             'listing and its Images entry live, checking first. It then '
             'moves to Released, its entry appears under Sitemap, and it '
             'gets a line in Outreach, under New pages, ready to make '
             'contact.'),
-        ..._drafts.map((v) => _card(
+        ...drafts.map((v) => _card(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Expanded(
@@ -12934,7 +13252,12 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
 
   Widget _releasedTab() {
     final q = _search.trim();
-    final rows = q.length < 2 ? _released : (_searchHits ?? const []);
+    // Live coliving homes are under Coliving, Live.
+    final rows = (q.length < 2
+            ? _released
+            : (_searchHits ?? const <Map<String, dynamic>>[]))
+        .where((v) => v['type'] != 'coliving')
+        .toList();
     return ListView(padding: const EdgeInsets.all(14), children: [
       TextField(
         controller: _searchCtl,

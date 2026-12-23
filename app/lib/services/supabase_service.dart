@@ -1572,6 +1572,22 @@ class SupabaseService {
   Future<void> colivingSet(String id, Map<String, dynamic> change) =>
       _db.rpc('admin_coliving_set', params: {'p_id': id, 'p': change});
 
+  /// Adds a coliving home by hand (migration 432): it lands in Found.
+  /// Returns its id; refused when the name or website is already listed.
+  Future<String> colivingAdd(
+      {required String name,
+      String? town,
+      String? country,
+      String? website}) async {
+    final r = await _db.rpc('admin_coliving_add', params: {
+      'p_name': name,
+      'p_town': town,
+      'p_country': country,
+      'p_website': website,
+    });
+    return '$r';
+  }
+
   /// Live pages on nomadwise.io with no Location (migration 173):
   /// {todo: [...], settled: [...]}, settled being the ones marked
   /// "No Location is fine".

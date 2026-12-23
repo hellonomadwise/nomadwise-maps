@@ -57,7 +57,7 @@ void main() {
     final db = FakeDatabase();
     await tester.pumpWidget(MaterialApp(
         theme: nomadwiseTheme(),
-        home: Scaffold(body: ColivingTab(supabase: db, onCount: (_) {}))));
+        home: Scaffold(body: ColivingTab(supabase: db))));
     await tester.pumpAndSettle();
     return db;
   }
@@ -91,5 +91,29 @@ void main() {
     await tester.tap(find.text('Check 1'));
     await tester.pumpAndSettle();
     expect(db.asked, ['b']);
+  });
+
+  testWidgets('a step chosen in the control centre shows without its own row',
+      (tester) async {
+    Map<String, int>? counts;
+    Widget at(String stage) => MaterialApp(
+        theme: nomadwiseTheme(),
+        home: Scaffold(
+            body: ColivingTab(
+                supabase: FakeDatabase(),
+                stage: stage,
+                onCounts: (c) => counts = c)));
+    await tester.pumpWidget(at('found'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChoiceChip), findsNothing);
+    expect(find.text('Casa Found'), findsOneWidget);
+    expect(find.text('Casa Ready'), findsNothing);
+    expect(counts?['found'], 1);
+    expect(counts?['ready'], 1);
+    expect(counts?['live'], 0);
+    await tester.pumpWidget(at('ready'));
+    await tester.pumpAndSettle();
+    expect(find.text('Casa Ready'), findsOneWidget);
+    expect(find.text('Casa Found'), findsNothing);
   });
 }

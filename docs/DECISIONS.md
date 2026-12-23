@@ -7551,3 +7551,7 @@ Jonathan ran "Test the WiFi" outside Paludan Bog & Cafe on his phone's mobile da
 ## 23 Dec 2026: tick box before the WiFi test
 
 Approved by Jonathan from the mock-up. The test pop-up now says "This measures <space>'s WiFi, so join it first. A test on mobile data can't go on the page." and Start the test only works once "I'm connected to <space>'s WiFi" is ticked. Works with migration 423's network check.
+
+## 23 Dec 2026: Coworking & cafes / Coliving switch in the control centre (migration 432)
+
+Jonathan: "nomadmaps control centre needs updating, so that it's possible to flick between adding coworking/cafe spaces and coliving spaces"; mock-up approved ("yup thats good"). Under Owners / Pages, Pages has two buttons, each with what waits there. Coworking & cafes shows the steps as before without coliving homes. Coliving shows its own steps in one row: Found, Checked, Ready to approve, Approved, Page to approve (the page's own approval), In Webflow, Live, Turned down; New spaces, Preparing and Blocked join it only when a coliving home is there. The old Coliving entry at the end of the row is gone. "+ Add a home" (name, town, country, website) puts a home in Found for Claude to check; refused when that name is already listed in that town, or its web page is one listed home's in that town (a page several homes share, as with Haaus, is not a match). A step opened from the Today line shows the coliving side only when nothing but coliving homes wait there.
