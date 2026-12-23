@@ -7547,3 +7547,7 @@ Found while reviewing: Herr Sonnenschein and SpecOps network (Muenster) were on 
 ## 23 Dec 2026: a WiFi test on mobile data never goes on the page (migration 423)
 
 Jonathan ran "Test the WiFi" outside Paludan Bog & Cafe on his phone's mobile data; the location check passed and 82 Mbps went on the page (iPhones do not tell a web page WiFi from mobile data). page_wifi_test now looks up the network of the visitor's address once on ipapi.is (free, no key; 3 second limit; the address is not kept, only the network's name in visitor_wifi_tests.network). A mobile network (hostname or company naming mobile, cellular, LTE, 3G/4G/5G, selular and similar, or an ASN in public.mobile_networks) gives verdict mobile_data, so the speed is not used and the visitor sees the existing "You seem to be on mobile data" message. No answer from the lookup: judged as before, network_mobile left empty. Paludan's 82 Mbps was taken off (database and Webflow).
+
+## 23 Dec 2026: tick box before the WiFi test
+
+Approved by Jonathan from the mock-up. The test pop-up now says "This measures <space>'s WiFi, so join it first. A test on mobile data can't go on the page." and Start the test only works once "I'm connected to <space>'s WiFi" is ticked. Works with migration 423's network check.

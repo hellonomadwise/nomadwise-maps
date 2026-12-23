@@ -3682,6 +3682,10 @@
       '.nwv2-wp .nwv2-wx{position:absolute;top:14px;right:14px;width:32px;height:32px;border:0;background:none;border-radius:8px;cursor:pointer;color:#5E6670;font-size:22px;line-height:32px}',
       '.nwv2-wp .nwv2-wx:hover{color:#FF444F}',
       '.nwv2-wp .nwv2-wsm{margin:12px 0 0;font-size:13px;line-height:1.45;color:#7A828C}',
+      '.nwv2-wp label.nwv2-wck{display:flex;gap:10px;align-items:flex-start;border:1px solid #E5E7EB;border-radius:8px;padding:12px;margin:0 0 16px;font-size:15px;line-height:1.4;color:#2C2C2C;cursor:pointer}',
+      '.nwv2-wp label.nwv2-wck input{display:block;width:18px;height:18px;margin:1px 0 0;padding:0;border:0;flex:none;accent-color:#FF444F}',
+      '.nwv2-wp label.nwv2-wck.on{border-color:#FF444F;background:#FFF1F2}',
+      '.nwv2-wp .nwv2-wbtn[disabled]{opacity:.45}',
       '.nwv2-wp .nwv2-wbar{height:8px;background:#F3F4F6;border-radius:8px;overflow:hidden;margin:16px 0 8px}',
       '.nwv2-wp .nwv2-wbar i{display:block;height:100%;width:0;background:#FF444F;border-radius:8px;transition:width .2s linear}',
       '.nwv2-wp .nwv2-wk{font-size:13px;color:#7A828C}',
@@ -3748,14 +3752,23 @@
       var nm = '';
       try { nm = localStorage.getItem('nw_wifi_name') || ''; } catch (e) {}
       var p = panel('<h3>Test the WiFi at ' + esc(space) + '</h3>' +
-        '<p>Connect to ' + esc(space) + '’s WiFi, then press Start. It takes about 15 seconds. Your browser will ask for your location, to check you’re at ' + esc(space) + '.</p>' +
+        // A tick box before Start (Jonathan, 23 Dec 2026, after testing
+        // Paludan Bog & Cafe on his phone's mobile data by mistake).
+        '<p>This measures ' + esc(space) + '’s WiFi, so join it first. A test on mobile data can’t go on the page. It takes about 15 seconds, and your browser will ask for your location to check you’re there.</p>' +
         '<label for="nwv2-wname">Your first name (shown with the result)</label>' +
         '<input id="nwv2-wname" type="text" maxlength="20" autocomplete="given-name" value="' + esc(nm) + '">' +
-        '<button type="button" class="nwv2-wbtn" data-w="go">Start the test</button>' +
+        '<label class="nwv2-wck"><input type="checkbox" data-w="on"><span>I’m connected to ' + esc(space) + '’s WiFi</span></label>' +
+        '<button type="button" class="nwv2-wbtn" data-w="go" disabled>Start the test</button>' +
         '<p class="nwv2-wsm">We don’t keep your location, only how far you were from ' + esc(space) + '.</p>');
       if (!p) return;
-      p.querySelector('[data-w="go"]').addEventListener('click', function () {
-        var who = String(p.querySelector('input').value || '').trim();
+      var ck = p.querySelector('[data-w="on"]'), go = p.querySelector('[data-w="go"]');
+      ck.addEventListener('change', function () {
+        go.disabled = !ck.checked;
+        ck.parentNode.classList.toggle('on', ck.checked);
+      });
+      go.addEventListener('click', function () {
+        if (!ck.checked) return;
+        var who = String(p.querySelector('#nwv2-wname').value || '').trim();
         try { if (who) localStorage.setItem('nw_wifi_name', who); } catch (e) {}
         run(who);
       });
