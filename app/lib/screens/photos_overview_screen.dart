@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../theme.dart';
+import '../services/site_pages.dart';
 
 /// Founders only: how many listing page views land on a page with 5 or
 /// more photos (Jonathan, 7 Dec 2026: "I want to work through increasing
@@ -258,7 +259,7 @@ class _PhotosOverviewScreenState extends State<PhotosOverviewScreen> {
   Widget _pageLink(String slug) => InkWell(
         borderRadius: BorderRadius.circular(8),
         onTap: () => launchUrl(
-            Uri.parse('https://www.nomadwise.io/coworking/$slug'),
+            Uri.parse('https://www.nomadwise.io${sitePath(slug)}'),
             webOnlyWindowName: '_blank'),
         child: const Padding(
           padding: EdgeInsets.symmetric(vertical: 4, horizontal: 2),

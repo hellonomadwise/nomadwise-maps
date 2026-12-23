@@ -5,6 +5,7 @@ import '../services/analytics_service.dart';
 import '../services/supabase_service.dart';
 import '../theme.dart';
 import '../widgets/email_typo_hint.dart';
+import '../services/site_pages.dart';
 
 /// "Something need updating? Let us know", from a nomadwise.io
 /// listing page (nomadmaps.io/?update=<slug>). Two doors, told apart at
@@ -122,7 +123,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
     }
   }
 
-  String get _pageUrl => 'https://www.nomadwise.io/coworking/${widget.slug}';
+  String get _pageUrl => 'https://www.nomadwise.io${sitePath(widget.slug)}';
 
   String get _kind => SupabaseService.spaceKind('${_venue?['type'] ?? ''}');
 

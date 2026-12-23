@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../services/supabase_service.dart';
 import '../theme.dart';
 import 'enquiry_review.dart';
+import '../services/site_pages.dart';
 
 /// One enquiry waiting to be passed on to a space (migration 113): a
 /// nomad used Send an enquiry on a page that has no owner yet, or whose
@@ -939,7 +940,7 @@ class PassOnCard extends StatelessWidget {
                 if (_matched && (e['slug'] ?? '').toString().isNotEmpty)
                   TextButton(
                       onPressed: () => _open(
-                          'https://www.nomadwise.io/coworking/${e['slug']}'),
+                          'https://www.nomadwise.io${sitePath(e['slug'])}'),
                       child: const Text('Their page')),
                 PopupMenuButton<String>(
                   tooltip: 'More',

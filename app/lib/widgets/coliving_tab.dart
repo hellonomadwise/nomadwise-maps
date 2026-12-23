@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../services/supabase_service.dart';
 import '../theme.dart';
+import '../services/site_pages.dart';
 
 /// Control centre > Pages > Coliving (migration 426). Every coliving
 /// home on its way to nomadwise.io: Found, Checked, Ready to approve,
@@ -594,7 +595,7 @@ class _ColivingHomePageState extends State<ColivingHomePage> {
               if (slug.isNotEmpty)
                 OutlinedButton(
                     onPressed: () =>
-                        _open('https://www.nomadwise.io/coworking/$slug'),
+                        _open('https://www.nomadwise.io${sitePath(slug)}'),
                     child: const Text('Open our page')),
               if (stage == 'found' || stage == 'checked' || stage == 'ready')
                 TextButton(

@@ -5,6 +5,7 @@ import '../models/venue.dart';
 import '../services/places_service.dart';
 import '../services/supabase_service.dart';
 import '../theme.dart';
+import '../services/site_pages.dart';
 
 /// Admin-only: review incoming new-venue submissions.
 /// (Confirmations self-verify via photo + GPS, so they rarely appear here -
@@ -623,7 +624,7 @@ class _SubmissionCardState extends State<_SubmissionCard> {
               const SizedBox(width: 4),
               Text(
                   'nomadwise.io: ${_websiteLabel(venue.websiteStatus)}'
-                  '${venue.webflowSlug != null ? '  /coworking/${venue.webflowSlug}' : ''}',
+                  '${venue.webflowSlug != null ? '  ${sitePath(venue.webflowSlug)}' : ''}',
                   style: TextStyle(
                       color: Colors.grey.shade600, fontSize: 11)),
             ]),

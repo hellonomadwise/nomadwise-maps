@@ -9,6 +9,7 @@ import 'admin_outreach_screen.dart';
 import 'admin_spaces_screen.dart';
 import '../widgets/outreach_timing_card.dart';
 import '../widgets/stat_grid.dart';
+import '../services/site_pages.dart';
 
 /// Control centre: Claim plan (migration 284).
 ///
@@ -734,7 +735,7 @@ class _AdminClaimPlanScreenState extends State<AdminClaimPlanScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 3),
                 child: Text(
-                    'Also mention: ${_covers(r).map((x) => '${x['name']} (nomadwise.io/coworking/${x['slug']})').join(', ')}',
+                    'Also mention: ${_covers(r).map((x) => '${x['name']} (nomadwise.io${sitePath(x['slug'])})').join(', ')}',
                     style: const TextStyle(
                         fontSize: 12.5, fontWeight: FontWeight.w600, color: Brand.goldTextDark)),
               ),

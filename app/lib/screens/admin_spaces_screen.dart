@@ -8,6 +8,7 @@ import 'admin_outreach_screen.dart';
 import 'admin_owner_activity_screen.dart';
 import 'owner_screen.dart';
 import 'space_trail_screen.dart';
+import '../services/site_pages.dart';
 
 /// Control centre: Spaces, one overview per space (migration 285).
 ///
@@ -613,7 +614,7 @@ class _SpaceProfileScreenState extends State<SpaceProfileScreen> {
                   shape: shape),
               onPressed: slug.isEmpty
                   ? null
-                  : () => _go(Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                  : () => _go(Uri.parse('https://www.nomadwise.io${sitePath(slug)}')),
               child: const Text('Their page', maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
           ),

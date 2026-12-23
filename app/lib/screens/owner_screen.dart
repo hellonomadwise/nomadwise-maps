@@ -32,6 +32,7 @@ import '../widgets/pricing_picker.dart' show PricingChoice, formatMoney;
 import '../widgets/price_checks.dart' show pricePers, perOf, withoutPer, withPer, perFromName;
 import '../widgets/email_typo_hint.dart';
 import '../widgets/motion.dart';
+import '../services/site_pages.dart';
 
 /// A pop-up in the Owner account's own style. A pop-up is drawn above
 /// the page, outside the page's theme, so it used to come out in the
@@ -3361,7 +3362,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
               _trk.flush();
               launchUrl(
                   Uri.parse(
-                      'https://www.nomadwise.io/coworking/${v['webflow_slug']}'),
+                      'https://www.nomadwise.io${sitePath(v['webflow_slug'])}'),
                   mode: LaunchMode.externalApplication);
             },
             style: wide
@@ -10271,7 +10272,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
 
   String _badgeCode(String file, int w, int h, String alt) {
     final v = _venue ?? const {};
-    final page = 'https://www.nomadwise.io/coworking/${v['webflow_slug']}';
+    final page = 'https://www.nomadwise.io${sitePath(v['webflow_slug'])}';
     final name = '${v['name'] ?? 'Our space'}'
         .replaceAll('&', '&amp;')
         .replaceAll('"', '&quot;')

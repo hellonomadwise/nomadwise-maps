@@ -187,7 +187,7 @@ def find_venue(session, email, order=None):
         if rows:
             return rows[0], 'owner email', False
     link = custom(session, 'link')
-    m = re.search(r'nomadwise\.io/coworking/([a-z0-9-]+)', link or '')
+    m = re.search(r'nomadwise\.io/(?:coworking|coliving)/([a-z0-9-]+)', link or '')
     if m:
         rows = sb(f'venues?webflow_slug=eq.{m.group(1)}&select=id,name,webflow_cms_id,website_status&limit=1')
         if rows:

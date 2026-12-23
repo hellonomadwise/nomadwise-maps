@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../services/supabase_service.dart';
 import '../theme.dart';
+import '../services/site_pages.dart';
 
 /// Admin only: what visitors told us has changed at a space, from the
 /// "Something need updating?" link on each nomadwise.io page. Open
@@ -227,7 +228,7 @@ class _ListingUpdatesScreenState extends State<ListingUpdatesScreen> {
             ? 'Updating your page for $space'
             : 'Your page for $space on Nomadwise');
     final slug = '${r['slug'] ?? ''}'.trim();
-    final page = slug.isEmpty ? '' : 'https://www.nomadwise.io/coworking/$slug';
+    final page = slug.isEmpty ? '' : 'https://www.nomadwise.io${sitePath(slug)}';
     // Two ways to answer (Jonathan, 9 Nov 2026: "if we can update it for
     // them, and then the reply is going forward, please checkout ..."):
     // we made the change, and from now on they can do it themselves;
@@ -520,7 +521,7 @@ class _ListingUpdatesScreenState extends State<ListingUpdatesScreen> {
           if (slug.isNotEmpty)
             TextButton.icon(
                 onPressed: () => launchUrl(
-                    Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                    Uri.parse('https://www.nomadwise.io${sitePath(slug)}')),
                 icon: const Icon(Icons.open_in_new, size: 16),
                 label: const Text('Open the page')),
           if (status == 'open') ...[

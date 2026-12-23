@@ -59,6 +59,7 @@ import 'space_trail_screen.dart';
 import 'venue_detail.dart';
 import '../widgets/claim_auto_card.dart';
 import '../widgets/motion.dart';
+import '../services/site_pages.dart';
 
 /// Admin-only: the nomadwise.io control centre.
 ///
@@ -1085,7 +1086,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               title: const Text('Approve for nomadwise.io?'),
               content: DialogBody(child: Text(
                   'The page is built in Webflow, with your photos, at\n\n'
-                  '/coworking/$slug\n\n'
+                  '${sitePath(slug)}\n\n'
                   'under $regionName. That takes 2 to 4 minutes, and Pages '
                   'shows how far it is. The address is used exactly as '
                   'shown and cannot be changed afterwards without a '
@@ -1150,8 +1151,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                 TextField(
                     controller: ctl,
                     autofocus: true,
-                    decoration: const InputDecoration(
-                        prefixText: '/coworking/', labelText: 'Slug')),
+                    decoration: InputDecoration(
+                        prefixText: sitePath('', home: v['type'] == 'coliving'),
+                        labelText: 'Slug')),
               ])),
               actions: [
                 TextButton(
@@ -1175,7 +1177,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // if approved, creates the page with it.
     final next = Map<String, dynamic>.from(p)
       ..['slug'] = slug
-      ..['url'] = 'https://www.nomadwise.io/coworking/$slug';
+      ..['url'] = 'https://www.nomadwise.io${sitePath(slug, home: v['type'] == 'coliving')}';
     if (p['error'] == 'slug_taken') next.remove('error');
     await _updateQuick(
         v,
@@ -1183,7 +1185,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           'website_slug_override': slug,
           'website_prepared': p['error'] == 'slug_taken' ? null : (p.isNotEmpty ? next : null),
         },
-        'Slug saved: /coworking/$slug');
+        'Slug saved: ${sitePath(slug, home: v['type'] == 'coliving')}');
   }
 
   /// The Country, picked from the site's Countries the same way as
@@ -2500,7 +2502,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             InkWell(
               onTap: () => _saveSlug(v, shorter),
               child: Tooltip(
-                message: 'Use /coworking/$shorter',
+                message: 'Use ${sitePath(shorter)}',
                 child: const Text('Shorten',
                     style: TextStyle(
                         fontSize: 11,
@@ -4393,8 +4395,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                       if (live)
                         OutlinedButton.icon(
                             onPressed: () => launchUrl(
-                                Uri.parse('https://www.nomadwise.io/coworking/'
-                                    '${v['webflow_slug']}'),
+                                Uri.parse('https://www.nomadwise.io'
+                                    '${sitePath(v['webflow_slug'])}'),
                                 mode: LaunchMode.externalApplication),
                             icon: const Icon(Icons.open_in_new),
                             label: const Text('Open page')),
@@ -7854,7 +7856,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                 const Icon(Icons.link, size: 16, color: Brand.inkSecondary),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text('/coworking/${_slugPreview(v, region)}',
+                  child: Text(sitePath(_slugPreview(v, region), home: v['type'] == 'coliving'),
                       style: const TextStyle(
                           fontSize: 13, fontWeight: FontWeight.w600)),
                 ),
@@ -8857,7 +8859,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               content: DialogBody(child: Text(
                   'The page comes off nomadwise.io within a minute or two: '
                   'the listing and its Images entry are unpublished and '
-                  'archived, the slug /coworking/${v['webflow_slug'] ?? ''} '
+                  'archived, the slug ${sitePath(v['webflow_slug'] ?? '')} '
                   'is released, and Webflow is asked to add a redirect to '
                   'the city page. Webflow only accepts that on some plans: '
                   'the card says afterwards whether it was added or needs '
@@ -8963,7 +8965,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               title: Text('$name has closed for good?'),
               content: DialogBody(child: Text(
                   'It is marked permanently closed and leaves the map. The '
-                  'page /coworking/${v['webflow_slug'] ?? ''} comes off '
+                  'page ${sitePath(v['webflow_slug'] ?? '')} comes off '
                   'nomadwise.io within a few minutes, the same as Retire in '
                   'Quality > Closed. It then waits there for the redirect '
                   'and sitemap steps. Nothing is deleted.')),
@@ -9104,7 +9106,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     final err = note['error'];
     final url = v['webflow_slug'] == null
         ? null
-        : 'https://www.nomadwise.io/coworking/${v['webflow_slug']}';
+        : 'https://www.nomadwise.io${sitePath(v['webflow_slug'])}';
     final country = _countryOf(v);
     // For a retired card: the two addresses of the redirect, whether
     // Webflow took it from the sync, and the founder's two ticks.
@@ -9112,7 +9114,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // the sync will use: the page's own, and its city page.
     final from = note['from'] != null
         ? '${note['from']}'
-        : '/coworking/${v['webflow_slug'] ?? ''}';
+        : '${sitePath(v['webflow_slug'] ?? '')}';
     final to = note['to'] != null ? '${note['to']}' : _retireTo(v);
     final redirectAdded = '${note['redirect'] ?? ''}'.startsWith('added');
     final stepsDone =
@@ -9616,7 +9618,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             TextButton.icon(
                 onPressed: () => launchUrl(
                     Uri.parse(
-                        'https://www.nomadwise.io/coworking/${v['webflow_slug']}'),
+                        'https://www.nomadwise.io${sitePath(v['webflow_slug'])}'),
                     mode: LaunchMode.externalApplication),
                 icon: const Icon(Icons.open_in_new, size: 15),
                 label: const Text('Open page')),
@@ -11980,7 +11982,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           Text(name,
               style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           const SizedBox(height: 2),
-          Text('/coworking/$slug',
+          Text(sitePath(slug),
               style: const TextStyle(fontSize: 12, color: Brand.inkSecondary)),
           if (why != null) ...[
             const SizedBox(height: 4),
@@ -12008,7 +12010,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       String name, String slug) async {
     final next = Map<String, dynamic>.from(p)
       ..['slug'] = slug
-      ..['url'] = 'https://www.nomadwise.io/coworking/$slug';
+      ..['url'] = 'https://www.nomadwise.io${sitePath(slug, home: v['type'] == 'coliving')}';
     await _update(
         v,
         {
@@ -12016,7 +12018,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           'website_slug_override': slug,
           if (p.isNotEmpty) 'website_prepared': next,
         },
-        'Renamed to $name: /coworking/$slug');
+        'Renamed to $name: ${sitePath(slug, home: v['type'] == 'coliving')}');
   }
 
   List<(String, String)> _checks(Map<String, dynamic> v) =>
@@ -12112,7 +12114,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             const Icon(Icons.link, size: 15, color: Brand.inkMuted),
             const SizedBox(width: 6),
             Flexible(
-              child: Text('/coworking/${p['slug'] ?? ''}',
+              child: Text(sitePath(p['slug'] ?? ''),
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 12.5, color: Brand.inkSecondary)),
             ),
@@ -12607,7 +12609,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                             Text(v['name'] ?? '',
                                 style: const TextStyle(
                                     fontWeight: FontWeight.w700)),
-                            Text('/coworking/${_prepared(v)['slug'] ?? ''}',
+                            Text(sitePath(_prepared(v)['slug'] ?? ''),
                                 style: const TextStyle(
                                     fontSize: 12,
                                     color: Brand.inkSecondary)),
@@ -12646,7 +12648,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                             style:
                                 const TextStyle(fontWeight: FontWeight.w700)),
                         const SizedBox(height: 2),
-                        Text('/coworking/${v['webflow_slug'] ?? ''}',
+                        Text(sitePath(v['webflow_slug'] ?? ''),
                             style: const TextStyle(
                                 fontSize: 12, color: Brand.inkSecondary)),
                         Text(
@@ -12975,7 +12977,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             title: Text(v['name'] ?? '',
                 style: const TextStyle(fontWeight: FontWeight.w600)),
             subtitle: Text(
-                '/coworking/${v['webflow_slug']}'
+                '${sitePath(v['webflow_slug'])}'
                 '${v['sitemap_added_at'] == null ? '  ·  not in sitemap yet' : ''}',
                 style: TextStyle(
                     fontSize: 12,
@@ -12996,7 +12998,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             ]),
             onTap: () => launchUrl(
                 Uri.parse(
-                    'https://www.nomadwise.io/coworking/${v['webflow_slug']}'),
+                    'https://www.nomadwise.io${sitePath(v['webflow_slug'])}'),
                 mode: LaunchMode.externalApplication),
           )),
       if (rows.isEmpty && !_searching)

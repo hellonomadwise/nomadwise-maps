@@ -5,6 +5,7 @@ import '../services/analytics_service.dart';
 import '../services/supabase_service.dart';
 import '../theme.dart';
 import '../widgets/email_typo_hint.dart';
+import '../services/site_pages.dart';
 
 /// The Send an enquiry form. A nomad arrives here from a Verified
 /// listing on nomadwise.io (nomadmaps.io/?enquire=<slug>), fills in a
@@ -68,7 +69,7 @@ class _EnquiryScreenState extends State<EnquiryScreen> {
     }
   }
 
-  String get _pageUrl => 'https://www.nomadwise.io/coworking/${widget.slug}';
+  String get _pageUrl => 'https://www.nomadwise.io${sitePath(widget.slug)}';
 
   Future<void> _send() async {
     final v = _venue;

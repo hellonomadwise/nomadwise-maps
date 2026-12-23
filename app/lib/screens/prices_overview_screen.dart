@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../theme.dart';
+import '../services/site_pages.dart';
 
 /// Founders only: how far prices have got (Jonathan, 22 Nov 2026: "an
 /// overview dashboard ... how many listings have prices on their
@@ -249,11 +250,11 @@ class _PricesOverviewScreenState extends State<PricesOverviewScreen> {
   // The space's page on nomadwise.io, in a new tab (Jonathan, 22 Nov
   // 2026: "a link so I can easily click and open new tab").
   Widget _pageLink(String slug) => Tooltip(
-        message: 'Opens nomadwise.io/coworking/$slug in a new tab',
+        message: 'Opens nomadwise.io${sitePath(slug)} in a new tab',
         child: InkWell(
           borderRadius: BorderRadius.circular(8),
           onTap: () => launchUrl(
-              Uri.parse('https://www.nomadwise.io/coworking/$slug'),
+              Uri.parse('https://www.nomadwise.io${sitePath(slug)}'),
               webOnlyWindowName: '_blank'),
           child: const Padding(
             padding: EdgeInsets.symmetric(vertical: 4, horizontal: 2),

@@ -1,5 +1,6 @@
 import '../services/places_service.dart';
 import 'dart:math' as math;
+import '../services/site_pages.dart';
 
 /// Tri-state for work-friendliness: true / false / unknown (null).
 enum WorkFriendly { yes, no, unknown }
@@ -57,7 +58,7 @@ class Venue {
         websiteStatus != 'published_hidden') {
       return null;
     }
-    return Uri.parse('https://www.nomadwise.io/coworking/$slug');
+    return Uri.parse('https://www.nomadwise.io${sitePath(slug)}');
   }
 
   /// Google photos curated away (food close-ups etc).

@@ -17,6 +17,7 @@ import '../services/supabase_service.dart';
 import '../theme.dart';
 import '../widgets/email_typo_hint.dart';
 import 'admin_spaces_screen.dart';
+import '../services/site_pages.dart';
 
 /// Outreach (migration 121): every cafe, coworking or coliving space
 /// we are talking to, in one list. Who they are, what they wrote,
@@ -4034,7 +4035,7 @@ class _AdminOutreachScreenState extends State<_OutreachBody> {
                   child: InkWell(
                     onTap: onSite && slug.isNotEmpty
                         ? () => launchUrl(
-                            Uri.parse('https://www.nomadwise.io/coworking/$slug'))
+                            Uri.parse('https://www.nomadwise.io${sitePath(slug)}'))
                         : null,
                     child: Text(
                         '${onSite ? 'On nomadwise.io' : 'On the map'}: $venueName'

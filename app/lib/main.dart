@@ -13,6 +13,7 @@ import 'screens/found_screen.dart';
 import 'screens/suggest_screen.dart';
 import 'screens/update_screen.dart';
 import 'screens/map_screen.dart';
+import 'services/site_pages.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -21,6 +22,7 @@ Future<void> main() async {
     url: AppConfig.supabaseUrl,
     anonKey: AppConfig.supabaseAnonKey,
   );
+  SitePages.load(); // not waited for: only the links need it
   runApp(const NomadwiseMapsApp());
 }
 

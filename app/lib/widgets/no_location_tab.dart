@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../screens/nearby_spaces_screen.dart';
 import '../services/supabase_service.dart';
 import '../theme.dart';
+import '../services/site_pages.dart';
 
 /// Control centre > Clean-up > No Location (migration 173). Every live
 /// page on nomadwise.io without a Location, to work through one by one:
@@ -147,7 +148,7 @@ class _NoLocationTabState extends State<NoLocationTab> {
     final ok = await _confirm(
         'Give ${v['name']} the Location $locationName?',
         'This changes the live page on nomadwise.io: ${v['name']} '
-            '(/coworking/${v['slug'] ?? ''}) is filed under $locationName in '
+            '(${sitePath(v['slug'] ?? '')}) is filed under $locationName in '
             '${v['region'] ?? 'its Region'}, and appears on the '
             '$locationName page. It is done within minutes.',
         'Yes, set it');
@@ -366,10 +367,10 @@ class _NoLocationTabState extends State<NoLocationTab> {
         if (slug.isNotEmpty)
           InkWell(
             onTap: () =>
-                launchUrl(Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                launchUrl(Uri.parse('https://www.nomadwise.io${sitePath(slug)}')),
             child: Padding(
               padding: const EdgeInsets.only(top: 2),
-              child: Text('/coworking/$slug',
+              child: Text(sitePath(slug),
                   style: const TextStyle(
                       fontSize: 12,
                       color: Brand.logoNavy,

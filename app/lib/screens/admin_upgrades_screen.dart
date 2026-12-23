@@ -11,6 +11,7 @@ import '../services/supabase_service.dart';
 import '../theme.dart';
 import 'photos_overview_screen.dart';
 import 'website_screen.dart' show openLivePagePhotos;
+import '../services/site_pages.dart';
 
 /// The database's own words for a refused action.
 String _plainError(Object e) {
@@ -1036,7 +1037,7 @@ class _AdminUpgradesScreenState extends State<AdminUpgradesScreen>
               if (slug.isNotEmpty)
                 TextButton.icon(
                     onPressed: () => launchUrl(
-                        Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                        Uri.parse('https://www.nomadwise.io${sitePath(slug)}')),
                     icon: const Icon(Icons.open_in_new, size: 16),
                     label: const Text('See it live')),
             ]),
@@ -1391,7 +1392,7 @@ class _PagesPageState extends State<_PagesPage> {
         final open = r['request'];
         final note = open is Map ? '${open['note'] ?? ''}'.trim() : '';
         lines.add('${i + 1}. ${r['name']} | '
-            'https://www.nomadwise.io/coworking/${r['slug']}'
+            'https://www.nomadwise.io${sitePath(r['slug'])}'
             '${note.isEmpty ? '' : ' | $note'}');
       }
       final text = lines.join('\n');
@@ -1556,7 +1557,7 @@ class _PagesPageState extends State<_PagesPage> {
               if (slug.isNotEmpty)
                 TextButton.icon(
                     onPressed: () => launchUrl(
-                        Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                        Uri.parse('https://www.nomadwise.io${sitePath(slug)}')),
                     icon: const Icon(Icons.open_in_new, size: 16),
                     label: const Text('See it live')),
               // Checked and nothing to change, or enough for now: off
@@ -2169,7 +2170,7 @@ class _PageReviewPageState extends State<_PageReviewPage>
                                     if (slug.isNotEmpty)
                                       TextButton.icon(
                                           onPressed: () => launchUrl(Uri.parse(
-                                              'https://www.nomadwise.io/coworking/$slug')),
+                                              'https://www.nomadwise.io${sitePath(slug)}')),
                                           icon: const Icon(Icons.open_in_new,
                                               size: 16),
                                           label: const Text('See it live')),
@@ -2749,7 +2750,7 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
               if (slug.isNotEmpty)
                 TextButton.icon(
                     onPressed: () => launchUrl(
-                        Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                        Uri.parse('https://www.nomadwise.io${sitePath(slug)}')),
                     icon: const Icon(Icons.open_in_new, size: 16),
                     label: const Text('See the page')),
             ]),
@@ -3145,7 +3146,7 @@ class _CoffeeGapsPageState extends State<_CoffeeGapsPage> {
           if (slug.isNotEmpty)
             TextButton.icon(
                 onPressed: () => launchUrl(
-                    Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                    Uri.parse('https://www.nomadwise.io${sitePath(slug)}')),
                 icon: const Icon(Icons.open_in_new, size: 16),
                 label: const Text('See the page')),
         ]),
@@ -3445,7 +3446,7 @@ class _CafesCheckPageState extends State<_CafesCheckPage> {
           const SizedBox(height: 6),
           Wrap(children: [
             _link('Our page',
-                'https://www.nomadwise.io/coworking/${r['slug']}'),
+                'https://www.nomadwise.io${sitePath(r['slug'])}'),
             if (pid.isNotEmpty)
               _link(
                   'Google Maps',
@@ -3676,7 +3677,7 @@ class _WifiTestsPageState extends State<_WifiTestsPage> {
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
                 onPressed: () => launchUrl(
-                    Uri.parse('https://www.nomadwise.io/coworking/$slug')),
+                    Uri.parse('https://www.nomadwise.io${sitePath(slug)}')),
                 icon: const Icon(Icons.open_in_new, size: 16),
                 label: const Text('See the page')),
           ),
