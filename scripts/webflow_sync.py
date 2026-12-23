@@ -1637,6 +1637,52 @@ except Exception as e:  # noqa: BLE001
 if centres_ and PLACES_KEY:
     fill_area_centres(centres_)
 
+
+def find_homes():
+    """The Google place of each checked coliving home (23 Dec 2026): its
+    pin and Place ID, once per home, kept in facts.google with Google's own
+    name and address so a wrong match is seen before a page is made. One
+    Text Search each with name, address and position only (Pro, inside the
+    free monthly allowance); ratings come later with the space itself."""
+    rows = sb('coliving_candidates?stage=in.(checked,ready)&facts->google=is.null'
+              '&website=not.is.null&select=id,name,town,country,facts&order=sort&limit=40') or []
+    done = []
+    for c in rows:
+        facts = c.get('facts') or {}
+        where = facts.get('address') or f"{c.get('town') or ''}, {c.get('country') or ''}"
+        try:
+            req = urllib.request.Request(
+                'https://places.googleapis.com/v1/places:searchText',
+                data=json.dumps({'textQuery': f"{c['name']}, {where}",
+                                 'pageSize': 1}).encode(), method='POST',
+                headers={'Content-Type': 'application/json',
+                         'X-Goog-Api-Key': PLACES_KEY,
+                         'X-Goog-FieldMask': 'places.id,places.displayName,'
+                         'places.formattedAddress,places.location,places.businessStatus'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                hit = ((json.loads(r.read().decode()) or {}).get('places') or [None])[0]
+        except Exception as e:  # noqa: BLE001
+            report.setdefault('warnings', []).append(f"home {c['name']}: {str(e)[:160]}")
+            break
+        facts['google'] = {
+            'id': hit['id'], 'name': (hit.get('displayName') or {}).get('text'),
+            'address': hit.get('formattedAddress'),
+            'lat': (hit.get('location') or {}).get('latitude'),
+            'lng': (hit.get('location') or {}).get('longitude'),
+            'status': hit.get('businessStatus')} if hit else {'none': True}
+        sb(f"coliving_candidates?id=eq.{c['id']}", method='PATCH',
+           body={'facts': facts}, prefer='return=minimal')
+        done.append(c['name'])
+    if done:
+        report['homes_found'] = done
+
+
+if PLACES_KEY:
+    try:
+        find_homes()
+    except Exception as e:  # noqa: BLE001
+        report.setdefault('warnings', []).append(f'homes: {str(e)[:160]}')
+
 # ------------------------------------------------- word fixes
 # Quinn's find-and-replace corrections (migration 420): any collection,
 # one Webflow read and one write per item, then the item is published
