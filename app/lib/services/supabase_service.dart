@@ -1556,6 +1556,22 @@ class SupabaseService {
     return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
   }
 
+  /// The Coliving section (migration 426): {criteria, left_today, homes}.
+  Future<Map<String, dynamic>> colivingBoard() async {
+    final r = await _db.rpc('admin_coliving_board');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  /// Asks Claude to read these homes' websites; how many were asked.
+  Future<int> colivingCheck(List<String> ids) async {
+    final r = await _db.rpc('admin_coliving_check', params: {'p_ids': ids});
+    return (r as num?)?.toInt() ?? 0;
+  }
+
+  /// Moves a home, or corrects one of its answers.
+  Future<void> colivingSet(String id, Map<String, dynamic> change) =>
+      _db.rpc('admin_coliving_set', params: {'p_id': id, 'p': change});
+
   /// Live pages on nomadwise.io with no Location (migration 173):
   /// {todo: [...], settled: [...]}, settled being the ones marked
   /// "No Location is fine".

@@ -18,6 +18,7 @@ import '../services/address_stub.dart'
 import '../services/places_service.dart';
 import '../services/supabase_service.dart';
 import '../theme.dart';
+import '../widgets/coliving_tab.dart';
 import '../widgets/candidates_tab.dart';
 import '../widgets/cleanup_chart.dart';
 import '../widgets/reopen_ask.dart';
@@ -248,6 +249,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
 
   /// Live pages with no Location still to decide (migration 173).
   int _noLocationCount = 0;
+
+  /// Coliving homes waiting for a yes or no (migration 426).
+  int _colivingCount = 0;
 
   /// Clean-up, day by day (migration 354): one row a day for the chart
   /// above the Closed and No Location lists.
@@ -4142,6 +4146,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     'enquiries': 'Enquiries',
     'owner': 'Owner changes',
     'candidates': 'Candidates',
+    'coliving': 'Coliving',
     'fresh': 'New spaces',
     'preparing': 'Queued',
     'region': 'Blocked',
@@ -4956,7 +4961,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     ('owners', 'Owners', ['paid', 'enquiries', 'owner']),
     ('pages', 'Pages',
         ['fresh', 'preparing', 'region', 'ready', 'drafts', 'sitemap', 'released',
-          'candidates']),
+          'candidates', 'coliving']),
     ('cleanup', 'Clean-up', ['closed', 'hidden', 'nolocation']),
   ];
 
@@ -6837,6 +6842,14 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         empty: ''
       ),
       (
+        key: 'coliving',
+        label: 'Coliving',
+        count: _colivingCount,
+        color: Brand.violet,
+        hint: '',
+        empty: ''
+      ),
+      (
         key: 'fresh',
         label: 'New spaces',
         count: g.fresh.length,
@@ -7087,6 +7100,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                 _candidateCount = n;
               });
               _loadNextUp();
+            }
+          },
+        ),
+      'coliving' => ColivingTab(
+          key: const ValueKey('coliving-tab'),
+          supabase: _supabase,
+          onCount: (n) {
+            if (mounted && n != _colivingCount) {
+              setState(() => _colivingCount = n);
             }
           },
         ),
