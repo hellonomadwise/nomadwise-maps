@@ -129,6 +129,54 @@
   } catch (e) {}
 })();
 
+/* Newsletter pop-up wording on the coworking directory pages (Jonathan,
+ * 23 Dec 2026: "the wording that appears isnt really relevant as its
+ * mentioning esims"). The Kit pop-up (form 929650d89c) on location, region
+ * and country pages talks about eSIM discount codes. On those pages only,
+ * the words are swapped for a places-to-work message that matches the footer
+ * box. Blog articles keep Kit's own wording. Nothing changes in Kit: same
+ * form, same list, same fields.
+ *   NLP_LIVE false  only where the address has ?nlp=1 (kept for that tab)
+ *   NLP_LIVE true   every visitor on those pages
+ * ?nlp=0 shows Kit's own wording in that tab either way. */
+(function () {
+  try {
+    var NLP_LIVE = false;
+    if (!/^\/(locations|region|country)\/[^\/]+\/?$/i.test(location.pathname || '') || window.top !== window.self) return;
+    var q = /[?&]nlp=([01])(?:&|$)/.exec(location.search), f = null;
+    try { if (q) sessionStorage.setItem('nw_nlp', q[1]); f = sessionStorage.getItem('nw_nlp'); } catch (e) { f = q ? q[1] : null; }
+    if (f === '0' || (f !== '1' && !NLP_LIVE)) return;
+    var HEAD = 'Working remotely?<br>Get new cafes and coworking spaces in your inbox';
+    var BTN = 'Keep me posted';
+    var DONE = 'Almost there! Check your inbox and confirm your email.';
+    function apply() {
+      var form = document.querySelector('form[data-uid="929650d89c"]');
+      if (!form) return null;
+      var h = form.querySelector('.formkit-header h2');
+      if (h && h.getAttribute('data-nw') !== '1') { h.innerHTML = HEAD; h.setAttribute('data-nw', '1'); }
+      var b = form.querySelector('.formkit-submit span');
+      if (b && b.textContent !== BTN) b.textContent = BTN;
+      var ok = form.querySelector('.formkit-alert-success');
+      if (ok && ok.textContent !== DONE) ok.textContent = DONE;
+      return form;
+    }
+    var watched = null;
+    function run() {
+      var form = apply();
+      if (form && watched !== form && window.MutationObserver) {
+        watched = form;
+        new MutationObserver(apply).observe(form, { childList: true, subtree: true });
+      }
+      return form;
+    }
+    if (!run() && window.MutationObserver) {
+      var mo = new MutationObserver(function () { if (run()) mo.disconnect(); });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(function () { try { mo.disconnect(); } catch (e) {} }, 60000);
+    }
+  } catch (e) {}
+})();
+
 (function () {
   'use strict';
   var URL_ = '__NW_SUPABASE_URL__';
