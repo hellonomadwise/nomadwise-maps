@@ -278,8 +278,8 @@ class _ColivingTabState extends State<ColivingTab> {
                 child: Text(n == 0 ? 'Check the ticked ones' : 'Check $n')),
             Text(
                 n > _left
-                    ? 'Only $_left more today. Untick a few.'
-                    : '$_left checks left today',
+                    ? 'Only $_left more in the budget. Untick a few.'
+                    : '$_left checks left in the budget',
                 style: const TextStyle(
                     fontSize: 12.5, color: Brand.inkSecondary)),
           ]),
