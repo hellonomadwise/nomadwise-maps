@@ -1164,8 +1164,11 @@ def build_fields(v, region, loc, country, slug_, embed_key):
     fields.update(day_fields(v))
     if is_col:
         city, area = rf.get('name-label'), lf.get('name-label')
-        fields['title-tag'] = f"{v['name']}: Coliving in {city}"
-        fields['h1-label'] = (f"{v['name']}: Coliving in "
+        # "Luzia Coliving in Funchal", not "Luzia Coliving: Coliving in ...".
+        says = (v['name'] if v['name'].strip().lower().endswith('coliving')
+                else f"{v['name']}: Coliving")
+        fields['title-tag'] = f"{says} in {city}"
+        fields['h1-label'] = (f"{says} in "
                               f"{area + ', ' if area else ''}{city}")
         fields['meta-description'] = (
             f"{v['name']} is a coliving home in "

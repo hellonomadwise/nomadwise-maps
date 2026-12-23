@@ -55,7 +55,7 @@ window.__nwColiving = function (raw, A) {
     D.body.insertBefore(pv, D.body.firstChild);
     // The page underneath is another space's: its rating and hours go.
     all('.google-rating-wrapper,.left-column .div-block-77,.listings-5th-col .place_wrapper').forEach(function (e) { e.remove(); });
-    var h1 = q('.div-block-136 h1') || q('h1'); if (h1) h1.textContent = name + ': Coliving in ' + c.area + ', ' + c.city;
+    var h1 = q('.div-block-136 h1') || q('h1'); if (h1) h1.textContent = name + (/coliving$/i.test(name) ? '' : ': Coliving') + ' in ' + (c.area && c.area !== c.city ? c.area + ', ' : '') + c.city;
     [0, 1500, 4000, 8000].forEach(function (ms) { setTimeout(function () { all('span.nwbc-c').forEach(function (e) { e.textContent = name; }); }, ms); });
     all('.gallery__component img.gallery__image, .image-div-mobile .w-slide img').forEach(function (im, i) {
       var P = c.photos || []; if (!P.length) return; im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = P[i % P.length]; im.alt = name;
