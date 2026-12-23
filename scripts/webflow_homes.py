@@ -41,7 +41,7 @@ REGIONS, LOCATIONS = '660a67b0318bdc118b67a3e5', '65fa86d0e0379bf78d52451c'
 COUNTRIES = '660a654b9f17e25bfb2500bd'
 MIN_PHOTOS = 3
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
-report = {'made': [], 'changed': [], 'published': [], 'moved': [], 'same': 0, 'errors': []}
+report = {'places': [], 'made': [], 'changed': [], 'published': [], 'moved': [], 'same': 0, 'errors': []}
 e = html.escape
 
 
@@ -152,7 +152,7 @@ def build(v, h, rooms, place=None):
          'h1-label': f'{says} in {where}', 'title-tag': f'{says} in {city}',
          'meta-description': f'{n} is a coliving home in {where}. See its rooms, monthly prices, '
                              'minimum stay and what is included in the rent.',
-         'breadcrumb': '<p>' + ' / '.join(trail + [e(n)]) + '</p>',
+         'breadcrumb': crumb(place, n) or '<p>' + ' / '.join(trail + [e(n)]) + '</p>',
          'body': words(v, h, rooms),
          'google-rating': rating(v),
          'website': v.get('website') or None,
@@ -162,6 +162,61 @@ def build(v, h, rooms, place=None):
 
 
 _countries = {}
+DIRECTORY = {'live': False, 'pages': set()}
+
+
+def crumb(place, name):
+    """Coliving / Barcelona / the home, once the directory is on the site
+    (migration 437). A place without a page of its own opens the front
+    page on that place."""
+    if not DIRECTORY['live'] or not place:
+        return None
+    to = ('/coliving/' if place['id'] in DIRECTORY['pages'] else '/coliving#') + place['slug']
+    return (f'<p><a href="/coliving">Coliving</a> / <a href="{e(to)}">{e(place["name"])}</a>'
+            f' / {e(name)}</p>')
+
+
+def place_pages(shots):
+    """The places' own pages (/coliving/barcelona): one item each in the
+    same collection, marked 'place'. Google reads the heading and the list
+    of homes; nomadmaps.io/coliving-dir.js draws the cards, filters and map."""
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    for p in sb('rpc/coliving_place_pages', 'POST', {}) or []:
+        try:
+            n, where = p['homes'], p['name']
+            rows = ''.join(
+                f"<li><a href=\"/coliving/{e(x['s'])}\">{e(x['n'])}</a>"
+                + (f", {e(x['a'])}" if x.get('a') and x['a'].lower() != where.lower() else '')
+                + (f", {x['b']} bedrooms" if x.get('b') else '') + '</li>' for x in p['list'])
+            f = {'name': f'Coliving in {where}', 'slug': p['slug'], 'page-kind': 'place',
+                 'h1-label': f"Coliving in {where}, {p['country']}",
+                 'title-tag': f"Coliving in {where}, {p['country']}: Rooms by the Month",
+                 'meta-description': f'Compare {n} coliving homes in {where}, with monthly prices, minimum stays, '
+                                     'free dates and cafes and coworking spaces nearby.',
+                 'breadcrumb': f'<p><a href="/coliving">Coliving</a> / {e(where)}</p>',
+                 'body': f'<h2>All {n} coliving homes in {e(where)}</h2><ul>{rows}</ul>'}
+            h = hashlib.sha256(json.dumps([f, p.get('photo')], sort_keys=True).encode()).hexdigest()[:24]
+            item, wrote = p.get('item'), False
+            if not item or h != p.get('hash'):
+                if p.get('photo'):
+                    f['image-1'] = {'url': shots.convert(p['photo'], p['slug']), 'alt': f'Coliving in {where}'}
+                if item:
+                    wf(f'/collections/{HOMES}/items/{item}', 'PATCH', {'fieldData': f})
+                else:
+                    item = (wf(f'/collections/{HOMES}/items', 'POST',
+                               {'isDraft': False, 'isArchived': False, 'fieldData': f}) or {}).get('id')
+                    if not item:
+                        raise RuntimeError('Webflow gave no id')
+                sb(f"coliving_places?id=eq.{p['id']}", 'PATCH', {'webflow_item_id': item, 'webflow_hash': h})
+                report['places'].append(where)
+                wrote = True
+            if DIRECTORY['live'] and (wrote or not p.get('live_at')):
+                wf(f'/collections/{HOMES}/items/publish', 'POST', {'itemIds': [item]})
+                sb(f"coliving_places?id=eq.{p['id']}", 'PATCH', {'webflow_live_at': now})
+            if DIRECTORY['live']:
+                DIRECTORY['pages'].add(p['id'])
+        except Exception as x:  # noqa: BLE001
+            report['errors'].append(f"place {p.get('name')}: {str(x)[:250]}")
 
 
 def build_own_place(v, h, rooms, place):
@@ -181,7 +236,7 @@ def build_own_place(v, h, rooms, place):
          'h1-label': f'{says} in {full}', 'title-tag': f'{says} in {where}',
          'meta-description': f'{n} is a coliving home in {full}. See its rooms, monthly prices, '
                              'minimum stay and what is included in the rent.',
-         'breadcrumb': '<p>' + ' / '.join(e(x) for x in (place['country'], where, n)) + '</p>',
+         'breadcrumb': crumb(place, n) or '<p>' + ' / '.join(e(x) for x in (place['country'], where, n)) + '</p>',
          'body': words(v, h, rooms), 'google-rating': rating(v),
          'website': v.get('website') or None,
          'country': country, 'region': None, 'location': None}
@@ -279,6 +334,11 @@ def main():
         keep_photos(shots)
     except Exception as x:  # noqa: BLE001
         report['errors'].append(f'photo copies: {str(x)[:200]}')
+    # The directory (migration 437): /coliving and the places' own pages.
+    on = sb('sync_settings?key=eq.coliving_directory&select=value') or []
+    if on:
+        DIRECTORY['live'] = (on[0]['value'] or {}).get('live') is True
+        place_pages(shots)
     venues = sb('venues?type=eq.coliving&website_status=in.(released,published_hidden)&webflow_slug=not.is.null'
                 '&website_retired_at=is.null&select=id,name,website,website_photos,website_status,website_prepared,'
                 'webflow_slug,webflow_cms_id,webflow_region_id,webflow_location_id,google_rating_snapshot,'

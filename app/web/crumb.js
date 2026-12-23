@@ -191,7 +191,10 @@
   var CARET = svg('nwbc-car', 'M6 9l6 6l6 -6');
   function clean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function kind(h) { var m = (h || '').match(/^\/(country|region|locations)\//); return m ? m[1] : ''; }
+  function kind(h) {
+    if (/^\/coliving(#[a-z0-9-]+|\/[a-z0-9-]+)?$/.test(h || '')) return 'coliving'; // the directory (migration 437)
+    var m = (h || '').match(/^\/(country|region|locations)\//); return m ? m[1] : '';
+  }
   function good(src) { return !!src && src.indexOf('placeholder') < 0; }
   function track(ev, props) { try { if (window.posthog) window.posthog.capture(ev, props); } catch (e) {} }
   // Hovering a step shows the places beside it (other areas, cities or
