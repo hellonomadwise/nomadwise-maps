@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Coliving pages: mock-up · Nomadwise</title>
+<!-- A mock-up of the coliving front page and city page (Jonathan, 23 Dec 2026). Not linked from anywhere. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+html.nwl-on [data-nwl-old]{display:none!important}
+.nwl{--r:#FF444F;--d:#2C2C2C;--g:#5B6470;--b:#E3E5E8;font-family:Roboto,system-ui,sans-serif;color:var(--d);width:100%;min-width:0;max-width:var(--nwl-w,980px);margin:0 auto;padding:0 0 40px;box-sizing:border-box;text-align:left}
+.nwl *,.nwl-sheet *{box-sizing:border-box}
+.nwl [hidden],.nwl-sheet[hidden],.nwl-sheet [hidden],.nwl-fab[hidden]{display:none!important}
+.nwl-i{width:16px;height:16px;flex:none}
+.nwl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.nwl-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #FFF1F2;border-radius:8px;background:#FFF1F2;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}
+.nwl-chip .nwl-i{color:var(--r);width:14px;height:14px}
+.nwl-chip:hover{border-color:#FFC2C6}
+.nwl-areas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.nwl-cb{display:none;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--d);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}
+.nwl-cb .nwl-i{width:14px;height:14px}
+.nwl-cbf{background:var(--d);color:#fff}
+.nwl-cbn{background:var(--r);color:#fff;border-radius:8px;font:500 12px/1 Roboto,system-ui,sans-serif;padding:3px 7px}
+.nwl-cb[hidden],.nwl-cbn[hidden]{display:none!important}
+.nwl-areas:empty{display:none}
+.nwl-ach{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}
+.nwl-ach i{font-style:normal;font-weight:400;color:var(--g)}
+.nwl-ach:hover{border-color:#C9CED4}
+.nwl-ach.on{background:var(--d);border-color:var(--d);color:#fff}
+.nwl-ach.on i{color:#D5D9DE}
+.nwl-areas:not(.all) .nwl-ax{display:none}
+.nwl-alink{padding:0 0 0 8px;font:500 14px Roboto,system-ui,sans-serif;color:var(--d);text-decoration:none}
+.nwl-alink:hover{color:var(--r)}
+.nwl-chip.on{background:var(--r);border-color:var(--r);color:#fff}
+.nwl-chip.on .nwl-i{color:#fff}
+.nwl-chip.on:hover{background:var(--rh,#E63B45);border-color:var(--rh,#E63B45)}
+.nwl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 16px;min-height:40px}
+.nwl-count{font-size:14px;color:var(--g);margin-right:auto}
+.nwl-note{margin:4px 0 16px;padding:12px 14px;border:1px solid #E5E7EB;border-radius:8px;background:#FAFAFA;font-size:15px;line-height:1.5;color:var(--d)}
+.nwl-note b{font-weight:600}
+.nwl-note.nwl-near{background:#FFF1F2;border-color:#FFE0E3}
+.nwl-walk{margin:2px 0 6px;font:500 13px/1.3 Roboto,system-ui,sans-serif;color:var(--r)}
+.nwl-note a{color:var(--d);font-weight:500;text-decoration:none}
+.nwl-note a:hover{color:#FF444F}
+.nwl-count b{color:var(--d);font-weight:500}
+.nwl-clear,.nwl-back{border:0;background:none;padding:0 0 0 8px;font:500 14px Roboto,system-ui,sans-serif;color:var(--d);cursor:pointer}
+.nwl-clear:hover,.nwl-back:hover{color:var(--r)}
+.nwl-sort,.nwl-q{height:40px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:400 14px Roboto,system-ui,sans-serif;margin:0}
+.nwl-sort{padding:0 32px 0 12px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6470' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+.nwl-qw{position:relative;display:flex}
+.nwl-qw .nwl-i{position:absolute;left:11px;top:12px;color:var(--g);pointer-events:none}
+.nwl-q{width:200px;padding:0 12px 0 34px}
+.nwl-sort:focus,.nwl-q:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px #EEF0F2}
+.nwl-few .nwl-sort,.nwl-few .nwl-qw,.nwl-few .nwl-capw{display:none}
+.nwl-pn{margin-left:12px}
+.nwl-capw{position:relative}
+.nwl-cap{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:400 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;white-space:nowrap;margin:0}
+.nwl-cap.on{border-color:var(--r);background:#FFF1F2;font-weight:500}
+.nwl-capp{position:absolute;z-index:1200;top:46px;left:0;width:300px;background:#fff;border:1px solid var(--b);border-radius:8px;box-shadow:0 8px 24px rgba(31,35,40,.14);padding:16px;font-size:13px;line-height:1.4;color:var(--d)}
+.nwl-capr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.nwl-capr b{font-size:16px;font-weight:500}
+.nwl-capi{display:block;width:100%;margin:0;accent-color:#FF444F;cursor:pointer}
+.nwl-cape{display:flex;justify-content:space-between;color:var(--g);font-size:12px;margin-top:8px}
+.nwl-capp p{color:var(--g);font-size:12px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--b)}
+.nwl-mbar{position:absolute;z-index:1001;left:0;right:0;top:0;height:44px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#fff;border-bottom:1px solid var(--b);white-space:nowrap}
+.nwl-psw{display:flex;align-items:center;gap:8px}
+.nwl-pl{font-size:12px;color:#5E6670}
+.nwl-seg{display:flex;border:1px solid var(--b);border-radius:8px;overflow:hidden}
+.nwl-psw button{border:0;background:#fff;color:var(--d);font:500 12px/1 Roboto,system-ui,sans-serif;padding:8px 10px;margin:0;cursor:pointer}
+.nwl-psw button.on{background:var(--d);color:#fff}
+@container (max-width:460px){.nwl-pl{display:none}}
+@container (max-width:400px){.nwl-key em{display:none}}
+.nwl-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--r);color:#fff;font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;margin:0}
+.nwl-btn:hover{background:#E63B45}
+.nwl-show{display:none}
+.nwl-body{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.nwl-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+@media (max-width:599px){.nwl-card .nwl-ph{aspect-ratio:16/9}}
+.nwl-card{display:flex;flex-direction:column;color:var(--d);text-decoration:none;min-width:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .15s ease,border-color .15s ease;--p:12px;--i:12px}
+.nwl-card:hover,.nwl-card.hot{border-color:#C9CED4;box-shadow:0 6px 20px rgba(31,35,40,.1)}
+.nwl-card .nwl-ph{margin:var(--i) var(--i) 0;border-radius:8px}
+.nwl-card .nwl-type{margin:12px var(--p) 2px}
+.nwl-card .nwl-name{margin:0 var(--p) 8px;font-size:17px}
+.nwl-card .nwl-walk{margin:-4px var(--p) 8px}
+.nwl-mini .nwl-walk{margin:0 0 2px}
+.nwl-card .nwl-facts{margin-left:var(--p);margin-right:var(--p)}
+.nwl-card .nwl-price{margin:8px var(--p) 0}
+.nwl-card .nwl-tags{margin:10px var(--p) var(--p)}
+.nwl-ph{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#EEF0F2}
+.nwl-ph img,.nwl-mph img{width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.nwl-noph{display:block;width:100%;height:100%;background:#EEF0F2}
+.nwl-card:hover .nwl-ph img{transform:scale(1.03)}
+.nwl-ph img{transition:transform .25s ease}
+.nwl-feat{position:absolute;left:8px;top:8px;background:var(--r);color:#fff;font:500 12px/1 Roboto,system-ui,sans-serif;padding:6px 8px;border-radius:8px}
+.nwl-type{font-size:12px;color:var(--g);margin:10px 0 2px;letter-spacing:.01em}
+.nwl-name{font:500 16px/1.3 Roboto,system-ui,sans-serif;color:var(--d);margin:0 0 6px;overflow-wrap:anywhere}
+.nwl-card:hover .nwl-name,.nwl-card.hot .nwl-name,.nwl-mini:hover .nwl-mn{color:var(--r)}
+.nwl-facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--d);min-height:18px}
+.nwl-f{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.nwl-f b{font-weight:500}.nwl-f i{font-style:normal;color:var(--g)}
+.nwl-f .nwl-i{color:var(--g);width:15px;height:15px}.nwl-f .nwl-star{color:#F5B400;stroke-width:0}
+.nwl-hrs{margin-top:5px}
+.nwl-at.on{border-color:var(--r);background-color:#FFF1F2}
+.nwl-price{font-size:13px;color:var(--g);margin:6px 0 0;min-height:18px}
+.nwl-price b{color:var(--d);font-weight:500}
+.nwl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.nwl-tag{display:inline-flex;align-items:center;gap:5px;background:#FFF1F2;color:var(--d);font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;white-space:nowrap}
+.nwl-tag .nwl-i{color:var(--r);width:13px;height:13px}
+.nwl-none{grid-column:1/-1;border:1px solid var(--b);border-radius:8px;padding:28px 24px;color:var(--g);font-size:15px;line-height:1.5}
+.nwl-none-h{font:500 18px/1.3 Roboto,system-ui,sans-serif;color:var(--d);margin:0 0 6px}
+.nwl-none p{margin:0 0 16px}
+.nwl-none-on{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.nwl-none .nwl-rm .nwl-i{color:var(--g);margin-left:2px}
+.nwl-none .nwl-clear,.nwl-none .nwl-back{padding:0 14px;color:#fff;font-size:14px}
+.nwl-none .nwl-clear:hover,.nwl-none .nwl-back:hover{color:#fff}
+.nwl-none-own{margin:22px 0 0!important;padding-top:16px;border-top:1px solid var(--b);font-size:14px}
+.nwl-none-own a{color:var(--d);font-weight:500;text-decoration:none}
+.nwl-none-own a:hover{color:var(--r)}
+.nwl-mapcol{display:none}
+.nwl-mapbox{position:relative;z-index:0;isolation:isolate;height:100%;border-radius:8px;overflow:hidden;border:1px solid var(--b);background:#EEF0F2;container-type:inline-size}
+.nwl-map{position:absolute;inset:44px 0 0 0;font-family:Roboto,system-ui,sans-serif}
+.nwl-mbtns{position:absolute;z-index:1000;top:54px;right:10px;display:flex;gap:8px}
+.nwl-mb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 13px/1 Roboto,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(31,35,40,.12);margin:0}
+.nwl-mb:hover{border-color:#C9CED4;color:var(--r)}
+.nwl-area{position:absolute;z-index:1000;top:100px;left:50%;transform:translateX(-50%);box-shadow:0 2px 8px rgba(31,35,40,.2)}
+.nwl-key{display:flex;gap:12px;margin-left:auto;font-size:12px;color:var(--d)}
+.nwl-key em{font-style:normal}.nwl-key .nwl-kt{display:inline}
+.nwl-key span{display:inline-flex;align-items:center;gap:6px}
+.nwl-key i{width:10px;height:10px;border-radius:50%;background:var(--r);display:block}.nwl-key i.f{background:var(--d)}
+.nwl-pin{background:none;border:0}
+.nwl-pin i{display:block;width:22px;height:22px;border-radius:50%;background:#FF444F;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .12s ease}
+.nwl-pin-f i{background:#2C2C2C}
+.nwl-pin-out i{width:14px;height:14px;margin:4px;opacity:.75;border-width:2px}
+.nwl-pt{position:relative;overflow:hidden;display:flex!important;flex-direction:column;justify-content:flex-end;min-width:0;min-height:352px;border-radius:8px;color:#fff!important;text-decoration:none!important;font-family:Roboto,system-ui,sans-serif;background:#4B5B68}
+.nwl-pt span{display:block}
+.nwl-pt[data-pt=stay]{background:radial-gradient(120% 90% at 100% 0%,#0F7A86 0%,#075664 45%,#043A44 100%)}
+.nwl-pt[data-pt=ubigi]{background:#0B0B0B}
+.nwl-pt .nwl-pt-tag{position:absolute;left:16px;top:16px;z-index:1;font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.16);color:#fff}
+.nwl-pt[data-pt=ubigi] .nwl-pt-tag{background:#0B0B0B}
+.nwl-pt-map{position:absolute;left:0;top:34px;width:100%;height:auto;opacity:.95}
+.nwl-pt .nwl-pt-fade{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,#043A44 62%,rgba(4,58,68,0))}
+.nwl-pt .nwl-pt-sky{position:relative;flex:1 1 auto;min-height:118px;background:linear-gradient(180deg,#B9D9EE,#DCEBF6);overflow:hidden}
+.nwl-pt-sky svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.nwl-pt .nwl-pt-c{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px}
+.nwl-pt-l{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#7FD3D6}
+.nwl-pt[data-pt=ubigi] .nwl-pt-l{color:#8FD6DE}
+.nwl-pt-h{font-size:24px;line-height:1.15;font-weight:700}
+.nwl-pt-h b{font-weight:700}
+.nwl-pt-h em{font-style:normal;color:#8EE0DA}
+.nwl-pt[data-pt=ubigi] .nwl-pt-h{font-size:22px;line-height:1.55}
+.nwl-pt[data-pt=ubigi] .nwl-pt-h b{display:inline;background:#0B7F8B;padding:3px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.nwl-pt-p{font-size:15px;line-height:1.45;color:#D9E6EA}
+.nwl-pt .nwl-pt-b{align-self:flex-start;margin-top:6px;background:#FF444F;color:#fff;font-weight:500;font-size:15px;line-height:1;padding:15px 16px;border-radius:8px;transition:background .15s}
+.nwl-pt:hover .nwl-pt-b{background:#E63B45}
+.nwl-pt-ban{justify-content:space-between;min-height:0}
+.nwl-pt.nwl-pt-img{min-height:0;background:#000!important;justify-content:flex-start;align-self:stretch}
+.nwl-pt-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0}
+.nwl-pt.nwl-pt-img .nwl-pt-tag{left:auto;right:12px;top:12px;background:rgba(11,11,11,.6)}
+.nwl-pt-ban .nwl-pt-hd{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 16px 6px}
+.nwl-pt-ban .nwl-pt-tag{position:static}
+.nwl-pt-ban .nwl-pt-l{color:#8EE0DA}
+.nwl-pt-ban img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+@media(max-width:599px){.nwl-pt-map{left:auto;right:-5%;top:-6%;width:56%;opacity:.9}.nwl-pt .nwl-pt-fade{display:none}.nwl-pt-h{font-size:22px}.nwl-pt[data-pt=ubigi] .nwl-pt-h{font-size:20px}.nwl-pt-p{font-size:14px}}
+.nwl-pin.hot{z-index:9000!important}
+.nwl-lab b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;background:#FF444F;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:5px 7px;font:500 12px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.nwl-lab.nwl-pin-f b{background:#2C2C2C}
+.nwl-lab.nwl-pin-out b{opacity:.8}
+.nwl-lab.hot b,.nwl-lab:hover b{opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}
+.nwl-pin.hot i,.nwl-pin:hover i{transform:scale(1.4);opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}
+.nwl-clu{background:none;border:0}
+.nwl-clu b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #2C2C2C;color:#2C2C2C;font:500 13px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.nwl-clu em{position:absolute;left:17px;top:38px;transform:translateX(-50%);white-space:nowrap;font:500 11px/1 Roboto,system-ui,sans-serif;font-style:normal;color:#2C2C2C;background:#fff;border:1px solid #E3E5E8;border-radius:8px;padding:4px 6px;box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none}
+.nwl-clu.hot b{border-color:#FF444F;box-shadow:0 0 0 4px rgba(255,68,79,.28)}
+.nwl-pop .leaflet-popup-content-wrapper{border-radius:8px;padding:0;box-shadow:0 8px 24px rgba(31,35,40,.2)}
+.nwl-pop .leaflet-popup-content{margin:0;width:auto!important;font-family:Roboto,system-ui,sans-serif}
+.nwl-mini{display:flex;gap:10px;align-items:stretch;background:#fff;border-radius:8px;color:#2C2C2C;text-decoration:none;padding:8px;width:280px;max-width:78vw}
+.nwl-mini .nwl-mph{flex:none;width:84px;height:84px;border-radius:8px;overflow:hidden;background:#EEF0F2}
+.nwl-mini .nwl-mt{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.nwl-mini .nwl-type{margin:0 0 2px;font-size:12px;color:#5B6470}
+.nwl-mini .nwl-mn{font:500 15px/1.25 Roboto,system-ui,sans-serif;margin:0 0 4px;color:#2C2C2C;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nwl-mini .nwl-price{margin:3px 0 0}
+.nwl-pop a.nwl-mini{color:#2C2C2C}
+.nwl-about{margin:40px 0 0;max-width:820px}
+.nwl-fab{position:fixed;z-index:900;left:50%;bottom:20px;transform:translateX(-50%);height:44px;padding:0 18px;box-shadow:0 4px 14px rgba(31,35,40,.3);font-size:15px;background:#FF444F;color:#fff}
+.nwl-fab:hover{background:#E63B45}
+.nwl-sheet{position:fixed;inset:0;z-index:2147483000;background:#fff;display:flex;flex-direction:column;font-family:Roboto,system-ui,sans-serif;color:#2C2C2C;--r:#FF444F;--d:#2C2C2C;--g:#5B6470;--b:#E3E5E8}
+.nwl-sh-top{display:flex;align-items:center;gap:8px;padding:10px 0 10px 12px;border-bottom:1px solid var(--b);flex:none}
+.nwl-x{flex:none;width:40px;height:40px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0}
+.nwl-x .nwl-i{width:20px;height:20px}
+.nwl-sheet .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0;padding:0 12px 0 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nwl-sheet .nwl-chips::-webkit-scrollbar{display:none}
+.nwl-sh-map{position:relative;flex:1;min-height:0}
+.nwl-sh-map .nwl-mapbox{border:0;border-radius:0;position:absolute;inset:0;height:auto}
+.nwl-sh-map .nwl-mbtns{display:none}
+.nwl-strip{position:absolute;z-index:1001;left:0;right:0;bottom:0;display:flex;gap:10px;overflow-x:auto;padding:10px 12px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nwl-strip::-webkit-scrollbar{display:none}
+.nwl-strip .nwl-mini{flex:none;scroll-snap-align:center;box-shadow:0 2px 10px rgba(31,35,40,.22);border:1px solid transparent}
+.nwl-strip .nwl-mini.hot{border-color:var(--r)}
+.nwl-strip .nwl-mini{width:86vw;max-width:340px;padding:0;gap:0;overflow:hidden}
+.nwl-strip .nwl-mini .nwl-mph{width:120px;height:auto;min-height:120px;border-radius:0}
+.nwl-strip .nwl-mini .nwl-mt{padding:10px 12px}
+.nwl-strip .nwl-mini .nwl-mn{font-weight:700;font-size:16px}
+.nwl-strip .nwl-mini .nwl-price b{font-weight:700}
+@media (max-width:991px){
+ .nwl{max-width:100vw;padding:0 16px 88px}
+ .nwl-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .nwl-chips::-webkit-scrollbar{display:none}
+ .nwl-areas{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .nwl-areas::-webkit-scrollbar{display:none}
+ .nwl-areas .nwl-ax{display:inline-flex!important}
+ .nwl-areas .nwl-amore{display:none}
+ .nwl-count{flex:1 1 100%}
+ .nwl-capw,.nwl-sort,.nwl-qw{flex:1 1 calc(50% - 6px);min-width:0}
+ .nwl-capw,.nwl-at{order:1}.nwl-by,.nwl-qw{order:2}
+ .nwl-q{width:100%;font-size:16px}
+ .nwl-cap{width:100%;min-width:0;overflow:hidden}
+ .nwl-capp{width:calc(100vw - 32px);max-width:360px;right:auto}
+ .nwl-capi{height:36px}
+ .nwl-mini .nwl-pn{display:none}
+}
+@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+@media (min-width:1200px) and (max-width:1919px){html.nwl-on .hero_container,html.nwl-on .coworking_hero_container,html.nwl-on .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px))!important;width:100%}}
+html.nwl-on .hero_section [class*="max-width"],html.nwl-on .hero_section [class*="margin-bottom"],html.nwl-on .hero_section_coworking [class*="max-width"],html.nwl-on .hero_section_coworking [class*="margin-bottom"],html.nwl-on .coworking_hero_section [class*="max-width"],html.nwl-on .coworking_hero_section [class*="margin-bottom"]{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}
+html.nwl-on .hero_section h1,html.nwl-on .hero_section p,html.nwl-on .hero_section_coworking h1,html.nwl-on .hero_section_coworking .margin-bottom h2,html.nwl-on .hero_section_coworking .margin-bottom p,html.nwl-on .coworking_hero_section h1,html.nwl-on .coworking_hero_section .margin-bottom h2,html.nwl-on .coworking_hero_section .margin-bottom p{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important}
+@media (min-width:992px){
+ .nwl-flt{position:sticky;top:var(--nwl-nav,0px);z-index:40;background:#fff;margin:-10px -12px 0;padding:10px 12px 0}
+ .nwl-flt.stuck{border-bottom:1px solid var(--b);box-shadow:0 6px 10px -8px rgba(31,35,40,.25)}
+ .nwl-flt.compact .nwl-fp{display:none;position:absolute;left:12px;top:100%;width:min(780px,calc(100% - 24px));margin-top:6px;background:#fff;border:1px solid var(--b);border-radius:8px;box-shadow:0 10px 30px rgba(31,35,40,.18);padding:14px 14px 4px;max-height:calc(100vh - var(--nwl-nav,0px) - 110px);overflow:auto}
+ .nwl-flt.compact.open .nwl-fp{display:block}
+ .nwl-flt.compact .nwl-bar{margin-bottom:10px;flex-wrap:nowrap}
+ .nwl-flt.compact .nwl-count{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .nwl-flt.compact .nwl-q{width:min(200px,14vw)}
+ .nwl-flt.compact .nwl-cb{display:inline-flex}
+ html.nwl-on .hero_section .page-padding-4,html.nwl-on .hero_section_coworking .page_padding_coworking,html.nwl-on .coworking_hero_section .page-padding-4{padding-left:0!important;padding-right:0!important}
+ .nwl-fab{display:none!important}
+ .nwl-grid{gap:28px 20px}
+ .nwl-m-normal .nwl-body{grid-template-columns:min(660px,calc(64% - 24px)) minmax(0,1fr)}
+ .nwl-m-normal .nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nwl-m-big .nwl-body{grid-template-columns:320px minmax(0,1fr)}
+ .nwl-m-big .nwl-grid{grid-template-columns:minmax(0,1fr)}
+ .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .nwl-m-off .nwl-body,.nwl-nomap .nwl-body{grid-template-columns:minmax(0,1fr)!important}
+ .nwl-m-normal .nwl-mapcol,.nwl-m-big .nwl-mapcol{display:block;position:sticky;top:var(--nwl-top,76px);height:calc(100vh - var(--nwl-top,76px) - 16px);min-height:360px}
+ .nwl-nomap .nwl-mapcol{display:none!important}
+ .nwl-m-off:not(.nwl-nomap) .nwl-show{display:inline-flex}
+}
+@media (min-width:1200px){
+ .nwl-m-off .nwl-grid,.nwl-nomap .nwl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+.nwl-prev{position:relative;display:block;grid-column:1/-1;width:100%;height:150px;margin:0;padding:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#EEF0EA;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nwl-prev.nwl-pfew{height:100px}
+.nwl-prev:focus-visible{outline:2px solid var(--r);outline-offset:2px}
+.nwl-pmap{position:absolute;inset:0;z-index:0;pointer-events:none}
+.nwl-pmap .leaflet-control-attribution{font-size:9px;line-height:1.3;padding:0 4px;background:rgba(255,255,255,.75);pointer-events:auto}
+.nwl-pcap{position:absolute;left:8px;bottom:8px;z-index:500;background:#fff;color:var(--d);border-radius:8px;padding:6px 8px;font:500 12px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.nwl-pgo{position:absolute;right:8px;bottom:8px;z-index:500;display:inline-flex;align-items:center;gap:6px;background:#FF444F;color:#fff;border-radius:8px;padding:9px 12px;font:500 14px/1 Roboto,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.nwl-pgo svg{width:16px;height:16px}
+.nwl-prev:active .nwl-pgo{background:#E63B45}
+.nwl-prev .nwl-pin i{width:14px;height:14px;margin:4px;border-width:2px}
+.nwl-homes{grid-column:1/-1;min-width:0;background:#F7F8FA;border:1px solid var(--b);border-radius:8px;padding:22px 20px 20px}
+.nwl-homes h2{margin:0 0 4px;font:700 22px/1.3 Roboto,system-ui,sans-serif;color:var(--d)}
+.nwl-homes .nwl-hx{display:none}.nwl-homes.all .nwl-hx{display:flex}.nwl-hall{display:block;margin:18px 0 0;padding:11px 18px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 15px/1.3 Roboto,system-ui,sans-serif;cursor:pointer}.nwl-hall:hover{border-color:var(--d)}.nwl-homes.all .nwl-hall{display:none}
+.nwl-homes p{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--g)}
+.nwl-hrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 60px) / 4)),1fr));gap:16px 20px}.nwl-home .nwl-type,.nwl-hpop .nwl-type{margin-top:0}
+.nwl-home{display:flex;flex-direction:column;min-width:0;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);text-decoration:none;padding:12px 12px 14px;transition:box-shadow .15s ease,border-color .15s ease}
+.nwl-home:hover{border-color:#C9CED4;box-shadow:0 6px 20px rgba(31,35,40,.1)}.nwl-home:hover .nwl-hn,.nwl-hpop:hover .nwl-hn{color:var(--r)}
+.nwl-hph{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#EEF0F2;margin:0 0 12px}.nwl-hph img{width:100%;height:100%;object-fit:cover;display:block}
+.nwl-hn{margin:2px 0 8px;font:500 17px/1.3 Roboto,system-ui,sans-serif}
+.nwl-hf{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;line-height:1.35;color:#444B53}.nwl-hf .nwl-i{color:#FF444F}
+.nwl-hp{margin:4px 0 0;font-size:13px;line-height:1.4;color:#5B6470}.nwl-hp b{font-size:17px;font-weight:700;color:#2C2C2C}
+.nwl-hpin{display:flex!important;align-items:center;justify-content:center;background:#fff;border:2px solid #FF444F;border-radius:8px;color:#FF444F;box-shadow:0 1px 4px rgba(0,0,0,.35)}.nwl-hpin:hover{background:#FFF1F2}
+.nwl-hpin.sm .nwl-i{width:12px;height:12px}
+.nwl-hpop{display:block;width:264px;padding:10px 10px 12px;color:#2C2C2C!important;text-decoration:none;font-family:Roboto,system-ui,sans-serif}.nwl-hpop .nwl-hph{aspect-ratio:16/9}
+.nwl-hkey .nwl-i{color:#FF444F;width:14px;height:14px}
+@media (max-width:599px){.nwl-homes{padding:18px 0 16px 14px}.nwl-homes h2{font-size:19px}.nwl-homes p{padding-right:14px;font-size:14px}.nwl-hrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 14px 4px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nwl-hrow::-webkit-scrollbar{display:none}.nwl-home{flex:0 0 264px;scroll-snap-align:start}.nwl-home:only-child{flex:1 1 auto}}
+.nwl-prev[hidden]{display:none!important}
+@media (min-width:992px){.nwl-prev{display:none!important}}
+body{margin:0;background:#fff;font-family:Roboto,system-ui,sans-serif;color:#2C2C2C;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.mk{background:#2C2C2C;color:#fff;font-size:13px}
+.mk div{max-width:1320px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mk span{margin-right:8px;color:#D5D9DE}.mk a{color:#fff;text-decoration:none;border:1px solid #6B7178;border-radius:8px;padding:6px 10px;font-weight:500}.mk a.on{background:#fff;color:#2C2C2C;border-color:#fff}
+.hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #F0F1F3}
+.w{max-width:min(1320px,calc(100vw - 96px));margin:0 auto}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 84px}
+.hd img{height:36px;display:block}.hd nav a{color:#2C2C2C;text-decoration:none;font:500 14px Roboto;margin-left:32px}.hd nav a:hover{color:#FF444F}
+.burger{display:none;width:44px;height:44px;border:1px solid #E3E5E8;border-radius:8px;align-items:center;justify-content:center}
+.hero{background:linear-gradient(#fff,#FAFAFA);margin-bottom:32px}.hero .w{padding:32px 0 34px}
+.bc{display:flex;align-items:center;gap:10px;font-size:14px;color:#5B6470;margin:0 0 38px;min-height:32px}.bc a{color:#5B6470;text-decoration:none}.bc a:hover{color:#FF444F}.bc b{font-weight:500;color:#2C2C2C}.bc .nwl-i{width:13px;height:13px;color:#A4ABB3}
+.hero h1{margin:0;font:900 36px/1.2 Roboto;color:#101010}.hero p{margin:8px 0 0;font:300 16px/1.45 Roboto;color:#5D5D5D}
+.nwl{max-width:min(1320px,calc(100vw - 96px));--nwl-nav:61px;--nwl-top:76px}
+.fit{margin:-2px 12px 8px;font:500 13px/1.3 Roboto;color:#FF444F}
+.nwl-card .nwl-hf{margin:0 12px 6px}.nwl-card .nwl-hp{margin:4px 12px 0}.nwl-card .nwl-tags:empty{margin:0 0 14px}
+.nwl-card .nwl-type{margin-top:12px}
+.sec{margin:48px 0 0;border-top:1px solid #E3E5E8;padding-top:32px}.sec h2{margin:0 0 4px;font:700 22px/1.3 Roboto}.sec p.s{margin:0 0 18px;font-size:15px;line-height:1.5;color:#5B6470}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.more{display:inline-block;margin:20px 0 0;padding:11px 18px;border:1px solid #E3E5E8;border-radius:8px;color:#2C2C2C;text-decoration:none;font:500 15px/1.3 Roboto}.more:hover{border-color:#2C2C2C}
+.own{margin:36px 0 0;background:#F7F8FA;border:1px solid #E3E5E8;border-radius:8px;padding:20px;font-size:15px;line-height:1.5;color:#5B6470}.own b{display:block;color:#2C2C2C;font-weight:500;font-size:17px;margin-bottom:2px}.own a{color:#2C2C2C;font-weight:500;text-decoration:none}.own a:hover{color:#FF444F}
+.nwl-lab b{cursor:pointer}.nwl-hpop .nwl-type{margin-top:0}
+.ft{border-top:1px solid #E3E5E8;margin-top:24px;padding:24px 0 40px;font-size:13px;color:#5B6470}
+.pt{position:relative;display:block;border-radius:8px;overflow:hidden;background:#0B0B0B;align-self:stretch}.pt img{display:block;width:100%;height:100%;object-fit:cover}.pt span{position:absolute;right:12px;top:12px;font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;background:rgba(11,11,11,.6);color:#fff}
+@media(max-width:991px){.w{max-width:none;margin:0 16px}.hd .w{padding:0;height:68px}.hd nav{display:none}.burger{display:flex}.hero .w{padding:10px 0 16px}.hero{margin-bottom:16px}.bc{margin-bottom:12px}.hero h1{font-size:20px}.hero p{font-size:14px;margin-top:4px}.nwl{max-width:100vw}.row4{display:flex;overflow-x:auto;gap:12px;margin-right:-16px;padding-right:16px;scrollbar-width:none}.row4>*{flex:0 0 250px}.pt img{aspect-ratio:4/5;height:auto}}
+@media(min-width:600px) and (max-width:991px){.hero h1{font-size:28px}}
+</style></head><body>
+<div class="mk"><div><span>Mock-up</span><a href="?page=front" data-pg="front">Front page</a><a href="?page=barcelona" data-pg="barcelona">Barcelona page</a></div></div>
+<div class="hd"><div class="w"><img src="https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f236/6531f935024e860a42dd27c5_nomadwise-io-logo-red.svg" alt="Nomadwise"><nav><a>Coworking</a><a>eSIMs</a><a>Insurance</a><a>VPNs</a><a>Deals</a><a>Blog</a></nav><div class="burger"><svg class="nwl-i" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div></div></div>
+<div class="hero"><div class="w"><div class="bc" id="bc"></div><h1 id="h1"></h1><p id="sub"></p></div></div>
+<main class="nwl nwl-m-normal" id="root">
+ <div class="nwl-flt"><div class="nwl-fp"><div class="nwl-areas" id="areas"></div><div class="nwl-chips" id="chips"></div></div>
+ <div class="nwl-bar"><div class="nwl-count" id="count"></div>
+  <div class="nwl-capw"><button type="button" class="nwl-cap" id="cap"></button><div class="nwl-capp" id="capp" hidden><div class="nwl-capr"><span>Up to</span><b id="capv"></b></div><input class="nwl-capi" id="capi" type="range" aria-label="Monthly price"><div class="nwl-cape"><span id="lo"></span><span id="hi"></span></div><p>Homes with a room at or under this price a month.</p></div></div>
+  <select class="nwl-sort nwl-at" id="mv" aria-label="Move in"></select>
+  <select class="nwl-sort nwl-by" id="by" aria-label="Sort by"><option value="">Sort by</option><option value="soon">Room free soonest</option><option value="low">Price (Lowest)</option><option value="high">Price (Highest)</option><option value="small">Fewest bedrooms</option><option value="az">Name (A/Z)</option></select>
+  <div class="nwl-qw"><svg class="nwl-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-6-6"/></svg><input class="nwl-q" id="q" placeholder="Search..." aria-label="Search homes"></div>
+  <button type="button" class="nwl-btn nwl-show" id="show"></button></div></div>
+ <div class="nwl-body"><div class="nwl-grid" id="grid"></div>
+  <div class="nwl-mapcol"><div class="nwl-mapbox"><div class="nwl-mbar"><span style="font-size:12px;color:#5E6670">Pins show the lowest monthly price</span><span class="nwl-key"><span class="nwl-hkey" id="key"></span></span></div><div class="nwl-map" id="map"></div><div class="nwl-mbtns"><button type="button" class="nwl-mb" id="big"></button><button type="button" class="nwl-mb" id="hide"></button></div></div></div></div>
+ <section class="sec" id="extra"></section>
+ <div class="own"><b>Run a coliving home?</b><a href="https://www.nomadwise.io/contact">Send us a message</a> and we'll tell you how to be listed.</div>
+ <div class="ft">Prices come from each home's own website. The home confirms the current price and free dates when you ask.</div>
+ <button type="button" class="nwl-btn nwl-fab" id="fab"></button>
+</main>
+<div class="nwl-sheet" id="sheet" hidden><div class="nwl-sh-top"><button type="button" class="nwl-x" id="sx" aria-label="Close map"></button><div class="nwl-chips" id="chips2"></div></div><div class="nwl-sh-map"><div class="nwl-mapbox"><div class="nwl-mbar"><span style="font-size:12px;color:#5E6670">Pins show the lowest monthly price</span></div><div class="nwl-map" id="map2"></div></div><div class="nwl-strip" id="strip"></div></div></div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var I = {
+    down: 'M6 9l6 6l6-6',
+    star: 'M12 17.75l-6.172 3.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z',
+    wifi: 'M12 18l.01 0M9.172 15.172a4 4 0 0 1 5.656 0M6.343 12.343a8 8 0 0 1 11.314 0M3.515 9.515c4.686-4.687 12.284-4.687 17 0',
+    check: 'M5 12l5 5l10-10',
+    cup: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2',
+    map: 'M3 7l6-3l6 3l6-3v13l-6 3l-6-3l-6 3v-13M9 4v13M15 7v13',
+    x: 'M18 6l-12 12M6 6l12 12',
+    grow: 'M16 4l4 0l0 4M14 10l6-6M8 20l-4 0l0-4M4 20l6-6',
+    shrink: 'M5 9l4 0l0-4M3 3l6 6M19 15l-4 0l0 4M21 21l-6-6',
+    search: 'M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-6-6',
+    clock: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 3',
+    snow: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9',
+    quiet: 'M15 8a5 5 0 0 1 0 8M6 15h-2a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2l3.5-4.5a.8.8 0 0 1 1.5.5v14a.8.8 0 0 1-1.5.5l-3.5-4.5',
+    phone: 'M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5-2.5l5 2v4a2 2 0 0 1-2 2a16 16 0 0 1-15-15a2 2 0 0 1 2-2',
+    plug: 'M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1-8.215-8.215l2.054-2.054zM4 20l3.5-3.5M15 4l-3.5 3.5M20 9l-3.5 3.5',
+    screen: 'M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1zM7 20h10M9 16v4M15 16v4',
+    chair: 'M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2M5 11v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M6 19v2M18 19v2',
+    desk: 'M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2zM8 7v-2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13a20 20 0 0 0 18 0',
+    heart: 'M19.5 12.572l-7.5 7.428l-7.5-7.428a5 5 0 1 1 7.5-6.566a5 5 0 1 1 7.5 6.572',
+    hush: 'M6 15h-2a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2l3.5-4.5a.8.8 0 0 1 1.5.5v14a.8.8 0 0 1-1.5.5l-3.5-4.5M16 10l4 4M20 10l-4 4',
+    music: 'M3 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M13 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M9 17v-13h10v13M9 8h10',
+    camera: 'M5 7h1a2 2 0 0 0 2-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2M9 13a3 3 0 1 0 6 0a3 3 0 0 0-6 0',
+    leaf: 'M5 21c.5-4.5 2.5-8 7-10M9 18c6.218 0 10.5-3.288 11-12v-2h-4.014c-9 0-11.986 4-12 9c0 1 0 3 2 5h3z',
+    ticket: 'M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4v-3a2 2 0 0 1 2-2',
+    drop: 'M7.5 19.4c2.6 2.1 6.4 2.1 9 0c2.6-2.1 3.3-5.7 1.6-8.5l-4.9-7.3a1.4 1.4 0 0 0-2.3 0l-4.9 7.3c-1.7 2.8-1 6.4 1.6 8.5z',
+    dot: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0'
+  };
+  var BED = 'M3 18v-7h18v7M3 14.5h18M6 11V7h12v4', CAL = 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M4 10h16M8 3v4M16 3v4';
+var CAL = 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M4 10h16M8 3v4M16 3v4';
+  var TILES = 'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_5mz6_1_1ce0423d3ecf8ac7ee9553e2';
+  var TILES_BY = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+var TUB='M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM6 12V5a2 2 0 0 1 2-2h3v2.25M4 21l1-1.5M20 21l-1-1.5',SUN='M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7.7M18.4 5.6l-.7.7M17.7 17.7l.7.7M6.3 17.7l-.7.7',HOME='M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7';
+var ALL=[{"n":"Barefoot Coliving","s":null,"live":false,"a":38.98973,"o":-9.40534,"g":"Ericeira","l":"Santo Isidoro","md":30,"b":6,"sh":["Kitchen","Living room and lounge","Coworking space with six desks","Phone booth","Garden with pool","Yoga room"],"inc":["Fast Wi-Fi","Weekly cleaning","Heating in winter","Coworking space"],"ph":"https://barefootportugal.com/wp-content/uploads/2026/04/Barefoot-Coliving-Ericeira-living-room-kitchen-fireplace-big-dining-area-community-meals-1536x1024.jpg","r":[{"p":900,"b":"Private bathroom","f":null,"m":null},{"p":960,"b":"Private bathroom","f":null,"m":null},{"p":1140,"b":"Private bathroom","f":null,"m":null},{"p":1140,"b":"Private bathroom","f":null,"m":null},{"p":1200,"b":"Private bathroom","f":null,"m":null},{"p":1260,"b":"Private bathroom","f":null,"m":null}]},{"n":"Haaus Aneto","s":"spain-barcelona-haaus-aneto","live":true,"a":41.43149,"o":2.17329,"g":"Barcelona","l":"Nou Barris","md":32,"b":5,"sh":["Equipped kitchen","Living area with TV","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_6ecd5af0896c4b8a8947b7730692590f~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-aneto.jpg","r":[{"p":725,"b":null,"f":"2026-12-31","m":8},{"p":725,"b":null,"f":"2027-06-30","m":8},{"p":795,"b":null,"f":"2027-05-31","m":8},{"p":795,"b":null,"f":"2027-02-28","m":10},{"p":825,"b":null,"f":"2027-12-31","m":12}]},{"n":"Haaus Born","s":"spain-barcelona-haaus-born","live":true,"a":41.38646,"o":2.18127,"g":"Barcelona","l":"El Born","md":32,"b":10,"sh":["Equipped kitchen","Two living rooms with TV","Terrace","Laundry area","Air conditioning"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Cleaning twice a week","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_75bbc4962d754e7ca5b1a6a9a1a39cf8~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-born.jpg","r":[{"p":895,"b":null,"f":"2027-03-31","m":12},{"p":895,"b":null,"f":"2027-05-09","m":10},{"p":995,"b":null,"f":"2027-04-12","m":14},{"p":1045,"b":null,"f":"2027-07-31","m":17},{"p":1045,"b":null,"f":"2027-06-30","m":15},{"p":1045,"b":null,"f":"2027-05-31","m":15},{"p":1145,"b":null,"f":"2027-05-09","m":21},{"p":1145,"b":null,"f":"2027-04-05","m":17},{"p":1145,"b":null,"f":"2027-03-01","m":21},{"p":1395,"b":"Private bathroom","f":"2027-09-30","m":40}]},{"n":"Haaus Casanova","s":"spain-barcelona-haaus-casanova","live":true,"a":41.38719,"o":2.15665,"g":"Barcelona","l":"L’Eixample Esquerra","md":32,"b":5,"sh":["Equipped kitchen","Living room with TV","Shared desk for two","Washer-dryer","Morning concierge"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_227fdfdd6a2e4ebdbefc84a038fb1e95~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-casanova.jpg","r":[{"p":825,"b":null,"f":"2027-06-30","m":7},{"p":1095,"b":null,"f":"2027-10-01","m":14},{"p":1095,"b":null,"f":"2027-06-30","m":15},{"p":1095,"b":null,"f":"2027-06-15","m":15},{"p":1095,"b":null,"f":"2027-06-30","m":15}]},{"n":"Haaus Catalunya","s":"spain-barcelona-haaus-catalunya","live":true,"a":41.38599,"o":2.16635,"g":"Barcelona","l":"Plaça Catalunya","md":32,"b":8,"sh":["Equipped kitchen","Air-conditioned shared areas","4K TV","Coffee maker","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance","24-hour assistance"],"ph":"https://static.wixstatic.com/media/b2fa3d_b222abbb83864eb28e6944f519aaf693~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-catalunya.jpg","r":[{"p":995,"b":null,"f":"2027-05-31","m":12},{"p":1095,"b":null,"f":"2026-12-23","m":13},{"p":1095,"b":null,"f":"2027-02-01","m":14},{"p":1095,"b":null,"f":"2027-03-31","m":13},{"p":1095,"b":null,"f":"2026-12-31","m":16},{"p":1195,"b":null,"f":"2027-05-31","m":18},{"p":1195,"b":null,"f":"2027-03-31","m":18},{"p":1195,"b":null,"f":"2027-02-28","m":18}]},{"n":"Haaus Claris","s":"spain-barcelona-haaus-claris","live":true,"a":41.39002,"o":2.17046,"g":"Barcelona","l":"L’Eixample Dreta","md":32,"b":8,"sh":["Fully equipped kitchen","Living room with TV","Laundry area"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_7e74889be6de499698535ba7a56d2463~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-claris.jpg","r":[{"p":1145,"b":null,"f":"2027-07-01","m":18},{"p":1195,"b":null,"f":"2027-05-14","m":23},{"p":1195,"b":null,"f":"2027-06-30","m":20},{"p":1195,"b":null,"f":"2027-06-30","m":22},{"p":1195,"b":null,"f":"2027-02-28","m":20},{"p":1195,"b":null,"f":"2027-02-15","m":24},{"p":1295,"b":"Private shower and sink","f":"2027-01-17","m":18},{"p":1295,"b":"Private shower and sink","f":"2027-01-31","m":16}]},{"n":"Haaus Comerç","s":"spain-barcelona-haaus-comerc","live":true,"a":41.43533,"o":2.18937,"g":"Barcelona","l":"Sant Andreu","md":32,"b":5,"sh":["Equipped kitchen","Living room with TV","Balcony","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_63305190cdb14d94a932b6ec057ad7b7~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-comerc.jpg","r":[{"p":925,"b":null,"f":"2027-02-13","m":10},{"p":925,"b":null,"f":"2027-06-14","m":12},{"p":995,"b":null,"f":"2026-12-23","m":12},{"p":995,"b":null,"f":"2027-11-30","m":12},{"p":1145,"b":null,"f":"2027-03-31","m":20}]},{"n":"Haaus Escorial","s":"spain-barcelona-haaus-escorial","live":true,"a":41.40995,"o":2.15896,"g":"Barcelona","l":"Gràcia","md":32,"b":16,"sh":["Double kitchen","Kitchenettes","Living area","Rooftop","Shared terrace","Front garden","Laundry"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance","Heating and cooling"],"ph":"https://static.wixstatic.com/media/b2fa3d_5d1eafb2b6334aff86bc4a7889517635~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-escorial.jpg","r":[{"p":925,"b":null,"f":"2027-01-30","m":8},{"p":925,"b":null,"f":"2027-01-31","m":8},{"p":925,"b":null,"f":"2027-01-31","m":8},{"p":925,"b":null,"f":"2027-01-31","m":10},{"p":925,"b":null,"f":"2027-06-30","m":8},{"p":925,"b":null,"f":"2027-07-31","m":7},{"p":945,"b":null,"f":"2027-10-30","m":10},{"p":1045,"b":null,"f":"2027-06-30","m":9},{"p":1045,"b":null,"f":"2027-04-30","m":14},{"p":1045,"b":null,"f":"2027-02-28","m":8},{"p":1045,"b":null,"f":"2027-03-31","m":11},{"p":1145,"b":null,"f":"2027-02-28","m":10},{"p":1145,"b":null,"f":"2027-04-30","m":9},{"p":1245,"b":"Private bathroom","f":"2027-07-31","m":11},{"p":1245,"b":"Private bathroom","f":"2026-12-23","m":12},{"p":1295,"b":"Private bathroom","f":"2027-02-14","m":13}]},{"n":"Haaus Ferran","s":"spain-barcelona-haaus-ferran","live":true,"a":41.38059,"o":2.17435,"g":"Barcelona","l":"Gothic Quarter","md":32,"b":4,"sh":["Equipped kitchen","Living room with TV","Balcony","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/75b4ad_a9a05a5db8c94bab8ec0011d9aaca591~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-ferran.jpg","r":[{"p":945,"b":null,"f":"2027-01-31","m":14},{"p":995,"b":null,"f":"2027-01-31","m":19},{"p":1095,"b":null,"f":"2027-02-15","m":16},{"p":1195,"b":"Private bathroom","f":"2027-07-31","m":20}]},{"n":"Haaus Gallarza","s":"spain-barcelona-haaus-gallarza","live":true,"a":41.43542,"o":2.18937,"g":"Barcelona","l":"Sant Andreu","md":32,"b":4,"sh":["Equipped kitchen","Living and dining room with TV","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_d2ca1556e6c3470bb156788f49d9d956~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-gallarza.jpg","r":[{"p":925,"b":null,"f":"2027-07-30","m":10},{"p":925,"b":null,"f":"2026-12-23","m":10},{"p":995,"b":null,"f":"2027-01-31","m":13},{"p":995,"b":null,"f":"2027-04-30","m":14}]},{"n":"Haaus Ganduxer","s":"spain-barcelona-haaus-ganduxer","live":true,"a":41.39996,"o":2.13407,"g":"Barcelona","l":"Sant Gervasi","md":32,"b":7,"sh":["Equipped kitchen","Living and dining room with TV","Large balcony","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_1bb3374d0b99496b9d1fff7b68c535f4~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-ganduxer.jpg","r":[{"p":925,"b":"Private bathroom","f":"2027-06-07","m":9},{"p":945,"b":null,"f":"2027-09-30","m":10},{"p":1045,"b":null,"f":"2027-02-28","m":10},{"p":1045,"b":null,"f":"2027-07-17","m":14},{"p":1145,"b":null,"f":"2027-01-15","m":12},{"p":1145,"b":null,"f":"2027-05-22","m":17}]},{"n":"Haaus Garcilaso","s":"spain-barcelona-haaus-garcilaso","live":true,"a":41.42329,"o":2.18164,"g":"Barcelona","l":"Sant Andreu","md":32,"b":7,"sh":["Equipped kitchen","Living room with TV","Dining area","Balcony and patio","Laundry area"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_a490758b7a87410097b58e93ee214e6e~mv2.webp/v1/fit/w_1600,h_1200,q_85/haaus-garcilaso.jpg","r":[{"p":795,"b":null,"f":"2027-02-01","m":10},{"p":895,"b":null,"f":"2027-01-31","m":14},{"p":895,"b":null,"f":"2027-01-31","m":14},{"p":895,"b":null,"f":"2027-07-04","m":14},{"p":925,"b":null,"f":"2027-11-03","m":14},{"p":945,"b":null,"f":"2027-08-31","m":15},{"p":1095,"b":"Private bathroom","f":"2027-08-31","m":25}]},{"n":"Haaus Gran de Gracia","s":"spain-barcelona-haaus-gran-de-gracia","live":true,"a":41.40555,"o":2.15056,"g":"Barcelona","l":"Gràcia","md":32,"b":8,"sh":["Equipped kitchen","Living room with TV","Dining room","Large terrace","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_693d8e84c20b4beba6ec66990b600aa1~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-gran-de-gracia.jpg","r":[{"p":895,"b":null,"f":"2027-02-28","m":12},{"p":895,"b":null,"f":"2027-06-30","m":12},{"p":995,"b":null,"f":"2027-03-31","m":12},{"p":1095,"b":null,"f":"2027-06-30","m":18},{"p":1095,"b":null,"f":"2027-05-31","m":18},{"p":1145,"b":null,"f":"2027-07-31","m":15},{"p":1145,"b":null,"f":"2027-12-31","m":15},{"p":1245,"b":"Private bathroom","f":"2027-12-31","m":26}]},{"n":"Haaus Gran Vía","s":"spain-barcelona-haaus-gran-via","live":true,"a":41.36916,"o":2.14175,"g":"Barcelona","l":"Sants-Montjuïc","md":32,"b":7,"sh":["Equipped kitchen","Dining room with TV","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_8ee3db8a771f472980f14f6cdc5b3e60~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-gran-via.jpg","r":[{"p":745,"b":null,"f":"2027-07-31","m":10},{"p":775,"b":null,"f":"2027-05-31","m":7},{"p":825,"b":null,"f":"2027-05-31","m":8},{"p":895,"b":null,"f":"2027-02-28","m":14},{"p":895,"b":null,"f":"2027-06-29","m":13},{"p":945,"b":null,"f":"2027-02-15","m":15},{"p":1045,"b":null,"f":"2027-05-31","m":22}]},{"n":"Haaus Guardia","s":"spain-barcelona-haaus-guardia","live":true,"a":41.37763,"o":2.17426,"g":"Barcelona","l":"El Raval","md":32,"b":4,"sh":["Equipped kitchen","Living and dining room with TV","Air conditioning in shared areas","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_65350e114e894ec8b48a08f0b5dc5180~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-guardia.jpg","r":[{"p":695,"b":null,"f":"2027-05-31","m":8},{"p":895,"b":null,"f":"2027-06-15","m":14},{"p":925,"b":null,"f":"2027-04-30","m":17},{"p":995,"b":null,"f":"2027-07-09","m":17}]},{"n":"Haaus Laietana","s":"spain-barcelona-haaus-laietana","live":true,"a":41.38818,"o":2.17291,"g":"Barcelona","l":"Ciutat Vella","md":32,"b":7,"sh":["Equipped kitchen","Living and dining area with TV","Patio","Balcony","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_3ae368d0e89c488aa669bd81148c7af1~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-laietana.jpg","r":[{"p":995,"b":null,"f":"2027-08-31","m":12},{"p":995,"b":null,"f":"2026-12-23","m":12},{"p":1095,"b":null,"f":"2027-05-15","m":13},{"p":1145,"b":null,"f":"2027-03-31","m":15},{"p":1145,"b":null,"f":"2027-04-22","m":15},{"p":1195,"b":null,"f":"2027-06-30","m":18},{"p":1245,"b":"Private bathroom","f":"2027-06-13","m":20}]},{"n":"Haaus Mirallers","s":"spain-barcelona-haaus-mirallers","live":true,"a":41.38422,"o":2.18061,"g":"Barcelona","l":"El Born","md":32,"b":7,"sh":["Equipped kitchen","Large living room","Balcony","Patio","Two washing machines"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_65ebdf37bc4b432b8d249e4a11491c40~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-mirallers.jpg","r":[{"p":925,"b":null,"f":"2027-07-31","m":7},{"p":1195,"b":null,"f":"2027-06-30","m":25},{"p":1195,"b":null,"f":"2027-04-30","m":20},{"p":1195,"b":null,"f":"2027-02-28","m":12},{"p":1195,"b":null,"f":"2027-06-30","m":16},{"p":1195,"b":null,"f":"2027-02-09","m":15},{"p":1195,"b":null,"f":"2027-05-31","m":10}]},{"n":"Haaus Pascual","s":"spain-barcelona-haaus-pascual","live":true,"a":41.43538,"o":2.18948,"g":"Barcelona","l":"Sant Andreu","md":32,"b":4,"sh":["Equipped kitchen","Living and dining room with TV","Balcony","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_1876d1cf14a540618b54ea82b43c2d57~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-pascual.jpg","r":[{"p":925,"b":null,"f":"2027-04-30","m":10},{"p":925,"b":null,"f":"2027-06-30","m":10},{"p":995,"b":null,"f":"2027-02-15","m":13},{"p":995,"b":null,"f":"2027-06-13","m":14}]},{"n":"Haaus Pau","s":"spain-barcelona-haaus-pau","live":true,"a":41.39011,"o":2.17046,"g":"Barcelona","l":"L’Eixample Dreta","md":32,"b":8,"sh":["Large equipped kitchen","Dining table","Laundry area"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_ebf240d1822b44ec99bf9afc7d6eb6c8~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-pau.jpg","r":[{"p":1095,"b":null,"f":"2027-07-31","m":15},{"p":1145,"b":null,"f":"2028-01-31","m":16},{"p":1195,"b":null,"f":"2027-01-31","m":20},{"p":1195,"b":null,"f":"2027-01-31","m":23.2},{"p":1195,"b":null,"f":"2027-01-31","m":23.7},{"p":1195,"b":null,"f":"2027-03-31","m":24},{"p":1195,"b":null,"f":"2027-04-28","m":18},{"p":1295,"b":"Private shower and sink","f":"2027-03-31","m":14}]},{"n":"Haaus Pelai","s":"spain-barcelona-haaus-pelai","live":true,"a":41.38566,"o":2.16546,"g":"Barcelona","l":"Plaça Catalunya","md":32,"b":5,"sh":["Equipped kitchen","Dining area with TV","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_56af69a109ad4aa8b3e6a906d64029d6~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-pelai.jpg","r":[{"p":825,"b":null,"f":"2027-02-28","m":8},{"p":895,"b":null,"f":"2027-04-30","m":8},{"p":895,"b":null,"f":"2027-06-30","m":8},{"p":945,"b":null,"f":"2027-05-31","m":12}]},{"n":"Haaus Penthouse","s":"spain-barcelona-haaus-penthouse","live":true,"a":41.40681,"o":2.13682,"g":"Barcelona","l":"Sant Gervasi","md":32,"b":6,"sh":["Equipped kitchen","Living and dining room with TV","Shared terraces","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/75b4ad_e24f26a401b94e7899f9a475c81c1d23~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-penthouse.jpg","r":[{"p":825,"b":null,"f":"2027-01-31","m":10},{"p":895,"b":null,"f":"2027-02-15","m":10},{"p":945,"b":null,"f":"2027-05-15","m":12},{"p":995,"b":null,"f":"2027-07-31","m":14},{"p":1045,"b":null,"f":"2026-12-31","m":18},{"p":1245,"b":"Private bathroom","f":"2027-06-15","m":30}]},{"n":"Haaus Pinar","s":"spain-barcelona-haaus-pinar","live":true,"a":41.42246,"o":2.18081,"g":"Barcelona","l":"El Congrés i els Indians","md":32,"b":5,"sh":["Equipped kitchen","Living area with TV","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_90014964482c467ebe81ac22b05fc4a3~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-pinar.jpg","r":[{"p":825,"b":null,"f":"2027-04-30","m":8},{"p":925,"b":null,"f":"2026-12-23","m":10},{"p":975,"b":null,"f":"2027-02-15","m":9},{"p":975,"b":null,"f":"2026-12-23","m":10},{"p":995,"b":null,"f":"2027-08-31","m":16}]},{"n":"Haaus Pons","s":"spain-barcelona-haaus-pons","live":true,"a":41.43529,"o":2.18948,"g":"Barcelona","l":"Sant Andreu","md":32,"b":5,"sh":["Equipped kitchen","Dining table","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_8dd17b1292c8405d9f4669c3f1ca3221~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-pons.jpg","r":[{"p":850,"b":null,"f":"2027-01-31","m":11},{"p":925,"b":null,"f":"2026-12-23","m":9},{"p":940,"b":null,"f":"2027-06-30","m":15},{"p":940,"b":null,"f":"2027-04-01","m":13}]},{"n":"Haaus Soho","s":"spain-barcelona-haaus-soho","live":true,"a":41.37836,"o":2.17732,"g":"Barcelona","l":"Gothic Quarter","md":32,"b":6,"sh":["Equipped kitchen","Living and dining room with TV","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_a19a1ed9bbb34ce78de73e985238b8da~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-soho.jpg","r":[{"p":795,"b":null,"f":"2027-06-06","m":7},{"p":925,"b":null,"f":"2026-12-23","m":13},{"p":1145,"b":null,"f":"2027-06-30","m":16},{"p":1195,"b":null,"f":"2027-12-31","m":30},{"p":1195,"b":null,"f":"2027-05-31","m":22},{"p":1195,"b":null,"f":"2027-02-28","m":21}]},{"n":"Haaus Teodora","s":"spain-barcelona-haaus-teodora","live":true,"a":41.4069,"o":2.13682,"g":"Barcelona","l":"Sant Gervasi","md":32,"b":6,"sh":["Equipped kitchen","Living room with TV","Dining room","Glazed gallery","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_2701d29ecc8a4d33aa40a5a7c0fb635e~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-teodora.jpg","r":[{"p":895,"b":null,"f":"2027-01-31","m":12},{"p":945,"b":null,"f":"2027-07-31","m":18},{"p":945,"b":null,"f":"2027-06-15","m":12},{"p":945,"b":null,"f":"2027-01-31","m":18},{"p":1045,"b":null,"f":"2027-09-01","m":14},{"p":1045,"b":null,"f":"2027-06-30","m":12}]},{"n":"Haaus Tintorer","s":"spain-barcelona-haaus-tintorer","live":true,"a":41.43524,"o":2.18937,"g":"Barcelona","l":"Sant Andreu","md":32,"b":4,"sh":["Equipped kitchen","Living room with TV","Patio","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_d88a7e310e414e6d9d6d2ad62e95a916~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-tintorer.jpg","r":[{"p":725,"b":null,"f":"2027-02-28","m":7},{"p":890,"b":null,"f":"2027-03-30","m":10},{"p":990,"b":null,"f":"2027-04-30","m":12},{"p":990,"b":null,"f":"2027-06-30","m":12}]},{"n":"Haaus Unió","s":"spain-barcelona-haaus-unio","live":true,"a":41.37921,"o":2.17333,"g":"Barcelona","l":"El Raval","md":32,"b":6,"sh":["Equipped kitchen","Lounge with TV","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_645be5da04ed4b12a9a4931140f9f027~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-unio.jpg","r":[{"p":825,"b":null,"f":"2027-06-30","m":9},{"p":945,"b":null,"f":"2027-01-12","m":15},{"p":1045,"b":null,"f":"2027-06-30","m":17},{"p":1095,"b":null,"f":"2027-07-31","m":18},{"p":1095,"b":null,"f":"2027-06-30","m":20},{"p":1095,"b":null,"f":"2027-11-30","m":20}]},{"n":"Haaus Urgell","s":"spain-barcelona-haaus-urgell","live":true,"a":41.38103,"o":2.16057,"g":"Barcelona","l":"Sant Antoni","md":32,"b":6,"sh":["Living room with balcony","Dining room","Kitchen with breakfast area","Laundry room"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance","24-hour assistance"],"ph":"https://static.wixstatic.com/media/b2fa3d_f2e8f9c305134fcfaaab964e9136331b~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-urgell.jpg","r":[{"p":725,"b":null,"f":"2027-08-14","m":7},{"p":895,"b":null,"f":"2027-10-19","m":15},{"p":995,"b":null,"f":"2027-03-31","m":14},{"p":1095,"b":null,"f":"2026-12-22","m":15},{"p":1095,"b":null,"f":"2027-04-30","m":18},{"p":1095,"b":null,"f":"2027-08-31","m":18}]},{"n":"Haaus Versalles","s":"spain-barcelona-haaus-versalles","live":true,"a":41.43529,"o":2.18927,"g":"Barcelona","l":"Sant Andreu","md":32,"b":4,"sh":["Equipped kitchen","Living and dining room with TV","Balcony","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_5f86ccf463e94a7aac75753aead25bc0~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-versalles.jpg","r":[{"p":925,"b":null,"f":"2027-05-31","m":10},{"p":925,"b":null,"f":"2027-01-15","m":10},{"p":995,"b":null,"f":"2027-01-10","m":14},{"p":995,"b":null,"f":"2027-01-31","m":13}]},{"n":"Haaus Vidal","s":"spain-barcelona-haaus-vidal","live":true,"a":41.43538,"o":2.18927,"g":"Barcelona","l":"Sant Andreu","md":32,"b":4,"sh":["Open kitchen with an island","Living area with TV","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/463881_43e82ae296364f8aba9e6e06b9873702~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-vidal.jpg","r":[{"p":925,"b":null,"f":"2027-02-28","m":10},{"p":925,"b":null,"f":"2027-01-15","m":8},{"p":995,"b":null,"f":"2027-03-31","m":13},{"p":995,"b":null,"f":"2027-09-25","m":13}]},{"n":"Haaus Villarroel","s":"spain-barcelona-haaus-villarroel","live":true,"a":41.39035,"o":2.15035,"g":"Barcelona","l":"L’Eixample Esquerra","md":32,"b":4,"sh":["Equipped kitchen","Living and dining room with TV","Balcony","Washing machine"],"inc":["Utilities, up to €65 per person per month","Fast Wi-Fi","Weekly cleaning","Weekly restocking","Maintenance"],"ph":"https://static.wixstatic.com/media/b2fa3d_2c811460868a4a8a874069bf10185111~mv2.jpg/v1/fit/w_1600,h_1200,q_85/haaus-villarroel.jpg","r":[{"p":795,"b":null,"f":"2027-02-01","m":7},{"p":995,"b":null,"f":"2027-02-15","m":11},{"p":995,"b":null,"f":"2027-02-28","m":11},{"p":1045,"b":null,"f":"2027-01-31","m":15}]},{"n":"Luzia Coliving","s":null,"live":false,"a":32.65689,"o":-16.90772,"g":"Madeira","l":"Funchal","md":5,"b":4,"sh":["Kitchen","Living and dining room","Coworking corner","Garden","Three terraces","Fitness gear"],"inc":["500 Mbit/s fibre Wi-Fi","Desk, monitor and ergonomic chair in every room","Air conditioning","Weekly cleaning","Bed linen and towels","Laundry area","Free parking"],"ph":"https://luziacolivingmadeira.com/images/living-room-1600.webp","r":[{"p":null,"b":"Shared bathroom","f":null,"m":null},{"p":null,"b":"Shared bathroom","f":null,"m":null}]},{"n":"VIU Sagrada Familia","s":null,"live":false,"a":41.40373,"o":2.17732,"g":"Barcelona","l":"Sagrada Família","md":null,"b":null,"sh":["Kitchen","Living and dining room","Coworking on the ground floor","Two rooftops","Self-service laundry","Bike parking"],"inc":["All bills","Wi-Fi","Weekly cleaning","Change of towels and sheets","Coworking space"],"ph":"https://www.viubcn.com/img/galeria/coliving/05-dining-room/01.jpg","r":[{"p":1150,"b":"Bathroom shared by two","f":null,"m":null},{"p":2300,"b":"Private bathroom","f":null,"m":48}]}];
+var P=new URLSearchParams(location.search),FRONT=P.get('page')!=='barcelona';
+var H=FRONT?ALL:ALL.filter(function(h){return h.g==='Barcelona'});
+var $=function(i){return document.getElementById(i)},root=$('root');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ico(d,c){return '<svg class="nwl-i'+(c?' '+c:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
+function eur(n){return '€'+Math.round(n).toLocaleString('en-GB')}
+var MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),ML='January February March April May June July August September October November December'.split(' ');
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var TODAY=iso(new Date());
+var out=/balcon|terrace|patio|rooftop|garden/i;
+var CH=[
+ {k:'bath',n:'Private Bathroom',i:TUB,room:function(r){return r.b==='Private bathroom'}},
+ {k:'out',n:'Balcony or Terrace',i:SUN,home:function(h){return out.test(h.sh.join())}},
+ {k:'big',n:'Room over 15 m²',i:I.grow,room:function(r){return +r.m>15}},
+ {k:'small',n:'Up to 5 Bedrooms',i:HOME,home:function(h){return h.b&&h.b<=5}},
+ {k:'work',n:'Coworking on Site',i:I.desk,home:function(h){return /cowork/i.test(h.sh.concat(h.inc).join())}},
+ {k:'short',n:'Stays Under a Month',i:I.clock,home:function(h){return h.md&&h.md<28}}];
+var S={loc:null,chips:{},cap:null,mv:'',sort:'',q:''};
+var prices=[].concat.apply([],H.map(function(h){return h.r.map(function(r){return +r.p||0})})).filter(Boolean);
+// The slider runs over each home's own rooms.
+var LO=Math.floor(Math.min.apply(null,prices)/25)*25,HI=Math.ceil(Math.max.apply(null,prices)/25)*25;
+function filtering(){return S.cap!==null||S.mv||S.chips.bath||S.chips.big}
+function rooms(h){return h.r.filter(function(r){
+ if(S.cap!==null&&!(r.p&&+r.p<=S.cap))return false;
+ if(S.mv&&!(r.f&&r.f<=S.mv))return false;
+ return CH.every(function(c){return !S.chips[c.k]||!c.room||c.room(r)})})}
+function ok(h){
+ if(S.loc!==null&&(FRONT?h.g:h.l)!==S.loc)return false;
+ if(S.q&&(h.n+' '+h.l+' '+h.g).toLowerCase().indexOf(S.q)<0)return false;
+ if(!CH.every(function(c){return !S.chips[c.k]||!c.home||c.home(h)}))return false;
+ return !filtering()||rooms(h).length>0}
+function low(h){var p=rooms(h).map(function(r){return +r.p||0}).filter(Boolean);return p.length?Math.min.apply(null,p):null}
+function free(h){var f=rooms(h).map(function(r){return r.f}).filter(Boolean).sort();return f[0]||null}
+function list(){
+ var l=H.filter(ok),s=S.sort;
+ function by(f,d){l.sort(function(a,b){var x=f(a),y=f(b);if(x==null)return y==null?0:1;if(y==null)return -1;return (x<y?-1:x>y?1:0)*d||(low(a)||9e9)-(low(b)||9e9)})}
+ if(s==='low')by(low,1);else if(s==='high')by(low,-1);else if(s==='small')by(function(h){return h.b},1);else if(s==='az')by(function(h){return h.n.toLowerCase()},1);
+ else{by(function(h){var f=free(h);return f&&f<TODAY?TODAY:f},1);
+  if(FRONT&&!s&&S.loc===null){ // every city shows early, not one city thirty times over
+   var g={},o=[];l.forEach(function(h){(g[h.g]=g[h.g]||[]).push(h)});var ks=Object.keys(g).sort(function(a,b){return g[b].length-g[a].length});
+   while(o.length<l.length)ks.forEach(function(k){if(g[k].length)o.push(g[k].shift())});l=o}}
+ return l}
+function when(h){var f=free(h);if(!f)return 'Ask for free dates';if(f<=TODAY)return 'Room available now';var p=f.split('-');return 'Next room free '+(+p[2])+' '+MON[p[1]-1]+' '+p[0]}
+function price(h){var p=low(h);return p==null?'Ask for prices':'<b>From '+eur(p)+'</b> a month'}
+function pic(h,w){return h.ph?'<img src="'+esc(h.ph.replace(/\/fit\/w_\d+,h_\d+/,'/fit/w_800,h_600'))+'" alt="'+esc(h.n)+'" loading="lazy" decoding="async">':''}
+function href(h){return h.live?'https://www.nomadwise.io/coliving/'+h.s:'#'}
+function kind(h){return 'Coliving · '+esc(FRONT?(h.g===h.l||!h.l?h.g:h.g==='Barcelona'?h.l+', '+h.g:h.g):h.l||'Barcelona')}
+function tags(h){var t=CH.filter(function(c){return c.k!=='big'&&c.k!=='small'&&(c.home?c.home(h):h.r.some(c.room))});
+ t.sort(function(a,b){return (S.chips[b.k]?1:0)-(S.chips[a.k]?1:0)});
+ return t.slice(0,2).map(function(c){return '<span class="nwl-tag">'+ico(c.i)+c.n+'</span>'}).join('')}
+function lines(h){return (h.b?'<div class="nwl-hf">'+ico(BED)+h.b+' bedrooms</div>':'')+'<div class="nwl-hf">'+ico(CAL)+when(h)+'</div>'}
+function card(h,i){var n=rooms(h).length;return '<a class="nwl-card" target="_blank" href="'+href(h)+'" data-i="'+H.indexOf(h)+'"><div class="nwl-ph">'+pic(h)+'</div><div class="nwl-type">'+kind(h)+'</div><h3 class="nwl-name">'+esc(h.n)+'</h3>'+
+ (filtering()?'<div class="fit">'+n+(n===1?' room fits':' rooms fit')+'</div>':'')+lines(h)+
+ (h.md?'<div class="nwl-hf">'+ico(I.clock)+'Minimum stay '+h.md+' days</div>':'')+'<div class="nwl-hp">'+price(h)+'</div><div class="nwl-tags">'+tags(h)+'</div></a>'}
+var PT=['https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f236/6b23d0b50090032126fb3482_Ubigi_summer_640x800.png'];
+function chips(){return CH.filter(function(c){return H.some(function(h){return c.home?c.home(h):h.r.some(c.room)})}).map(function(c){var on=!!S.chips[c.k];return '<button type="button" class="nwl-chip'+(on?' on':'')+'" data-k="'+c.k+'" aria-pressed="'+on+'">'+ico(on?I.check:c.i)+c.n+'</button>'}).join('')}
+var open=false;
+function areas(){var c={};H.forEach(function(h){var k=FRONT?h.g:h.l;if(k)c[k]=(c[k]||0)+1});
+ var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]||(a<b?-1:1)}),x='<button type="button" class="nwl-ach'+(S.loc===null?' on':'')+'" data-a="">'+(FRONT?'All cities':'All areas')+' <i>'+H.length+'</i></button>';
+ ks.forEach(function(k,i){x+='<button type="button" class="nwl-ach'+(i>8&&S.loc!==k&&!open?' nwl-ax':'')+(S.loc===k?' on':'')+'" data-a="'+esc(k)+'">'+esc(k)+' <i>'+c[k]+'</i></button>'});
+ if(ks.length>9)x+='<button type="button" class="nwl-ach nwl-amore">'+(open?'Fewer areas':'+'+(ks.length-9)+' more')+'</button>';return x}
+var maps={};
+function draw(fit){
+ var l=list(),nr=l.reduce(function(a,h){return a+rooms(h).length},0);
+ $('areas').innerHTML=areas();$('chips').innerHTML=$('chips2').innerHTML=chips();
+ $('count').innerHTML='<b>'+l.length+'</b> '+(l.length===1?'home':'homes')+(filtering()&&l.length?', <b>'+nr+'</b> '+(nr===1?'room fits':'rooms fit'):'');
+ $('cap').classList.toggle('on',S.cap!==null);$('cap').textContent=S.cap===null?'Monthly price':'Up to '+eur(S.cap);$('capv').textContent=S.cap===null?'Any price':eur(S.cap);
+ $('mv').classList.toggle('on',!!S.mv);
+ var h='';l.forEach(function(x,i){h+=card(x,i);if(i===3&&l.length>4)h+='<span class="pt"><img src="'+PT[0]+'" alt="Partner"><span>Partner</span></span>'});
+ $('grid').innerHTML=h||'<div class="nwl-none"><div class="nwl-none-h">No homes match those filters.</div><p>Try a later move-in date or a higher monthly price.</p><button type="button" class="nwl-btn nwl-clear">Clear filters</button></div>';
+ $('strip').innerHTML=l.map(function(x){return '<a class="nwl-mini" target="_blank" href="'+href(x)+'"><div class="nwl-mph">'+pic(x)+'</div><div class="nwl-mt"><div class="nwl-type">'+kind(x)+'</div><div class="nwl-mn">'+esc(x.n)+'</div><div class="nwl-hf" style="font-size:12px;margin:0">'+when(x)+'</div><div class="nwl-price">'+price(x)+'</div></div></a>'}).join('');
+ pins(l,fit)}
+function mk(id){if(maps[id]||!window.L)return maps[id];var m=L.map(id,{scrollWheelZoom:true});m.attributionControl.setPrefix(false);L.tileLayer(TILES,{maxZoom:19,attribution:TILES_BY}).addTo(m);maps[id]={m:m,g:L.layerGroup().addTo(m)};m.setView([41.39,2.16],12);m.on('zoomend',function(){pins(list(),false)});return maps[id]}
+function pins(l,fit){Object.keys(maps).forEach(function(id){var M=maps[id],m=M.m;
+ var pos=l.filter(function(h){return h.a});if(fit!==false&&pos.length)m.fitBounds(pos.map(function(h){return [h.a,h.o]}),{padding:[44,44],maxZoom:14,animate:false});
+ M.g.clearLayers();
+ if(FRONT&&m.getZoom()<10){var g={};pos.forEach(function(h){(g[h.g]=g[h.g]||[]).push(h)});
+  Object.keys(g).forEach(function(k){var a=g[k],y=0,x=0;a.forEach(function(h){y+=h.a/a.length;x+=h.o/a.length});
+   L.marker([y,x],{icon:L.divIcon({className:'nwl-clu',html:'<b>'+a.length+'</b><em>'+k+'</em>',iconSize:[34,34],iconAnchor:[17,17]})}).on('click',function(){m.fitBounds(a.map(function(h){return [h.a,h.o]}),{padding:[44,44],maxZoom:14})}).addTo(M.g)});return}
+ var taken=[];pos.slice().sort(function(a,b){return (low(a)||9e9)-(low(b)||9e9)}).forEach(function(h){
+  var p=m.latLngToLayerPoint([h.a,h.o]),v=low(h),lab=v!=null&&!taken.some(function(t){return Math.abs(t.x-p.x)<56&&Math.abs(t.y-p.y)<27});
+  if(lab)taken.push(p);
+  L.marker([h.a,h.o],{icon:lab?L.divIcon({className:'nwl-pin nwl-lab',html:'<b>'+eur(v)+'</b>',iconSize:[0,0]}):L.divIcon({className:'nwl-hpin sm',html:ico(BED),iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:lab?500:0,title:h.n})
+  .bindPopup('<a class="nwl-hpop" target="_blank" href="'+href(h)+'"><div class="nwl-hph">'+pic(h)+'</div><div class="nwl-type">'+kind(h)+'</div><div class="nwl-hn">'+esc(h.n)+'</div>'+lines(h)+'<div class="nwl-hp">'+price(h)+'</div></a>',{closeButton:false,className:'nwl-pop',maxWidth:320,minWidth:100,offset:[0,-8],autoPanPadding:[16,60]}).addTo(M.g)})})}
+// ---- words
+document.querySelectorAll('[data-pg]').forEach(function(a){a.classList.toggle('on',(a.dataset.pg==='front')===FRONT)});
+$('h1').textContent=FRONT?'Coliving for Digital Nomads':'Coliving in Barcelona, Spain';
+$('sub').textContent=FRONT?'Rent a room by the month in a shared home, with places to work nearby.':'Rent a room by the month in a shared home, with cafes and coworking spaces nearby.';
+$('bc').innerHTML=FRONT?'<b>Coliving</b>':'<a href="?page=front">Coliving</a>'+ico('M9 6l6 6l-6 6')+'<b>Barcelona</b>';
+var W='https://cdn.prod.website-files.com/64b6780f84d27e4bfd91f2d6/';
+$('extra').innerHTML=FRONT?'<h2>Coliving by city</h2><p class="s">Every home, with its rooms, prices and free dates.</p><div class="row4">'+['Barcelona','Ericeira','Madeira'].map(function(c){var a=ALL.filter(function(h){return h.g===c}),f=a.filter(function(h){return h.r.some(function(r){return r.p})})[0]||a[0],p=[].concat.apply([],a.map(function(h){return h.r.map(function(r){return +r.p||0})})).filter(Boolean);
+  return '<a class="nwl-card" '+(c==='Barcelona'?'href="?page=barcelona"':'data-city="'+c+'" href="#"')+'><div class="nwl-ph">'+pic(f)+'</div><div class="nwl-type">'+(c==='Barcelona'?'Spain':'Portugal')+'</div><h3 class="nwl-name">'+c+'</h3><div class="nwl-hf">'+ico(BED)+a.length+(a.length===1?' home':' homes')+'</div><div class="nwl-hp" style="margin-bottom:14px">'+(p.length?'<b>From '+eur(Math.min.apply(null,p))+'</b> a month':'Ask for prices')+'</div></a>'}).join('')+'</div>'
+ :'<h2>Places to work in Barcelona</h2><p class="s">Cafes and coworking spaces near these homes, with WiFi speeds.</p><div class="row4">'+[
+ ['Cafe · L’Eixample Dreta','Laie Llibreria Cafe','4.4','3,166','No pass needed','6667f760b582b98acf72815a_laiellibreriabarcelona-50-6667eaccb2958.webp','laie-llibreria-cafe'],
+ ['Coworking space · Gothic Quarter','OneCoWork Catedral','4.8','288','Day pass from €25 + VAT','68310c3f9e47f905f01616a2_6667fde39e38f89ce79ca034_onecoworkbarcelonacatedral-65-6667e5039b7ab.webp','one-cowork-catedral'],
+ ['Cafe · Poblenou','Itnig Cafe','4.3','836','Cappuccino 2 EUR','6667fe0ab31d4041c23ac1d4_itnigcafebarcelona-50-6667f01427caa.webp','itnig-cafe'],
+ ['Coworking space · L’Eixample Dreta','MOB Bailen','4.6','211','Day pass from €20','680a3b643d61516dea3444a4_photo.png','spain-barcelona-mob-bailen-coworking-and-office-space']].map(function(c){return '<a class="nwl-card" target="_blank" href="https://www.nomadwise.io/coworking/'+c[6]+'"><div class="nwl-ph"><img loading="lazy" src="'+W+c[5]+'" alt=""></div><div class="nwl-type">'+c[0]+'</div><h3 class="nwl-name">'+c[1]+'</h3><div class="nwl-facts"><span class="nwl-f"><svg class="nwl-i nwl-star" viewBox="0 0 24 24" fill="currentColor"><path d="'+I.star+'"/></svg><b>'+c[2]+'</b><i>('+c[3]+')</i></span></div><div class="nwl-price" style="margin-bottom:14px">'+c[4]+'</div></a>'}).join('')+'</div><a class="more" target="_blank" href="https://www.nomadwise.io/region/barcelona">See all places to work in Barcelona</a>';
+$('big').innerHTML=ico(I.grow)+'Expand map';$('hide').innerHTML=ico(I.x)+'Hide map';$('show').innerHTML=ico(I.map)+'Show map';$('fab').innerHTML=ico(I.map)+'Map';$('sx').innerHTML=ico(I.x);$('key').innerHTML=ico(BED)+'<em>Coliving</em>';
+var now=new Date(),o='<option value="">Move in</option><option value="'+TODAY+'">Room free now</option>';for(var i=1;i<=8;i++){var d=new Date(now.getFullYear(),now.getMonth()+i,1);o+='<option value="'+iso(d)+'">By 1 '+ML[d.getMonth()]+' '+d.getFullYear()+'</option>'}$('mv').innerHTML=o;
+$('capi').min=LO;$('capi').max=HI;$('capi').step=25;$('capi').value=HI;$('lo').textContent=eur(LO);$('hi').textContent=eur(HI);
+// ---- presses
+document.addEventListener('click',function(e){var t=e.target,b;
+ if(b=t.closest('.nwl-chip')){var k=b.dataset.k;if(S.chips[k])delete S.chips[k];else S.chips[k]=1;return draw(true)}
+ if(t.closest('.nwl-amore')){open=!open;return draw(false)}
+ if(b=t.closest('.nwl-ach')){S.loc=b.dataset.a&&S.loc!==b.dataset.a?b.dataset.a:null;return draw(true)}
+ if(b=t.closest('[data-city]')){e.preventDefault();S.loc=b.dataset.city;draw(true);return scrollTo({top:0,behavior:'smooth'})}
+ if(t.closest('.nwl-clear')){S={loc:null,chips:{},cap:null,mv:'',sort:S.sort,q:''};$('mv').value='';$('q').value='';$('capi').value=HI;return draw(true)}
+ if(t.closest('#cap')){$('capp').hidden=!$('capp').hidden;return}
+ if(!t.closest('.nwl-capw'))$('capp').hidden=true;
+ if(b=t.closest('a[href="#"]')){e.preventDefault()}
+});
+$('capi').oninput=function(){S.cap=+this.value>=HI?null:+this.value;draw(true)};$('mv').onchange=function(){S.mv=this.value;draw(true)};$('by').onchange=function(){S.sort=this.value;draw(false)};$('q').oninput=function(){S.q=this.value.trim().toLowerCase();draw(true)};
+function mode(m){root.classList.remove('nwl-m-normal','nwl-m-big','nwl-m-off');root.classList.add('nwl-m-'+m);$('big').innerHTML=ico(m==='big'?I.shrink:I.grow)+(m==='big'?'Smaller map':'Expand map');if(maps.map)setTimeout(function(){maps.map.m.invalidateSize();pins(list(),true)},60)}
+$('big').onclick=function(){mode(root.classList.contains('nwl-m-big')?'normal':'big')};$('hide').onclick=function(){mode('off')};$('show').onclick=function(){mode('normal')};
+$('fab').onclick=function(){$('sheet').hidden=false;mk('map2');if(maps.map2){maps.map2.m.invalidateSize();pins(list(),true)}};$('sx').onclick=function(){$('sheet').hidden=true};
+if(P.get('mv'))S.mv=$('mv').value=P.get('mv');if(P.get('cap')){S.cap=+P.get('cap');$('capi').value=S.cap}
+if(innerWidth>991)mk('map');draw(true);
+var fl=document.querySelector('.nwl-flt');addEventListener('scroll',function(){fl.classList.toggle('stuck',innerWidth>991&&fl.getBoundingClientRect().top<=62)},{passive:true});
+})();
+</script></body></html>
