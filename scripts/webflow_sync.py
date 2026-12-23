@@ -3290,6 +3290,23 @@ if queued:
             region_by_label.setdefault(
                 _norm(r['fieldData'].get('name-label')), r)
     taken_slugs = {(i.get('fieldData') or {}).get('slug') for i in items}
+    # Coliving homes and their places sit in a collection of their own
+    # (23 Dec 2026), so their addresses are added here.
+    col_places = {}
+    if any(x.get('type') == 'coliving' for x in queued):
+        try:
+            sb('rpc/coliving_places_fill', method='POST', body={})
+            shown = {p['id']: p for p in sb(
+                'coliving_places_shown?select=*&limit=2000') or []}
+            col_places = {h['venue_id']: shown.get(h.get('place_id'))
+                          for h in sb('coliving_homes?select=venue_id,'
+                                      'place_id&limit=5000') or []}
+            taken_slugs |= {p['slug'] for p in shown.values()}
+            taken_slugs |= {x['webflow_slug'] for x in sb(
+                'venues?type=eq.coliving&webflow_slug=not.is.null'
+                '&select=webflow_slug&limit=5000') or []}
+        except Exception as e:  # noqa: BLE001
+            report['errors'].append(f'coliving places: {str(e)[:200]}')
 
     # The public Maps embed key the existing pages already use.
     embed_key = ''
@@ -3696,8 +3713,62 @@ if queued:
             report.setdefault('warnings', []).append(
                 f"first check {v['name']}: {str(e)[:160]}")
 
+    def coliving_without_region(v, place):
+        """A home somewhere coworking has no Region for. Its page is made
+        from its own place (migration 433); no Region is asked for."""
+        old = v.get('website_prepared') or {}
+        typed = slugify(v.get('website_slug_override') or '')
+        seen = None if old.get('error') else old.get('slug')
+        slug_ = typed or seen
+        if slug_ and slug_ in taken_slugs:
+            save_prepared(v, {'error': 'slug_taken', 'slug': slug_,
+                              'region': place['name'],
+                              'why': f'The slug "{slug_}" is already used '
+                                     'by another page. Choose a different '
+                                     'one.'})
+            return
+        if not slug_:
+            base = page_slug(place['country'], place['name'], v['name'])
+            slug_, n = base, 2
+            while slug_ in taken_slugs:
+                slug_, n = f'{base}-{n}', n + 1
+        taken_slugs.add(slug_)
+        photos = page_photos(v)
+        says = (v['name'] if v['name'].strip().lower().endswith('coliving')
+                else f"{v['name']}: Coliving")
+        prepared = {
+            'slug': slug_, 'url': f'https://www.nomadwise.io/coliving/{slug_}',
+            'region': place['name'], 'region_id': None, 'location': None,
+            'location_id': None, 'location_chosen': True,
+            'country': place['country'], 'kind': 'Coliving',
+            'title_tag': f"{says} in {place['name']}",
+            'h1': f"{says} in {place['name']}", 'hours': {}, 'facts': {},
+            'rating': v.get('google_rating_snapshot'),
+            'reviews': v.get('google_reviews_snapshot'),
+            'website': as_link(v.get('website')), 'photos': len(photos),
+            'photo_urls': photos, 'prepared_at': now}
+        if len(photos) < MIN_PHOTOS:
+            save_prepared(v, dict(prepared, error='needs_photos',
+                                  why=f'Only {len(photos)} picture(s). At '
+                                      f'least {MIN_PHOTOS} are needed.'))
+        elif v.get('website_approved_at'):
+            sb(f"venues?id=eq.{v['id']}", method='PATCH',
+               body={'webflow_slug': slug_, 'website_prepared': prepared,
+                     'website_status': 'published_hidden',
+                     'website_synced_at': now}, prefer='return=minimal')
+            report['created_on_site'].append(
+                {'name': v['name'], 'slug': slug_, 'photos': len(photos)})
+        else:
+            save_prepared(v, prepared)
+            report['prepared'].append({'name': v['name'], 'slug': slug_,
+                                       'region': place['name']})
+
     for v in queued:
         old = v.get('website_prepared') or {}
+        place = col_places.get(v['id']) if v.get('type') == 'coliving' else None
+        if place and not place.get('region_id'):
+            coliving_without_region(v, place)
+            continue
         if not v.get('google_place_id') and not (
                 v.get('type') == 'coliving' and v.get('lat') and v.get('lng')):
             save_prepared(v, {'error': 'no_place_id',
@@ -3707,6 +3778,8 @@ if queued:
             continue
         v = fresh_google(v)  # hours and rating before the page is built
         region, loc = resolve_place(v)
+        if place and not region:  # Palma: coworking has it as Mallorca
+            region = region_by_id.get(place['region_id'])
         if not region and (v.get('website_new_region')
                            or v.get('website_new_location')):
             what = ('Region ' + v['website_new_region']

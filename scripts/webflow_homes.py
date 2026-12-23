@@ -128,7 +128,9 @@ def words(v, h, rooms):
     return ''.join(out)
 
 
-def build(v, h, rooms):
+def build(v, h, rooms, place=None):
+    if not v.get('webflow_region_id'):
+        return build_own_place(v, h, rooms, place)
     rf = fields_of(REGIONS, v['webflow_region_id'])
     lf = fields_of(LOCATIONS, v.get('webflow_location_id'))
     country = rf.get('country') or lf.get('country')
@@ -145,18 +147,49 @@ def build(v, h, rooms):
              f"<a href=\"/region/{e(rf['slug'])}\">{e(city)}</a>"]
     if area:
         trail.append(f"<a href=\"/locations/{e(lf['slug'])}\">{e(area)}</a>")
-    r_, c_ = v.get('google_rating_snapshot'), v.get('google_reviews_snapshot')
     f = {'name': n, 'slug': v['webflow_slug'],
          'h1-label': f'{says} in {where}', 'title-tag': f'{says} in {city}',
          'meta-description': f'{n} is a coliving home in {where}. See its rooms, monthly prices, '
                              'minimum stay and what is included in the rent.',
          'breadcrumb': '<p>' + ' / '.join(trail + [e(n)]) + '</p>',
          'body': words(v, h, rooms),
-         'google-rating': f'{float(r_):.1f} / ({int(c_)})' if r_ and c_ else None,
+         'google-rating': rating(v),
          'website': v.get('website') or None,
          'country': country, 'region': v['webflow_region_id'],
          'location': v.get('webflow_location_id') or None}
     return f, f'{n} in {where}'
+
+
+_countries = {}
+
+
+def build_own_place(v, h, rooms, place):
+    """A home somewhere coworking has no Region for: the words come from
+    its own place (migration 433). The country is set when the site has it."""
+    if not place:
+        raise RuntimeError('no place yet: its town and country are needed')
+    if not _countries:
+        for c in sb('webflow_countries?select=id,name&limit=500') or []:
+            _countries[c['name'].strip().lower()] = c['id']
+    country = _countries.get(place['country'].strip().lower())
+    n, where = v['name'], place['name']
+    area = (h.get('area') or '').strip()
+    full = f'{area}, {where}' if area and area.lower() != where.lower() else where
+    says = n if n.strip().lower().endswith('coliving') else f'{n}: Coliving'
+    f = {'name': n, 'slug': v['webflow_slug'],
+         'h1-label': f'{says} in {full}', 'title-tag': f'{says} in {where}',
+         'meta-description': f'{n} is a coliving home in {full}. See its rooms, monthly prices, '
+                             'minimum stay and what is included in the rent.',
+         'breadcrumb': '<p>' + ' / '.join(e(x) for x in (place['country'], where, n)) + '</p>',
+         'body': words(v, h, rooms), 'google-rating': rating(v),
+         'website': v.get('website') or None,
+         'country': country, 'region': None, 'location': None}
+    return f, f'{n} in {full}'
+
+
+def rating(v):
+    r_, c_ = v.get('google_rating_snapshot'), v.get('google_reviews_snapshot')
+    return f'{float(r_):.1f} / ({int(c_)})' if r_ and c_ else None
 
 
 def take_down(v):
@@ -184,6 +217,12 @@ def main():
         print('webflow homes: waiting for migration 431')
         return 0
     live = (setting[0]['value'] or {}).get('live') is True
+    places = {}
+    try:
+        sb('rpc/coliving_places_fill', 'POST', {})
+        places = {p['id']: p for p in sb('coliving_places_shown?select=*&limit=2000') or []}
+    except RuntimeError as x:
+        report['errors'].append(f'places: {str(x)[:200]}')
     venues = sb('venues?type=eq.coliving&website_status=in.(released,published_hidden)&webflow_slug=not.is.null'
                 '&website_retired_at=is.null&select=id,name,website,website_photos,website_status,website_prepared,'
                 'webflow_slug,webflow_cms_id,webflow_region_id,webflow_location_id,google_rating_snapshot,'
@@ -197,10 +236,11 @@ def main():
     now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()  # noqa: E731
     for v in venues:
         h = homes.get(v['id'])
-        if not h or not v.get('webflow_region_id'):
+        place = places.get((h or {}).get('place_id'))
+        if not h or not (v.get('webflow_region_id') or place):
             continue
         try:
-            f, alt = build(v, h, rooms.get(v['id'], []))
+            f, alt = build(v, h, rooms.get(v['id'], []), place)
             urls = [u for u in v.get('website_photos') or [] if str(u).startswith('http')][:5]
             if len(urls) < MIN_PHOTOS:
                 raise RuntimeError(f'only {len(urls)} photos')
