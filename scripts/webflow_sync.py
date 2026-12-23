@@ -1106,7 +1106,11 @@ def build_fields(v, region, loc, country, slug_, embed_key):
     is_col = v.get('type') == 'coliving'
     kind = ('Coliving' if is_col else 'Coworking Space' if is_cow
             else 'Cafe')
-    pid = v['google_place_id']
+    pid = v.get('google_place_id')
+    # Two coliving homes can be flats in one building, and Google has one
+    # Place ID for the building (Haaus, 23 Dec 2026): the second one goes
+    # without and is placed by its position instead.
+    spot = f"{v.get('lat')},{v.get('lng')}"
     fields = {
         'name': v['name'],
         'slug': slug_,
@@ -1120,10 +1124,12 @@ def build_fields(v, region, loc, country, slug_, embed_key):
         'region-label': rf.get('name-label'),
         'place-added-by': ADDED_BY_NOMADWISE,
         'map-embed': ('https://www.google.com/maps/embed/v1/place'
-                      f'?key={embed_key}&q=place_id:{pid}'),
+                      f'?key={embed_key}&q='
+                      + (f'place_id:{pid}' if pid else spot)),
         'map-directions': ('https://www.google.com/maps/search/?api=1'
-                           f"&query={urllib.parse.quote(v['name'])}"
-                           f'&query_place_id={pid}'),
+                           + (f"&query={urllib.parse.quote(v['name'])}"
+                              f'&query_place_id={pid}' if pid
+                              else f'&query={spot}')),
         # Link fields take a full address only. An owner who typed
         # "@handle" for Instagram got the whole page refused with a
         # 400 (5 Oct 2026), so both are made into links here.
@@ -3682,7 +3688,8 @@ if queued:
 
     for v in queued:
         old = v.get('website_prepared') or {}
-        if not v.get('google_place_id'):
+        if not v.get('google_place_id') and not (
+                v.get('type') == 'coliving' and v.get('lat') and v.get('lng')):
             save_prepared(v, {'error': 'no_place_id',
                               'why': 'Needs a Google match first'})
             report['needs_location'].append(

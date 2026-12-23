@@ -100,7 +100,7 @@ def text_search(query):
 
 venues = req(
     f'{SUPABASE_URL}/rest/v1/venues'
-    '?select=id,name,city,country,google_place_id,lat,lng',
+    '?select=id,name,type,city,country,google_place_id,lat,lng',
     headers=sb_headers())
 
 # Bound Google spend per run: after a bulk import hundreds of venues
@@ -109,7 +109,10 @@ FILL_PER_RUN = _a_night(250)
 
 updated, failed = 0, []
 for v in venues:
-    needs_coords = v['lat'] is None or not v['google_place_id']
+    # A coliving home in a building another home already holds the Place ID
+    # of has none on purpose (Haaus, 23 Dec 2026): never look one up by name.
+    needs_coords = v['lat'] is None or (
+        not v['google_place_id'] and v.get('type') != 'coliving')
     needs_city = not v.get('city')
     # The country prices Verified (migration 115); most older rows
     # never had one. One Essentials call each, inside the free tier.
