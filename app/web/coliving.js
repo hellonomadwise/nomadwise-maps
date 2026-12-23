@@ -12,7 +12,9 @@ window.__nwColiving = function (raw, A) {
   var now = new Date(), iso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   var day = function (d) { var p = String(d).split('-'); return +p[2] + ' ' + M[p[1] - 1] + ' ' + p[0]; };
   var free = function (r) { return !r.free_from ? '' : r.free_from <= iso ? 'Available now' : 'Free from ' + day(r.free_from); };
-  var cash = function (r) { return r.price == null ? 'Ask' : (r.currency === 'EUR' ? '\u20ac' : r.currency + ' ') + Number(r.price).toLocaleString('en-GB'); };
+  var cash = function (r) { return r.price == null ? 'Price on request' : (r.currency === 'EUR' ? '\u20ac' : r.currency + ' ') + Number(r.price).toLocaleString('en-GB'); };
+  // A home that prices by quote (Luzia, 23 Dec 2026) says so; nothing is ever worked out from a nightly price.
+  var pm = function (r) { return r.price == null ? '' : ' a month'; };
   var host = q('.left-column .div-block-80'); if (!host) return;
 
   A.styles();
@@ -73,12 +75,13 @@ window.__nwColiving = function (raw, A) {
   var priced = R.filter(function (r) { return r.price != null; }).sort(function (a, b) { return a.price - b.price; });
   var from = priced.length ? 'From ' + cash(priced[0]) : 'Ask for prices', next = R.filter(function (r) { return r.free_from; })[0];
   var stay = c.min_stay ? 'Minimum stay ' + c.min_stay + ' days' : '';
+  var fromPm = priced.length ? ' a month' : '';
   // A home that caps utilities or adds one-off fees says so in its own words, in place of "bills included".
   var note = c.price_note || '', bills = note ? '' : ', bills included';
   var li = function (k, t) { return t ? '<li>' + IC[k] + '<span>' + esc(t) + '</span></li>' : ''; };
   var pick = D.createElement('section');
   pick.className = 'nwv2-pick nwc-key'; pick.id = 'nwv2-pick'; pick.setAttribute('aria-label', 'Ask about a room');
-  pick.innerHTML = '<div class="nwv2-pr"><b>' + esc(from) + '</b> a month' + bills + '</div>' + (note ? '<p class="nwc-n nwc-pn">' + esc(note) + '</p>' : '') + '<ul>' + li('clock', stay) +
+  pick.innerHTML = '<div class="nwv2-pr"><b>' + esc(from) + '</b>' + fromPm + bills + '</div>' + (note ? '<p class="nwc-n nwc-pn">' + esc(note) + '</p>' : '') + '<ul>' + li('clock', stay) +
     li('cal', next ? (next.free_from <= iso ? 'A room is available now' : 'Next room free ' + day(next.free_from)) : '') + li('bed', c.bedrooms ? c.bedrooms + ' bedrooms in the home' : '') +
     '</ul><button type="button" class="nwv2-go">Ask about a room</button>';
   host.insertBefore(pick, host.firstChild);
@@ -89,7 +92,7 @@ window.__nwColiving = function (raw, A) {
   var sec = D.createElement('section'); sec.className = 'nwc nwp'; sec.id = 'rooms';
   var rows = R.map(function (r, i) {
     return '<div class="nwc-r' + (i > 4 ? ' nwc-x' : '') + '"><div class="nwc-in1">' + (shots(r).length ? '<button type="button" class="nwc-ph" data-i="' + i + '" aria-label="See photos of ' + esc(r.name) + '"><img src="' + esc(pic(shots(r)[0], 688, 516)) + '" alt="' + esc(r.name) + ' at ' + esc(name) + '" loading="lazy" decoding="async"><i>' + shots(r).length + (shots(r).length === 1 ? ' photo' : ' photos') + '</i></button>' : '') + '<div class="nwc-tx"><h3>' + esc(r.name) + '</h3><ul>' + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) +
-      '</ul></div></div><div class="nwc-pr"><b>' + esc(cash(r)) + '</b> <small>a month</small></div><div class="nwc-bt"><button type="button" class="nwc-b" data-i="' + i + '" aria-label="Ask about ' + esc(r.name) + '">Ask</button></div></div>';
+      '</ul></div></div><div class="nwc-pr"><b>' + esc(cash(r)) + '</b> <small>' + pm(r).trim() + '</small></div><div class="nwc-bt"><button type="button" class="nwc-b" data-i="' + i + '" aria-label="Ask about ' + esc(r.name) + '">Ask</button></div></div>';
   }).join('');
   sec.innerHTML = (c.shared.length ? '<section class="nwc"><h2>Shared spaces</h2><div class="nwc-tags">' + c.shared.map(function (t) { return '<span>' + IC.ok + esc(t) + '</span>'; }).join('') + '</div></section>' : '') +
     (c.about ? '<section class="nwc"><h2>About ' + esc(name) + '</h2><p>' + esc(c.about) + '</p>' + (c.stay_note ? '<p>' + esc(c.stay_note) + '</p>' : '') + '</section>' : '') +
@@ -104,7 +107,7 @@ window.__nwColiving = function (raw, A) {
   q('.nwv2-go', pick).addEventListener('click', function () { open('', this); });
   A.V2.go = function () { open('', null); };
   var bar = D.createElement('div'); bar.className = 'nwc-bar';
-  bar.innerHTML = '<div><b>' + esc(from) + '</b>a month' + bills + '</div><button type="button" class="nwv2-go">Ask about a room</button>';
+  bar.innerHTML = '<div><b>' + esc(from) + '</b>' + fromPm.trim() + bills + '</div><button type="button" class="nwv2-go">Ask about a room</button>';
   D.body.appendChild(bar); q('button', bar).addEventListener('click', function () { open('', this); });
 
   [function () { A.steps(name); }, A.nearby, A.claim, A.mapSoon, A.wide].forEach(function (f) { try { f(); } catch (e) {} });
@@ -118,7 +121,7 @@ window.__nwColiving = function (raw, A) {
     var arrow = function (d) { return '<button type="button" class="nwc-ar ' + (d > 0 ? 'nx' : 'pv') + '" aria-label="' + (d > 0 ? 'Next' : 'Previous') + ' photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (d > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7') + '"/></svg></button>'; };
     o.innerHTML = '<div class="nwc-d nwc-g" role="dialog" aria-modal="true" aria-label="Photos of ' + esc(r.name) + '"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><div class="nwc-gp"><div class="nwc-big"><img alt=""><span class="nwc-ct"></span>' + (P.length > 1 ? arrow(-1) + arrow(1) : '') + '</div>' +
       (P.length > 1 ? '<div class="nwc-th">' + P.map(function (u, k) { return '<button type="button" data-k="' + k + '" aria-label="Photo ' + (k + 1) + '"><img src="' + esc(pic(u, 240, 180)) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
-      '<div class="nwc-gt"><h2>' + esc(r.name) + '</h2><ul>' + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) + li('clock', stay) + '</ul><div class="nwc-gpr"><b>' + esc(cash(r)) + '</b> a month' + bills + '</div><button type="button" class="nwv2-go">Ask about this room</button></div></div>';
+      '<div class="nwc-gt"><h2>' + esc(r.name) + '</h2><ul>' + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) + li('clock', stay) + '</ul><div class="nwc-gpr"><b>' + esc(cash(r)) + '</b>' + pm(r) + (r.price == null ? '' : bills) + '</div><button type="button" class="nwv2-go">Ask about this room</button></div></div>';
     D.body.appendChild(o);
     var big = q('.nwc-big img', o), th = [].slice.call(o.querySelectorAll('.nwc-th button'));
     var show = function (k) {
@@ -156,7 +159,7 @@ window.__nwColiving = function (raw, A) {
     var o = D.createElement('div'), busy = false; o.className = 'nwc-ov';
     var opt = function (t) { return '<option>' + t + '</option>'; };
     o.innerHTML = '<div class="nwc-d" role="dialog" aria-modal="true" aria-label="Ask about a room"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><h2>Ask about a room</h2><p>We pass it on to ' + esc(name) + ', and they reply to you by email.</p>' +
-      '<form novalidate><div class="nwc-f"><label class="w">Room<select name="r"><option value="">Any room</option>' + R.map(function (r, n) { return '<option value="' + n + '">' + esc(r.name + ', ' + cash(r) + ' a month') + '</option>'; }).join('') + '</select></label>' +
+      '<form novalidate><div class="nwc-f"><label class="w">Room<select name="r"><option value="">Any room</option>' + R.map(function (r, n) { return '<option value="' + n + '">' + esc(r.name + (r.price == null ? '' : ', ' + cash(r) + ' a month')) + '</option>'; }).join('') + '</select></label>' +
       '<label>Move-in date<input name="d" type="date" min="' + iso + '"></label><label>How long<select name="l">' + '<option value="">Choose</option>' + opt('1 to 3 months') + opt('3 to 6 months') + opt('More than 6 months') + opt('Not sure yet') + '</select>' + (stay ? '<small>' + esc(stay) + '</small>' : '') + '</label>' +
       '<label>Your name<input name="n" autocomplete="name"></label><label>Your email<input name="e" type="email" autocomplete="email"></label><label class="w">Anything else (optional)<textarea name="m"></textarea></label></div>' +
       '<button type="submit" class="nwv2-go">Send request</button><p class="nwc-e" role="alert" hidden></p><p style="margin:10px 0 0">Free, with no obligation. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.</p></form></div>';
@@ -183,7 +186,7 @@ window.__nwColiving = function (raw, A) {
       if (A.preview) return done('This is where the request would send', 'This is a preview, so nothing was sent to ' + name + ' or saved.');
       var r = R[el.r.value], form = D.getElementById('wf-form-Research-Form'), box = form && form.closest('.w-form'), sorry = 'Sorry, that did not send. Please email spaces@nomadwise.io.';
       if (!box) return say(sorry);
-      A.fillForm(form, window, ['Asking about: ' + (r ? r.name + ' (' + cash(r) + ' a month)' : 'Any room'), 'Starting: ' + day(el.d.value), 'Staying: ' + el.l.value].concat(el.m.value.trim() ? ['', el.m.value.trim()] : [], ['', '(Sent from the room list on the page.)']).join('\n'));
+      A.fillForm(form, window, ['Asking about: ' + (r ? r.name + (r.price == null ? '' : ' (' + cash(r) + ' a month)') : 'Any room'), 'Starting: ' + day(el.d.value), 'Staying: ' + el.l.value].concat(el.m.value.trim() ? ['', el.m.value.trim()] : [], ['', '(Sent from the room list on the page.)']).join('\n'));
       if (form.checkValidity && !form.checkValidity()) return say('Please check your name and email address.', el.e);
       var ok = q('.w-form-done', box), bad = q('.w-form-fail', box), t0 = Date.now(), on = function (x) { return x && getComputedStyle(x).display !== 'none'; };
       if (ok) ok.style.display = 'none'; if (bad) bad.style.display = 'none'; form.style.display = '';
