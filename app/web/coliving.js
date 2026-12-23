@@ -223,6 +223,7 @@ window.__nwColiving = function (raw, A) {
       if (!box) return say(sorry);
       var lf = OWN && form.querySelector('[name="Listing"]'); if (lf) lf.value = name;
       A.fillForm(form, window, ['Asking about: ' + (r ? r.name + (r.price == null ? '' : ' (' + cash(r) + ' a month)') : 'Any room'), 'Starting: ' + day(el.d.value), 'Staying: ' + el.l.value].concat(el.m.value.trim() ? ['', el.m.value.trim()] : [], ['', '(Sent from the room list on the page.)']).join('\n'));
+      var ef = OWN && form.querySelector('input[type="email"]'); if (ef) ef.value = S.email;
       if (form.checkValidity && !form.checkValidity()) return say('Please check your name and email address.', el.e);
       var ok = q('.w-form-done', box), bad = q('.w-form-fail', box), t0 = Date.now(), on = function (x) { return x && getComputedStyle(x).display !== 'none'; };
       if (ok) ok.style.display = 'none'; if (bad) bad.style.display = 'none'; form.style.display = '';
