@@ -116,7 +116,8 @@ def words(v, h, rooms):
             bits.append(f"{float(r['size_m2']):g} m²")
         if r.get('bathroom'):
             bits.append(r['bathroom'][:1].lower() + r['bathroom'][1:])
-        bits.append(money(r['price'], r['currency']) + f" a {r.get('per') or 'month'}" if r.get('price') is not None
+        bits.append(money(r['price'], r['currency']) + (' for 4 weeks' if r.get('per') == '4 weeks'
+                                                             else f" a {r.get('per') or 'month'}") if r.get('price') is not None
                     else 'price on request')
         lines.append(', '.join(bits))
     ul('Rooms and prices', lines)

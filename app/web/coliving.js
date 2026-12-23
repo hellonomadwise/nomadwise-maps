@@ -15,7 +15,7 @@ window.__nwColiving = function (raw, A) {
   var cash = function (r) { return r.price == null ? 'Price on request' : ({ EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[r.currency] || r.currency + ' ') + Number(r.price).toLocaleString('en-GB', r.price % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); };
   // A home that prices by quote (Luzia, 23 Dec 2026) says so; nothing is ever worked out from a nightly price.
   // Some homes price by the night or week (migration 435): shown as they write it, never worked out by the month.
-  var pm = function (r) { return r.price == null ? '' : r.per === 'night' ? ' a night' : r.per === 'week' ? ' a week' : ' a month'; };
+  var pm = function (r) { return r.price == null ? '' : r.per === 'night' ? ' a night' : r.per === 'week' ? ' a week' : r.per === '4 weeks' ? ' for 4 weeks' : ' a month'; };
   var host = q('.left-column .div-block-80'); if (!host) return;
   // A home's own page (/coliving/<slug>, 23 Dec 2026) carries its name,
   // photos and words from Webflow; the parts the shared layout works on
@@ -92,7 +92,7 @@ window.__nwColiving = function (raw, A) {
   }
   A.photos(name);
 
-  var U = { month: 0, week: 1, night: 2 }, un = function (r) { return U[r.per] || 0; };
+  var U = { month: 0, '4 weeks': 1, week: 2, night: 3 }, un = function (r) { return U[r.per] || 0; };
   var priced = R.filter(function (r) { return r.price != null; }).sort(function (a, b) { return un(a) - un(b) || a.price - b.price; });
   var from = priced.length ? 'From ' + cash(priced[0]) : 'Ask for prices', next = R.filter(function (r) { return r.free_from; })[0];
   var stay = c.min_stay ? 'Minimum stay ' + c.min_stay + ' days' : '';

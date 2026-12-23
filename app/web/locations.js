@@ -863,7 +863,7 @@
     var by = h.p == null && h.q != null, p = by ? h.q : h.p;
     if (p == null) return 'Ask for prices';
     var c = { EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[h.c];
-    return '<b>From ' + (c || esc(h.c) + ' ') + (by && p % 1 ? Number(p).toFixed(2) : num(Math.round(p))) + '</b> a ' + (by ? h.u2 || 'night' : 'month');
+    return '<b>From ' + (c || esc(h.c) + ' ') + (by && p % 1 ? Number(p).toFixed(2) : num(Math.round(p))) + (by && h.u2 === '4 weeks' ? '</b> for 4 weeks' : '</b> a ' + (by ? h.u2 || 'night' : 'month'));
   }
   function homePic(h) {
     return h.ph ? '<img src="' + esc(String(h.ph).replace(/\/fit\/w_\d+,h_\d+/, '/fit/w_800,h_600')) + '" alt="' + esc(h.n) + '" loading="lazy" decoding="async">' : '';
