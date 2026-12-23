@@ -26,7 +26,7 @@ window.__nwColiving = function (raw, A) {
     '.nwc-r>div{padding:14px 16px}.nwc-r>div+div{border-left:1px solid #EEF0F2}.nwc-hd>div{padding:10px 16px;background:#F7F8FA;font-size:12.5px;font-weight:700;color:#5B636E}' +
     '.nwc-r h3{margin:0 0 8px;font:700 15.5px/1.35 Roboto,sans-serif}.nwc-pr b{display:block;font-size:20px;font-weight:700}.nwc-pr small{font-size:12.5px;color:#5B636E}' +
     '.nwc-b,.nwc-more{min-height:44px;width:100%;border:1px solid #FF444F;border-radius:8px;background:#fff;color:#FF444F;font:500 14.5px/1.2 Roboto,sans-serif;cursor:pointer}.nwc-b:hover{background:#FFF1F2}' +
-    '.nwc-more{margin:12px 0 0;border-color:#E3E5E8;color:#2C2C2C}.nwc-more:hover{color:#FF444F}.nwc-x{display:none}.nwc-all .nwc-x{display:grid}.nwc .nwc-n{margin:10px 0 0;font-size:12.5px;color:#5B636E}' +
+    '.nwc-more{margin:12px 0 0;border-color:#E3E5E8;color:#2C2C2C}.nwc-more:hover{color:#FF444F}.nwc-x{display:none}.nwc-all .nwc-x{display:grid}.nwc .nwc-n,.nwc-key .nwc-pn{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:#5B636E}.nwc-key .nwc-pn{margin:6px 0 12px}' +
     '.nwc-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45);font-family:Roboto,sans-serif;color:#2C2C2C}.nwc-d{position:relative;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:24px;border-radius:8px;background:#fff}' +
     '.nwc-d h2{margin:0 40px 4px 0;font:700 20px/1.3 Roboto,sans-serif}.nwc-d p{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#5B636E}.nwc-c{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#2C2C2C}' +
     '.nwc-f{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}.nwc-f label{margin:0;min-width:0;font-size:13px;font-weight:600}.nwc-f .w{grid-column:1/-1}.nwc-f input,.nwc-f select,.nwc-f textarea{display:block;width:100%;height:46px;margin:6px 0 0;padding:0 12px;border:1px solid #E3E5E8;border-radius:8px;background:#fff;font:400 16px/1.3 Roboto,sans-serif;color:#2C2C2C}.nwc-f textarea{height:70px;padding:10px 12px}' +
@@ -73,10 +73,12 @@ window.__nwColiving = function (raw, A) {
   var priced = R.filter(function (r) { return r.price != null; }).sort(function (a, b) { return a.price - b.price; });
   var from = priced.length ? 'From ' + cash(priced[0]) : 'Ask for prices', next = R.filter(function (r) { return r.free_from; })[0];
   var stay = c.min_stay ? 'Minimum stay ' + c.min_stay + ' days' : '';
+  // A home that caps utilities or adds one-off fees says so in its own words, in place of "bills included".
+  var note = c.price_note || '', bills = note ? '' : ', bills included';
   var li = function (k, t) { return t ? '<li>' + IC[k] + '<span>' + esc(t) + '</span></li>' : ''; };
   var pick = D.createElement('section');
   pick.className = 'nwv2-pick nwc-key'; pick.id = 'nwv2-pick'; pick.setAttribute('aria-label', 'Ask about a room');
-  pick.innerHTML = '<div class="nwv2-pr"><b>' + esc(from) + '</b> a month, bills included</div><ul>' + li('clock', stay) +
+  pick.innerHTML = '<div class="nwv2-pr"><b>' + esc(from) + '</b> a month' + bills + '</div>' + (note ? '<p class="nwc-n nwc-pn">' + esc(note) + '</p>' : '') + '<ul>' + li('clock', stay) +
     li('cal', next ? (next.free_from <= iso ? 'A room is available now' : 'Next room free ' + day(next.free_from)) : '') + li('bed', c.bedrooms ? c.bedrooms + ' bedrooms in the home' : '') +
     '</ul><button type="button" class="nwv2-go">Ask about a room</button>';
   host.insertBefore(pick, host.firstChild);
@@ -94,7 +96,7 @@ window.__nwColiving = function (raw, A) {
     (c.included.length ? '<section class="nwc"><h2>Included in the rent</h2><ul class="nwc-in">' + c.included.map(function (t) { return li('ok', t); }).join('') + '</ul></section>' : '') +
     '<section class="nwc"><h2>Rooms and prices</h2><div class="nwc-t"><div class="nwc-r nwc-hd"><div>Room</div><div>Price</div><div></div></div>' + rows + '</div>' +
     (R.length > 5 ? '<button type="button" class="nwc-more">Show all ' + R.length + ' rooms</button>' : '') +
-    '<p class="nwc-n">Prices from ' + esc(c.source) + ', checked ' + day(c.checked_on) + '. Bills included.</p></section>';
+    '<p class="nwc-n">Prices from ' + esc(c.source) + ', checked ' + day(c.checked_on) + '. ' + (note ? esc(note) : 'Bills included.') + '</p></section>';
   host.insertBefore(sec, pick.nextSibling);
   var more = q('.nwc-more', sec);
   if (more) more.addEventListener('click', function () { var on = sec.classList.toggle('nwc-all'); more.textContent = on ? 'Show fewer rooms' : 'Show all ' + R.length + ' rooms'; });
@@ -102,7 +104,7 @@ window.__nwColiving = function (raw, A) {
   q('.nwv2-go', pick).addEventListener('click', function () { open('', this); });
   A.V2.go = function () { open('', null); };
   var bar = D.createElement('div'); bar.className = 'nwc-bar';
-  bar.innerHTML = '<div><b>' + esc(from) + '</b>a month, bills included</div><button type="button" class="nwv2-go">Ask about a room</button>';
+  bar.innerHTML = '<div><b>' + esc(from) + '</b>a month' + bills + '</div><button type="button" class="nwv2-go">Ask about a room</button>';
   D.body.appendChild(bar); q('button', bar).addEventListener('click', function () { open('', this); });
 
   [function () { A.steps(name); }, A.nearby, A.claim, A.mapSoon, A.wide].forEach(function (f) { try { f(); } catch (e) {} });
@@ -116,7 +118,7 @@ window.__nwColiving = function (raw, A) {
     var arrow = function (d) { return '<button type="button" class="nwc-ar ' + (d > 0 ? 'nx' : 'pv') + '" aria-label="' + (d > 0 ? 'Next' : 'Previous') + ' photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (d > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7') + '"/></svg></button>'; };
     o.innerHTML = '<div class="nwc-d nwc-g" role="dialog" aria-modal="true" aria-label="Photos of ' + esc(r.name) + '"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><div class="nwc-gp"><div class="nwc-big"><img alt=""><span class="nwc-ct"></span>' + (P.length > 1 ? arrow(-1) + arrow(1) : '') + '</div>' +
       (P.length > 1 ? '<div class="nwc-th">' + P.map(function (u, k) { return '<button type="button" data-k="' + k + '" aria-label="Photo ' + (k + 1) + '"><img src="' + esc(pic(u, 240, 180)) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
-      '<div class="nwc-gt"><h2>' + esc(r.name) + '</h2><ul>' + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) + li('clock', stay) + '</ul><div class="nwc-gpr"><b>' + esc(cash(r)) + '</b> a month, bills included</div><button type="button" class="nwv2-go">Ask about this room</button></div></div>';
+      '<div class="nwc-gt"><h2>' + esc(r.name) + '</h2><ul>' + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) + li('clock', stay) + '</ul><div class="nwc-gpr"><b>' + esc(cash(r)) + '</b> a month' + bills + '</div><button type="button" class="nwv2-go">Ask about this room</button></div></div>';
     D.body.appendChild(o);
     var big = q('.nwc-big img', o), th = [].slice.call(o.querySelectorAll('.nwc-th button'));
     var show = function (k) {

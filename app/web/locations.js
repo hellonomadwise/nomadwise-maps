@@ -861,7 +861,7 @@
   function homePrice(h) {
     if (h.p == null) return 'Ask for prices';
     var c = { EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[h.c];
-    return '<b>From ' + (c || esc(h.c) + ' ') + num(Math.round(h.p)) + '</b> a month, bills included';
+    return '<b>From ' + (c || esc(h.c) + ' ') + num(Math.round(h.p)) + '</b> a month';
   }
   function homePic(h) {
     return h.ph ? '<img src="' + esc(String(h.ph).replace(/\/fit\/w_\d+,h_\d+/, '/fit/w_800,h_600')) + '" alt="' + esc(h.n) + '" loading="lazy" decoding="async">' : '';
