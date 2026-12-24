@@ -3356,8 +3356,12 @@ if queued:
                           for h in sb('coliving_homes?select=venue_id,'
                                       'place_id&limit=5000') or []}
             taken_slugs |= {p['slug'] for p in shown.values()}
+            # A home still waiting for approval has no page yet: its own
+            # saved address is not a clash with itself (24 Dec 2026,
+            # Outsite San Diego Golden Hill got '-coliving' for it).
             taken_slugs |= {x['webflow_slug'] for x in sb(
                 'venues?type=eq.coliving&webflow_slug=not.is.null'
+                '&website_status=neq.queued'
                 '&select=webflow_slug&limit=5000') or []}
         except Exception as e:  # noqa: BLE001
             report['errors'].append(f'coliving places: {str(e)[:200]}')

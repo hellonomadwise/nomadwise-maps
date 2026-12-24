@@ -1163,7 +1163,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               title: const Text('Approve for nomadwise.io?'),
               content: DialogBody(child: Text(
                   'The page is built in Webflow, with your photos, at\n\n'
-                  '${sitePath(slug)}\n\n'
+                  '${sitePath(slug, home: v['type'] == 'coliving')}\n\n'
                   'under $regionName. That takes 2 to 4 minutes, and Pages '
                   'shows how far it is. The address is used exactly as '
                   'shown and cannot be changed afterwards without a '
@@ -9291,7 +9291,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               content: DialogBody(child: Text(
                   'The page comes off nomadwise.io within a minute or two: '
                   'the listing and its Images entry are unpublished and '
-                  'archived, the slug ${sitePath(v['webflow_slug'] ?? '')} '
+                  'archived, the slug ${sitePath(v['webflow_slug'] ?? '', home: v['type'] == 'coliving')} '
                   'is released, and Webflow is asked to add a redirect to '
                   'the city page. Webflow only accepts that on some plans: '
                   'the card says afterwards whether it was added or needs '
@@ -9397,7 +9397,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               title: Text('$name has closed for good?'),
               content: DialogBody(child: Text(
                   'It is marked permanently closed and leaves the map. The '
-                  'page ${sitePath(v['webflow_slug'] ?? '')} comes off '
+                  'page ${sitePath(v['webflow_slug'] ?? '', home: v['type'] == 'coliving')} comes off '
                   'nomadwise.io within a few minutes, the same as Retire in '
                   'Quality > Closed. It then waits there for the redirect '
                   'and sitemap steps. Nothing is deleted.')),
@@ -9546,7 +9546,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // the sync will use: the page's own, and its city page.
     final from = note['from'] != null
         ? '${note['from']}'
-        : '${sitePath(v['webflow_slug'] ?? '')}';
+        : '${sitePath(v['webflow_slug'] ?? '', home: v['type'] == 'coliving')}';
     final to = note['to'] != null ? '${note['to']}' : _retireTo(v);
     final redirectAdded = '${note['redirect'] ?? ''}'.startsWith('added');
     final stepsDone =
@@ -11971,6 +11971,55 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     );
   }
 
+  /// A coliving home's own check (Coliving, Found), on its card: fine,
+  /// on hold and why, or what is still to confirm (migration 445).
+  List<Widget> _homeCheckBox(Map<String, dynamic> c) {
+    final verdict = '${c['verdict'] ?? ''}';
+    final good = verdict == 'home';
+    final hold = verdict == 'home_hold';
+    final why = '${c['reason'] ?? ''}'.trim();
+    String list(String k) => [
+          for (final x in (c[k] as List? ?? const [])) '$x',
+        ].join(', ');
+    final fails = list('fails');
+    final unsure = list('unsure');
+    final site = '${c['website'] ?? ''}'.trim();
+    final ink = good ? const Color(0xFF1E6B35) : Brand.goldTextDark;
+    const body = TextStyle(fontSize: 12.5, height: 1.4, color: Brand.ink);
+    Widget row(String t) => Padding(
+        padding: const EdgeInsets.only(top: 2), child: Text(t, style: body));
+    return [
+      Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
+        decoration: BoxDecoration(
+            color: good ? Brand.successTint : Brand.goldTint,
+            borderRadius: BorderRadius.circular(8)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(
+              good
+                  ? 'Coliving check: a home you can list'
+                  : hold
+                      ? 'Coliving check: on hold'
+                      : 'Coliving check: worth a look yourself',
+              style: TextStyle(
+                  fontSize: 13, fontWeight: FontWeight.w800, color: ink)),
+          if (why.isNotEmpty) row(why),
+          if (fails.isNotEmpty) row('Does not meet: $fails.'),
+          if (unsure.isNotEmpty) row('Its website does not say: $unsure.'),
+          if (site.startsWith('http'))
+            TextButton.icon(
+                onPressed: () => launchUrl(Uri.parse(site),
+                    mode: LaunchMode.externalApplication),
+                icon: const Icon(Icons.open_in_new, size: 14),
+                label: Text(Uri.tryParse(site)?.host.replaceFirst('www.', '') ??
+                    'Their website')),
+        ]),
+      ),
+    ];
+  }
+
   /// Claude's reading of the space's own website (migration 363), so
   /// Jonathan need not open it himself (25 Nov 2026: "is there a way to
   /// not have to look at their website, if you can do this for me").
@@ -11987,6 +12036,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         ),
       ];
     }
+    if (v['type'] == 'coliving') return _homeCheckBox(c);
     final verdict = '${c['verdict'] ?? ''}';
     final conf = '${c['confidence'] ?? ''}';
     // Cafes are asked one thing only (migration 399): does it say no
@@ -12215,6 +12265,17 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   /// (state, words): state 'ok', 'warn' or 'bad'.
   (String, String) _checkWebsite(Map<String, dynamic> v) {
     final c = _siteCheck['${v['id']}'];
+    // A coliving home is judged as a home (migration 445), never by the
+    // coworking question. Jonathan, 24 Dec 2026: "for coliving why is
+    // this showing red?"
+    if (v['type'] == 'coliving') {
+      if (c == null) return ('warn', 'Home: not checked yet');
+      return switch ('${c['verdict'] ?? ''}') {
+        'home' => ('ok', 'Home: passes our coliving check'),
+        'home_hold' => ('warn', 'Home: on hold, see why below'),
+        _ => ('warn', 'Home: something to look at below'),
+      };
+    }
     if (c == null) {
       return ('warn', _siteCheckWaiting.contains('${v['id']}')
           ? 'Website: being checked'
@@ -12244,7 +12305,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     final current = '${p['location'] ?? ''}'.trim();
     if (p['location_chosen'] == true) {
       return ('ok', current.isEmpty
-          ? 'Location: Region page only, your choice'
+          ? (v['type'] == 'coliving'
+              ? 'Location: on the ${p['region'] ?? 'city'} page'
+              : 'Location: Region page only, your choice')
           : 'Location: $current, your choice');
     }
     final top = _claudeTop(v, p);
@@ -12426,7 +12489,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           Text(name,
               style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           const SizedBox(height: 2),
-          Text(sitePath(slug),
+          Text(sitePath(slug, home: v['type'] == 'coliving'),
               style: const TextStyle(fontSize: 12, color: Brand.inkSecondary)),
           if (why != null) ...[
             const SizedBox(height: 4),
@@ -12517,7 +12580,11 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               child: Text(
                   loc.isNotEmpty
                       ? loc
-                      : (chosen ? 'Region page only' : 'No Location yet'),
+                      : (chosen
+                          ? (v['type'] == 'coliving'
+                              ? '${p['region'] ?? 'City'} page'
+                              : 'Region page only')
+                          : 'No Location yet'),
                   style: TextStyle(
                       fontSize: 24,
                       height: 1.2,
@@ -12558,7 +12625,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             const Icon(Icons.link, size: 15, color: Brand.inkMuted),
             const SizedBox(width: 6),
             Flexible(
-              child: Text(sitePath(p['slug'] ?? ''),
+              child: Text(sitePath(p['slug'] ?? '', home: v['type'] == 'coliving'),
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 12.5, color: Brand.inkSecondary)),
             ),
@@ -13056,7 +13123,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                             Text(v['name'] ?? '',
                                 style: const TextStyle(
                                     fontWeight: FontWeight.w700)),
-                            Text(sitePath(_prepared(v)['slug'] ?? ''),
+                            Text(sitePath(_prepared(v)['slug'] ?? '', home: v['type'] == 'coliving'),
                                 style: const TextStyle(
                                     fontSize: 12,
                                     color: Brand.inkSecondary)),
@@ -13095,7 +13162,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                             style:
                                 const TextStyle(fontWeight: FontWeight.w700)),
                         const SizedBox(height: 2),
-                        Text(sitePath(v['webflow_slug'] ?? ''),
+                        Text(sitePath(v['webflow_slug'] ?? '', home: v['type'] == 'coliving'),
                             style: const TextStyle(
                                 fontSize: 12, color: Brand.inkSecondary)),
                         Text(
