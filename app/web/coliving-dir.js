@@ -531,7 +531,7 @@
     ".nwcd{max-width:min(1320px,calc(100vw - 96px));--nwl-nav:60px;--nwl-top:76px;position:relative}",
     "@media(min-width:992px){.nwcd .nwl-chips{margin-bottom:10px}.nwcd .nwl-bar{margin-bottom:12px}}",
     ".nwl-sheet.nwcd{max-width:none;position:fixed}",
-    ".nwcd-hero{background:linear-gradient(#fff,#FAFAFA);margin-bottom:16px;font-family:Roboto,system-ui,sans-serif}",
+    ".nwcd-hero{margin-top:61px;background:linear-gradient(#fff,#FAFAFA);margin-bottom:16px;font-family:Roboto,system-ui,sans-serif}",
     ".nwcd-w{max-width:min(1320px,calc(100vw - 96px));margin:0 auto;padding:18px 0 16px}",
     ".nwcd-bc{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:#5B6470;margin:0 0 8px}.nwcd-bc a{color:#5B6470;text-decoration:none}.nwcd-bc a:hover{color:#FF444F}.nwcd-bc b{font-weight:500;color:#2C2C2C}.nwcd-bc .nwl-i{width:13px;height:13px;color:#A4ABB3}",
     ".nwcd-hero .nwcd-h1{margin:0;padding:0;font:900 32px/1.2 Roboto,system-ui,sans-serif;color:#101010;text-align:left;max-width:none}",
@@ -557,7 +557,8 @@
     ".nwcd-lock,.nwcd-lock body{overflow:hidden}",
     "@media(max-width:991px){.nwcd-w{max-width:none;margin:0 16px;padding:12px 0 14px}.nwcd-hero{margin-bottom:12px}.nwcd-bc{margin-bottom:6px}.nwcd-hero .nwcd-h1{font-size:20px}.nwcd-hero .nwcd-sub{font-size:14px}.nwl.nwcd{max-width:100vw}.nwcd-row4{display:flex;overflow-x:auto;gap:12px;margin-right:-16px;padding-right:16px;scrollbar-width:none}.nwcd-row4>*{flex:0 0 250px}.nwcd-ad img{aspect-ratio:4/5;height:auto}",
     ".nwcd-pp{position:fixed;inset:0;top:0;border:0;border-radius:0;max-height:none;z-index:2147483000}.nwcd-pl{columns:auto;flex:1}.nwcd-pb{padding:11px 8px}.nwcd-pc{border-bottom:1px solid #F0F1F3;padding-bottom:6px}}",
-    "@media(min-width:600px) and (max-width:991px){.nwcd-hero .nwcd-h1{font-size:28px}}"
+    "@media(min-width:600px) and (max-width:991px){.nwcd-hero .nwcd-h1{font-size:28px}}",
+    "@media(max-width:767px){.nwcd-hero{margin-top:69px}}"
   ].join("\n");
 
   function start() {
