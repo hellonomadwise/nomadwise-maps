@@ -669,6 +669,14 @@ if not PUSH_ONLY:
                 ids = ','.join(unmark[i:i + 100])
                 sb(f'venues?id=in.({ids})', method='PATCH',
                    body={'sitemap_added_at': None}, prefer='return=minimal')
+            # The coliving places' own pages (migration 438), the same way.
+            for want, value in ((True, now), (False, None)):
+                rows = sb_all('coliving_places?webflow_live_at=not.is.null&select=id,slug,sitemap_added_at')
+                ids = [p['id'] for p in rows if (p['slug'] in in_map) is want
+                       and bool(p.get('sitemap_added_at')) is not want]
+                if ids:
+                    sb(f"coliving_places?id=in.({','.join(ids)})", method='PATCH',
+                       body={'sitemap_added_at': value}, prefer='return=minimal')
             report['sitemap_marked'] = len(mark)
             report['sitemap_unmarked'] = len(unmark)
 

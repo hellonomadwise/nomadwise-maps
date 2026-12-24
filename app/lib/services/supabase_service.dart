@@ -1588,6 +1588,24 @@ class SupabaseService {
     return '$r';
   }
 
+  /// The coliving places' own pages (/coliving/barcelona) that are live
+  /// and not in the sitemap yet (migration 438).
+  Future<List<Map<String, dynamic>>> sitemapPendingColivingPlaces() async {
+    try {
+      final r = await _db.rpc('admin_coliving_sitemap');
+      return [
+        for (final x in (r as List)) Map<String, dynamic>.from(x as Map),
+      ];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> markColivingPlacesSitemapAdded(List<String> ids) async {
+    if (ids.isEmpty) return;
+    await _db.rpc('admin_coliving_sitemap_added', params: {'p_ids': ids});
+  }
+
   /// Live pages on nomadwise.io with no Location (migration 173):
   /// {todo: [...], settled: [...]}, settled being the ones marked
   /// "No Location is fine".

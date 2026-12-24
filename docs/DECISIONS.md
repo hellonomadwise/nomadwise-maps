@@ -7567,3 +7567,9 @@ webflow_homes.py keeps WebP copies of every non-Haaus home's photos and room pho
 ## 23 Dec 2026: coliving rooms priced by the night or week (migration 435)
 
 Many homes publish a price a night at their monthly rate (Ecoisleta: 35.50 euros a night on a stay of a month). coliving_rooms.per is month (as before), week or night, and pages show the price as the home writes it: "35.50 euros a night". Never multiplied into a month. In coliving_list 'p' stays the lowest MONTHLY price; a home with none gives 'q' and 'u2' (the lowest other price and its unit), so anything that only knows 'p' says "Ask for prices" rather than a wrong month price.
+
+## 24 Dec 2026: coliving has coworking's three levels, and its own Sitemap step (migration 438)
+
+Jonathan: "i want there to be consistency with the structures of region pages and location pages within the coliving side of things, compared with coworking". coliving_places rows have a level (country, region, location) and the row above; coliving_levels_fill() works them out from the homes, so nobody keeps them. Addresses: /coliving/spain, /coliving/barcelona, /coliving/barcelona-sant-andreu. Headings and breadcrumb follow the coworking pages (Coliving > Spain > Barcelona > Sant Andreu, the last one opens the others beside it). A page of its own from five homes; a country needs them in two regions. An area takes the coworking Location's name where there is one.
+
+"in nomadmaps control centre, within the coworking & cafes pages area, in the sitemap there are sitemap entries for coliving spaces, when i dont think they should be there anymore". They sit under Coliving > Sitemap now (homes and place pages), and their entries are written with /coliving/: the old list wrote /coworking/.

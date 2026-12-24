@@ -129,9 +129,9 @@ def words(v, h, rooms):
     return ''.join(out)
 
 
-def build(v, h, rooms, place=None):
+def build(v, h, rooms, place=None, spot=None):
     if not v.get('webflow_region_id'):
-        return build_own_place(v, h, rooms, place)
+        return build_own_place(v, h, rooms, place, spot)
     rf = fields_of(REGIONS, v['webflow_region_id'])
     lf = fields_of(LOCATIONS, v.get('webflow_location_id'))
     country = rf.get('country') or lf.get('country')
@@ -152,7 +152,7 @@ def build(v, h, rooms, place=None):
          'h1-label': f'{says} in {where}', 'title-tag': f'{says} in {city}',
          'meta-description': f'{n} is a coliving home in {where}. See its rooms, monthly prices, '
                              'minimum stay and what is included in the rent.',
-         'breadcrumb': crumb(place, n) or '<p>' + ' / '.join(trail + [e(n)]) + '</p>',
+         'breadcrumb': crumb(spot or place, n) or '<p>' + ' / '.join(trail + [e(n)]) + '</p>',
          'body': words(v, h, rooms),
          'google-rating': rating(v),
          'website': v.get('website') or None,
@@ -162,38 +162,67 @@ def build(v, h, rooms, place=None):
 
 
 _countries = {}
-DIRECTORY = {'live': False, 'pages': set()}
+DIRECTORY = {'live': False, 'pages': set(), 'all': {}}
+
+
+def step(p):
+    """A link to a country, region or area. One without a page of its own
+    opens the front page on it."""
+    to = ('/coliving/' if p['id'] in DIRECTORY['pages'] else '/coliving#') + p['slug']
+    pic = f'<img src="{e(p["flag"])}" alt="" width="20" height="15"> ' if p.get('flag') else ''
+    return f'<a href="{e(to)}">{pic}{e(p["name"])}</a>'
 
 
 def crumb(place, name):
-    """Coliving / Barcelona / the home, once the directory is on the site
-    (migration 437). A place without a page of its own opens the front
-    page on that place."""
+    """Coliving / Spain / Barcelona / El Born / the home, once the directory
+    is on the site (migrations 437 and 438): the same steps as a coworking
+    page. [place]: the home's area, or its region when it has no area."""
     if not DIRECTORY['live'] or not place:
         return None
-    to = ('/coliving/' if place['id'] in DIRECTORY['pages'] else '/coliving#') + place['slug']
-    return (f'<p><a href="/coliving">Coliving</a> / <a href="{e(to)}">{e(place["name"])}</a>'
-            f' / {e(name)}</p>')
+    up, p = [], place
+    while p and len(up) < 3:
+        up.insert(0, step(p))
+        p = DIRECTORY['all'].get(p.get('parent_id'))
+    return '<p><a href="/coliving">Coliving</a> / ' + ' / '.join(up) + f' / {e(name)}</p>'
+
+
+def flags(places):
+    """Each country's flag, from the site's own Countries (once each)."""
+    ids = {c['name']: c['id'] for c in sb('webflow_countries?select=id,name&limit=500') or []}
+    for p in places.values():
+        if p.get('level') == 'country' and not p.get('flag') and ids.get(p['name']):
+            url = (fields_of(COUNTRIES, ids[p['name']]).get('flag-icon') or {}).get('url')
+            if url:
+                sb(f"coliving_places?id=eq.{p['id']}", 'PATCH', {'flag': url})
+                p['flag'] = url
 
 
 def place_pages(shots):
-    """The places' own pages (/coliving/barcelona): one item each in the
+    """The places' own pages (/coliving/spain, /coliving/barcelona and
+    /coliving/barcelona-sant-andreu, migration 438): one item each in the
     same collection, marked 'place'. Google reads the heading and the list
     of homes; nomadmaps.io/coliving-dir.js draws the cards, filters and map."""
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     for p in sb('rpc/coliving_place_pages', 'POST', {}) or []:
         try:
-            n, where = p['homes'], p['name']
+            n, where, lv = p['homes'], p['name'], p.get('level') or 'region'
+            # In Spain; in Barcelona, Spain; in Sant Andreu, Barcelona.
+            full = where if lv == 'country' else f"{where}, {p['parent'] if lv == 'location' and p.get('parent') else p['country']}"
+            me = DIRECTORY['all'].get(p['id']) or {}
+            up, q = [], DIRECTORY['all'].get(me.get('parent_id'))
+            while q and len(up) < 2:
+                up.insert(0, step(q))
+                q = DIRECTORY['all'].get(q.get('parent_id'))
             rows = ''.join(
                 f"<li><a href=\"/coliving/{e(x['s'])}\">{e(x['n'])}</a>"
                 + (f", {e(x['a'])}" if x.get('a') and x['a'].lower() != where.lower() else '')
                 + (f", {x['b']} bedrooms" if x.get('b') else '') + '</li>' for x in p['list'])
             f = {'name': f'Coliving in {where}', 'slug': p['slug'], 'page-kind': 'place',
-                 'h1-label': f"Coliving in {where}, {p['country']}",
-                 'title-tag': f"Coliving in {where}, {p['country']}: Rooms by the Month",
-                 'meta-description': f'Compare {n} coliving homes in {where}, with monthly prices, minimum stays, '
+                 'h1-label': f'Coliving in {full}',
+                 'title-tag': f'Coliving in {full}: Rooms by the Month',
+                 'meta-description': f'Compare {n} coliving homes in {full}, with monthly prices, minimum stays, '
                                      'free dates and cafes and coworking spaces nearby.',
-                 'breadcrumb': f'<p><a href="/coliving">Coliving</a> / {e(where)}</p>',
+                 'breadcrumb': '<p><a href="/coliving">Coliving</a> / ' + ' / '.join(up + [e(where)]) + '</p>',
                  'body': f'<h2>All {n} coliving homes in {e(where)}</h2><ul>{rows}</ul>'}
             h = hashlib.sha256(json.dumps([f, p.get('photo')], sort_keys=True).encode()).hexdigest()[:24]
             item, wrote = p.get('item'), False
@@ -219,7 +248,7 @@ def place_pages(shots):
             report['errors'].append(f"place {p.get('name')}: {str(x)[:250]}")
 
 
-def build_own_place(v, h, rooms, place):
+def build_own_place(v, h, rooms, place, spot=None):
     """A home somewhere coworking has no Region for: the words come from
     its own place (migration 433). The country is set when the site has it."""
     if not place:
@@ -236,7 +265,7 @@ def build_own_place(v, h, rooms, place):
          'h1-label': f'{says} in {full}', 'title-tag': f'{says} in {where}',
          'meta-description': f'{n} is a coliving home in {full}. See its rooms, monthly prices, '
                              'minimum stay and what is included in the rent.',
-         'breadcrumb': crumb(place, n) or '<p>' + ' / '.join(e(x) for x in (place['country'], where, n)) + '</p>',
+         'breadcrumb': crumb(spot or place, n) or '<p>' + ' / '.join(e(x) for x in (place['country'], where, n)) + '</p>',
          'body': words(v, h, rooms), 'google-rating': rating(v),
          'website': v.get('website') or None,
          'country': country, 'region': None, 'location': None}
@@ -338,6 +367,13 @@ def main():
     on = sb('sync_settings?key=eq.coliving_directory&select=value') or []
     if on:
         DIRECTORY['live'] = (on[0]['value'] or {}).get('live') is True
+        DIRECTORY['all'] = places
+        if DIRECTORY['live']:
+            DIRECTORY['pages'] = {p['id'] for p in sb('coliving_places?webflow_live_at=not.is.null&select=id') or []}
+        try:
+            flags(places)
+        except Exception as x:  # noqa: BLE001
+            report['errors'].append(f'flags: {str(x)[:200]}')
         place_pages(shots)
     venues = sb('venues?type=eq.coliving&website_status=in.(released,published_hidden)&webflow_slug=not.is.null'
                 '&website_retired_at=is.null&select=id,name,website,website_photos,website_status,website_prepared,'
@@ -355,7 +391,7 @@ def main():
         if not h or not (v.get('webflow_region_id') or place):
             continue
         try:
-            f, alt = build(v, h, rooms.get(v['id'], []), place)
+            f, alt = build(v, h, rooms.get(v['id'], []), place, places.get(h.get('area_place_id')) or place)
             urls = [u for u in v.get('website_photos') or [] if str(u).startswith('http')][:5]
             if len(urls) < MIN_PHOTOS:
                 raise RuntimeError(f'only {len(urls)} photos')

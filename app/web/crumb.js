@@ -215,7 +215,7 @@
     var wrap = area ? document.querySelector('[data-aw=crumb]')
       : document.querySelector('.product-pagination-wrap,.product-pagination-wrap-listings');
     if (!wrap) return;
-    var steps = [];
+    var steps = [], flagAt = 0;
 
     // Area pages (/workspace/, made by scripts/webflow_area_pages.py): the
     // breadcrumb is links and the page's own name, "England / London /
@@ -223,12 +223,15 @@
     if (area) {
       [].slice.call(wrap.querySelectorAll('a[href]')).forEach(function (a) {
         var h = a.getAttribute('href').replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '');
-        if (kind(h)) steps.push({ name: clean(a.textContent), href: h, opts: [], kind: kind(h) });
+        var im = a.querySelector('img');
+        if (kind(h)) steps.push({ name: clean(a.textContent), href: h, opts: [], kind: kind(h), pic: im ? im.getAttribute('src') : '' });
       });
       var label = clean(wrap.textContent).split('/').pop().trim();
       var fi = wrap.querySelector('img');
       if (steps.length && label) {
+        // The flag stays with its country: "Coliving / Spain / Barcelona".
         steps[0].flag = fi ? fi.getAttribute('src') : '';
+        steps.forEach(function (s, i) { if (s.pic) flagAt = i; });
         steps.push({ name: label, href: path, opts: [], kind: 'area', current: true });
       } else return;
     }
@@ -307,7 +310,7 @@
       steps.forEach(function (s, i) {
         var cls = i < par ? 'nwbc-far' : i === par ? 'nwbc-par' : '';
         var sep = i ? CHEV : '';
-        var fl = i === 0 && good(flag) ? '<img class="nwbc-f" src="' + esc(flag) + '" alt="" width="20" height="15">' : '';
+        var fl = i === flagAt && good(flag) ? '<img class="nwbc-f" src="' + esc(flag) + '" alt="" width="20" height="15">' : '';
         var inner;
         if (s.current && s.opts.length > 1) {
           inner = '<button type="button" class="nwbc-c" aria-expanded="false" aria-haspopup="true" aria-current="page">' + fl + esc(s.name) + CARET + '</button>' + menuHtml(s, i);

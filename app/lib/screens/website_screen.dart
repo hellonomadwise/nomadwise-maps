@@ -168,6 +168,12 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   List<Map<String, dynamic>> _sitemapRegions = [];
   List<Map<String, dynamic>> _sitemapLocations = [];
   List<Map<String, dynamic>> _sitemapCountries = [];
+
+  /// The coliving side's own Sitemap step: homes, and the places' pages
+  /// (Jonathan, 24 Dec 2026: coliving entries do not belong in the
+  /// Coworking & cafes one).
+  List<Map<String, dynamic>> _sitemapHomes = [];
+  List<Map<String, dynamic>> _sitemapPlaces = [];
   List<Map<String, dynamic>> _regions = [];
   List<Map<String, dynamic>> _hidden = [];
   List<Map<String, dynamic>> _closed = [];
@@ -440,6 +446,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       final signupsF = _supabase.candidateSignups();
       // Owners' new names (migration 411) sit with Owner changes.
       final namesF = _supabase.ownerNameChanges();
+      final colPlacesF = _supabase.sitemapPendingColivingPlaces();
       final results = await Future.wait([
         _supabase.websiteInbox(),
         _supabase.websiteDrafts(),
@@ -468,6 +475,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       final releasedTotal = await releasedTotalF;
       final signups = await signupsF;
       final names = await namesF;
+      final colPlaces = await colPlacesF;
       if (!mounted) return;
       setState(() {
         _passOn = [
@@ -501,7 +509,11 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         _released = results[2];
         _releasedTotal = releasedTotal;
         _signups = signups;
-        _sitemap = results[3];
+        _sitemap =
+            results[3].where((v) => v['type'] != 'coliving').toList();
+        _sitemapHomes =
+            results[3].where((v) => v['type'] == 'coliving').toList();
+        _sitemapPlaces = colPlaces;
         _regions = results[4];
         _hidden = results[5];
         _locations = results[6];
@@ -4159,6 +4171,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     if (has(_closed)) return 'closed';
     if (has(_hidden)) return 'hidden';
     if (has(_sitemap)) return 'sitemap';
+    if (has(_sitemapHomes)) return 'col_sitemap';
     if (has(_released)) return 'released';
     return null;
   }
@@ -4175,6 +4188,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     'ready': 'Ready to approve',
     'drafts': 'In Webflow',
     'sitemap': 'Sitemap',
+    'col_sitemap': 'Sitemap',
     'closed': 'Closed',
     'hidden': 'Not for the site',
     'released': 'Released',
@@ -4984,7 +4998,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     ('pages', 'Pages',
         ['fresh', 'preparing', 'region', 'ready', 'drafts', 'sitemap', 'released',
           'candidates', 'col_found', 'col_checked', 'col_ready',
-          'col_approved', 'col_live', 'col_turned_down']),
+          'col_approved', 'col_live', 'col_turned_down', 'col_sitemap']),
     ('cleanup', 'Clean-up', ['closed', 'hidden', 'nolocation']),
   ];
 
@@ -4998,6 +5012,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       _sitemapRegions.length +
       _sitemapLocations.length +
       _sitemapCountries.length;
+
+  int get _homeSitemapCount => _sitemapHomes.length + _sitemapPlaces.length;
 
   /// What is waiting in each section (not the archive lists).
   int _sectionTodo(String section,
@@ -5018,7 +5034,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             g.ready.length +
             _drafts.length +
             _approvedTonight.length +
-            _sitemapCount,
+            _sitemapCount +
+            _homeSitemapCount,
         _ => _closed.length,
       };
 
@@ -5518,14 +5535,17 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                 'prepared until something is fixed (usually the city page).',
             'Open blocked pages',
             () => _nextUpHere('region', 'region')),
-      if (_sitemapCount > 0)
+      if (_sitemapCount + _homeSitemapCount > 0)
         'sitemap': _NextJob(
             'sitemap',
-            'Add sitemap entries',
-            '${n(_sitemapCount, 'entry is', 'entries are')} waiting to be '
+            _sitemapCount > 0
+                ? 'Add sitemap entries'
+                : 'Add coliving sitemap entries',
+            '${n(_sitemapCount > 0 ? _sitemapCount : _homeSitemapCount, 'entry is', 'entries are')} waiting to be '
                 'added to the sitemap.',
             'Open the sitemap list',
-            () => _nextUpHere('sitemap', 'sitemap')),
+            () => _nextUpHere(
+                'sitemap', _sitemapCount > 0 ? 'sitemap' : 'col_sitemap')),
     };
     final start = _turn % _turns.length;
     return [
@@ -6662,6 +6682,13 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       if (_sitemapCount > 0)
         (n(_sitemapCount, 'sitemap entry', 'sitemap entries'), 'sitemap',
             Brand.goldTextDark),
+      if (_homeSitemapCount > 0)
+        (
+          n(_homeSitemapCount, 'coliving sitemap entry',
+              'coliving sitemap entries'),
+          'col_sitemap',
+          Brand.goldTextDark
+        ),
       // The last step of adding a space we found ourselves: make
       // contact (Jonathan, 25 Oct 2026: "so it gets done").
       if (_makeContactCount > 0)
@@ -6839,7 +6866,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         n(g.ready, false) + n([..._drafts, ..._approvedTonight], false);
     final homes = (_colCounts['ready'] ?? 0) + (_colCounts['checked'] ?? 0) +
         n(g.fresh, true) + n(g.needsRegion, true) + n(g.ready, true) +
-        n([..._drafts, ..._approvedTonight], true);
+        n([..._drafts, ..._approvedTonight], true) + _homeSitemapCount;
     Widget pill(String k, IconData icon, String label, int count) {
       final on = k == kind;
       return _tapArea(GestureDetector(
@@ -7152,6 +7179,15 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           empty: ''
         ),
       (
+        key: 'col_sitemap',
+        label: 'Sitemap',
+        count: _homeSitemapCount,
+        color: Brand.goldTextDark,
+        hint: 'Coliving homes on nomadwise.io, and the pages of their '
+            'countries, regions and areas, that need a sitemap entry.',
+        empty: 'Sitemap is up to date.'
+      ),
+      (
         key: 'fresh',
         label: 'New spaces',
         count: g.fresh.length,
@@ -7405,6 +7441,32 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
             }
           },
         ),
+      'col_sitemap' => _SitemapTab(
+          key: const ValueKey('sitemap-coliving'),
+          onChanged: _load,
+          copy: _copy,
+          kinds: [
+            _SitemapKind(
+              key: 'listings',
+              label: 'Homes',
+              path: 'coliving',
+              slugField: 'webflow_slug',
+              items: _sitemapHomes,
+              mark: _supabase.markSitemapAdded,
+              where: (v) => [v['neighbourhood'], v['city']]
+                  .where((x) => x != null && '$x'.isNotEmpty)
+                  .join(', '),
+            ),
+            _SitemapKind(
+              key: 'places',
+              label: 'Place pages',
+              path: 'coliving',
+              slugField: 'slug',
+              items: _sitemapPlaces,
+              mark: _supabase.markColivingPlacesSitemapAdded,
+              where: (v) => '${v['where'] ?? ''}',
+            ),
+          ]),
       final String k when k.startsWith('col_') => ColivingTab(
           key: ValueKey('coliving-tab-$_colivingRev'),
           supabase: _supabase,
@@ -7441,6 +7503,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           },
         ),
       'sitemap' => _SitemapTab(
+          key: const ValueKey('sitemap-work'),
           onChanged: _load,
           copy: _copy,
           kinds: [
@@ -7505,7 +7568,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // side's too).
     const colOrder = ['col_found', 'col_checked', 'col_ready', 'col_approved',
       'fresh', 'preparing', 'region', 'ready', 'drafts', 'col_live',
-      'col_turned_down'];
+      'col_sitemap', 'col_turned_down'];
     final shown = kind == 'coliving' && section == 'pages'
         ? [
             for (final k in colOrder)
@@ -13147,7 +13210,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           'website_synced_at': DateTime.now().toUtc().toIso8601String(),
         },
         '${v['name']} released. Its sitemap entry is under Sitemap.');
-    if (mounted) setState(() => _groupKey = 'sitemap');
+    if (mounted) {
+      setState(() => _groupKey =
+          v['type'] == 'coliving' ? 'col_sitemap' : 'sitemap');
+    }
   }
 
   /// The owner went on editing after submitting (migration 334): the
@@ -15327,7 +15393,7 @@ class _SitemapTab extends StatefulWidget {
   final Future<void> Function() onChanged;
   final Future<void> Function(String text, String toast) copy;
   const _SitemapTab(
-      {required this.kinds, required this.onChanged, required this.copy});
+      {super.key, required this.kinds, required this.onChanged, required this.copy});
   @override
   State<_SitemapTab> createState() => _SitemapTabState();
 }
@@ -15404,7 +15470,7 @@ class _SitemapTabState extends State<_SitemapTab> {
             style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
         SizedBox(height: 6),
         Text(
-            'Every released listing, region and location page has its '
+            'Every live page of this kind has its '
             'entry. Anything new appears here with a ready-to-paste block.',
             textAlign: TextAlign.center,
             style: TextStyle(

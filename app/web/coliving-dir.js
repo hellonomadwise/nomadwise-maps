@@ -1,5 +1,7 @@
 /* The coliving directory on nomadwise.io (Jonathan, 23 Dec 2026): the front
-   page /coliving and a page per place, /coliving/barcelona. Mock-ups approved
+   page /coliving and a page per place. Places have the same three levels as
+   the coworking pages (24 Dec, migration 438): a country (/coliving/spain),
+   a region (/coliving/barcelona) and an area (/coliving/barcelona-sant-andreu). Mock-ups approved
    the same day (nomadmaps.io/coliving-preview). It looks and works like the
    coworking city pages: the styles below are taken from locations.js.
    Homes, rooms and places come from coliving_dir() (migration 437). */
@@ -8,7 +10,7 @@
   if (window.__nwColDir) return; window.__nwColDir = true;
   var D = document, H = D.documentElement, path = (location.pathname || '').toLowerCase().replace(/\/+$/, '');
   var m = /^\/coliving(?:\/([a-z0-9-]+))?$/.exec(path); if (!m) return;
-  var SLUG = m[1] || '', FRONT = !SLUG;
+  var SLUG = m[1] || '', FRONT = !SLUG, LV = '';
   var SB = '__NW_SUPABASE_URL__', SBK = '__NW_SUPABASE_KEY__';
   function show() { H.classList.remove('nwcd-pre'); }
   if (SB.indexOf('__') === 0 || SBK.indexOf('__') === 0) return show();
@@ -88,8 +90,13 @@
     });
   }
   function place(h) { return PL[h.g] || { n: '', c: '' }; }
+  // The level under this page: regions on the front and country pages, areas
+  // on a region's page, nothing under an area.
+  function BIG() { return FRONT || LV === 'c'; }
+  function under(h) { return BIG() ? h.g : LV === 'r' ? h.k : null; }
+  function link(k) { return (PL[k] || {}).pg ? '/coliving/' + k : '/coliving#' + k; }
   function ok(h) {
-    if (S.loc !== null && (FRONT ? h.g : h.l) !== S.loc) return false;
+    if (S.loc !== null && under(h) !== S.loc && !(FRONT && (h.y === S.loc || h.k === S.loc))) return false;
     if (S.q && fold([h.n, h.l, place(h).n, place(h).c].join(' ')).indexOf(S.q) < 0) return false;
     if (!CH.every(function (c) { return !S.chips[c.k] || !c.home || c.home(h); })) return false;
     return !filtering() || rooms(h).length > 0;
@@ -109,9 +116,9 @@
     if (s === 'low') by(lowM, 1); else if (s === 'high') by(lowM, -1); else if (s === 'small') by(function (h) { return h.b; }, 1); else if (s === 'az') by(function (h) { return fold(h.n); }, 1);
     else {
       by(function (h) { var f = free(h); return f && f < TODAY ? TODAY : f; }, 1);
-      // On the front page the places take turns, so one place with many
+      // On the front and country pages the places take turns, so one place with many
       // homes does not fill the top.
-      if (FRONT && !s && S.loc === null) {
+      if (BIG() && !s && S.loc === null) {
         var g = {}, o = []; l.forEach(function (h) { (g[h.g] = g[h.g] || []).push(h); });
         var ks = Object.keys(g).sort(function (a, b) { return g[b].length - g[a].length; });
         while (o.length < l.length) ks.forEach(function (k) { if (g[k].length) o.push(g[k].shift()); });
@@ -124,7 +131,7 @@
   // ---------------------------------------------------------------- cards
   function pic(h, w) { return h.ph ? '<img src="' + esc(String(h.ph).replace(/\/fit\/w_\d+,h_\d+/, '/fit/w_800,h_600')) + '" alt="' + esc(h.n) + '" loading="lazy" decoding="async">' : ''; }
   function href(h) { return '/coliving/' + h.s; }
-  function kind(h) { var p = place(h).n; return 'Coliving \u00b7 ' + esc(FRONT ? (h.l ? h.l + ', ' + p : p) : h.l || p); }
+  function kind(h) { var p = place(h).n; return 'Coliving \u00b7 ' + esc(BIG() ? (h.l ? h.l + ', ' + p : p) : h.l || p); }
   function tags(h) {
     var t = CH.filter(function (c) { return c.k !== 'big' && c.k !== 'small' && (c.home ? c.home(h) : h.r.some(c.room)); });
     t.sort(function (a, b) { return (S.chips[b.k] ? 1 : 0) - (S.chips[a.k] ? 1 : 0); });
@@ -142,11 +149,11 @@
   }
 
   // ------------------------------------------- places (front), areas (place)
-  function counts() { var o = {}; L_.forEach(function (h) { var k = FRONT ? h.g : h.l; if (!k) return; o[k] = o[k] || { k: k, n: FRONT ? place(h).n : k, c: place(h).c, x: 0 }; o[k].x++; }); return Object.keys(o).map(function (k) { return o[k]; }).sort(function (a, b) { return b.x - a.x || (a.n < b.n ? -1 : 1); }); }
+  function counts() { var o = {}; L_.forEach(function (h) { var k = under(h); if (!k || !PL[k]) return; o[k] = o[k] || { k: k, n: PL[k].n, c: place(h).c, x: 0 }; o[k].x++; }); return Object.keys(o).map(function (k) { return o[k]; }).sort(function (a, b) { return b.x - a.x || (a.n < b.n ? -1 : 1); }); }
   function chip(p) { return '<button type="button" class="nwl-ach' + (S.loc === p.k ? ' on' : '') + '" data-a="' + esc(p.k) + '" aria-pressed="' + (S.loc === p.k) + '">' + esc(p.n) + ' <i>' + p.x + '</i></button>'; }
   function row() {
-    var l = counts(); if (l.length < 2) return '';
-    var x = '<button type="button" class="nwl-ach' + (S.loc === null ? ' on' : '') + '" data-a="" aria-pressed="' + (S.loc === null) + '">' + (FRONT ? 'All places' : 'All areas') + ' <i>' + L_.length + '</i></button>', more = l.length > AM;
+    var l = counts(), y = FRONT && S.loc !== null && PL[S.loc] && PL[S.loc].lv !== 'r' ? PL[S.loc] : null; if (l.length < 2) return '';
+    var x = '<button type="button" class="nwl-ach' + (S.loc === null ? ' on' : '') + '" data-a="" aria-pressed="' + (S.loc === null) + '">' + (BIG() ? 'All places' : 'All areas') + ' <i>' + L_.length + '</i></button>' + (y ? chip({ k: y.s, n: y.n, x: L_.filter(function (h) { return h.y === y.s || h.k === y.s; }).length }) : ''), more = l.length > AM;
     if (!FRONT && (opened || !wide())) return x + l.map(chip).join('') + (more && wide() ? '<button type="button" class="nwl-ach nwl-amore">Fewer areas</button>' : '');
     var on = l.filter(function (p) { return p.k === S.loc; })[0], top = l.slice(0, AM); if (on && top.indexOf(on) < 0) top[top.length - 1] = on;
     var b = !more ? '' : FRONT ? '<button type="button" class="nwl-ach nwcd-all" aria-haspopup="dialog">' + ico(I.search) + 'Find a place</button>' : '<button type="button" class="nwl-ach nwl-amore">+' + (l.length - AM) + ' more</button>';
@@ -175,7 +182,7 @@
     if (l.length > end) h += '<div class="nwcd-more"><button type="button" class="nwcd-morb">Show more homes</button></div>';
     g.innerHTML = h || '<div class="nwl-none"><div class="nwl-none-h">No homes match those filters.</div><p>Try a later move-in date, a higher monthly price or fewer filters.</p><button type="button" class="nwl-btn nwl-clear">Clear filters</button></div>';
     $('strip').innerHTML = $('sheet').hidden ? '' : strip(l);
-    var sl = FRONT && S.loc !== null && PL[S.loc] && PL[S.loc].pg ? PL[S.loc] : null, pl = $('plink');
+    var sl = S.loc !== null && PL[S.loc] && PL[S.loc].pg ? PL[S.loc] : null, pl = $('plink');
     pl.hidden = !sl; if (sl) { pl.href = '/coliving/' + sl.s; pl.textContent = 'Open the ' + sl.n + ' page'; }
     top_(); pins(l, fit);
   }
@@ -207,7 +214,7 @@
       var pos = l.filter(function (h) { return typeof h.a === 'number' && typeof h.o === 'number'; });
       if (fit !== false && pos.length) mp.fitBounds(box(pos), { padding: [44, 44], maxZoom: 14, animate: false });
       M.g.clearLayers();
-      if (FRONT && mp.getZoom() < 10) {
+      if (BIG() && mp.getZoom() < 10) {
         // Far out: one circle per place, and places that would sit on
         // each other share one that opens up as you zoom in.
         var g = {}; pos.forEach(function (h) { (g[h.g] = g[h.g] || []).push(h); });
@@ -243,25 +250,29 @@
   // -------------------------------------------------- the bottom sections
   function bottom() {
     var x = $('extra');
-    if (FRONT) {
-      var l = counts(), top = l.slice(0, 8), rest = l.slice(8), link = function (k) { return PL[k].pg ? '/coliving/' + k : '/coliving#' + k; };
-      x.innerHTML = '<h2>Coliving by place</h2><p class="nwcd-s">Every home, with its rooms, prices and free dates.</p><div class="nwcd-row4">' + top.map(function (p) {
+    if (BIG()) {
+      var l = counts(), top = l.slice(0, 8), rest = l.slice(8);
+      x.innerHTML = '<h2>Coliving by place' + (FRONT ? '' : ' in ' + esc(HERE.n)) + '</h2><p class="nwcd-s">Every home, with its rooms, prices and free dates.</p><div class="nwcd-row4">' + top.map(function (p) {
         var a = L_.filter(function (h) { return h.g === p.k; }), f = a.filter(function (h) { return h.s === 'spain-barcelona-haaus-urgell'; })[0] || a[0], b = null;
         a.forEach(function (h) { var z = low(h); if (z && (!b || z.z < b.z || (z.z === b.z && z.c === b.c && z.p < b.p))) b = z; });
         return '<a class="nwl-card" href="' + esc(link(p.k)) + '" data-place="' + esc(p.k) + '"><div class="nwl-ph">' + pic(f) + '</div><div class="nwl-type">' + esc(p.c) + '</div><h3 class="nwl-name">' + esc(p.n) + '</h3><div class="nwl-hf">' + ico(BED) + p.x + (p.x === 1 ? ' home' : ' homes') + '</div><div class="nwl-hp nwcd-last">' + (b ? '<b>From ' + esc(cash(b.p, b.c)) + '</b>' + per(b.u) : 'Ask for prices') + '</div></a>';
       }).join('') + '</div>' + (rest.length ? '<div class="nwcd-rest">' + rest.map(function (p) { return '<a href="' + esc(link(p.k)) + '" data-place="' + esc(p.k) + '">' + esc(p.n) + ', ' + esc(p.c) + '</a>'; }).join('') + '</div>' : '');
       return;
     }
-    if (!HERE.r) { x.hidden = true; return; }
+    var RG = LV === 'l' ? PL[HERE.u] || {} : HERE;
+    if (!RG.r) { x.hidden = true; return; }
     x.hidden = true;
     var go = function () {
       fetch('https://nomadmaps.io/data/spaces.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-        var a = ((j && j.spaces) || []).filter(function (r) { return r.g === HERE.r; }); if (a.length < 2) return;
+        var a = ((j && j.spaces) || []).filter(function (r) { return r.g === RG.r; }), W = RG, to = '/region/' + RG.r;
+        // An area that coworking has too, with enough in it: its own spaces.
+        if (HERE.ls) { var al = a.filter(function (r) { return r.ln && fold(r.ln) === fold(HERE.n); }); if (al.length >= 4) { a = al; W = HERE; to = '/locations/' + HERE.ls; } }
+        if (a.length < 2) return;
         a.sort(function (p, q) { return (q.pv || 0) - (p.pv || 0) || (q.v || 0) - (p.v || 0); });
         var f = a.filter(function (r) { return r.t === 'f'; }), c = a.filter(function (r) { return r.t !== 'f'; }), four = f.slice(0, 2).concat(c.slice(0, 2)); if (four.length < 4) four = a.slice(0, 4);
-        x.innerHTML = '<h2>Places to work in ' + esc(HERE.n) + '</h2><p class="nwcd-s">Cafes and coworking spaces to work from while you stay.</p><div class="nwcd-row4">' + four.map(function (r) {
+        x.innerHTML = '<h2>Places to work in ' + esc(W.n) + '</h2><p class="nwcd-s">Cafes and coworking spaces to work from while you stay.</p><div class="nwcd-row4">' + four.map(function (r) {
           return '<a class="nwl-card" href="/coworking/' + esc(r.s) + '" data-work="' + esc(r.s) + '"><div class="nwl-ph"></div><div class="nwl-type">' + (r.t === 'f' ? 'Cafe' : 'Coworking space') + (r.ln ? ' \u00b7 ' + esc(r.ln) : '') + '</div><h3 class="nwl-name">' + esc(r.n) + '</h3><div class="nwl-facts nwcd-last">' + (r.r ? '<span class="nwl-f"><svg class="nwl-i nwl-star" viewBox="0 0 24 24" fill="currentColor"><path d="' + I.star + '"/></svg><b>' + Number(r.r).toFixed(1) + '</b>' + (r.v ? '<i>(' + Number(r.v).toLocaleString('en-GB') + ')</i>' : '') + '</span>' : '') + (r.w ? '<span class="nwl-f">' + ico(I.wifi) + Math.round(r.w) + ' Mbps</span>' : '') + '</div></a>';
-        }).join('') + '</div><a class="nwcd-btn" href="/region/' + esc(HERE.r) + '">See all places to work in ' + esc(HERE.n) + '</a>';
+        }).join('') + '</div><a class="nwcd-btn" href="' + esc(to) + '">See all places to work in ' + esc(W.n) + '</a>';
         x.hidden = false;
         [].forEach.call(x.querySelectorAll('[data-work]'), function (el) {
           fetch('/coworking/' + el.getAttribute('data-work')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -284,14 +295,30 @@
     }).catch(function () {});
   }
 
+  // ----------------------------------------------------------- breadcrumb
+  // As on the coworking pages: every step up is a link, and the place you
+  // are on opens the others beside it.
+  function steps() { var a = [], p = HERE, n = 0; while (p && n++ < 3) { a.unshift(p); p = PL[p.u]; } return a; }
+  function trail() {
+    var a = steps(), sep = ico('M9 6l6 6l-6 6'), up = PL[HERE.u];
+    var by = Object.keys(PL).map(function (k) { return PL[k]; }).filter(function (p) { return p.lv === LV && p.u === HERE.u; }).sort(function (x, y) { return fold(x.n) < fold(y.n) ? -1 : 1; });
+    var lab = LV === 'c' ? 'Other countries' : LV === 'l' ? 'Other areas in ' + (up || {}).n : 'Other places in ' + (up || {}).n;
+    return '<nav class="nwcd-bc" aria-label="Breadcrumb"><a' + (a.length > 1 ? ' class="nwcd-far"' : '') + ' href="/coliving">Coliving</a>' + a.map(function (p, i) {
+      var fl = p.f ? '<img class="nwcd-fl" src="' + esc(p.f) + '" alt="" width="20" height="15">' : '';
+      if (p !== HERE) return ico('M9 6l6 6l-6 6', 'nwcd-far') + '<a' + (i < a.length - 2 ? ' class="nwcd-far"' : '') + ' href="' + esc(link(p.s)) + '">' + fl + esc(p.n) + '</a>';
+      if (by.length < 2) return sep + '<b>' + fl + esc(p.n) + '</b>';
+      return sep + '<span class="nwcd-sw"><button type="button" aria-expanded="false" aria-haspopup="true">' + fl + esc(p.n) + ico(I.down) + '</button><span class="nwcd-sm" hidden><em>' + esc(lab) + '</em>' + by.map(function (o) { return '<a href="' + esc(link(o.s)) + '"' + (o === p ? ' aria-current="page"' : '') + '>' + esc(o.n) + '</a>'; }).join('') + '</span></span>';
+    }).join('') + '</nav>';
+  }
+
   // ---------------------------------------------------------------- build
   function build() {
     var st = D.createElement('style'); st.textContent = CSS; D.head.appendChild(st);
     // The heading and its line are written in Webflow, so Google reads them
     // in the page itself. They are moved here, not rewritten.
     var host = D.querySelector(FRONT ? '[data-cl=dir]' : '[data-cl=page]') || D.body, h1 = host.querySelector('h1'), sub = host.querySelector('[data-cl=dir-sub]');
-    var hero = D.createElement('div'); hero.className = 'nwcd-hero'; hero.innerHTML = '<div class="nwcd-w">' + (FRONT ? '' : '<nav class="nwcd-bc" aria-label="Breadcrumb"><a href="/coliving">Coliving</a>' + ico('M9 6l6 6l-6 6') + '<b>' + esc(HERE.n) + '</b></nav>') + '</div>';
-    if (!h1) { h1 = D.createElement('h1'); h1.textContent = FRONT ? 'Coliving for Digital Nomads' : 'Coliving in ' + HERE.n + ', ' + HERE.c; }
+    var hero = D.createElement('div'); hero.className = 'nwcd-hero'; hero.innerHTML = '<div class="nwcd-w">' + (FRONT ? '' : trail()) + '</div>';
+    if (!h1) { h1 = D.createElement('h1'); h1.textContent = FRONT ? 'Coliving for Digital Nomads' : 'Coliving in ' + HERE.n + (LV === 'c' ? '' : ', ' + (LV === 'l' && PL[HERE.u] ? PL[HERE.u].n : HERE.c)); }
     if (!sub) { sub = D.createElement('p'); sub.textContent = FRONT ? 'Rent a room by the month in a shared home, with places to work nearby.' : 'Rent a room by the month in a shared home, with cafes and coworking spaces nearby.'; }
     h1.className = 'nwcd-h1'; sub.className = 'nwcd-sub'; hero.firstChild.appendChild(h1); hero.firstChild.appendChild(sub);
     root = D.createElement('main'); root.className = 'nwl nwcd nwl-m-normal';
@@ -319,6 +346,7 @@
     D.addEventListener('click', function (e) {
       var t = e.target, b; if (!t.closest) return;
       if (b = t.closest('.nwl-chip')) { var k = b.getAttribute('data-k'); if (S.chips[k]) delete S.chips[k]; else S.chips[k] = 1; shownN = PAGE; track('coliving_dir_filter', { filter: k, on: !!S.chips[k] }); return draw(true); }
+      var sw = D.querySelector('.nwcd-sm'); if (sw) { var o_ = t.closest('.nwcd-sw button') ? sw.hidden : false; sw.hidden = !o_; sw.previousSibling.setAttribute('aria-expanded', o_ ? 'true' : 'false'); if (o_) return track('coliving_dir_switcher', { level: LV }); }
       if (t.closest('.nwcd-all')) return openPanel($('pp').hidden);
       if (b = t.closest('.nwcd-pb')) { pick(b.getAttribute('data-p')); return openPanel(false); }
       if (t.closest('#nwcd-px') || (!$('pp').hidden && !t.closest('#nwcd-pp'))) openPanel(false);
@@ -334,11 +362,11 @@
       if (b = t.closest('[data-ad]')) return track('coliving_dir_partner', { partner: b.getAttribute('data-ad') });
     });
     function hash(k) { if (!FRONT) return; try { history.replaceState(null, '', location.pathname + location.search + (k ? '#' + k : '')); } catch (e) {} }
-    function pick(k, force) { S.loc = k && (force || S.loc !== k) ? k : null; shownN = PAGE; hash(S.loc || ''); if (S.loc) track('coliving_dir_filter', { filter: FRONT ? 'place' : 'area', value: S.loc }); draw(true); }
+    function pick(k, force) { S.loc = k && (force || S.loc !== k) ? k : null; shownN = PAGE; hash(S.loc || ''); if (S.loc) track('coliving_dir_filter', { filter: BIG() ? 'place' : 'area', value: S.loc }); draw(true); }
     function fromHash() { var k = (location.hash || '').slice(1).toLowerCase(); if (FRONT && PL[k] && S.loc !== k) { S.loc = k; draw(true); } }
     window.addEventListener('hashchange', fromHash);
     $('pq').oninput = panel;
-    D.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; openPanel(false); $('capp').hidden = true; if (!$('sheet').hidden) shut(); });
+    D.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; openPanel(false); var sw = D.querySelector('.nwcd-sm'); if (sw) sw.hidden = true; $('capp').hidden = true; if (!$('sheet').hidden) shut(); });
     r.oninput = function () { S.cap = +this.value >= HI ? null : +this.value; shownN = PAGE; $('capv').textContent = S.cap === null ? 'Any price' : cash(S.cap, CUR); clearTimeout(busyT); busyT = setTimeout(function () { draw(false); }, 120); };
     r.onchange = function () { clearTimeout(busyT); draw(true); track('coliving_dir_filter', { filter: 'price', value: S.cap }); };
     $('mv').onchange = function () { S.mv = this.value; shownN = PAGE; draw(true); track('coliving_dir_filter', { filter: 'move in', value: S.mv }); };
@@ -353,7 +381,7 @@
     var k0 = 'normal'; try { k0 = localStorage.getItem('nwcd_map') || 'normal'; } catch (e) {}
     var h0 = (location.hash || '').slice(1).toLowerCase(); if (FRONT && PL[h0]) S.loc = h0;
     draw(true); mode(/^(normal|big|off)$/.test(k0) ? k0 : 'normal'); bottom(); banner();
-    if (!FRONT) { var j = D.createElement('script'); j.type = 'application/ld+json'; j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Coliving', item: 'https://www.nomadwise.io/coliving' }, { '@type': 'ListItem', position: 2, name: HERE.n, item: 'https://www.nomadwise.io/coliving/' + SLUG }] }); D.head.appendChild(j); }
+    if (!FRONT) { var j = D.createElement('script'); j.type = 'application/ld+json'; j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ s: '', n: 'Coliving' }].concat(steps().filter(function (p) { return p.pg || p === HERE; })).map(function (p, i) { return { '@type': 'ListItem', position: i + 1, name: p.n, item: 'https://www.nomadwise.io/coliving' + (p.s ? '/' + p.s : '') }; }) }); D.head.appendChild(j); }
     track('coliving_dir_view', { homes: L_.length });
   }
 
@@ -533,7 +561,10 @@
     ".nwl-sheet.nwcd{max-width:none;position:fixed}",
     ".nwcd-hero{margin-top:61px;background:linear-gradient(#fff,#FAFAFA);margin-bottom:16px;font-family:Roboto,system-ui,sans-serif}",
     ".nwcd-w{max-width:min(1320px,calc(100vw - 96px));margin:0 auto;padding:18px 0 16px}",
-    ".nwcd-bc{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:#5B6470;margin:0 0 8px}.nwcd-bc a{color:#5B6470;text-decoration:none}.nwcd-bc a:hover{color:#FF444F}.nwcd-bc b{font-weight:500;color:#2C2C2C}.nwcd-bc .nwl-i{width:13px;height:13px;color:#A4ABB3}",
+    ".nwcd-bc{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:#5B6470;margin:0 0 8px}.nwcd-bc a{color:#5B6470;text-decoration:none}.nwcd-bc a:hover{color:#FF444F}.nwcd-bc b{font-weight:500;color:#2C2C2C}.nwcd-bc .nwl-i{width:13px;height:13px;color:#A4ABB3;flex:none}",
+    ".nwcd-bc a,.nwcd-bc b{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.nwcd-fl{width:20px;height:15px;object-fit:cover;border-radius:2px}",
+    ".nwcd-sw{position:relative;display:inline-block}.nwcd-sw button{display:inline-flex;align-items:center;gap:6px;border:1px solid #E3E5E8;border-radius:8px;background:#fff;padding:5px 9px;margin:-6px 0;font:500 14px/20px Roboto,system-ui,sans-serif;color:#2C2C2C;cursor:pointer}.nwcd-sw button:hover{border-color:#2C2C2C}.nwcd-sw button .nwl-i{color:#5B6470}",
+    ".nwcd-sm{position:absolute;z-index:80;left:0;top:32px;min-width:220px;max-height:320px;overflow:auto;background:#fff;border:1px solid #E3E5E8;border-radius:8px;box-shadow:0 12px 36px rgba(31,35,40,.2);padding:8px}.nwcd-sm[hidden]{display:none}.nwcd-sm em{display:block;padding:4px 8px 6px;font:500 13px/1.4 Roboto,system-ui,sans-serif;color:#5B6470}.nwcd-bc .nwcd-sm a{display:block;padding:7px 8px;border-radius:8px;color:#2C2C2C;font-weight:500}.nwcd-bc .nwcd-sm a:hover{background:#F7F8FA;color:#FF444F}.nwcd-bc .nwcd-sm a[aria-current]{background:#FFF1F2}",
     ".nwcd-hero .nwcd-h1{margin:0;padding:0;font:900 32px/1.2 Roboto,system-ui,sans-serif;color:#101010;text-align:left;max-width:none}",
     ".nwcd-hero .nwcd-sub{margin:4px 0 0;padding:0;font:300 16px/1.45 Roboto,system-ui,sans-serif;color:#5D5D5D;text-align:left;max-width:none}",
     ".nwcd-fit{margin:-2px 12px 8px;font:500 13px/1.3 Roboto,system-ui,sans-serif;color:#D92F3A}",
@@ -558,7 +589,7 @@
     "@media(max-width:991px){.nwcd-w{max-width:none;margin:0 16px;padding:12px 0 14px}.nwcd-hero{margin-bottom:12px}.nwcd-bc{margin-bottom:6px}.nwcd-hero .nwcd-h1{font-size:20px}.nwcd-hero .nwcd-sub{font-size:14px}.nwl.nwcd{max-width:100vw}.nwcd-row4{display:flex;overflow-x:auto;gap:12px;margin-right:-16px;padding-right:16px;scrollbar-width:none}.nwcd-row4>*{flex:0 0 250px}.nwcd-ad img{aspect-ratio:4/5;height:auto}",
     ".nwcd-pp{position:fixed;inset:0;top:0;border:0;border-radius:0;max-height:none;z-index:2147483000}.nwcd-pl{columns:auto;flex:1}.nwcd-pb{padding:11px 8px}.nwcd-pc{border-bottom:1px solid #F0F1F3;padding-bottom:6px}}",
     "@media(min-width:600px) and (max-width:991px){.nwcd-hero .nwcd-h1{font-size:28px}}",
-    "@media(max-width:767px){.nwcd-hero{margin-top:69px}}"
+    "@media(max-width:767px){.nwcd-hero{margin-top:69px}.nwcd-bc .nwcd-far{display:none}.nwcd-sw button{white-space:nowrap}}"
   ].join("\n");
 
   function start() {
@@ -567,8 +598,8 @@
         if (!j || !j.homes || !j.homes.length) return show();
         (j.places || []).forEach(function (p) { PL[p.s] = p; });
         ALL = j.homes.filter(function (h) { h.r = h.r || []; return PL[h.g]; });
-        if (!FRONT) { HERE = PL[SLUG]; if (!HERE) return show(); }
-        L_ = FRONT ? ALL : ALL.filter(function (h) { return h.g === SLUG; });
+        if (!FRONT) { HERE = PL[SLUG]; if (!HERE) return show(); LV = HERE.lv || 'r'; }
+        L_ = FRONT ? ALL : ALL.filter(function (h) { return (LV === 'c' ? h.y : LV === 'l' ? h.k : h.g) === SLUG; });
         money(); build(); show();
       }).catch(show);
   }
