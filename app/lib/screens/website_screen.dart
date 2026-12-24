@@ -7624,9 +7624,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // Coliving: the home's steps, then its page's, in one row (only
     // the steps the page side has work in when they are the other
     // side's too).
-    const colOrder = ['col_found', 'col_checked', 'col_ready', 'col_approved',
+    const colOrder = ['col_market', 'col_found', 'col_checked', 'col_ready', 'col_approved',
       'fresh', 'preparing', 'region', 'ready', 'drafts', 'col_live',
-      'col_owners', 'col_sitemap', 'col_turned_down', 'col_market'];
+      'col_owners', 'col_sitemap', 'col_turned_down'];
     final shown = kind == 'coliving' && section == 'pages'
         ? [
             for (final k in colOrder)

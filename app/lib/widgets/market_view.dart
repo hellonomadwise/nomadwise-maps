@@ -474,7 +474,7 @@ class _MarketViewState extends State<MarketView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final a in asks) _ask(a),
-                  grid(tiles, width, 230),
+                  grid(tiles, width, width < 900 ? 290 : 220),
                   const SizedBox(height: 22),
                   Wrap(
                       spacing: 6,

@@ -80,7 +80,7 @@ insert into public.direction_asks (question, why, options, pick) values
     {"n":2,"label":"Biggest list","what":"Pass 905 homes, the largest nomad directory. Faster growth, with a lower bar for what gets in."},
     {"n":3,"label":"Take on Coliving.com","what":"Local renters in big cities as well as nomads. Much bigger, and much slower without other languages."}]'::jsonb, 1),
  ('Can a good home go live without a price?',
-  'About 24 homes wait only because their website shows no price for a private room. They pass on the rest as far as we can read.',
+  'About 24 homes wait only because their website shows no price for a private room. Each would still have to pass everything else.',
   '[{"n":1,"label":"Yes, as Price on request","what":"As coworking pages do. They sit below homes that show a price."},
     {"n":2,"label":"No, keep the rule","what":"Every home shows a price. These wait until their website does, or until you are happy for us to ask them."}]'::jsonb, 1)
 on conflict (question) do nothing;
