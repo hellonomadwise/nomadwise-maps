@@ -3781,6 +3781,16 @@ class SupabaseService {
 
   /// Homes that have a coworking page too (migration 440):
   /// {home id: {name, slug, type, told}}.
+  /// The coliving market beside ours, and decisions waiting (migration 447).
+  Future<Map<String, dynamic>> market() async {
+    final r = await _db.rpc('admin_market');
+    return Map<String, dynamic>.from(r as Map);
+  }
+
+  Future<void> directionChoose(int id, int? n) async {
+    await _db.rpc('admin_direction_choose', params: {'p_id': id, 'p_n': n});
+  }
+
   Future<Map<String, dynamic>> colivingPairs() async {
     final r = await _db.rpc('admin_coliving_pairs');
     return Map<String, dynamic>.from(r as Map);

@@ -5044,7 +5044,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         ['fresh', 'preparing', 'region', 'ready', 'drafts', 'sitemap', 'released',
           'candidates', 'col_found', 'col_checked', 'col_ready',
           'col_approved', 'col_live', 'col_owners', 'col_turned_down',
-          'col_sitemap']),
+          'col_sitemap', 'col_market']),
     ('cleanup', 'Clean-up', ['closed', 'hidden', 'nolocation']),
   ];
 
@@ -6893,6 +6893,13 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       try {
         c['owners'] = await _supabase.colivingOwnersWaiting();
       } catch (_) {}
+      try {
+        // Decisions waiting for a founder on the Market page.
+        final m = await _supabase.market();
+        c['market'] = (m['asks'] as List? ?? const [])
+            .where((a) => a is Map && a['chosen'] == null)
+            .length;
+      } catch (_) {}
       if (mounted && '$c' != '$_colCounts') setState(() => _colCounts = c);
     } catch (_) {}
   }
@@ -7619,7 +7626,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // side's too).
     const colOrder = ['col_found', 'col_checked', 'col_ready', 'col_approved',
       'fresh', 'preparing', 'region', 'ready', 'drafts', 'col_live',
-      'col_owners', 'col_sitemap', 'col_turned_down'];
+      'col_owners', 'col_sitemap', 'col_turned_down', 'col_market'];
     final shown = kind == 'coliving' && section == 'pages'
         ? [
             for (final k in colOrder)
