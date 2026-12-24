@@ -862,7 +862,7 @@
     // 'q' is a price by the night or week ('u'), for a home with none by the month.
     var by = h.p == null && h.q != null, p = by ? h.q : h.p;
     if (p == null) return 'Ask for prices';
-    var c = { EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[h.c];
+    var c = { EUR: '\u20ac', GBP: '\u00a3', USD: 'US$' }[h.c];
     return '<b>From ' + (c || esc(h.c) + ' ') + (by && p % 1 ? Number(p).toFixed(2) : num(Math.round(p))) + (by && h.u2 === '4 weeks' ? '</b> for 4 weeks' : '</b> a ' + (by ? h.u2 || 'night' : 'month'));
   }
   function homePic(h) {

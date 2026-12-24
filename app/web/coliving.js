@@ -12,7 +12,7 @@ window.__nwColiving = function (raw, A) {
   var now = new Date(), iso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   var day = function (d) { var p = String(d).split('-'); return +p[2] + ' ' + M[p[1] - 1] + ' ' + p[0]; };
   var free = function (r) { return r.full ? 'Taken for now' : !r.free_from ? '' : r.free_from <= iso ? 'Available now' : 'Free from ' + day(r.free_from); };
-  var cash = function (r) { return r.price == null ? 'Price on request' : ({ EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[r.currency] || r.currency + ' ') + Number(r.price).toLocaleString('en-GB', r.price % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); };
+  var cash = function (r) { return r.price == null ? 'Price on request' : ({ EUR: '\u20ac', GBP: '\u00a3', USD: 'US$' }[r.currency] || r.currency + ' ') + Number(r.price).toLocaleString('en-GB', r.price % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); };
   // A home that prices by quote (Luzia, 23 Dec 2026) says so; nothing is ever worked out from a nightly price.
   // Some homes price by the night or week (migration 435): shown as they write it, never worked out by the month.
   var pm = function (r) { return r.price == null ? '' : r.per === 'night' ? ' a night' : r.per === 'week' ? ' a week' : r.per === '4 weeks' ? ' for 4 weeks' : ' a month'; };

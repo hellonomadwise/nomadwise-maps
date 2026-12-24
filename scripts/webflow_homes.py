@@ -92,7 +92,7 @@ def day(d):
 def money(p, cur):
     n = float(p)
     t = f'{n:,.0f}' if n == int(n) else f'{n:,.2f}'
-    return ('€' if cur == 'EUR' else '£' if cur == 'GBP' else '$' if cur == 'USD' else f'{cur} ') + t
+    return ('€' if cur == 'EUR' else '£' if cur == 'GBP' else 'US$' if cur == 'USD' else f'{cur} ') + t
 
 
 def words(v, h, rooms):

@@ -795,7 +795,7 @@ def unit_of(details):
 
 
 def price_words(p):
-    lab = re.sub(r'\s+', ' ', str(p.get('price_label') or '')).strip()
+    lab = re.sub(r'\s+', ' ', str(p.get('label_clear') or p.get('price_label') or '')).strip()
     if not lab:
         a = p.get('amount')
         if a is None:
@@ -840,7 +840,7 @@ def lean_run():
     venues = sb_all('venues?select=id,name,webflow_slug,webflow_cms_id'
                     '&website_status=eq.released&type=eq.coworking&webflow_cms_id=not.is.null')
     prods = sb_all('venue_products?status=eq.live&select=id,venue_id,name,category,amount,'
-                   'currency,price_label,details,position,checked_at,webflow_item_id')
+                   'currency,price_label,label_clear,details,position,checked_at,webflow_item_id')
     by_v = {}
     for p in prods:
         by_v.setdefault(p['venue_id'], []).append(p)

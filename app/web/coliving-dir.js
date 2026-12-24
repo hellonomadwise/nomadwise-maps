@@ -57,7 +57,7 @@
   function track(ev, p) { try { if (window.posthog && posthog.capture) { p = p || {}; p.page = SLUG || 'front'; posthog.capture(ev, p); } } catch (e) {} }
   function wide() { return window.innerWidth > 991; }
   function fold(s) { s = String(s || ''); return (s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s).toLowerCase().replace(/[\u2018\u2019]/g, "'"); }
-  function cash(n, c) { return ({ EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[c] || (c || '') + ' ') + Number(n).toLocaleString('en-GB', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
+  function cash(n, c) { return ({ EUR: '\u20ac', GBP: '\u00a3', USD: 'US$' }[c] || (c || '') + ' ') + Number(n).toLocaleString('en-GB', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
   var MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), ML = 'January February March April May June July August September October November December'.split(' ');
   function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   var TODAY = iso(new Date());
@@ -341,7 +341,7 @@
     for (var i = 1; i <= 8; i++) { var d = new Date(now.getFullYear(), now.getMonth() + i, 1); o += '<option value="' + iso(d) + '">By 1 ' + ML[d.getMonth()] + ' ' + d.getFullYear() + '</option>'; }
     $('mv').innerHTML = o;
     var r = $('capi'); r.min = LO; r.max = HI; r.step = 25; r.value = HI; $('capw').hidden = !(HI > LO);
-    $('capn').textContent = 'Homes with a room at or under this price a month' + (CUR === 'EUR' ? ', in euros.' : CUR === 'USD' ? ', in dollars.' : CUR === 'GBP' ? ', in pounds.' : ', in ' + CUR + '.');
+    $('capn').textContent = 'Homes with a room at or under this price a month' + (CUR === 'EUR' ? ', in euros.' : CUR === 'USD' ? ', in US dollars.' : CUR === 'GBP' ? ', in pounds.' : ', in ' + CUR + '.');
 
     D.addEventListener('click', function (e) {
       var t = e.target, b; if (!t.closest) return;

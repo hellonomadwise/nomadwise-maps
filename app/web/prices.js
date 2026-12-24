@@ -191,6 +191,9 @@
     if (label) return String(label).trim();
     if (amount == null || amount === '') return 'Price on request';
     var n = Number(amount);
+    // Pounds, euros and dollars have a sign everybody reads; any other
+    // currency is the number and its code, "790,000 COP" (migration 446).
+    if (currency && !/^(EUR|GBP|USD)$/.test(currency)) return n.toLocaleString('en-GB', { maximumFractionDigits: n % 1 ? 2 : 0 }) + ' ' + currency;
     try {
       return new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency || 'EUR',
         maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
@@ -247,7 +250,7 @@
       var vat = null;
       var notes = details.filter(function (d) {
         var l = d.toLowerCase();
-        if (/^(per|a|an) (hour|day|week|month|year)$|^monthly$|^daily$|^hourly$/.test(l)) return false;
+        if (/^(per|a|an) (hour|day|week|month|year)$|^monthly$|^daily$|^hourly$/.test(l) && period) return false;
         if (/^price per room, per (hour|day)$|^per (person|desk), per (month|day)$|^per desk$/.test(l) && period) return false;
         if (/\bvat\b/.test(l) && d.length < 30) { vat = d; return false; }
         if (/^from\b/.test(l) && l.indexOf(label.toLowerCase()) >= 0) { from = true; return false; }
@@ -3552,7 +3555,7 @@
     if (!t || !/^\/(coliving|coworking)\/[a-z0-9-]+$/.test(t.u || '') || document.querySelector('.nwv2-twin')) return;
     var pick = document.querySelector('.nwv2-pick'), host = document.querySelector('.left-column .div-block-80');
     if (!pick && !host) return;
-    var stay = kind === 'stay', cur = { EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[t.c] || (t.c || '') + ' ';
+    var stay = kind === 'stay', cur = { EUR: '\u20ac', GBP: '\u00a3', USD: 'US$' }[t.c] || (t.c || '') + ' ';
     var price = stay && t.p ? 'From ' + cur + Number(t.p).toLocaleString('en-GB') + (t.per === '4 weeks' ? ' for 4 weeks' : ' a ' + (t.per || 'month')) : '';
     var box = document.createElement('div');
     box.className = 'nwv2-twin';
