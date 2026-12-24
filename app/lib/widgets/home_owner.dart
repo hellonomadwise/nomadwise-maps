@@ -87,8 +87,7 @@ String _money(Object? price, String currency) {
   final sign = switch (currency) {
     'EUR' => '€',
     'GBP' => '£',
-    'USD' => r'$',
-    'JPY' => '¥',
+    'USD' => r'US$',
     _ => '$currency ',
   };
   return '$sign${_amount(price)}';
@@ -584,7 +583,12 @@ class _HomeOwnerState extends State<HomeOwner> {
     final back = _back('room', id);
     final about = [
       if (r['size'] != null) '${_size(r['size'])} m²',
-      if (_s(r['bathroom']).isNotEmpty) _s(r['bathroom']),
+      if (_s(r['bathroom']).isNotEmpty)
+        switch (_s(r['bathroom']).toLowerCase()) {
+          'shared' => 'shared bathroom',
+          'private' => 'private bathroom',
+          _ => _s(r['bathroom']),
+        },
     ].join(', ');
     final name = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(_s(r['name']),
