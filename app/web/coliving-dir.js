@@ -2,7 +2,7 @@
    page /coliving and a page per place. Places have the same three levels as
    the coworking pages (24 Dec, migration 438): a country (/coliving/spain),
    a region (/coliving/barcelona) and an area (/coliving/barcelona-sant-andreu). Mock-ups approved
-   the same day (nomadmaps.io/coliving-preview). It looks and works like the
+   the same day. It looks and works like the
    coworking city pages: the styles below are taken from locations.js.
    Homes, rooms and places come from coliving_dir() (migration 437). */
 (function () {
