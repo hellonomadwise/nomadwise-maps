@@ -16,7 +16,8 @@ gone is hidden, never deleted, and shows again if the page returns. Rooms
 under 7 square metres stay hidden. If too much moves at once nothing is
 touched and the email says so. New rooms are named, not added.
 
-Reads haaus.eu only for now: another operator needs its own reader.
+Reads haaus.eu; Outsite's homes have their own reader, coliving_outsite.py,
+which runs at the end of this one. Another operator needs its own too.
 DRY_RUN=1 changes nothing and sends nothing. MONDAY=1 sends the email now.
 """
 import datetime
@@ -30,6 +31,8 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+
+import coliving_outsite
 
 SITE = 'https://www.haaus.eu'
 MIN_SIZE = 7
@@ -264,6 +267,15 @@ def main():
              if r['id'] in seen and seen[r['id']] is None and r['status'] == 'live']
     if fresh:
         look.append('New on their site, not on ours: ' + ', '.join(sorted(fresh)))
+
+    try:
+        more, see = coliving_outsite.run(sb, get, now, dry)
+        rows += more
+        look += see
+    except SlowDown as e:
+        print('outsite asked to slow down:', e)
+    except Exception as e:  # noqa: BLE001
+        look.append(f"Outsite's homes could not be read ({type(e).__name__})")
 
     out = {'kind': 'day', 'asked': len(rooms), 'read': [r['id'] for r in done],
            'stopped': stopped, 'hold': hold, 'rows': rows, 'look': look}
