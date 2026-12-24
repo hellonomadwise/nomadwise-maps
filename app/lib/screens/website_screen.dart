@@ -317,6 +317,50 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     }
   }
 
+  /// Homes that have a coworking page too, by venue id (migration 440).
+  Map<String, Map<String, dynamic>> _pairs = const {};
+
+  Future<void> _loadPairs() async {
+    try {
+      final r = await _supabase.colivingPairs();
+      if (!mounted) return;
+      setState(() => _pairs = {
+            for (final e in r.entries)
+              if (e.value is Map) e.key: Map<String, dynamic>.from(e.value as Map),
+          });
+    } catch (_) {
+      // The card says nothing about a pair.
+    }
+  }
+
+  /// "Two pages, one business" on a home's card.
+  Widget _pairNote(Map<String, dynamic> v) {
+    final t = _pairs['${v['id']}'];
+    if (t == null) return const SizedBox.shrink();
+    final kind = t['type'] == 'cafe' ? 'cafe' : 'coworking';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+          'Same business as our $kind page "${t['name']}". The two pages '
+          'link to each other, one claim covers both, and '
+          '${t['told'] == true ? 'they have already heard from us, so no second message goes out.' : 'they get one message about both.'}',
+          style: const TextStyle(
+              fontSize: 12.5, height: 1.45, color: Brand.inkSecondary)),
+    );
+  }
+
+  /// Photos of a home still on its own website: they do not show here
+  /// until our copies are made, in the next website pushes (Jonathan,
+  /// 24 Dec 2026: "these say ready for approval, however i cant see
+  /// the photos"). Haaus is shown from its own site.
+  int _photosComing(Map<String, dynamic> v) => v['type'] != 'coliving'
+      ? 0
+      : _pasted(v)
+          .where((u) =>
+              !u.contains('.supabase.co/storage/') &&
+              !u.contains('googleusercontent.com'))
+          .length;
+
   Map<String, Map<String, dynamic>> _siteCheck = const {};
   Set<String> _siteCheckWaiting = const {};
 
@@ -438,6 +482,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       _loadClaudeLoc();
       _loadSiteChecks();
       _loadPhotoChecks();
+      _loadPairs();
     }
     try {
       final passOnF = _supabase.enquiriesToPassOn();
@@ -11485,6 +11530,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         ]),
       );
     }
+    final coming = fresh ? 0 : _photosComing(v);
     // Suggested photos the brief was not sure about (filled in to reach
     // five when the place had too few clear shots).
     final weak = auto
@@ -11507,6 +11553,12 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                     'Google). Check them'
                 : '$count of ${_candidates(v).length} photos found are picked. '
                     'Swap any, or Approve to keep them')
+            : coming > 0
+            ? (coming >= urls.length
+                ? 'The photos are being copied from the home\'s website. '
+                    'They show here in about 10 minutes'
+                : '$coming of ${urls.length} photos still being copied '
+                    'from the home\'s website')
             : enough
                 ? '$count photo${count == 1 ? '' : 's'} ready for the page'
                 : count == 0
@@ -11522,7 +11574,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                 ? Brand.inkSecondary
                 : auto
                     ? Brand.goldTextDark
-                    : (enough ? Brand.success : Brand.goldTextDark),
+                    : (enough && coming == 0
+                        ? Brand.success
+                        : Brand.goldTextDark),
             fontWeight: FontWeight.w600));
     final button = TextButton.icon(
         onPressed: () => _editPhotos(v),
@@ -12735,6 +12789,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _title(v, badge: 'REVIEW'),
         _ownerNote(v),
+        _pairNote(v),
         // Jonathan, 1 Dec 2026: "all im doing is looking to see whether a
         // location has been assigned, but this location part is too
         // small. can you make this whole area easier to visualise ...

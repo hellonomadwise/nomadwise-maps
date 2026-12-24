@@ -3772,6 +3772,13 @@ class SupabaseService {
     return Map<String, dynamic>.from(r as Map);
   }
 
+  /// Homes that have a coworking page too (migration 440):
+  /// {home id: {name, slug, type, told}}.
+  Future<Map<String, dynamic>> colivingPairs() async {
+    final r = await _db.rpc('admin_coliving_pairs');
+    return Map<String, dynamic>.from(r as Map);
+  }
+
   Future<Map<String, dynamic>> listingChecksLatest() async {
     final r = await _db.rpc('admin_listing_checks_latest');
     return Map<String, dynamic>.from(r as Map);

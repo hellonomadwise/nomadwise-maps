@@ -2460,6 +2460,13 @@
       // Step 2: the "What do you need?" box. With it on the page the old
       // top button and the "See prices" link step aside.
       '.nwv2-haspick .left-column .div-block-80>.buttons-wrapper>.research-button,.nwv2-haspick .left-column .div-block-80>.buttons-wrapper>.div-block-829,.nwv2-haspick .nwp-jump{display:none !important}',
+      // The same business's other page: rooms on a coworking page, desks
+      // on a coliving one (24 Dec 2026, migration 440).
+      '.nwv2-twin{display:flex;gap:12px;align-items:flex-start;margin:0 0 24px;padding:16px 18px;border:1px solid #E3E5E8;border-radius:8px;background:#fff;font:400 14px/1.45 Roboto,sans-serif;color:#5B6470}',
+      '.nwv2-twin svg{flex:none;width:20px;height:20px;margin-top:1px;color:#FF444F}',
+      '.nwv2-twin b{display:block;font-size:16px;font-weight:700;color:#2C2C2C}',
+      '.nwv2-twin a{display:inline-block;margin-top:6px;font-weight:500;color:#2C2C2C;text-decoration:none}.nwv2-twin a:hover{color:#FF444F}',
+      '.nwv2-wide .nwv2-stick .nwv2-twin{margin:14px 0 0}',
       '.nwv2-pick{margin:4px 0 24px;padding:18px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#fff;font-family:Roboto,sans-serif;color:#2C2C2C;display:flex;flex-direction:column;gap:14px;max-width:560px;contain:inline-size;scroll-margin-top:84px}',
       '.nwv2-pick *{box-sizing:border-box}',
       '@keyframes nwv2flash{0%,100%{box-shadow:0 0 0 0 rgba(255,68,79,0)}25%,60%{box-shadow:0 0 0 3px rgba(255,68,79,.55)}}',
@@ -3538,6 +3545,26 @@
     host.appendChild(p);
   }
 
+  // "Rooms to stay here" on a coworking page and "Work here too" on a
+  // coliving one: the same business's other page (Jonathan, 24 Dec 2026).
+  // Only when both pages are live, so it never points at nothing.
+  function v2Twin(kind, t) {
+    if (!t || !/^\/(coliving|coworking)\/[a-z0-9-]+$/.test(t.u || '') || document.querySelector('.nwv2-twin')) return;
+    var pick = document.querySelector('.nwv2-pick'), host = document.querySelector('.left-column .div-block-80');
+    if (!pick && !host) return;
+    var stay = kind === 'stay', cur = { EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[t.c] || (t.c || '') + ' ';
+    var price = stay && t.p ? 'From ' + cur + Number(t.p).toLocaleString('en-GB') + (t.per === '4 weeks' ? ' for 4 weeks' : ' a ' + (t.per || 'month')) : '';
+    var box = document.createElement('div');
+    box.className = 'nwv2-twin';
+    box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+      (stay ? 'M3 7v11M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 10.5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' : 'M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM2 20h20') + '"/></svg><div><b>' +
+      (stay ? 'Rooms to stay here' : 'Work here too') + '</b>' +
+      (stay ? (price ? esc(price) : 'Private rooms in a shared home') : (t.t === 'cafe' ? 'It is a cafe to work from as well.' : 'It is a coworking space as well.')) +
+      '<br><a href="' + esc(t.u) + '">' + (stay ? 'See the rooms' : t.t === 'cafe' ? 'See the cafe page' : 'See the coworking page') + '</a></div>';
+    box.querySelector('a').addEventListener('click', function () { track('twin_page_click', { slug: SLUG, to: kind }); });
+    if (pick) pick.parentNode.insertBefore(box, pick.nextSibling); else host.insertBefore(box, host.firstChild);
+  }
+
   // ------------------------------------------- new page, step 3 (preview)
   // Photos as a grid with "Show all N photos", the tags as a "What's
   // here" list, and on a computer the "What do you need?" box fixed on
@@ -4562,6 +4589,7 @@
       v2Claim();
       v2MapSoon();
       v2Wide();
+      if (WIFI) WIFI.then(function (w) { v2Twin('stay', w && w.stay); });
       setTimeout(function () { document.body.classList.add('nwv2-chat'); }, 30000);
       track('listing_v2_preview', { slug: SLUG });
     } catch (e) {}
@@ -4599,7 +4627,7 @@
       try {
         window.__nwColiving(raw, { preview: !!COLKEY, slug: SLUG, esc: esc, track: track, money: money, S: S, V2: V2,
           fillForm: fillForm, emailOk: EMAIL_OK, styles: v2Styles, facts: v2Facts, photos: v2Photos, steps: v2Steps,
-          nearby: v2Nearby, claim: v2Claim, mapSoon: v2MapSoon, wide: v2Wide });
+          nearby: v2Nearby, claim: v2Claim, mapSoon: v2MapSoon, wide: v2Wide, twin: v2Twin });
       } catch (e) {}
       preShow();
     };

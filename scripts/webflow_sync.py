@@ -3654,6 +3654,16 @@ if queued:
                 return c.get('longText') or c.get('shortText')
         return ''
 
+    def rooms_slug(base):
+        """A home whose address its own coworking page already has gets
+        '-coliving' on the end, and is never blocked for it (Jonathan,
+        24 Dec 2026, 4Seas Nimman; migration 440)."""
+        root = base if base.endswith('-coliving') else f'{base}-coliving'
+        out, n = root, 2
+        while out in taken_slugs:
+            out, n = f'{root}-{n}', n + 1
+        return out
+
     def pick_slug(v, region, country, prepared):
         """Always country-region-name (portugal-lisbon-lacs-anjos). The
         slug the founder saw or typed is used exactly, or not at all:
@@ -3669,13 +3679,17 @@ if queued:
                           and len(seen) <= SLUG_MAX else None)
         if fixed:
             if fixed in taken_slugs:
-                return None
+                if v.get('type') != 'coliving':
+                    return None
+                fixed = rooms_slug(fixed)
             taken_slugs.add(fixed)
             return fixed
         base = page_slug(country_of(v, country),
                          region['fieldData'].get('name-label'), v['name'])
         slug_ = base
         n = 2
+        if v.get('type') == 'coliving' and slug_ in taken_slugs:
+            slug_ = rooms_slug(base)
         while slug_ in taken_slugs:
             slug_ = f'{base}-{n}'
             n += 1
@@ -3775,6 +3789,8 @@ if queued:
         seen = None if old.get('error') else old.get('slug')
         slug_ = typed or seen
         if slug_ and slug_ in taken_slugs:
+            slug_ = rooms_slug(slug_)
+        if slug_ and slug_ in taken_slugs:
             save_prepared(v, {'error': 'slug_taken', 'slug': slug_,
                               'region': place['name'],
                               'why': f'The slug "{slug_}" is already used '
@@ -3783,7 +3799,7 @@ if queued:
             return
         if not slug_:
             base = page_slug(place['country'], place['name'], v['name'])
-            slug_, n = base, 2
+            slug_, n = rooms_slug(base) if base in taken_slugs else base, 2
             while slug_ in taken_slugs:
                 slug_, n = f'{base}-{n}', n + 1
         taken_slugs.add(slug_)

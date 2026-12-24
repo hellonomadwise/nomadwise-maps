@@ -131,7 +131,7 @@ window.__nwColiving = function (raw, A) {
   bar.innerHTML = '<div><b>' + esc(from) + '</b>' + fromPm.trim() + bills + '</div><button type="button" class="nwv2-go">Ask about a room</button>';
   D.body.appendChild(bar); q('button', bar).addEventListener('click', function () { open('', this); });
 
-  [function () { A.steps(name); }, A.nearby, A.claim, A.mapSoon, A.wide].forEach(function (f) { try { f(); } catch (e) {} });
+  [function () { A.steps(name); }, A.nearby, A.claim, A.mapSoon, A.wide, function () { if (A.twin) A.twin('work', c.work); }].forEach(function (f) { try { f(); } catch (e) {} });
   // The partner banners: the same ones, in the same order, as the nearest
   // cafe or coworking page in the same country, read from that page.
   if (OWN && side && c.near) fetch('/coworking/' + c.near).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
