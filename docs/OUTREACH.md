@@ -269,3 +269,11 @@ Still a person's email (no pictures, logo or card), but tidier: the
 claim address is a red "Claim your page" button, other addresses are
 shown short, and the sign-off is a small signature under a thin line.
 Only the HTML version changes; the plain text is as written.
+
+## Words for a coliving home (migration 442, 24 Dec 2026)
+
+A message to a coliving home says "great places to stay and work from"
+and "rooms" where the others say "opening hours". The swap is made in
+`admin_outreach_preview` (`outreach_coliving_words`), so the templates
+stay one set. No home is written to while `coliving_outreach` is paused
+(migration 441).
