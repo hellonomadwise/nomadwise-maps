@@ -170,9 +170,9 @@
     $('count').innerHTML = '<b>' + l.length + '</b> ' + (l.length === 1 ? 'home' : 'homes') + (filtering() && l.length ? ', <b>' + nr + '</b> ' + (nr === 1 ? 'room fits' : 'rooms fit') : '');
     var cap = $('cap'); cap.classList.toggle('on', S.cap !== null); cap.textContent = S.cap === null ? 'Monthly price' : 'Up to ' + cash(S.cap, CUR); $('capv').textContent = S.cap === null ? 'Any price' : cash(S.cap, CUR);
     $('mv').classList.toggle('on', !!S.mv);
-    var h = '', ad = AD && l.length >= 4;
-    l.slice(0, shownN).forEach(function (x, i) { h += card(x, i); if (ad && i === 3) h += AD; });
-    if (l.length > shownN) h += '<div class="nwcd-more"><button type="button" class="nwcd-morb">Show more homes</button></div>';
+    var h = '', ad = AD && l.length >= 4, end = shownN - (ad ? 1 : 0); // the banner takes one card's place, so rows stay whole
+    l.slice(0, end).forEach(function (x, i) { h += card(x, i); if (ad && i === 3) h += AD; });
+    if (l.length > end) h += '<div class="nwcd-more"><button type="button" class="nwcd-morb">Show more homes</button></div>';
     g.innerHTML = h || '<div class="nwl-none"><div class="nwl-none-h">No homes match those filters.</div><p>Try a later move-in date, a higher monthly price or fewer filters.</p><button type="button" class="nwl-btn nwl-clear">Clear filters</button></div>';
     $('strip').innerHTML = $('sheet').hidden ? '' : strip(l);
     var sl = FRONT && S.loc !== null && PL[S.loc] && PL[S.loc].pg ? PL[S.loc] : null, pl = $('plink');
