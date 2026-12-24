@@ -52,7 +52,7 @@ def fill_chat_box(web_dir, url, key):
     # And the area pages (web/locations.js): where an area with no space
     # yet is, and the searches typed there (migration 417).
     # And the coliving directory (web/coliving-dir.js, migration 437).
-    for name in ('chat.js', 'prices.js', 'c.js', 'crumb.js', 'global.js', 'locations.js', 'coliving-dir.js', os.path.join('stop', 'stop.js')):
+    for name in ('chat.js', 'prices.js', 'c.js', 'crumb.js', 'global.js', 'locations.js', 'coliving-dir.js', os.path.join('stop', 'stop.js'), os.path.join('heard', 'heard.js')):
         path = os.path.join(web_dir, name)
         try:
             if not url or not key or not os.path.exists(path):

@@ -93,7 +93,7 @@ def run(sb, get, now, dry):
         if page[1]:
             look.append(f'{name} is now for Outsite members only')
         rooms = sb(f"coliving_rooms?venue_id=eq.{h['venue_id']}"
-                   '&select=id,ref,name,price,currency,size_m2,status') or []
+                   '&select=id,ref,name,price,currency,size_m2,status,owner_set_at') or []
         live = [r for r in rooms if r['status'] == 'live']
         save, say, see = compare(rooms, page[0])
         if live and sum(1 for _, p in save if p.get('status') == 'removed') == len(live):
@@ -103,7 +103,9 @@ def run(sb, get, now, dry):
         rows += [[f'{name}: {n}', what] for n, what in say]
         if dry:
             continue
-        for rid, patch in save:
+        # (a room its owner has set is theirs: migration 444)
+        own = {r['id'] for r in rooms if r['owner_set_at']}
+        for rid, patch in [x for x in save if x[0] not in own]:
             sb(f'coliving_rooms?id=eq.{rid}', 'PATCH', dict(patch, checked_at=now.isoformat()))
         sb(f"coliving_homes?venue_id=eq.{h['venue_id']}", 'PATCH',
            {'checked_on': now.date().isoformat(), 'updated_at': now.isoformat()})

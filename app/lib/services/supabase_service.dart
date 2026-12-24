@@ -169,7 +169,7 @@ class SupabaseService {
   static String spaceKind(String? type) => switch ((type ?? '').toLowerCase()) {
         'cafe' => 'cafe',
         'coworking' => 'coworking space',
-        'coliving' => 'coliving space',
+        'coliving' => 'coliving home',
         _ => 'space',
       };
 
@@ -1554,6 +1554,13 @@ class SupabaseService {
       r = await _db.rpc('admin_candidates', params: params);
     }
     return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  /// Control centre: how many changes from the owners of coliving homes
+  /// wait to be read (migration 444).
+  Future<int> colivingOwnersWaiting() async {
+    final r = await _db.rpc('admin_coliving_owners');
+    return ((r as Map)['changes'] as List? ?? const []).length;
   }
 
   /// The Coliving section (migration 426): {criteria, left_today, homes}.

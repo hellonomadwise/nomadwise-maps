@@ -5043,7 +5043,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     ('pages', 'Pages',
         ['fresh', 'preparing', 'region', 'ready', 'drafts', 'sitemap', 'released',
           'candidates', 'col_found', 'col_checked', 'col_ready',
-          'col_approved', 'col_live', 'col_turned_down', 'col_sitemap']),
+          'col_approved', 'col_live', 'col_owners', 'col_turned_down',
+          'col_sitemap']),
     ('cleanup', 'Clean-up', ['closed', 'hidden', 'nolocation']),
   ];
 
@@ -6889,6 +6890,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           c['${h['stage']}'] = c['${h['stage']}']! + 1;
         }
       }
+      try {
+        c['owners'] = await _supabase.colivingOwnersWaiting();
+      } catch (_) {}
       if (mounted && '$c' != '$_colCounts') setState(() => _colCounts = c);
     } catch (_) {}
   }
@@ -7517,8 +7521,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           supabase: _supabase,
           stage: k.substring(4),
           onCounts: (c) {
-            if (mounted && '$c' != '$_colCounts') {
-              setState(() => _colCounts = c);
+            // (each list tells its own number: the rest stay)
+            final all = {..._colCounts, ...c};
+            if (mounted && '$all' != '$_colCounts') {
+              setState(() => _colCounts = all);
             }
           },
         ),
@@ -7613,7 +7619,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // side's too).
     const colOrder = ['col_found', 'col_checked', 'col_ready', 'col_approved',
       'fresh', 'preparing', 'region', 'ready', 'drafts', 'col_live',
-      'col_sitemap', 'col_turned_down'];
+      'col_owners', 'col_sitemap', 'col_turned_down'];
     final shown = kind == 'coliving' && section == 'pages'
         ? [
             for (final k in colOrder)

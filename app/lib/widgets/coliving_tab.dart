@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../services/supabase_service.dart';
 import '../theme.dart';
+import 'coliving_owners.dart';
 import '../services/site_pages.dart';
 
 /// Control centre > Pages > Coliving (migration 426). Every coliving
@@ -53,6 +54,8 @@ const _stages = [
   ('approved', 'Approved'),
   ('live', 'Live'),
   ('turned_down', 'Turned down'),
+  // What owners changed, and the requests for rooms (coliving_owners.dart)
+  ('owners', 'Owners & requests'),
 ];
 
 const _reasons = [
@@ -143,7 +146,10 @@ class _ColivingTabState extends State<ColivingTab> {
               .$1;
         }
       });
-      widget.onCounts?.call({for (final s in _stages) s.$1: _in(s.$1).length});
+      widget.onCounts?.call({
+        for (final s in _stages)
+          if (s.$1 != 'owners') s.$1: _in(s.$1).length
+      });
       // Answers take a minute or two: look again while any is out.
       _timer?.cancel();
       if (_homes.any((h) => h['checking'] == true)) {
@@ -210,6 +216,10 @@ class _ColivingTabState extends State<ColivingTab> {
     }
     final outer = widget.stage;
     final stage = outer ?? _stage;
+    if (outer == 'owners') {
+      return ColivingOwners(
+          onCount: (n) => widget.onCounts?.call({'owners': n}));
+    }
     final list = _in(stage);
     return RefreshIndicator(
       onRefresh: _load,

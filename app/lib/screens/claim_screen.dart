@@ -165,7 +165,9 @@ class _ClaimScreenState extends State<ClaimScreen> {
   /// The step after the space is known: the plans, or for a visitor
   /// from our hello straight to Your details on Free.
   void _afterSpace(String how, {bool push = true}) {
-    if (_fromHello) {
+    // A coliving home has no Premium: an agreed percentage when a guest
+    // books, talked about in the Owner account (Jonathan, 24 Dec 2026).
+    if (_fromHello || _picked?['type'] == 'coliving') {
       _plan = 'free';
       _go(_Step.about, how: '${how}_free', push: push);
     } else {
@@ -1832,8 +1834,9 @@ class _ClaimedScreenState extends State<ClaimedScreen> {
         ? '${space.isEmpty ? '' : 'Thank you for claiming $space. '}'
             "Your email address is on $spaceName's own website address, so "
             'there is nothing for us to check: the page is yours now.\n\n'
-            'Sign in to your Owner account to update your details and add '
-            'your own photos, description, prices and opening hours. We '
+            '${_claim?['type'] == 'coliving' ? 'Sign in to your Owner account to keep your rooms, prices and '
+                'dates up to date, and add your own photos and description. We ' : 'Sign in to your Owner account to update your details and add '
+                'your own photos, description, prices and opening hours. We '}'
             'send a sign-in link${email.contains('@') ? ' to $email' : ''}; '
             'there is no password.'
         : free

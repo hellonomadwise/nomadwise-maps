@@ -24,6 +24,7 @@ import '../widgets/currencies.dart';
 import '../widgets/dial_codes.dart';
 import '../widgets/map_embed_stub.dart'
     if (dart.library.html) '../widgets/map_embed_web.dart';
+import '../widgets/home_owner.dart';
 import '../widgets/ideas_board.dart';
 import '../widgets/owner_question_card.dart';
 import '../widgets/phone_field.dart';
@@ -80,7 +81,7 @@ class OwnerScreen extends StatefulWidget {
 
 const double _wideAt = 960;
 
-enum _Tab { locations, listing, message, membership, badges, performance, settings, ideas, chat }
+enum _Tab { locations, listing, requests, message, membership, badges, performance, settings, ideas, chat }
 
 class _OwnerScreenState extends State<OwnerScreen> {
   final _supabase = SupabaseService();
@@ -540,6 +541,10 @@ class _OwnerScreenState extends State<OwnerScreen> {
       return;
     }
   }
+
+  /// A coliving home: rooms and requests, not passes and hours
+  /// (migration 444, widgets/home_owner.dart).
+  bool get _isHome => _venue?['type'] == 'coliving';
 
   void _goTab(_Tab t) => setState(() {
         _tab = t;
@@ -2212,9 +2217,15 @@ class _OwnerScreenState extends State<OwnerScreen> {
     final mock = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       section('Your listing details', ['What makes your space special?']),
       section('Photos', ['Add your own photos']),
-      section('Passes and prices', ['Day pass', 'Week pass', 'Month pass']),
-      section('Opening hours', ['Monday', 'Tuesday', 'Wednesday']),
-      section('Promotions and events', ['An event or offer for your page']),
+      if (c['type'] == 'coliving') ...[
+        section('Rooms and prices', ['Your first room', 'Free from']),
+        section('Length of stay', ['The shortest stay']),
+        section('Requests', ['Who asked, their dates and their message']),
+      ] else ...[
+        section('Passes and prices', ['Day pass', 'Week pass', 'Month pass']),
+        section('Opening hours', ['Monday', 'Tuesday', 'Wednesday']),
+        section('Promotions and events', ['An event or offer for your page']),
+      ],
     ]);
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
@@ -2306,7 +2317,16 @@ class _OwnerScreenState extends State<OwnerScreen> {
     // furniture.
     final main = switch (_tab) {
       _Tab.locations => _locationsTab(wide),
-      _Tab.listing => _listingTab(wide),
+      _Tab.listing ||
+      _Tab.requests ||
+      _Tab.message ||
+      _Tab.membership when _isHome =>
+        HomeOwner(
+          venueId: '${v['id']}',
+          requests: _tab == _Tab.requests,
+          wide: wide,
+          onRequests: () => _goTab(_Tab.requests)),
+      _Tab.listing || _Tab.requests => _listingTab(wide),
       _Tab.message => _messageTab(wide),
       _Tab.membership => BillingPanel(
           key: ValueKey('bill-${v['id']}-$_verified'),
@@ -2328,10 +2348,12 @@ class _OwnerScreenState extends State<OwnerScreen> {
       _Tab.chat => _chatTab(wide),
     };
     // (My listing is the page itself: no preview beside it.)
-    final fullWidth = _tab == _Tab.ideas ||
+    final fullWidth = _isHome ||
+        _tab == _Tab.ideas ||
         _tab == _Tab.locations ||
         _tab == _Tab.chat ||
         _tab == _Tab.listing ||
+        _tab == _Tab.requests ||
         _tab == _Tab.performance ||
         _tab == _Tab.settings;
     final Widget preview = fullWidth
@@ -2356,11 +2378,13 @@ class _OwnerScreenState extends State<OwnerScreen> {
           // My listing saves part by part (Save change); the bar stays
           // for Promotions and events.
           if (_tab == _Tab.message && _verified) _actionBar(wide),
-          if (_tab != _Tab.locations) _statusBanner(),
+          if (_tab != _Tab.locations && !_isHome) _statusBanner(),
           if (_tab == _Tab.listing && _editing == null) _perfLine(wide),
-          if (_tab == _Tab.listing && _editing == null) _nextLine(wide),
+          if (_tab == _Tab.listing && _editing == null && !_isHome)
+            _nextLine(wide),
           if ((_tab == _Tab.listing || _tab == _Tab.locations) &&
-              _editing == null)
+              _editing == null &&
+              !_isHome)
             _helpLine(),
           // Build next is a board of its own, full width; so is the
           // inbox.
@@ -2395,7 +2419,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   nav,
-                  if (!_ideasNoteClosed && _tab != _Tab.ideas) ...[
+                  if (!_ideasNoteClosed && _tab != _Tab.ideas && !_isHome) ...[
                     const SizedBox(height: 12),
                     _ideasNote(),
                   ],
@@ -2429,7 +2453,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
           const SizedBox.shrink()
         else ...[
           nav,
-          if (!_ideasNoteClosed && _tab != _Tab.ideas) ...[
+          if (!_ideasNoteClosed && _tab != _Tab.ideas && !_isHome) ...[
             const SizedBox(height: 12),
             _ideasNote(),
           ],
@@ -3402,8 +3426,14 @@ class _OwnerScreenState extends State<OwnerScreen> {
       if (_venues.length > 1)
         (_Tab.locations, Icons.grid_view_outlined, 'All locations'),
       (_Tab.listing, Icons.edit_note_outlined, 'My listing'),
-      (_Tab.message, Icons.campaign_outlined, 'Promotions and events'),
-      (_Tab.membership, Icons.workspace_premium_outlined, 'Plan & billing'),
+      // A home has requests in place of Premium: it pays an agreed
+      // percentage when a guest books (Jonathan, 22 and 24 Dec 2026).
+      if (_isHome)
+        (_Tab.requests, Icons.mail_outline, 'Requests')
+      else ...[
+        (_Tab.message, Icons.campaign_outlined, 'Promotions and events'),
+        (_Tab.membership, Icons.workspace_premium_outlined, 'Plan & billing'),
+      ],
       // CR-26: the badges for their own website. A placeholder until
       // the designs are agreed with Leonie (Jonathan, 24 Oct).
       (_Tab.badges, Icons.language, 'Website badges'),
@@ -3518,7 +3548,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
                   style: const TextStyle(
                       fontSize: 11.5, color: Brand.inkMuted, height: 1.4)),
             ),
-            if (_enquiriesOn) ...[
+            if (_enquiriesOn && !_isHome) ...[
               const SizedBox(height: 12),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -9147,7 +9177,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
             style: const TextStyle(
                 fontSize: 13.5, height: 1.45, color: Brand.inkSecondary)),
         const SizedBox(height: 14),
-        if (_enquiriesOn) _enquiriesCard(),
+        if (_enquiriesOn && !_isHome) _enquiriesCard(),
         // An owner of several spaces: a message about another one
         // would otherwise wait unseen behind the space on screen.
         for (var i = 0; i < _venues.length; i++)
@@ -9333,6 +9363,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
       return;
     }
     _goTab(_Tab.listing);
+    if (_isHome) return; // each part of a home has its own Edit
     _startEdit(part);
   }
 
@@ -9553,7 +9584,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows);
       }));
     }
-    if (showFree) {
+    if (showFree && !_isHome) {
       children.add(const SizedBox(height: 12));
       children.add(_perfFreeNote(freeUsed, freeLimit));
     }
@@ -10191,8 +10222,11 @@ class _OwnerScreenState extends State<OwnerScreen> {
             Text(email.isEmpty ? 'Your email' : email,
                 style: const TextStyle(
                     fontSize: 14.5, fontWeight: FontWeight.w600, color: Brand.ink)),
-            const SizedBox(height: 16),
-            _enquiriesCard(),
+            // (a home's address for requests is on My listing)
+            if (!_isHome) ...[
+              const SizedBox(height: 16),
+              _enquiriesCard(),
+            ],
           ]),
         ),
         const SizedBox(height: 16),
@@ -10567,7 +10601,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
               'Free to use. If you post it, tag @nomadwise.io on Instagram '
               'and we will share it.',
               style: TextStyle(fontSize: 12.5, color: Brand.inkMuted)),
-          if (!_verified) ...[
+          if (!_verified && !_isHome) ...[
             const SizedBox(height: 14),
             const Text(
                 'Premium spaces get the Verified by nomadwise.io badge, '

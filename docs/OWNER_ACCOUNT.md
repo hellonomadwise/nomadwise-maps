@@ -197,3 +197,28 @@ email". The email then ends "To answer, reply to this email, or open
 the chat in your Owner account, under Inbox & support." This needs
 the inbound address set up at Postmark (docs/DECISIONS.md, 7 Oct
 2026); until then the email keeps its earlier ending.
+
+## The Owner account of a coliving home (migration 444, 24 Dec 2026)
+
+A home (venues.type 'coliving') has its own My listing and Requests
+(`app/lib/widgets/home_owner.dart`); no Premium, passes, hours or
+Promotions. Everything is saved by `owner_home_save(venue, part, value)`:
+
+- **On the page at once:** price, what it is for, free now / from a date /
+  taken for now, size, bathroom, the shortest stay, a room taken off, and
+  the address requests go to. The page reads the database
+  (`coliving_page`), so visitors see it straight away.
+- **Read by a founder first** (`coliving_changes`, control centre >
+  Coliving > Owners & requests): room names and photos, new rooms, page
+  photos, description, included, shared spaces, extra costs, the note
+  about stays, website, offer.
+- **Left alone:** a room its owner has set (`coliving_rooms.owner_set_at`)
+  is skipped by the weekly re-reading of prices.
+- **Greyed until there is an agreement** (`coliving_homes.partner`): the
+  partner badge and an offer on the page. Requests are never held back.
+  Set one: `select admin_coliving_partner('<venue>', '<the terms in
+  words>', '<since>')`; it needs a founder's sign-in, or update the column.
+- **No figure is ever shown** to a home without its own agreement: each
+  agrees its own (Jonathan, 24 Dec 2026).
+- "Talk to us" lands in Inbox & support, with a ping.
+- Founders look at it with `?owner&preview=<slug>`; nothing saves there.

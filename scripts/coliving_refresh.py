@@ -214,11 +214,12 @@ def main():
     homes = sb('coliving_homes?source_name=eq.haaus.eu&select=venue_id,venues(name)')
     name = {h['venue_id']: (h.get('venues') or {}).get('name') or 'Home' for h in homes}
     every = [r for r in sb('coliving_rooms?select=id,venue_id,ref,name,price,size_m2,free_from,'
-                           'status,source_url,checked_at&order=checked_at,ref&limit=1000')
+                           'status,source_url,checked_at,owner_set_at&order=checked_at,ref&limit=1000')
              if r['venue_id'] in name and r['source_url']]
     if not every:
         sys.exit('no rooms found')
-    rooms = every[:int(os.environ.get('LIMIT') or ROOMS_A_DAY)]
+    # A room its owner has set in the Owner account is theirs (migration 444).
+    rooms = [r for r in every if not r['owner_set_at']][:int(os.environ.get('LIMIT') or ROOMS_A_DAY)]
 
     seen, patches, says, stopped, fresh = {}, {}, {}, '', set()
     try:

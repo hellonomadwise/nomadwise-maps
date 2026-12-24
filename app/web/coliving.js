@@ -11,7 +11,7 @@ window.__nwColiving = function (raw, A) {
   var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var now = new Date(), iso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   var day = function (d) { var p = String(d).split('-'); return +p[2] + ' ' + M[p[1] - 1] + ' ' + p[0]; };
-  var free = function (r) { return !r.free_from ? '' : r.free_from <= iso ? 'Available now' : 'Free from ' + day(r.free_from); };
+  var free = function (r) { return r.full ? 'Taken for now' : !r.free_from ? '' : r.free_from <= iso ? 'Available now' : 'Free from ' + day(r.free_from); };
   var cash = function (r) { return r.price == null ? 'Price on request' : ({ EUR: '\u20ac', GBP: '\u00a3', USD: '$' }[r.currency] || r.currency + ' ') + Number(r.price).toLocaleString('en-GB', r.price % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); };
   // A home that prices by quote (Luzia, 23 Dec 2026) says so; nothing is ever worked out from a nightly price.
   // Some homes price by the night or week (migration 435): shown as they write it, never worked out by the month.
@@ -87,14 +87,14 @@ window.__nwColiving = function (raw, A) {
   var fx = q('.nwv2-facts');
   if (fx) {
     var kd = D.createElement('div'); kd.className = 'nwc-kind';
-    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>Your own room in a shared home';
+    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>' + (c.partner ? '<span>' + IC.ok + 'Nomadwise partner</span>' : '') + 'Your own room in a shared home';
     fx.insertBefore(kd, fx.firstChild);
   }
   A.photos(name);
 
   var U = { month: 0, '4 weeks': 1, week: 2, night: 3 }, un = function (r) { return U[r.per] || 0; };
   var priced = R.filter(function (r) { return r.price != null; }).sort(function (a, b) { return un(a) - un(b) || a.price - b.price; });
-  var from = priced.length ? 'From ' + cash(priced[0]) : 'Ask for prices', next = R.filter(function (r) { return r.free_from; })[0];
+  var from = priced.length ? 'From ' + cash(priced[0]) : 'Ask for prices', next = R.filter(function (r) { return r.free_from && !r.full; })[0];
   var stay = c.min_stay ? 'Minimum stay ' + c.min_stay + ' days' : '';
   var fromPm = priced.length ? pm(priced[0]) : '';
   // A home that caps utilities or adds one-off fees says so in its own words, in place of "bills included".
@@ -116,6 +116,7 @@ window.__nwColiving = function (raw, A) {
       '</ul></div></div><div class="nwc-pr"><b>' + esc(cash(r)) + '</b> <small>' + pm(r).trim() + '</small></div><div class="nwc-bt"><button type="button" class="nwc-b" data-i="' + i + '" aria-label="Ask about ' + esc(r.name) + '">Ask</button></div></div>';
   }).join('');
   sec.innerHTML = (c.shared.length ? '<section class="nwc"><h2>Shared spaces</h2><div class="nwc-tags">' + c.shared.map(function (t) { return '<span>' + IC.ok + esc(t) + '</span>'; }).join('') + '</div></section>' : '') +
+    (c.offer && c.offer.title ? '<section class="nwc"><h2>' + esc(c.offer.title) + '</h2>' + (c.offer.text ? '<p>' + esc(c.offer.text) + '</p>' : '') + '</section>' : '') +
     (c.about ? '<section class="nwc"><h2>About ' + esc(name) + '</h2><p>' + esc(c.about) + '</p>' + (c.stay_note ? '<p>' + esc(c.stay_note) + '</p>' : '') + '</section>' : '') +
     (c.included.length ? '<section class="nwc"><h2>Included in the rent</h2><ul class="nwc-in">' + c.included.map(function (t) { return li('ok', t); }).join('') + '</ul></section>' : '') +
     '<section class="nwc"><h2>Rooms and prices</h2><div class="nwc-t"><div class="nwc-r nwc-hd"><div>Room</div><div>Price</div><div></div></div>' + rows + '</div>' +
@@ -197,7 +198,7 @@ window.__nwColiving = function (raw, A) {
     var opt = function (t) { return '<option>' + t + '</option>'; };
     o.innerHTML = '<div class="nwc-d" role="dialog" aria-modal="true" aria-label="Ask about a room"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><h2>Ask about a room</h2><p>We pass it on to ' + esc(name) + ', and they reply to you by email.</p>' +
       '<form novalidate><div class="nwc-f"><label class="w">Room<select name="r"><option value="">Any room</option>' + R.map(function (r, n) { return '<option value="' + n + '">' + esc(r.name + (r.price == null ? '' : ', ' + cash(r) + pm(r))) + '</option>'; }).join('') + '</select></label>' +
-      '<label>Move-in date<input name="d" type="date" min="' + iso + '"></label><label>How long<select name="l">' + '<option value="">Choose</option>' + opt('1 to 3 months') + opt('3 to 6 months') + opt('More than 6 months') + opt('Not sure yet') + '</select>' + (stay ? '<small>' + esc(stay) + '</small>' : '') + '</label>' +
+      '<label>Move-in date<input name="d" type="date" min="' + iso + '"></label><label>How long<select name="l">' + '<option value="">Choose</option>' + (c.min_stay && c.min_stay >= 28 ? '' : opt('Less than a month')) + opt('1 to 3 months') + opt('3 to 6 months') + opt('More than 6 months') + opt('Not sure yet') + '</select>' + (stay ? '<small>' + esc(stay) + '</small>' : '') + '</label>' +
       '<label>Your name<input name="n" autocomplete="name"></label><label>Your email<input name="e" type="email" autocomplete="email"></label><label class="w">Anything else (optional)<textarea name="m"></textarea></label></div>' +
       '<button type="submit" class="nwv2-go">Send request</button><p class="nwc-e" role="alert" hidden></p><p style="margin:10px 0 0">Free, with no obligation. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.</p></form></div>';
     D.body.appendChild(o);
@@ -232,7 +233,7 @@ window.__nwColiving = function (raw, A) {
       busy = true; q('.nwv2-go', f).textContent = 'Sending';
       try { form.requestSubmit(form.querySelector('[type="submit"]') || undefined); } catch (x) { busy = false; return say(sorry); }
       (function wait() {
-        if (on(ok)) { A.track('coliving_request_sent', { slug: A.slug, room: r ? r.name : 'any', stay: el.l.value }); return done('Request sent', 'We pass it on to ' + name + '. They reply to you at ' + S.email + '.'); }
+        if (on(ok)) { A.track('coliving_request_sent', { slug: A.slug, room: r ? r.name : 'any', stay: el.l.value }); return done('Request sent', 'Thank you. We pass it on to ' + name + ', and they reply to you at ' + S.email + '. You will have a confirmation from us by email in a few minutes, and we check later that they have replied.'); }
         if (on(bad) || Date.now() - t0 > 60000) { busy = false; q('.nwv2-go', f).textContent = 'Send request'; return say(sorry); }
         setTimeout(wait, 300);
       })();

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Your room request · Nomadwise</title>
+<!-- "Have you heard back?" after a request for a room (migration 443).
+     A button, never the opening of the page, gives the answer: mail
+     programs open links to check them. -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#F7F8F9;font-family:Roboto,Arial,sans-serif;color:#142032}
+  .wrap{max-width:540px;margin:0 auto;padding:32px 16px 48px}
+  .logo img{display:block;width:150px;height:44px}
+  .card{margin-top:16px;background:#fff;border:1px solid rgba(20,32,50,.10);border-radius:8px;padding:24px}
+  h1{margin:0 0 8px;font-size:24px;line-height:1.25;font-weight:800}
+  h2{margin:0 0 2px;font-size:18px;line-height:1.3;font-weight:700}
+  p{margin:0 0 14px;font-size:16px;line-height:1.55;color:#4A525C}
+  .room{margin:0 0 14px;font-size:14px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{min-height:48px;padding:8px 10px;border:1px solid #C4CAD1;border-radius:8px;background:#fff;color:#142032;font:600 15px/1.3 Roboto,Arial,sans-serif;cursor:pointer}
+  button:hover{border-color:#FF444F}
+  button:focus-visible,a:focus-visible{outline:3px solid #FF444F;outline-offset:2px}
+  button[aria-pressed=true]{border:2px solid #FF444F;background:#FFECED}
+  button[disabled]{opacity:.6;cursor:default}
+  .say{margin:14px 0 0;padding:14px 16px;border-radius:8px;background:#F3F5F7;color:#142032;font-size:15px}
+  a{color:#C4202B;font-weight:700;text-decoration:none}
+  .go{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;background:#FF444F;color:#fff}
+  .go:hover{background:#E63B45}
+  @media (max-width:420px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="logo" href="https://www.nomadwise.io"><img src="/email/nomadwise-logo.png" alt="nomadwise.io"></a>
+  <div id="out"><div class="card"><p style="margin:0">One moment.</p></div></div>
+</main>
+<script src="heard.js"></script>
+</body>
+</html>
