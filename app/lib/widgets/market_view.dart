@@ -20,7 +20,8 @@ class MarketView extends StatefulWidget {
 class _MarketViewState extends State<MarketView> {
   Map<String, dynamic>? _d;
   String? _error;
-  bool _all = false;
+  // The whole market first, Coliving.com included (Jonathan, 24 Dec 2026).
+  bool _all = true;
   bool _busy = false;
 
   @override
@@ -514,8 +515,8 @@ class _MarketViewState extends State<MarketView> {
                       spacing: 6,
                       runSpacing: 6,
                       children: [
-                        pill('Nomad directories', false),
                         pill('Whole market', true),
+                        pill('Nomad directories', false),
                       ]),
                   const SizedBox(height: 6),
                   Text(
