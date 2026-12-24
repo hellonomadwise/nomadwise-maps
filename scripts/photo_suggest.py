@@ -16,7 +16,7 @@ For every queued, not yet approved space that has no suggestions yet:
      plus the founder's own taste learned from earlier picks;
   4. save the candidates on the venue, and when the founder has not
      pasted anything yet, pre-fill the page's photos with the best
-     five, flagged as suggested. Approve stays the gate.
+     ones (five, up to ten when they are good), flagged as suggested. Approve stays the gate.
 
 `--learn` (nightly) turns the founder's picks and skips into a taste
 vector that nudges future scores. Best-effort throughout: any failure
@@ -58,7 +58,9 @@ LEARN = '--learn' in sys.argv
 FOOD_ONLY = '--food' in sys.argv
 
 MAX_GOOGLE = 10       # Google returns at most ten photos per place
-SUGGEST = 5           # the page takes five
+SUGGEST = 5           # the target: filled up with weak ones when needed
+MOST = 10             # and up to ten when they are good and different
+                      # (Jonathan, 24 Dec 2026; migration 439)
 MIN_SUGGEST = 3       # the app refuses Approve below three
 GOOD = 0.30           # "shows the space" probability to count as good
 
@@ -458,9 +460,9 @@ def score_all(v, cands, model, prompts, taste):
     return scored
 
 
-def pick_five(scored):
-    """The scored candidates best first, and the five picked from them:
-    good and different first, then good ones that are only similar,
+def pick_best(scored, most=SUGGEST):
+    """The scored candidates best first, and the ones picked from them:
+    good and different first (up to `most`), then good ones that are only similar,
     then the best of the weak ones (flagged). Marks each candidate
     suggested or not and drops the embeddings. Used for queued spaces
     and live pages alike."""
@@ -485,9 +487,10 @@ def pick_five(scored):
 
     # Good and different first; then good ones that are only similar
     # (two views of a room); never the same photo twice.
-    for limit in (SIMILAR, SAME):
+    # Past five only good ones that are clearly different.
+    for limit, full in ((SIMILAR, most), (SAME, SUGGEST)):
         for c in ranked:
-            if len(chosen) >= SUGGEST:
+            if len(chosen) >= full:
                 break
             if (c.get('good') and c not in chosen and not food_full(c)
                     and not close(c, chosen, limit)):
@@ -533,7 +536,7 @@ def live_suggest(live, model, prompts, taste, now):
                     if c['uri'] not in {x['uri'] for x in scored}]
             if more:
                 scored.extend(score_all(v, more, model, prompts, taste))
-        ranked, chosen = pick_five(scored) if scored else ([], [])
+        ranked, chosen = pick_best(scored) if scored else ([], [])
         for i, c in enumerate(chosen):
             c['pick'] = i
         try:
@@ -639,7 +642,7 @@ def suggest():
                 scored.append(dict(c, score=round(1.0 - i * 0.05, 3),
                                    base=None, label=None, good=True))
 
-        ranked, chosen = pick_five(scored)
+        ranked, chosen = pick_best(scored, MOST)
 
         pasted = [u for u in (v.get('website_photos') or [])
                   if str(u).startswith('http')]

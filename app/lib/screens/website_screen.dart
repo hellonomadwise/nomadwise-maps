@@ -11205,7 +11205,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     } catch (_) {}
   }
 
-  /// Paste up to five image links; saved on the venue, used by the
+  /// Paste up to ten image links; saved on the venue, used by the
   /// sync for the Images entry when the draft is created.
   /// Photos for a page that is already live: saving goes through the
   /// page-upgrade queue (admin_upgrade_photos), which writes them to
@@ -11226,7 +11226,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                 initial: current)));
     if (saved == null || !mounted) return;
     try {
-      await _supabase.upgradePhotos('${v['id']}', saved);
+      // A coliving home's page is written from its own list, no queue.
+      if (v['type'] != 'coliving') {
+        await _supabase.upgradePhotos('${v['id']}', saved);
+      }
       await _supabase.updateVenueFields(v['id'], {
         'website_photos': saved,
         'website_photos_auto': false,
@@ -11473,7 +11476,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           const SizedBox(width: 10),
           const Expanded(
             child: Text(
-                'Finding up to 5 photos for you. They appear here by themselves '
+                'Finding up to 10 photos for you. They appear here by themselves '
                 'in a minute or two.',
                 style: TextStyle(
                     fontSize: 12.5, color: Brand.goldTextDark, fontWeight: FontWeight.w600)),
@@ -13974,7 +13977,7 @@ class _EditVenuePageState extends State<_EditVenuePage> {
 
 // -------------------------------------------------------------- photos page
 
-/// Up to five image links for the page. The usual way: open the place
+/// Up to ten image links for the page. The usual way: open the place
 /// on Google, right-click a photo, copy the image address, paste.
 class _PhotosPage extends StatefulWidget {
   final String name;
@@ -14016,8 +14019,12 @@ Future<List<String>?> openLivePagePhotos(BuildContext context,
                 livePage: true)));
 
 class _PhotosPageState extends State<_PhotosPage> {
+  /// A page holds up to ten (Jonathan, 24 Dec 2026; migration 439).
+  /// The first five are Webflow's, the rest open in the page's viewer.
+  static const _max = 10;
+
   late final List<TextEditingController> _ctl = List.generate(
-      5,
+      _max,
       (i) => TextEditingController(
           text: i < widget.initial.length ? widget.initial[i] : ''));
 
@@ -14033,6 +14040,15 @@ class _PhotosPageState extends State<_PhotosPage> {
       .map((c) => c.text.trim())
       .where((u) => u.startsWith('http'))
       .toList();
+
+  /// Slots on the screen: five, then one free one after the last photo.
+  int get _shown {
+    var last = -1;
+    for (var i = 0; i < _ctl.length; i++) {
+      if (_ctl[i].text.trim().isNotEmpty) last = i;
+    }
+    return (last + 2).clamp(5, _max).toInt();
+  }
 
   bool _uploading = false;
 
@@ -14050,7 +14066,7 @@ class _PhotosPageState extends State<_PhotosPage> {
     ];
     if (slot == null && free.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Five already. Remove one first.')));
+          content: Text('Ten already. Remove one first.')));
       return;
     }
     try {
@@ -14095,7 +14111,7 @@ class _PhotosPageState extends State<_PhotosPage> {
               'preview (${small.join(', ')} pixels wide) and would look '
               'blurry on the site. On Google, tap the photo to open it full '
               'screen, wait a moment for it to sharpen, then save it.',
-        if (extra > 0) 'Added $added. Only five fit; the rest were left out.',
+        if (extra > 0) 'Added $added. Only ten fit; the rest were left out.',
       ];
       if (notes.isNotEmpty && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -14146,7 +14162,7 @@ class _PhotosPageState extends State<_PhotosPage> {
         }
       }
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Five already. Remove one first.')));
+          content: Text('Ten already. Remove one first.')));
     });
   }
 
@@ -14194,7 +14210,7 @@ class _PhotosPageState extends State<_PhotosPage> {
     );
   }
 
-  /// The five slots as the page shows them, large (Jonathan, 12 Dec
+  /// The slots as the page shows them, large (Jonathan, 12 Dec
   /// 2026: "this isn't the ideal view for me, i cant really see the
   /// images"): photo 1 large with 2 and 3 beside it, then 4 and 5. A
   /// photo is dragged onto another place, or moved with the arrows and
@@ -14313,7 +14329,7 @@ class _PhotosPageState extends State<_PhotosPage> {
               bottom: 10,
               child: Wrap(spacing: 6, runSpacing: 6, children: [
                 if (i > 0) chip('←', () => _move(i, i - 1)),
-                if (i < _ctl.length - 1) chip('→', () => _move(i, i + 1)),
+                if (i < _shown - 1) chip('→', () => _move(i, i + 1)),
                 if (i > 0) chip('Make photo 1', () => _move(i, 0)),
               ]),
             ),
@@ -14360,7 +14376,7 @@ class _PhotosPageState extends State<_PhotosPage> {
           SizedBox(height: w * 0.66, child: tile(0)),
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            for (var i = 1; i < _ctl.length; i++)
+            for (var i = 1; i < _shown; i++)
               SizedBox(width: half, height: half * 0.8, child: tile(i)),
           ]),
         ]);
@@ -14379,22 +14395,24 @@ class _PhotosPageState extends State<_PhotosPage> {
             ])),
           ]),
         ),
-        const SizedBox(height: 10),
-        SizedBox(
-          height: w * 0.22,
-          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Expanded(child: tile(3)),
-            const SizedBox(width: 10),
-            Expanded(child: tile(4)),
-            const SizedBox(width: 10),
-            const Expanded(child: SizedBox.shrink()),
-          ]),
-        ),
+        for (var r = 3; r < _shown; r += 3) ...[
+          const SizedBox(height: 10),
+          SizedBox(
+            height: w * 0.22,
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (var i = r; i < r + 3; i++) ...[
+                if (i > r) const SizedBox(width: 10),
+                Expanded(
+                    child: i < _shown ? tile(i) : const SizedBox.shrink()),
+              ],
+            ]),
+          ),
+        ],
       ]);
     });
   }
 
-  /// The five slots, in page order. Each can be dragged by its handle
+  /// The slots, in page order. Each can be dragged by its handle
   /// (mouse or finger) or moved one place with its arrows.
   Widget _slots() {
     return ReorderableListView(
@@ -14422,7 +14440,7 @@ class _PhotosPageState extends State<_PhotosPage> {
       // in the list, so a move down lands one further than meant.
       onReorder: (from, to) => _move(from, to > from ? to - 1 : to),
       children: [
-        for (var i = 0; i < _ctl.length; i++)
+        for (var i = 0; i < _shown; i++)
           Padding(
             key: ObjectKey(_ctl[i]),
             padding: const EdgeInsets.only(bottom: 10),
@@ -14522,7 +14540,7 @@ class _PhotosPageState extends State<_PhotosPage> {
             style: IconButton.styleFrom(
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap),
             iconSize: 18,
-            onPressed: i == _ctl.length - 1 ? null : () => _move(i, i + 1),
+            onPressed: i == _shown - 1 ? null : () => _move(i, i + 1),
             icon: const Icon(Icons.keyboard_arrow_down)),
       ]),
     ]);
@@ -14679,7 +14697,7 @@ class _PhotosPageState extends State<_PhotosPage> {
                           'the place on Google and save a photo to your phone, '
                           'then Upload photos; on a laptop, right-click it, '
                           '"Copy image address", and paste it into a free '
-                          'slot. A page holds five; the first one is the '
+                          'slot. A page holds up to ten; the first one is the '
                           'main picture.'
                       : widget.candidates.isEmpty
                           ? 'Suggestions arrive a minute or two after queueing. '
@@ -14726,7 +14744,7 @@ class _PhotosPageState extends State<_PhotosPage> {
             const SizedBox(height: 12),
             const Text(
                 'The photos as the page shows them: photo 1 large, 2 and 3 '
-                'beside it, 4 and 5 in the viewer. Tap a photo to see it full '
+                'beside it, the rest in the viewer. Tap a photo to see it full '
                 'size. To change the order, drag a photo onto another place, or '
                 'use the arrows and "Make photo 1".',
                 style: TextStyle(fontSize: 12.5, height: 1.45, color: Brand.inkSecondary)),
@@ -14736,10 +14754,14 @@ class _PhotosPageState extends State<_PhotosPage> {
             Text(
                 widget.livePage
                     ? (n >= 5
-                        ? 'Five photos. The page is full.'
+                        ? (n >= 10
+                            ? 'Ten photos. The page is full.'
+                            : '$n photos. Up to ten fit, if they are good.')
                         : '$n of 5. You can save now and add the rest later.')
                     : n >= _WebsiteScreenState.fullPhotos
-                        ? '$n photos. Enough to approve.'
+                        ? (n >= 10
+                            ? 'Ten photos. The page is full.'
+                            : '$n photos. Enough to approve; up to ten fit, if they are good.')
                         : n >= _WebsiteScreenState.minPhotos
                             ? '$n of 5. Enough to approve; five fill the page.'
                             : 'Add at least one photo.',

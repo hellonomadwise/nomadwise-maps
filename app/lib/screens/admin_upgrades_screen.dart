@@ -21,6 +21,10 @@ String _plainError(Object e) {
   return m?.group(1)?.trim() ?? s;
 }
 
+/// "4 of 5", or "8 photos" past the five that fill the page (it can
+/// hold ten, migration 439).
+String _ofFive(int n) => n > 5 ? '$n photos' : '$n of 5';
+
 /// A photo list as the database keeps it (a JSON array of links, or
 /// already a list), as links.
 List<String> _photoLinks(dynamic v) {
@@ -2307,7 +2311,7 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
         await _supabase.liveSuggestionsDismiss(id);
       } catch (_) {}
       _kept.remove(id);
-      _snack('${r['name']}: ${list.length} of 5, on its way to the website.');
+      _snack('${r['name']}: ${_ofFive(list.length)}, on its way to the website.');
       await _load();
     } catch (e) {
       _snack(_plainError(e), bad: true);
@@ -2347,7 +2351,7 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
         await _supabase.liveSuggestionsDismiss(id);
       } catch (_) {}
       _kept.remove(id);
-      _snack('${r['name']}: ${saved.length} of 5, on its way to the website.');
+      _snack('${r['name']}: ${_ofFive(saved.length)}, on its way to the website.');
       await _load();
     } catch (e) {
       _snack(_plainError(e), bad: true);
@@ -2647,7 +2651,7 @@ class _PhotoGapsPageState extends State<_PhotoGapsPage> {
     setState(() => _busy.add(id));
     try {
       await _supabase.upgradePhotos(id, saved, seen: current);
-      _snack('${r['name']}: ${saved.length} of 5, on its way to the website.');
+      _snack('${r['name']}: ${_ofFive(saved.length)}, on its way to the website.');
       await _load();
     } catch (e) {
       _snack(_plainError(e), bad: true);
