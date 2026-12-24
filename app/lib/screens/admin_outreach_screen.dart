@@ -6683,6 +6683,7 @@ class _AdminOutreachScreenState extends State<_OutreachBody> {
       'unreachable' => 'No way to reach them',
       'not_fit' => 'Not a fit',
       'said_no' => 'They said no',
+      'coliving_wait' => 'Coliving home, not contacting these yet',
       _ => '',
     };
     if (words.isEmpty) return '';
