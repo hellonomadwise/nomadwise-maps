@@ -94,7 +94,7 @@ window.__nwColiving = function (raw, A) {
 
   var U = { month: 0, '4 weeks': 1, week: 2, night: 3 }, un = function (r) { return U[r.per] || 0; };
   var priced = R.filter(function (r) { return r.price != null; }).sort(function (a, b) { return un(a) - un(b) || a.price - b.price; });
-  var from = priced.length ? 'From ' + cash(priced[0]) : 'Ask for prices', next = R.filter(function (r) { return r.free_from && !r.full; })[0];
+  var from = priced.length ? 'From ' + cash(priced[0]) : 'Price on request', next = R.filter(function (r) { return r.free_from && !r.full; })[0];
   var stay = c.min_stay ? 'Minimum stay ' + c.min_stay + ' days' : '';
   var fromPm = priced.length ? pm(priced[0]) : '';
   // A home that caps utilities or adds one-off fees says so in its own words, in place of "bills included".

@@ -108,7 +108,7 @@
   function lowM(h) { var b = low(h); return b && !b.u && b.c === CUR ? b.p : null; }
   function free(h) { return rooms(h).map(function (r) { return r.f; }).filter(Boolean).sort()[0] || null; }
   function per(u) { return u === '4 weeks' ? ' for 4 weeks' : ' a ' + (u || 'month'); }
-  function price(h) { var b = low(h); return b ? '<b>From ' + esc(cash(b.p, b.c)) + '</b>' + per(b.u) : 'Ask for prices'; }
+  function price(h) { var b = low(h); return b ? '<b>From ' + esc(cash(b.p, b.c)) + '</b>' + per(b.u) : 'Price on request'; }
   function when(h) { var f = free(h); if (!f) return 'Ask for free dates'; if (f <= TODAY) return 'Room available now'; var p = f.split('-'); return 'Next room free ' + (+p[2]) + ' ' + MON[p[1] - 1] + ' ' + p[0]; }
   function list() {
     var l = L_.filter(ok), s = S.sort;
@@ -125,6 +125,8 @@
         l = o;
       }
     }
+    // A home without a price sits below the homes that show one (Jonathan, 24 Dec 2026).
+    if (s !== 'az') l = l.filter(low).concat(l.filter(function (h) { return !low(h); }));
     return l;
   }
 

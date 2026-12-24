@@ -95,6 +95,11 @@ def money(p, cur):
     return ('€' if cur == 'EUR' else '£' if cur == 'GBP' else 'US$' if cur == 'USD' else f'{cur} ') + t
 
 
+def priced(rooms):
+    """What the description may promise: prices only when it has them."""
+    return 'monthly prices' if any(r.get('price') is not None for r in rooms) else 'free dates'
+
+
 def words(v, h, rooms):
     """The page's words, the same facts the layout draws."""
     out = []
@@ -150,7 +155,7 @@ def build(v, h, rooms, place=None, spot=None):
         trail.append(f"<a href=\"/locations/{e(lf['slug'])}\">{e(area)}</a>")
     f = {'name': n, 'slug': v['webflow_slug'],
          'h1-label': f'{says} in {where}', 'title-tag': f'{says} in {city}',
-         'meta-description': f'{n} is a coliving home in {where}. See its rooms, monthly prices, '
+         'meta-description': f'{n} is a coliving home in {where}. See its rooms, {priced(rooms)}, '
                              'minimum stay and what is included in the rent.',
          'breadcrumb': crumb(spot or place, n) or '<p>' + ' / '.join(trail + [e(n)]) + '</p>',
          'body': words(v, h, rooms),
@@ -263,7 +268,7 @@ def build_own_place(v, h, rooms, place, spot=None):
     says = n if n.strip().lower().endswith('coliving') else f'{n}: Coliving'
     f = {'name': n, 'slug': v['webflow_slug'],
          'h1-label': f'{says} in {full}', 'title-tag': f'{says} in {where}',
-         'meta-description': f'{n} is a coliving home in {full}. See its rooms, monthly prices, '
+         'meta-description': f'{n} is a coliving home in {full}. See its rooms, {priced(rooms)}, '
                              'minimum stay and what is included in the rent.',
          'breadcrumb': crumb(spot or place, n) or '<p>' + ' / '.join(e(x) for x in (place['country'], where, n)) + '</p>',
          'body': words(v, h, rooms), 'google-rating': rating(v),
@@ -449,6 +454,24 @@ def main():
                 report['moved'].append(v['name'])
         except Exception as x:  # noqa: BLE001
             report['errors'].append(f"{v['name']}: {str(x)[:250]}")
+    # A home put to one side in Nomad Maps (Jonathan, 24 Dec 2026: "3. 1.",
+    # hide Nomadico Buenos Aires and 4Seas Nimman): its page comes off the
+    # site and stays in Webflow, so approving it again puts it back.
+    for v in sb('venues?type=eq.coliving&website_status=eq.not_on_site&website_dismissed_at=not.is.null'
+                '&select=id,name&order=name') or []:
+        h = homes.get(v['id']) or {}
+        if not (h.get('webflow_live_at') and h.get('webflow_item_id')):
+            continue
+        try:
+            try:
+                wf(f"/collections/{HOMES}/items/{h['webflow_item_id']}/live", 'DELETE')
+            except RuntimeError as x:
+                if not str(x).startswith(('404', '409')):
+                    raise
+            sb(f"coliving_homes?venue_id=eq.{v['id']}", 'PATCH', {'webflow_live_at': None})
+            report.setdefault('hidden', []).append(v['name'])
+        except Exception as x:  # noqa: BLE001
+            report['errors'].append(f"hide {v['name']}: {str(x)[:250]}")
     print(json.dumps(report, indent=1, ensure_ascii=False))
     return 1 if report['errors'] else 0
 
