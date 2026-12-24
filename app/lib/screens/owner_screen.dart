@@ -1903,7 +1903,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
         maxWidth: 520,
         Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           SizedBox(height: wide ? 60 : 16),
-          const Text('FOR COWORKING SPACES AND CAFES',
+          const Text('FOR COWORKING SPACES, CAFES AND COLIVING HOMES',
               style: TextStyle(
                   color: Brand.red,
                   fontSize: 11.5,
@@ -1918,8 +1918,8 @@ class _OwnerScreenState extends State<OwnerScreen> {
           const SizedBox(height: 8),
           const Text(
               'Manage your listing on Nomadwise: your description, '
-              'prices, hours, photos and amenities. Sign in with the email your '
-              'space was claimed with; no password.',
+              'prices, photos and more. Sign in with the email your space or '
+              'home was claimed with; no password.',
               style: TextStyle(
                   color: Brand.inkSecondary, fontSize: 14.5, height: 1.5)),
           const SizedBox(height: 22),
