@@ -2134,7 +2134,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
           ]),
         ),
         const SizedBox(height: 18),
-        _lockedAccount(name, wide),
+        _lockedAccount(name, wide, home: c['type'] == 'coliving'),
         const SizedBox(height: 14),
         Align(
           alignment: Alignment.centerLeft,
@@ -2189,7 +2189,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
   }
 
   /// The account as it will be, blurred and locked.
-  Widget _lockedAccount(String name, bool wide) {
+  Widget _lockedAccount(String name, bool wide, {bool home = false}) {
     Widget field(String label) => Container(
           height: 44,
           margin: const EdgeInsets.only(bottom: 10),
@@ -2217,7 +2217,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
     final mock = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       section('Your listing details', ['What makes your space special?']),
       section('Photos', ['Add your own photos']),
-      if (c['type'] == 'coliving') ...[
+      if (home) ...[
         section('Rooms and prices', ['Your first room', 'Free from']),
         section('Length of stay', ['The shortest stay']),
         section('Requests', ['Who asked, their dates and their message']),

@@ -158,7 +158,7 @@ end $$;
 drop trigger if exists venue_products_clear on public.venue_products;
 create trigger venue_products_clear before insert or update of price_label, currency, details, venue_id
   on public.venue_products for each row execute function public.venue_products_clear();
-update public.venue_products set price_label = price_label;
+update public.venue_products set price_label = price_label where id is not null;
 
 -- the pages read the clear words
 do $do$
