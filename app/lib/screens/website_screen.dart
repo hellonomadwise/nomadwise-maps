@@ -4039,6 +4039,18 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     );
   }
 
+  /// Pages > Coliving > Market, in one tap from the phone's More.
+  void _openMarket() {
+    setState(() {
+      _oneByOne = false;
+      _bulk = '';
+      _kind = 'coliving';
+      _groupKey = _colKey('market');
+    });
+    if (_tabScroll.hasClients) _tabScroll.jumpTo(0);
+    _showTool(null);
+  }
+
   /// More, on a phone: slides up from the bottom. Quality and Owners
   /// first, the less used tools under them.
   void _phoneMore(String? current) {
@@ -4053,7 +4065,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (ctx) {
         Widget row(String? key, IconData icon, String label,
-            {String? sub, int count = 0, bool quiet = false}) {
+            {String? sub, int count = 0, bool quiet = false, VoidCallback? go}) {
           return ListTile(
             minTileHeight: quiet ? 46 : 54,
             leading: Icon(icon, color: quiet ? Brand.inkSecondary : Brand.ink),
@@ -4076,7 +4088,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                 : null,
             onTap: () {
               Navigator.pop(ctx);
-              if (key == 'map') {
+              if (go != null) {
+                go();
+              } else if (key == 'map') {
                 _openTool('map');
               } else if (key != current) {
                 _showTool(key);
@@ -4096,6 +4110,12 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               row('owners', Icons.groups_outlined, 'Owners',
                   sub: 'Activity · Flow · What they tell us',
                   count: _menuCount('owners').$1),
+              // Straight there: on a phone it was four taps down
+              // (Jonathan, 24 Dec 2026: "I cant see coliving market").
+              row('market', Icons.leaderboard_outlined, 'Coliving market',
+                  sub: 'Where we stand, and your decisions',
+                  count: _colCounts['market'] ?? 0,
+                  go: _openMarket),
               const Divider(height: 16, indent: 16, endIndent: 16, color: Brand.hairline),
               const Align(
                 alignment: Alignment.centerLeft,

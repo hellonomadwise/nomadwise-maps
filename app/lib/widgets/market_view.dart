@@ -350,6 +350,37 @@ class _MarketViewState extends State<MarketView> {
     return d == null ? '' : '${d.day} ${_months[d.month - 1]}';
   }
 
+  /// Chosen, and already carried out.
+  static bool _done(Map<String, dynamic> a) =>
+      a['chosen'] != null && a['acted_at'] != null;
+
+  Widget _decided(List<Map<String, dynamic>> asks) =>
+      _box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('What you decided', style: _h),
+        const SizedBox(height: 12),
+        for (final a in asks)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Icon(Icons.check_circle, size: 17, color: Brand.success),
+              const SizedBox(width: 9),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text('${a['question'] ?? ''}', style: _small),
+                    for (final o in _maps(a['options']))
+                      if (o['n'] == a['chosen'])
+                        Text('${o['label'] ?? ''}',
+                            style: const TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w700,
+                                color: Brand.ink)),
+                  ])),
+            ]),
+          ),
+      ]));
+
   Widget _logBox(List<Map<String, dynamic>> log) =>
       _box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('What has been done', style: _h),
@@ -473,7 +504,10 @@ class _MarketViewState extends State<MarketView> {
             return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final a in asks) _ask(a),
+                  // Done with ones go to the foot of the page, so the
+                  // market itself is at the top.
+                  for (final a in asks)
+                    if (!_done(a)) _ask(a),
                   grid(tiles, width, width < 900 ? 290 : 220),
                   const SizedBox(height: 22),
                   Wrap(
@@ -491,6 +525,10 @@ class _MarketViewState extends State<MarketView> {
                       style: _small),
                   const SizedBox(height: 14),
                   grid(charts, width, 440),
+                  if (asks.any(_done)) ...[
+                    const SizedBox(height: 14),
+                    _decided(asks.where(_done).toList()),
+                  ],
                   const SizedBox(height: 14),
                   Text('Other sites last read ${_day(d['as_of'])}.',
                       style: _small),
