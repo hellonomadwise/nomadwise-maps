@@ -6,7 +6,7 @@ fs.mkdirSync('shots', { recursive: true });
 const P = {
   listing: '/coworking/thailand-bangkok-linuxx-serviced-offices-emporium', premium: '/coworking/monday',
   cafe: '/coworking/macro-kitchen', region: '/region/bangkok', country: '/country/thailand',
-  location: '/locations/england-london-stratford', bare: '/locations/argentina-buenos-aires-palermo', city0: '/region/japan-osaka', city1: '/region/argentina-buenos-aires', area: '/workspace/office-space-soho-london',
+  location: '/locations/england-london-stratford', bare: '/locations/argentina-buenos-aires-palermo', city0: '/region/japan-osaka', city1: '/region/argentina-buenos-aires', city2: '/region/united-states-california-los-angeles', city3: '/region/ireland-dublin', city4: '/region/australia-brisbane', city5: '/region/vietnam-hoi-an', city6: '/region/mexico-cancun', city7: '/region/india-goa-anjuna', area: '/workspace/office-space-soho-london',
   coliving: '/coliving', place: '/coliving/barcelona', home: '/coliving/spain-barcelona-casa-pardal',
   cwglobal: '/coworking-global', insurance: '/insurance', front: '/', blog: '/blog', esim: '/blog/best-esims-california' };
 // ONLY="region,bare" and WIDTHS="1440" narrow a run; PICS="1440-region"
@@ -31,14 +31,14 @@ for (const w of env('WIDTHS', ['1024', '1280', '1440', '1920', '375']).map(Numbe
           return [Math.round(r.left + (pad ? parseFloat(t.paddingLeft) : 0)), Math.round(r.right - (pad ? parseFloat(t.paddingRight) : 0))].join('-'); };
         const card = q('.nwl-grid > *');
         return { head: x('.nwh-in', 1), h1: x('h1'), list: x('.nwl'), gallery: x('.row-4.is-gallery'), side: x('.listings-5th-col.directory'),
-          near: x('.nwv2-nearby', 1), aw: x('[data-aw=wrap]', 1), foot: x('.nwf > *', 1), map: x('.nwl-mapcol'),
+          near: x('.nwv2-nearby', 1), aw: x('[data-aw=wrap]', 1), empty: x('.nwe'), pics: [...document.querySelectorAll('.nwe-ph img')].filter(i => i.naturalWidth > 50).length + '/' + document.querySelectorAll('.nwe-ph').length, foot: x('.nwf > *', 1), map: x('.nwl-mapcol'),
           card: card ? Math.round(card.getBoundingClientRect().width) : null,
           over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       });
       console.log('RES', w, k, JSON.stringify(m), err.length ? 'ERR ' + err.slice(0, 2).join(' | ') : '');
       if (process.env.BOXES) console.log('RES', w, k, 'BOXES', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('.w-container')]
         .filter(e => e.getBoundingClientRect().width > 0 && !e.closest('.nwh,.nwf')).map(e => e.className.replace(/w-layout-blockcontainer |w-container/g, '') + Math.round(e.getBoundingClientRect().left) + '-' + Math.round(e.getBoundingClientRect().right)))));
-      await p.screenshot({ path: `shots/${w}-${k}.jpg`, type: 'jpeg', quality: 60 });
+      await p.screenshot({ path: `shots/${w}-${k}.jpg`, type: 'jpeg', quality: 60, fullPage: /^(city|bare)/.test(k) });
       if (w === 1440 && (k === 'region' || k === 'coliving')) {
         const h = p.getByText('Hide map').first();
         if (await h.count()) { await h.click(); await p.waitForTimeout(1200); await p.screenshot({ path: `shots/${w}-${k}-nomap.jpg`, type: 'jpeg', quality: 60 }); }

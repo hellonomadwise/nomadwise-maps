@@ -2229,6 +2229,108 @@
     } catch (e) {}
   }
 
+  // ------------------------------------------------ a place with no spaces
+  // A city page with no space, and an area page with none within 25 km
+  // (Jonathan, 25 Dec 2026, option A of the mock-ups): four good places
+  // to go instead, the nearest coliving home and "List your space". All
+  // from place_empty (migration 451); with no answer the old page stays.
+  function emptyPlace() {
+    var gone = false, tm = setTimeout(function () { gone = true; show(); }, 4000);
+    rpc('place_empty', { p_kind: REGION ? 'region' : 'location', p_slug: LOC }).then(function (d) {
+      if (gone) return;
+      clearTimeout(tm);
+      try { if (d && d.cities && d.cities.length >= 3) emptyDraw(d); } catch (e) { off(); try { console.error('[nwl]', e); } catch (x) {} }
+      show();
+    });
+  }
+  function emptyDraw(d) {
+    var host = document.querySelector('.global_padding_coworking') || document.querySelector('.global_padding');
+    var block = host && host.querySelector(':scope > .container-14');
+    if (!block) return;
+    placeName = d.name || '';
+    var st = document.createElement('style');
+    st.id = 'nwl-css';
+    st.textContent = CSS + EMPTY_CSS;
+    document.head.appendChild(st);
+    function many(n, one, more) { return n ? n + ' ' + (n === 1 ? one : more) : ''; }
+    function img(u, alt) { return '<span class="nwe-ph">' + (u ? '<img src="' + esc(String(u).replace(/\/fit\/w_\d+,h_\d+/, '/fit/w_800,h_600')) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">' : '') + '</span>'; }
+    var cities = '<section><h2>Popular places to work' + (d.part ? ' in ' + esc(d.part) : ' from') + '</h2><div class="nwe-g nwe-n' + d.cities.length + '">' +
+      d.cities.map(function (c) {
+        c.n = c.n.replace(/, [A-Z]{2}$/, '');
+        return '<a class="nwe-c" data-e="city" href="/region/' + esc(c.s) + '" data-from="' + esc(c.from || '') + '">' + img(c.ph, 'A place to work in ' + c.n) +
+          '<small>' + esc(c.c) + '</small><b>' + esc(c.n) + '</b><span>' +
+          [many(c.w, 'coworking space', 'coworking spaces'), many(c.f, 'cafe', 'cafes')].filter(Boolean).join(', ') + '</span></a>';
+      }).join('') + '</div></section>';
+    var h = d.home, here = h && (h.km <= 15 || h.g === placeName);
+    var cur = { EUR: '\u20ac', GBP: '\u00a3', USD: 'US$' };
+    var home = h ? '<section><h2>Coliving ' + (here ? 'in ' : 'near ') + esc(placeName) + '</h2><a class="nwe-h" data-e="coliving" href="/coliving/' + esc(h.s) + '">' + img(h.ph, h.n) +
+      '<span class="nwe-t"><small>Coliving \u00b7 ' + esc(h.l && h.l !== h.g ? h.l + ', ' + h.g : h.g) + '</small><b>' + esc(h.n) + '</b>' +
+      (h.b ? '<span>' + many(h.b, 'bedroom', 'bedrooms') + '</span>' : '') +
+      (h.m ? '<span>Minimum stay ' + many(h.m, 'day', 'days') + '</span>' : '') +
+      (here ? '' : '<span>About ' + h.km + ' km from ' + esc(placeName) + '</span>') +
+      (h.p ? '<span>From <strong>' + esc((cur[h.u] || (h.u || '') + ' ') + Number(h.p).toLocaleString('en-GB')) + '</strong> ' + (h.per === '4 weeks' ? 'for 4 weeks' : 'a ' + esc(h.per || 'month')) + '</span>' : '') +
+      '</span></a></section>' : '';
+    var own = '<section><h2>Run a space in ' + esc(placeName) + '?</h2><div class="nwe-o"><b>Be the first one listed here</b><span>It\u2019s free, and takes a few minutes.</span>' +
+      '<a class="nwe-b" data-e="list" href="https://nomadmaps.io/?claim&amp;from=' + encodeURIComponent(REGION ? '/region' : '/locations') + '" target="_blank" rel="noopener">List your space</a></div></section>';
+    var two = '<div class="nwe-r' + (h ? '' : ' nwe-one') + '">' + home + own + '</div>';
+    root = document.createElement('div');
+    root.id = 'nwl';
+    root.className = 'nwl nwe';
+    root.innerHTML = '<p class="nwl-note nwl-near"><b>No spaces listed in ' + esc(placeName) + ' yet.</b> ' +
+      (here ? 'There is a coliving home here, and these are good places to work from instead.' : 'These are good places to work from instead.') + '</p>' +
+      (here ? two + cities : cities + two) + '<div class="nwe-g nwe-n4 nwe-ads"></div><div class="nwl-about"></div>';
+    // The page's own partner banners, one card wide, as on other pages.
+    ['ubigi', 'safetywing'].forEach(function (k) {
+      var a = [].filter.call(block.querySelectorAll('a[href*="' + k + '"]'), function (x) { return x.querySelector('img') && !x.closest('.w-condition-invisible'); })[0];
+      if (a) root.querySelector('.nwe-ads').appendChild(tile(k, a));
+    });
+    oldNodes = [].slice.call(host.querySelectorAll(':scope > .filters_container,:scope > .sort_wrapper-container,:scope > .container-14'))
+      .concat([].slice.call(document.querySelectorAll('.location_filters_container')));
+    host.insertBefore(root, host.firstChild);
+    oldNodes.forEach(function (n) { n.setAttribute('data-nwl-old', '1'); });
+    // "A little bit about <place>" keeps its place at the foot, when it has words.
+    var h2 = block.querySelector('h2.h2_header_description'), about = h2 ? (h2.closest('.div-block-182') || h2.parentNode) : null;
+    if (about && about !== block && block.contains(about) && clean(about.textContent).length > clean(h2.textContent).length + 60) {
+      aboutHome = { el: about, parent: about.parentNode, next: about.nextSibling };
+      root.querySelector('.nwl-about').appendChild(about);
+    }
+    document.documentElement.classList.add('nwl-on');
+    widen();
+    window.addEventListener('resize', widen);
+    // A city with no photo kept, or one that is gone: from a space's own page.
+    [].forEach.call(root.querySelectorAll('[data-from]'), function (a) {
+      var u = a.getAttribute('data-from'), im = a.querySelector('img');
+      if (im && !im.__nwe) { im.__nwe = 1; im.addEventListener('error', function () { look(a, u); }); } else look(a, u);
+    });
+    function look(a, u) {
+      if (u) fetch('/coworking/' + u, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+        var m = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(t) || /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i.exec(t);
+        if (m) a.querySelector('.nwe-ph').innerHTML = '<img src="' + esc(m[1].replace(/&amp;/g, '&')) + '" alt="' + esc('A place to work in ' + a.querySelector('b').textContent) + '" decoding="async">';
+      }).catch(function () {});
+    }
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (a) track('location_empty_click', { what: a.getAttribute('data-e') || a.getAttribute('data-pt') || 'other', to: a.getAttribute('data-pt') ? '' : a.getAttribute('href') });
+    });
+    track('location_empty_view', { cities: d.cities.length, coliving: !!h, phone: !wide() });
+  }
+  var EMPTY_CSS = [
+    '.nwe{padding-top:4px}.nwe section{min-width:0;display:flex;flex-direction:column}.nwe .nwl-note{margin:20px 0 24px}',
+    '.nwe h2{font:600 21px/1.3 Roboto,system-ui,sans-serif;color:var(--d);margin:0 0 14px;text-align:left}',
+    '.nwe-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0 0 32px}.nwe-g.nwe-n3{grid-template-columns:repeat(3,minmax(0,1fr))}.nwe-ads:empty{display:none}.nwe-ads{align-items:start}',
+    '.nwe a.nwe-c,.nwe a.nwe-h{color:var(--d);text-decoration:none;border:1px solid var(--b);border-radius:8px;background:#fff;padding:12px;min-width:0;transition:box-shadow .15s ease,border-color .15s ease}',
+    '.nwe a.nwe-c:hover,.nwe a.nwe-h:hover{border-color:#C9CED4;box-shadow:0 6px 20px rgba(31,35,40,.1)}.nwe a.nwe-c:hover b,.nwe a.nwe-h:hover b{color:#FF444F}',
+    '.nwe-c{display:flex;flex-direction:column}.nwe-ph{display:block;border-radius:8px;overflow:hidden;background:#EEF0F2;aspect-ratio:3/2}.nwe-n3 .nwe-ph{aspect-ratio:16/9}.nwe-ph img{display:block;width:100%;height:100%;object-fit:cover}',
+    '.nwe small{font-size:13px;line-height:1.4;color:var(--g)}.nwe-c small{margin-top:10px}.nwe-c b,.nwe-h b,.nwe-o b{font-weight:600;font-size:17px;line-height:1.35;margin:2px 0 4px}.nwe-c span:last-child,.nwe-t>span{font-size:14px;line-height:1.5}',
+    '.nwe-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin:0 0 32px}.nwe-r.nwe-one{grid-template-columns:minmax(0,1fr)}',
+    '.nwe-h{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center;flex:1}.nwe-t{display:flex;flex-direction:column;min-width:0}.nwe-t strong{font-weight:600}',
+    '.nwe-o{flex:1;border:1px solid var(--b);border-radius:8px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-size:15px}.nwe-o span{color:var(--g)}',
+    '.nwe a.nwe-b{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 16px;border:1px solid #D9DCE0;border-radius:8px;background:#fff;color:var(--d);font-weight:500;text-decoration:none}.nwe a.nwe-b:hover{border-color:#FF444F;color:#FF444F}',
+    '@media(max-width:991px){.nwe-g,.nwe-g.nwe-n3{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+    '@media(max-width:767px){.nwe .nwl-note{margin:14px 0 18px}.nwe h2{font-size:18px;margin-bottom:10px}.nwe-g,.nwe-g.nwe-n3{gap:12px;margin-bottom:24px}.nwe a.nwe-c{padding:8px}.nwe-c small{font-size:12px;margin-top:8px}.nwe-c b{font-size:15px;margin:0 0 2px}.nwe-c span:last-child{font-size:12.5px;line-height:1.4}' +
+      '.nwe-r{grid-template-columns:minmax(0,1fr);gap:20px;margin-bottom:24px}.nwe-h{grid-template-columns:112px minmax(0,1fr);gap:12px}.nwe-h .nwe-ph{aspect-ratio:1/1}.nwe-t>span{font-size:13px}.nwe-ads{grid-template-columns:minmax(0,1fr)}.nwe-n3 .nwe-c:last-child{grid-column:1/-1}.nwe-n3 .nwe-c:last-child .nwe-ph{aspect-ratio:2/1}}'
+  ].join('\n');
+
   // A region page holds its spaces 24 at a time over several pages
   // (?xxxx_page=2, 3, ...). Every page is read first, eight at a time,
   // so the list, the counts and the map cover the whole region. Gives
@@ -2281,6 +2383,8 @@
       return;
     }
     if (REGION && !PRE) {
+      // A city with no space listed: places to go instead.
+      if (!document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') && document.querySelector('.global_padding_coworking > .container-14')) { emptyPlace(); return; }
       try { readAll(function (cards) { PRE = cards; start(); }); }
       catch (e) { show(); }
       return;
@@ -2290,7 +2394,7 @@
       Promise.all([rpc('page_area_centre', { p_slug: LOC }), spacesJson()]).then(function (res) {
         var c = res[0], j = res[1];
         var cards = c && typeof c.lat === 'number' && typeof c.lng === 'number' ? nearCards((j && j.spaces) || [], c) : [];
-        if (!cards.length) { show(); return; }
+        if (!cards.length) { emptyPlace(); return; }
         NEAR = c; placeName = c.name || ''; PRE = cards;
         start();
       }).catch(function () { show(); });
