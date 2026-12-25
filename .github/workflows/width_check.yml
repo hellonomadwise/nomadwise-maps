@@ -2,6 +2,10 @@ name: Page width check
 # Read only. Run by hand after a layout change on nomadwise.io.
 on:
   workflow_dispatch:
+    inputs:
+      only: {description: 'Pages, comma separated', default: ''}
+      widths: {description: 'Widths, comma separated', default: ''}
+      pics: {description: 'Pictures to print in the log', default: ''}
 permissions:
   contents: read
 jobs:
@@ -10,7 +14,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - env:
+          ONLY: ${{ inputs.only }}
+          WIDTHS: ${{ inputs.widths }}
+          PICS: ${{ inputs.pics }}
+          BOXES: '1'
+        run: |
           npm i playwright@1.49.1 --no-save 2>&1 | tail -1
           npx playwright install --with-deps chromium 2>&1 | tail -1
           cp scripts/checks/widths.mjs ./w.mjs && node w.mjs

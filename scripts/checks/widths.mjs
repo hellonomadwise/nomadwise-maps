@@ -6,11 +6,16 @@ fs.mkdirSync('shots', { recursive: true });
 const P = {
   listing: '/coworking/thailand-bangkok-linuxx-serviced-offices-emporium', premium: '/coworking/monday',
   cafe: '/coworking/macro-kitchen', region: '/region/bangkok', country: '/country/thailand',
-  location: '/locations/argentina-buenos-aires-palermo', area: '/workspace/office-space-soho-london',
+  location: '/locations/england-london-stratford', bare: '/locations/argentina-buenos-aires-palermo', area: '/workspace/office-space-soho-london',
   coliving: '/coliving', place: '/coliving/barcelona', home: '/coliving/spain-barcelona-casa-pardal',
   cwglobal: '/coworking-global', insurance: '/insurance', front: '/', blog: '/blog', esim: '/blog/best-esims-california' };
+// ONLY="region,bare" and WIDTHS="1440" narrow a run; PICS="1440-region"
+// prints those pictures into the log as text, and BOXES=1 lists wide boxes.
+const env = (k, d) => (process.env[k] ? process.env[k].split(',') : d);
+for (const k of Object.keys(P)) if (!env('ONLY', [k]).includes(k)) delete P[k];
+const PICS = env('PICS', []);
 const b = await chromium.launch();
-for (const w of [1024, 1280, 1440, 1920, 375]) {
+for (const w of env('WIDTHS', ['1024', '1280', '1440', '1920', '375']).map(Number)) {
   const c = await b.newContext({ viewport: { width: w, height: w === 375 ? 812 : 900 }, isMobile: w === 375, hasTouch: w === 375 });
   await c.route('**/*', r => (/posthog|ahrefs|google-analytics|googletagmanager/.test(r.request().url())
     || (r.request().method() !== 'GET' && !/supabase/.test(r.request().url()))) ? r.abort() : r.continue());
@@ -31,6 +36,8 @@ for (const w of [1024, 1280, 1440, 1920, 375]) {
           over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       });
       console.log('RES', w, k, JSON.stringify(m), err.length ? 'ERR ' + err.slice(0, 2).join(' | ') : '');
+      if (process.env.BOXES) console.log('RES', w, k, 'BOXES', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('.w-container')]
+        .filter(e => e.getBoundingClientRect().width > 0 && !e.closest('.nwh,.nwf')).map(e => e.className.replace(/w-layout-blockcontainer |w-container/g, '') + Math.round(e.getBoundingClientRect().left) + '-' + Math.round(e.getBoundingClientRect().right)))));
       await p.screenshot({ path: `shots/${w}-${k}.jpg`, type: 'jpeg', quality: 60 });
       if (w === 1440 && (k === 'region' || k === 'coliving')) {
         const h = p.getByText('Hide map').first();
@@ -42,3 +49,4 @@ for (const w of [1024, 1280, 1440, 1920, 375]) {
   await c.close();
 }
 await b.close();
+for (const n of PICS) if (fs.existsSync(`shots/${n}.jpg`)) console.log(`PIC ${n} ${fs.readFileSync(`shots/${n}.jpg`).toString('base64')}`);
