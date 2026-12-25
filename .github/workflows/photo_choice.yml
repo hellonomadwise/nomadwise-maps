@@ -1,0 +1,22 @@
+name: Photo choice
+# Puts chosen photos on the pages named, and publishes only those entries.
+on:
+  workflow_dispatch:
+    inputs:
+      choice: {description: 'JSON: page address to photo numbers', required: true}
+      dry: {description: '1 only shows what it would do', default: '1'}
+permissions:
+  contents: read
+jobs:
+  choose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          WEBFLOW_API_TOKEN: ${{ secrets.WEBFLOW_API_TOKEN }}
+          CHOICE: ${{ inputs.choice }}
+          DRY: ${{ inputs.dry }}
+        run: pip install -q pillow && python3 scripts/photo_choice.py
