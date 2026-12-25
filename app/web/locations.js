@@ -62,6 +62,13 @@
   }
   if (!ON) { show(); return; }
   window.__nwLoc = true;
+  // An area with no spaces near it keeps the old layout: it gets the
+  // site's one width too (Jonathan, 25 Dec 2026).
+  try {
+    var wst = document.createElement('style');
+    wst.textContent = '@media (min-width:992px){.hero_container,.filters_container,.container-16,.container-14,.container-12{max-width:1152px!important;width:calc(100% - 48px)!important}}';
+    (document.head || document.documentElement).appendChild(wst);
+  } catch (e) {}
 
   var LOC = pm[2].toLowerCase();
   var BASE = 'https://nomadmaps.io/';

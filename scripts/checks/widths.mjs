@@ -49,4 +49,7 @@ for (const w of env('WIDTHS', ['1024', '1280', '1440', '1920', '375']).map(Numbe
   await c.close();
 }
 await b.close();
-for (const n of PICS) if (fs.existsSync(`shots/${n}.jpg`)) console.log(`PIC ${n} ${fs.readFileSync(`shots/${n}.jpg`).toString('base64')}`);
+for (const n of PICS) if (fs.existsSync(`shots/${n}.jpg`)) {
+  const t = fs.readFileSync(`shots/${n}.jpg`).toString('base64');
+  for (let i = 0; i < t.length; i += 4000) console.log(`PIC ${n} ${t.slice(i, i + 4000)}`);
+}
