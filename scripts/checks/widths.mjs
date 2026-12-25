@@ -6,7 +6,7 @@ fs.mkdirSync('shots', { recursive: true });
 const P = {
   listing: '/coworking/thailand-bangkok-linuxx-serviced-offices-emporium', premium: '/coworking/monday',
   cafe: '/coworking/macro-kitchen', region: '/region/bangkok', country: '/country/thailand',
-  location: '/locations/england-london-stratford', bare: '/locations/argentina-buenos-aires-palermo', area: '/workspace/office-space-soho-london',
+  location: '/locations/england-london-stratford', bare: '/locations/argentina-buenos-aires-palermo', city0: '/region/japan-osaka', city1: '/region/argentina-buenos-aires', area: '/workspace/office-space-soho-london',
   coliving: '/coliving', place: '/coliving/barcelona', home: '/coliving/spain-barcelona-casa-pardal',
   cwglobal: '/coworking-global', insurance: '/insurance', front: '/', blog: '/blog', esim: '/blog/best-esims-california' };
 // ONLY="region,bare" and WIDTHS="1440" narrow a run; PICS="1440-region"
