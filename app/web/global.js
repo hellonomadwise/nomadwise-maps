@@ -368,3 +368,62 @@
 
   track('cg_view', { version: '2026-11-redesign', cities: cities.length, countries: lands.length, spaces: total });
 })();
+
+// ---- The home page's coliving row and box (Jonathan, 25 Dec 2026) ----
+// Under Featured spaces: seven homes, each in another place, in the same
+// cards, with the price shown on their own page. And a Coliving box beside
+// Places to work. Both come from coliving_front() (migration 450); without
+// an answer the page stays as it was. Clicks go out with the page's own
+// home_click (section coliving, or offer for the box).
+(function () {
+  if (location.pathname !== '/') return;
+  var URL_ = '__NW_SUPABASE_URL__', KEY = '__NW_SUPABASE_KEY__';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function track(ev, p) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(ev, p || {}); } catch (e) {} }
+  function cash(n, c) { return ({ EUR: '\u20ac', GBP: '\u00a3', USD: 'US$' }[c] || (c || '') + ' ') + Number(n).toLocaleString('en-GB', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
+  function per(u) { return u === '4 weeks' ? ' for 4 weeks' : ' a ' + (u || 'month'); }
+  function icon(d, w) { return '<svg width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  function card(h, i) {
+    var area = h.l && h.l !== h.g ? '<div data-hf="area">' + esc(h.l) + '</div>' : '';
+    return '<div role="listitem" class="w-dyn-item"><a data-hf="card" data-pos="' + (i + 1) + '" href="/coliving/' + esc(h.s) + '">' +
+      '<img data-hf="img" loading="lazy" decoding="async" src="' + esc(String(h.ph).replace(/\/fit\/w_\d+,h_\d+/, '/fit/w_800,h_600')) + '" alt="' + esc(h.n) + '">' +
+      '<div data-hf="body"><div data-hf="name">' + esc(h.n) + '</div><div data-hf="where">' + area + '<div data-hf="city">' + esc(h.g) + '</div></div>' +
+      '<div data-hf="facts"><div><b>From ' + esc(cash(h.p, h.c)) + per(h.u) + '</b></div></div></div></a></div>';
+  }
+  function show(d) {
+    var spaces = document.querySelector('[data-cg=page] section[data-hf=featured]');
+    if (!d || !d.homes || d.homes.length < 5 || !spaces || document.querySelector('[data-nwh=coliving]')) return;
+    var s = document.createElement('section');
+    s.setAttribute('data-hf', 'featured'); s.setAttribute('data-nwh', 'coliving');
+    s.innerHTML = '<div data-hf="head"><h2>Coliving homes</h2><div class="hf-right"><a data-hf="all" href="/coliving">See all coliving</a>' +
+      '<button type="button" class="hf-arr" aria-label="Previous homes">' + icon('M15 18l-6-6 6-6', 18) + '</button>' +
+      '<button type="button" class="hf-arr" aria-label="More homes">' + icon('M9 18l6-6-6-6', 18) + '</button></div></div>' +
+      '<div class="w-dyn-list"><div role="list" class="w-dyn-items">' + d.homes.map(card).join('') + '</div></div>';
+    spaces.parentNode.insertBefore(s, spaces.nextSibling);
+    var row = s.querySelector('.w-dyn-items'), b = s.querySelectorAll('.hf-arr');
+    function edges() { b[0].disabled = row.scrollLeft < 8; b[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; }
+    [-1, 1].forEach(function (dir, i) {
+      b[i].addEventListener('click', function () { row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: 'smooth' }); track('home_coliving_arrow', { direction: dir < 0 ? 'back' : 'next' }); });
+    });
+    row.addEventListener('scroll', edges, { passive: true }); edges();
+
+    var grid = document.querySelector('[data-cg=page] .hf-offer .hf-grid');
+    if (grid && grid.children.length === 3) {
+      var st = document.createElement('style');
+      st.textContent = '@media (min-width:768px){[data-cg=page] .hf-grid.hf-four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1100px){[data-cg=page] .hf-grid.hf-four{grid-template-columns:repeat(4,minmax(0,1fr))}}';
+      document.head.appendChild(st);
+      var x = document.createElement('div'), old = grid.children[0].querySelector('svg');
+      x.className = 'hf-box';
+      x.innerHTML = icon('M3 11l9-8 9 8M5 9.5V20h14V9.5M10 20v-6h4v6', 26) + '<h3>Coliving</h3><p>' + d.total + ' homes for remote workers in ' + d.countries + ' countries, with rooms and prices. Ask about your dates for free.</p><div class="hf-links"><a href="/coliving">Find a home</a></div>';
+      if (old) ['width', 'height', 'stroke-width'].forEach(function (k) { if (old.getAttribute(k)) x.firstChild.setAttribute(k, old.getAttribute(k)); });
+      grid.classList.add('hf-four');
+      grid.insertBefore(x, grid.children[1]);
+    }
+  }
+  function go() {
+    fetch(URL_ + '/rest/v1/rpc/coliving_front', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(show).catch(function () {});
+  }
+  // After the page's own script, which reads the Featured cards at this moment.
+  if (document.readyState === 'complete') go(); else document.addEventListener('DOMContentLoaded', go);
+})();
