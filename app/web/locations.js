@@ -1305,11 +1305,10 @@
     ' .nwl-mini .nwl-pn{display:none}',
     '}',
     '@media (min-width:600px) and (max-width:991px){.nwl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}',
-    // The same width as the listing pages (/coworking/, prices.js): on a
-    // laptop the page, its heading and the menu open up to 1320px; other
-    // screens keep the site's own width. The heading, breadcrumb and
-    // cards line up with the logo, as they do there.
-    '@media (min-width:1200px) and (max-width:1919px){html.nwl-on .hero_container,html.nwl-on .coworking_hero_container,html.nwl-on .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px))!important;width:100%}}',
+    // One width for the whole site (Jonathan, 25 Dec 2026): the page
+    // starts and ends where the header and footer do, 1152px at most
+    // with 24px each side. The same in prices.js and coliving-dir.js.
+    '@media (min-width:992px){html.nwl-on .hero_container,html.nwl-on .coworking_hero_container{max-width:1152px!important;width:calc(100% - 48px)!important}}',
     // The heading and its line sit on the left, above the chips.
     // Region pages use the same heading block under other class names
     // (hero_section_coworking, page_padding_coworking, an h2 line).

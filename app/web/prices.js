@@ -40,6 +40,13 @@
   var FRAMED = false;
   try { FRAMED = window.top !== window.self; } catch (e) { FRAMED = true; }
   if (!m && !AREA) return;
+  // Area pages start and end where the header and footer do, like every
+  // other page (Jonathan, 25 Dec 2026). The template says 1160px.
+  if (AREA) {
+    var ast = document.createElement('style');
+    ast.textContent = '[data-aw=wrap]{max-width:1200px!important}';
+    (document.head || document.documentElement).appendChild(ast);
+  }
   window.__nwPrices = true;
   var SLUG = m ? m[1].toLowerCase() : '';
   var AREA_PIC = '', AREA_BTN = null;
@@ -2349,10 +2356,7 @@
   if (PREVIEW && SLUG && !AREA && !FRAMED) {
     try {
       var pst = document.createElement('style');
-      // The menu bar takes its listing-page width at once too, so it does
-      // not jump from the old width to the new (Jonathan, 26 Nov 2026).
-      pst.textContent = '.card_template_padding{transition:opacity .15s ease}html.nwv2-pre .card_template_padding{opacity:0;transition:none}' +
-        '@media (min-width:1200px) and (max-width:1919px){html.nwv2-w .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px)) !important;width:100%}}';
+      pst.textContent = '.card_template_padding{transition:opacity .15s ease}html.nwv2-pre .card_template_padding{opacity:0;transition:none}';
       document.documentElement.classList.add('nwv2-w');
       (document.head || document.documentElement).appendChild(pst);
       document.documentElement.classList.add('nwv2-pre');
@@ -2806,10 +2810,12 @@
       '.nwv2-cafe .nwv2-mapfoot:not(:has(span)){display:none}',
       // On a phone the rating and hours sit just above in the fact lines.
       '@media (max-width:991px){.nwv2-cafebox .nwv2-cl{display:none}}',
-      // Laptops: the listing page, its breadcrumb and the menu open up
-      // to 1320px so the photos have room. Larger screens already go to
-      // 1440px. Listing pages only; article pages are untouched.
-      '@media (min-width:1200px) and (max-width:1919px){.nwv2-wide .container_coworking,.nwv2-wide .listing-wrapper,.nwv2-wide .container-31,.nwv2-wide .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px)) !important;width:100%}}'
+      // One width for the whole site (Jonathan, 25 Dec 2026): the page
+      // starts and ends where the header and footer do, 1152px at most
+      // with 24px each side. The listing's own parts sit 6px inside
+      // their box, so the box is 6px wider on each side. The same width
+      // is in locations.js and coliving-dir.js. Article pages untouched.
+      '@media (min-width:992px){.nwv2-wide .container_coworking,.nwv2-wide .container-31{max-width:1164px !important;width:calc(100% - 36px) !important}.nwv2-wide .container_coworking .container-listings,.nwv2-wide .listing-wrapper{max-width:none !important;width:100% !important}}'
     ].join('\n');
     document.head.appendChild(st);
   }

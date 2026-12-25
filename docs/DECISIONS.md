@@ -7577,3 +7577,12 @@ Jonathan: "i want there to be consistency with the structures of region pages an
 ## 24 Dec 2026: past 100 coliving homes, and Outsite read again every week (migration 440)
 
 Jonathan: "all of the colivings that are within the control centre to be approved, these are for you to work through, and to only decide once you have high confidence." Each home was read on its own website and every photo looked at by eye before it was approved. Left out: homes with no price for a private room, rooms under 7 square metres, and homes under 4.0 on Google. 26 are Outsite houses that anyone can book; the ones for Outsite members only are not listed. Outsite writes each home as a plain page for readers (outsite.co/locations/<home>.md), so scripts/coliving_outsite.py reads five a morning from coliving_refresh.py, puts prices right and adds what changed to the Monday email. The other homes have no reader yet.
+
+## One page width for the whole site (25 Dec 2026)
+
+Jonathan: every page should be as wide as the header and footer. From
+992px up, city, country, area, listing, coliving and /workspace pages
+start and end where the header's logo and menu do: 1152px at most, 24px
+each side. The numbers are in prices.js, locations.js and
+coliving-dir.js. This replaces the 1320px laptop width of Nov and Dec.
+Blog pages are not touched.
