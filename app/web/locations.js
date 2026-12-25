@@ -60,6 +60,14 @@
   function show() {
     try { clearTimeout(window.__nwlPre); document.documentElement.classList.remove('nwl-pre'); } catch (e) {}
   }
+  // An area page that was made twice: visitors go on to the right one.
+  // Spinningfields is in Manchester (Jonathan, 25 Dec 2026). To be taken
+  // over by a redirect in Webflow at some later publish.
+  var MOVED = { 'england-london-spinningfields': 'england-manchester-spinningfields' };
+  if (/^\/locations\//i.test(location.pathname) && MOVED[pm[2].toLowerCase()]) {
+    location.replace('/locations/' + MOVED[pm[2].toLowerCase()]);
+    return;
+  }
   if (!ON) { show(); return; }
   window.__nwLoc = true;
   // An area with no spaces near it keeps the old layout: it gets the

@@ -1,0 +1,19 @@
+name: Photo sheet
+# Read only. Shows the photo choices of some spaces side by side.
+on:
+  workflow_dispatch:
+    inputs:
+      spaces: {description: 'Part of the page address', required: true}
+permissions:
+  contents: read
+jobs:
+  sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SPACES: ${{ inputs.spaces }}
+        run: pip install -q pillow && python3 scripts/checks/photo_sheet.py
