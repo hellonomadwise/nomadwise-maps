@@ -28,6 +28,21 @@
  *
  * The build fills in the two values below (scripts/export_map.py).
  */
+/* /coliving used to send people to the home page, for good (a 301), and a
+ * browser keeps that: whoever had been there before 24 Dec 2026 still landed
+ * on the home page (Jonathan, 25 Dec 2026). Looks only in the browser's own
+ * memory, so nobody else loads anything, and has it forget the old answer.
+ * Can go in 2028.
+ */
+(function () {
+  try {
+    if (window.top !== window.self || !window.fetch || !/(^|\.)nomadwise\.io$/.test(location.hostname)) return;
+    fetch('/coliving', { cache: 'only-if-cached', mode: 'same-origin', redirect: 'manual' }).then(function (r) {
+      if (r.type === 'opaqueredirect') return fetch('/coliving', { cache: 'reload' });
+    }).catch(function () {});
+  } catch (e) {}
+})();
+
 /* The new /insurance page (web/insurance.js). LIVE for everyone since
  * 18 Dec 2026 (Jonathan: "can we put it live"). ?ins=0 shows the old page
  * for that browser tab, ?ins=1 switches back. To turn the new page off for
