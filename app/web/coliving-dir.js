@@ -161,13 +161,42 @@
     var b = !more ? '' : FRONT ? '<button type="button" class="nwl-ach nwcd-all" aria-haspopup="dialog">' + ico(I.search) + 'Find a place</button>' : '<button type="button" class="nwl-ach nwl-amore">+' + (l.length - AM) + ' more</button>';
     return wide() ? x + top.map(chip).join('') + b : b + x + top.map(chip).join('');
   }
+  var AREA = null, PARTS = {
+    Europe: 'albania andorra austria belgium bosnia and herzegovina bulgaria croatia cyprus czech republic czechia denmark england estonia finland france georgia germany greece hungary iceland ireland italy kosovo latvia lithuania luxembourg malta moldova montenegro netherlands north macedonia northern ireland norway poland portugal romania scotland serbia slovakia slovenia spain sweden switzerland turkey ukraine united kingdom wales',
+    Asia: 'armenia bangladesh cambodia china hong kong india indonesia japan kazakhstan kyrgyzstan laos macau malaysia maldives mongolia nepal pakistan philippines singapore south korea sri lanka taiwan thailand uzbekistan vietnam',
+    Americas: 'argentina barbados belize bolivia brazil canada chile colombia costa rica cuba curacao dominican republic ecuador el salvador guatemala honduras jamaica mexico nicaragua panama paraguay peru puerto rico trinidad and tobago united states uruguay venezuela',
+    Africa: 'algeria botswana cape verde egypt ethiopia ghana kenya madagascar mauritius morocco mozambique namibia nigeria rwanda senegal seychelles south africa tanzania tunisia uganda zambia zimbabwe',
+    'Middle East': 'bahrain israel jordan kuwait lebanon oman qatar saudi arabia united arab emirates',
+    Oceania: 'australia fiji french polynesia new zealand'
+  };
+  function part(c) { c = ' ' + fold(c) + ' '; return Object.keys(PARTS).filter(function (a) { return (' ' + PARTS[a] + ' ').indexOf(c) >= 0; })[0] || 'Elsewhere'; }
   function panel() {
-    var q = fold($('pq').value.trim()), g = {}, n = 0;
-    counts().forEach(function (p) { if (q && fold(p.n + ' ' + p.c).indexOf(q) < 0) return; (g[p.c] = g[p.c] || []).push(p); n++; });
-    $('pl').innerHTML = n ? Object.keys(g).sort().map(function (c) { return '<div class="nwcd-pc"><h3>' + esc(c) + '</h3>' + g[c].sort(function (a, b) { return a.n < b.n ? -1 : 1; }).map(function (p) { return '<button type="button" class="nwcd-pb' + (S.loc === p.k ? ' on' : '') + '" data-p="' + esc(p.k) + '">' + esc(p.n) + ' <i>' + p.x + '</i></button>'; }).join('') + '</div>'; }).join('')
-      : '<p class="nwcd-pn">No coliving there yet. Try a country or a place nearby.</p>';
+    // By part of the world, a row for each country, most homes first
+    // (Jonathan, 25 Dec 2026). A search looks everywhere.
+    var q = fold($('pq').value.trim()), g = {}, w = {}, n = 0, cs = {}, t = '';
+    Object.keys(PL).forEach(function (k) { if (PL[k].lv === 'c') cs[PL[k].n] = PL[k]; });
+    counts().forEach(function (p) {
+      var a = part(p.c); n += p.x; w[a] = (w[a] || 0) + p.x;
+      if (S.loc !== null && (S.loc === p.k || (cs[p.c] && cs[p.c].s === S.loc))) t = a;
+      (g[p.c] = g[p.c] || { c: p.c, w: a, x: 0, l: [] }).l.push(p); g[p.c].x += p.x;
+    });
+    var ws = Object.keys(w).sort(function (a, b) { return w[b] - w[a]; });
+    if (AREA === null) AREA = t || ws[0];
+    var on = q ? '' : AREA;
+    var rows = Object.keys(g).map(function (c) { return g[c]; }).filter(function (r) {
+      if (!q) return !on || r.w === on;
+      if (fold(r.c).indexOf(q) < 0) r.l = r.l.filter(function (p) { return fold(p.n).indexOf(q) >= 0; });
+      return r.l.length;
+    }).sort(function (a, b) { return b.x - a.x || (a.c < b.c ? -1 : 1); });
+    function btn(k, h, c) { return '<button type="button" class="nwcd-pb' + (c || '') + (S.loc === k ? ' on' : '') + '" data-p="' + esc(k) + '">' + h + '</button>'; }
+    $('pl').innerHTML = '<div class="nwcd-pw" role="group" aria-label="Part of the world">' + [''].concat(ws).map(function (a) {
+      return '<button type="button" class="nwl-ach' + (on === a ? ' on' : '') + '" data-w="' + esc(a) + '" aria-pressed="' + (on === a) + '">' + (a || 'All') + ' <i>' + (a ? w[a] : n) + '</i></button>';
+    }).join('') + '</div>' + (rows.length ? rows.map(function (r) {
+      var c = cs[r.c], h = (c && c.f ? '<img class="nwcd-fl" src="' + esc(c.f) + '" alt="" width="20" height="15">' : '<span class="nwcd-fl"></span>') + '<span>' + esc(r.c) + ' <i>' + r.x + '</i></span>';
+      return '<div class="nwcd-pc">' + (c ? btn(c.s, h, ' nwcd-pt') : '<div class="nwcd-pt">' + h + '</div>') + '<div class="nwcd-ps">' + r.l.map(function (p) { return btn(p.k, esc(p.n) + ' <i>' + p.x + '</i>'); }).join('') + '</div></div>';
+    }).join('') : '<p class="nwcd-pn">No coliving there yet. Try a country or a place nearby.</p>');
   }
-  function openPanel(o) { if ($('pp').hidden === !o) return; $('pp').hidden = !o; H.classList.toggle('nwcd-lock', o && !wide()); if (o) { $('pq').value = ''; panel(); if (wide()) $('pq').focus(); track('coliving_dir_places_open'); } }
+  function openPanel(o) { if ($('pp').hidden === !o) return; $('pp').hidden = !o; H.classList.toggle('nwcd-lock', o && !wide()); if (o) { AREA = null; $('pq').value = ''; panel(); if (wide()) $('pq').focus(); track('coliving_dir_places_open'); } }
 
   // ---------------------------------------------------------------- draw
   var AD = null;
@@ -350,6 +379,7 @@
       if (b = t.closest('.nwl-chip')) { var k = b.getAttribute('data-k'); if (S.chips[k]) delete S.chips[k]; else S.chips[k] = 1; shownN = PAGE; track('coliving_dir_filter', { filter: k, on: !!S.chips[k] }); return draw(true); }
       var sw = D.querySelector('.nwcd-sm'); if (sw) { var o_ = t.closest('.nwcd-sw button') ? sw.hidden : false; sw.hidden = !o_; sw.previousSibling.setAttribute('aria-expanded', o_ ? 'true' : 'false'); if (o_) return track('coliving_dir_switcher', { level: LV }); }
       if (t.closest('.nwcd-all')) return openPanel($('pp').hidden);
+      if (b = t.closest('[data-w]')) { AREA = b.getAttribute('data-w'); $('pq').value = ''; panel(); $('pl').scrollTop = 0; b = $('pl').querySelector('[data-w="' + AREA + '"]'); if (b) b.focus(); return track('coliving_dir_places_area', { area: AREA || 'All' }); }
       if (b = t.closest('.nwcd-pb')) { pick(b.getAttribute('data-p')); return openPanel(false); }
       if (t.closest('#nwcd-px') || (!$('pp').hidden && !t.closest('#nwcd-pp'))) openPanel(false);
       if (t.closest('.nwl-amore')) { opened = !opened; return draw(false); }
@@ -368,6 +398,7 @@
     function fromHash() { var k = (location.hash || '').slice(1).toLowerCase(); if (FRONT && PL[k] && S.loc !== k) { S.loc = k; draw(true); } }
     window.addEventListener('hashchange', fromHash);
     $('pq').oninput = panel;
+    $('pq').onkeydown = function (e) { if (e.key !== 'Enter' || !this.value.trim()) return; var l = $('pl').querySelectorAll('.nwcd-pc .nwcd-pb'), q = fold(this.value.trim()), b = [].filter.call(l, function (x) { return fold(x.textContent).replace(/\s*\d+$/, '').trim() === q; })[0] || (l.length ? l[l[0].classList.contains('nwcd-pt') && l.length === 2 ? 1 : 0] : null); if (b) b.click(); };
     D.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; openPanel(false); var sw = D.querySelector('.nwcd-sm'); if (sw) sw.hidden = true; $('capp').hidden = true; if (!$('sheet').hidden) shut(); });
     r.oninput = function () { S.cap = +this.value >= HI ? null : +this.value; shownN = PAGE; $('capv').textContent = S.cap === null ? 'Any price' : cash(S.cap, CUR); clearTimeout(busyT); busyT = setTimeout(function () { draw(false); }, 120); };
     r.onchange = function () { clearTimeout(busyT); draw(true); track('coliving_dir_filter', { filter: 'price', value: S.cap }); };
@@ -582,14 +613,15 @@
     ".nwcd-ad{position:relative;display:block;border-radius:8px;overflow:hidden;background:#0B0B0B;align-self:stretch}.nwcd-ad img{display:block;width:100%;height:100%;object-fit:cover}.nwcd-ad span{position:absolute;right:12px;top:12px;font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;background:rgba(11,11,11,.6);color:#fff}",
     ".nwcd .nwl-lab b{cursor:pointer}.nwl-hpop .nwl-type{margin-top:0}",
     ".nwcd-all{border-color:#2C2C2C!important}.nwcd-all .nwl-i{width:14px;height:14px}",
-    ".nwcd-pp{position:absolute;z-index:70;left:0;right:0;top:52px;background:#fff;border:1px solid #E3E5E8;border-radius:8px;box-shadow:0 12px 36px rgba(31,35,40,.2);display:flex;flex-direction:column;max-height:min(520px,calc(100vh - 190px))}",
+    ".nwcd-pp{position:absolute;z-index:70;left:0;right:0;top:52px;background:#fff;border:1px solid #E3E5E8;border-radius:8px;box-shadow:0 12px 36px rgba(31,35,40,.2);display:flex;flex-direction:column;max-height:min(600px,calc(100vh - 180px))}",
     ".nwcd-ph{display:flex;gap:8px;padding:14px;border-bottom:1px solid #E3E5E8}.nwcd-ph .nwl-qw{flex:1}.nwcd-ph .nwl-q{width:100%!important;font-size:16px}",
-    ".nwcd-pl{overflow:auto;padding:6px 18px 18px;columns:5 180px;column-gap:28px}.nwcd-pc{break-inside:avoid;padding-top:12px}.nwcd-pc h3{margin:0 0 2px;font:500 13px/1.4 Roboto,system-ui,sans-serif;color:#5B6470}",
-    ".nwcd-pb{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px;margin:0 -8px;border-radius:8px;font:500 15px/1.35 Roboto,system-ui,sans-serif;color:#2C2C2C;cursor:pointer}.nwcd-pb i{font-style:normal;font-weight:400;color:#5B6470;font-size:13px}.nwcd-pb:hover{color:#FF444F}.nwcd-pb.on{background:#FFF1F2}.nwcd-pn{column-span:all;color:#5B6470;font-size:15px}",
+    ".nwcd-pl{overflow:auto;padding:14px 18px 12px}.nwcd-pw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.nwcd-pc{display:flex;gap:16px;padding:5px 0;border-top:1px solid #F0F1F3}.nwcd-pw+.nwcd-pc{border-top:0}.nwcd-ps{display:flex;flex-wrap:wrap;gap:0 6px;min-width:0}",
+    ".nwcd-pb{text-align:left;border:0;background:none;padding:4px 8px;border-radius:8px;font:500 15px/1.4 Roboto,system-ui,sans-serif;color:#2C2C2C;cursor:pointer}.nwcd-pb i,.nwcd-pt i{font-style:normal;font-weight:400;color:#5B6470;font-size:13px}.nwcd-pb:hover{color:#FF444F}.nwcd-pb.on{background:#FFF1F2}.nwcd-pn{margin:12px 0;color:#5B6470;font-size:15px}",
+    ".nwcd-pt{display:flex;align-items:center;align-self:flex-start;gap:10px;flex:none;width:190px;margin-left:-8px;padding:4px 8px;font:700 15px/1.4 Roboto,system-ui,sans-serif;color:#2C2C2C}.nwcd-pt .nwcd-fl{flex:none;width:20px;height:15px;margin:0}",
     ".nwcd input[type=search]::-webkit-search-cancel-button{display:none}",
     ".nwcd-lock,.nwcd-lock body{overflow:hidden}",
     "@media(max-width:991px){.nwcd-w{max-width:none;margin:0 16px;padding:12px 0 14px}.nwcd-hero{margin-bottom:12px}.nwcd-bc{margin-bottom:6px}.nwcd-hero .nwcd-h1{font-size:20px}.nwcd-hero .nwcd-sub{font-size:14px}.nwl.nwcd{max-width:100vw}.nwcd-row4{display:flex;overflow-x:auto;gap:12px;margin-right:-16px;padding-right:16px;scrollbar-width:none}.nwcd-row4>*{flex:0 0 250px}.nwcd-ad img{aspect-ratio:4/5;height:auto}",
-    ".nwcd-pp{position:fixed;inset:0;top:0;border:0;border-radius:0;max-height:none;z-index:2147483000}.nwcd-pl{columns:auto;flex:1}.nwcd-pb{padding:11px 8px}.nwcd-pc{border-bottom:1px solid #F0F1F3;padding-bottom:6px}}",
+    ".nwcd-pp{position:fixed;inset:0;top:0;border:0;border-radius:0;max-height:none;z-index:2147483000}.nwcd-pl{flex:1;padding:12px 16px 24px}.nwcd-pw{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 6px;padding:0 16px;scrollbar-width:none}.nwcd-pw::-webkit-scrollbar{display:none}.nwcd-pw .nwl-ach{flex:none}.nwcd-pc{display:block;padding:6px 0}.nwcd-pt{width:auto;padding:9px 8px;font-size:16px}.nwcd-ps{padding-left:22px;gap:0 4px}.nwcd-pb{padding:9px 8px;font-size:16px}}",
     "@media(min-width:600px) and (max-width:991px){.nwcd-hero .nwcd-h1{font-size:28px}}",
     "@media(max-width:767px){.nwcd-hero{margin-top:69px}.nwcd-bc .nwcd-far{display:none}.nwcd-sw button{white-space:nowrap}}"
   ].join("\n");
