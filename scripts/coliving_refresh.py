@@ -211,7 +211,9 @@ def main():
             raw = f.read()
         return json.loads(raw) if raw else None
 
-    homes = sb('coliving_homes?source_name=eq.haaus.eu&select=venue_id,venues(name)')
+    # (a home points at venues twice since migration 440, its own page and
+    # its coworking page, so say which: without it the answer is error 300)
+    homes = sb('coliving_homes?source_name=eq.haaus.eu&select=venue_id,venues!venue_id(name)')
     name = {h['venue_id']: (h.get('venues') or {}).get('name') or 'Home' for h in homes}
     every = [r for r in sb('coliving_rooms?select=id,venue_id,ref,name,price,size_m2,free_from,'
                            'status,source_url,checked_at,owner_set_at&order=checked_at,ref&limit=1000')

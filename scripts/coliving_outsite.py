@@ -80,7 +80,7 @@ def compare(rooms, page):
 def run(sb, get, now, dry):
     """Reads today's homes. Gives back (rows, look) for the week's email."""
     homes = sb('coliving_homes?source_name=eq.outsite.co&select=venue_id,checked_on,'
-               'venues(name,website)&order=checked_on.asc.nullsfirst,venue_id&limit=%d' % HOMES_A_DAY) or []
+               'venues!venue_id(name,website)&order=checked_on.asc.nullsfirst,venue_id&limit=%d' % HOMES_A_DAY) or []
     rows, look = [], []
     for h in homes:
         v = h.get('venues') or {}
