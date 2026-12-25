@@ -7,7 +7,7 @@ const P = {
   listing: '/coworking/thailand-bangkok-linuxx-serviced-offices-emporium', premium: '/coworking/monday',
   cafe: '/coworking/macro-kitchen', region: '/region/bangkok', country: '/country/thailand',
   location: '/locations/england-london-stratford', bare: '/locations/argentina-buenos-aires-palermo', city0: '/region/japan-osaka', city1: '/region/argentina-buenos-aires', city2: '/region/united-states-california-los-angeles', city3: '/region/ireland-dublin', city4: '/region/australia-brisbane', city5: '/region/vietnam-hoi-an', city6: '/region/mexico-cancun', city7: '/region/india-goa-anjuna', moved: '/locations/england-london-spinningfields', ph0: '/coworking/colombia-bogota-wework-chico-norte', ph1: '/coworking/colombia-bogota-wework-calle-127', ph2: '/coworking/colombia-medellin-wework-av-las-palmas', ph3: '/coworking/colombia-bogota-wework-cl-81-11-08', ph4: '/coworking/colombia-bogota-wework-calle-100', area: '/workspace/office-space-soho-london',
-  coliving: '/coliving', place: '/coliving/barcelona', home: '/coliving/spain-barcelona-casa-pardal',
+  coliving: '/coliving', place: '/coliving/barcelona', bali: '/coliving/bali', tanaga: '/coliving/indonesia-bali-tanaga-coliving', bustle: '/coliving/indonesia-bali-bustle-base', home: '/coliving/spain-barcelona-casa-pardal',
   cwglobal: '/coworking-global', insurance: '/insurance', front: '/', blog: '/blog', esim: '/blog/best-esims-california' };
 // ONLY="region,bare" and WIDTHS="1440" narrow a run; PICS="1440-region"
 // prints those pictures into the log as text, and BOXES=1 lists wide boxes.
