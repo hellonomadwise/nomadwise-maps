@@ -64,6 +64,9 @@ for slug, nums in json.loads(os.environ['CHOICE']).items():
         wf(f"/v2/collections/{IMAGES_ID}/items/{img['id']}", 'PATCH', {'fieldData': new})
         if img.get('lastPublished') and not img.get('isDraft'):
             wf(f'/v2/collections/{IMAGES_ID}/items/publish', 'POST', {'itemIds': [img['id']]})
+            # The page itself redraws only when the listing is published too.
+            if item.get('lastPublished') and not item.get('isDraft'):
+                wf(f'/v2/collections/{COLLECTION_ID}/items/publish', 'POST', {'itemIds': [item['id']]})
         sb('venues?id=eq.' + v['id'], 'PATCH', {'website_photos': urls})
         print('RES', slug, 'done', len(urls), '|', caption)
     except Exception as e:  # noqa: BLE001
