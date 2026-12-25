@@ -41,6 +41,8 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           WEBFLOW_API_TOKEN: ${{ secrets.WEBFLOW_API_TOKEN }}
+          # Seconds to wait for its turn; the website push waits longer.
+          HOMES_WAIT: '120'
         run: |
           python3 scripts/webflow_homes.py
       # Photos 6 to 10 of a page (migration 439).

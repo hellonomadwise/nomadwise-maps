@@ -67,7 +67,61 @@ def sb(path, method='GET', body=None):
                  'Prefer': 'return=minimal' if method == 'PATCH' else 'return=representation'}, method, body)
 
 
+# One at a time (25 Dec 2026). Website push and Website publish each have
+# their own queue on GitHub, so both ran this at once on 24 Dec and made 31
+# homes twice, the second copy at an address like ...-19f64. The lock is a
+# row in sync_settings that runs out by itself if a run is stopped.
+LOCK, LEASE = 'coliving_homes_lock', 360
+_lock = {'mine': False, 'at': 0.0}
+
+
+def stamp(plus=0):
+    t = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=plus)
+    return t.strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def set_lock(until, only_if=''):
+    return call(f'{SUPABASE_URL}/rest/v1/sync_settings?key=eq.{LOCK}{only_if}&select=key',
+                {'apikey': SERVICE_KEY, 'Authorization': f'Bearer {SERVICE_KEY}',
+                 'Prefer': 'return=representation'}, 'PATCH', {'value': {'until': until}})
+
+
+def take_turn():
+    """True once no other run is writing coliving pages. The database lets
+    only one run through: the row changes only when the last turn is over."""
+    end = time.time() + float(os.environ.get('HOMES_WAIT') or 600)
+    while True:
+        if set_lock(stamp(LEASE), f'&value->>until=lt.{stamp()}'):
+            _lock.update(mine=True, at=time.time())
+            return True
+        if time.time() > end:
+            return False
+        time.sleep(10)
+
+
+def keep_turn():
+    if _lock['mine'] and time.time() - _lock['at'] > 60:
+        _lock['at'] = time.time()
+        set_lock(stamp(LEASE))
+
+
+def make(f, draft):
+    """A new page, or the one already at this address: never a second."""
+    data = {k: x for k, x in f.items() if x is not None}
+    there = (wf(f"/collections/{HOMES}/items?slug={f['slug']}&limit=1") or {}).get('items') or []
+    if there:
+        wf(f"/collections/{HOMES}/items/{there[0]['id']}", 'PATCH',
+           {'isDraft': draft, 'isArchived': False, 'fieldData': f})
+        return there[0]['id']
+    item = (wf(f'/collections/{HOMES}/items', 'POST',
+               {'isDraft': draft, 'isArchived': False, 'fieldData': data}) or {}).get('id')
+    if not item:
+        raise RuntimeError('Webflow gave no id')
+    return item
+
+
 def wf(path, method='GET', body=None):
+    keep_turn()
     time.sleep(0.6)     # well under Webflow's limit a minute
     return call('https://api.webflow.com/v2' + path,
                 {'Authorization': f'Bearer {TOKEN}', 'accept': 'application/json'}, method, body)
@@ -237,10 +291,7 @@ def place_pages(shots):
                 if item:
                     wf(f'/collections/{HOMES}/items/{item}', 'PATCH', {'fieldData': f})
                 else:
-                    item = (wf(f'/collections/{HOMES}/items', 'POST',
-                               {'isDraft': False, 'isArchived': False, 'fieldData': f}) or {}).get('id')
-                    if not item:
-                        raise RuntimeError('Webflow gave no id')
+                    item = make(f, False)
                 sb(f"coliving_places?id=eq.{p['id']}", 'PATCH', {'webflow_item_id': item, 'webflow_hash': h})
                 report['places'].append(where)
                 wrote = True
@@ -305,6 +356,7 @@ def keep_photos(shots, limit=150):
                 out.append(u)
                 continue
             left[0] -= 1
+            keep_turn()
             before = len(shots.log)
             link = shots.convert(u, hint)
             fact = shots.log[before] if len(shots.log) > before else {}
@@ -356,7 +408,16 @@ def main():
     if not setting:
         print('webflow homes: waiting for migration 431')
         return 0
-    live = (setting[0]['value'] or {}).get('live') is True
+    if not take_turn():
+        print('webflow homes: another run is writing these pages, left to it')
+        return 0
+    try:
+        return write_pages((setting[0]['value'] or {}).get('live') is True)
+    finally:
+        set_lock(stamp())
+
+
+def write_pages(live):
     places = {}
     try:
         sb('rpc/coliving_places_fill', 'POST', {})
@@ -410,11 +471,7 @@ def main():
                                        if n <= len(urls) else None)
             wrote = False
             if not item:
-                item = (wf(f'/collections/{HOMES}/items', 'POST',
-                           {'isDraft': v['website_status'] != 'released', 'isArchived': False,
-                            'fieldData': {k: x for k, x in f.items() if x is not None}}) or {}).get('id')
-                if not item:
-                    raise RuntimeError('Webflow gave no id')
+                item = make(f, v['website_status'] != 'released')
                 sb(f"coliving_homes?venue_id=eq.{v['id']}", 'PATCH', {'webflow_item_id': item})
                 report['made'].append(v['name'])
                 wrote = True
