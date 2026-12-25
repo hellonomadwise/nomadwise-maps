@@ -98,7 +98,7 @@ window.__nwColiving = function (raw, A) {
   var stay = c.min_stay ? 'Minimum stay ' + c.min_stay + ' days' : '';
   var fromPm = priced.length ? pm(priced[0]) : '';
   // A home that caps utilities or adds one-off fees says so in its own words, in place of "bills included".
-  var note = c.price_note || '', bills = note ? '' : ', bills included';
+  var note = c.price_note || '', priced = (c.rooms || []).some(function (r) { return r.price != null; }), bills = note || !priced ? '' : ', bills included';
   var li = function (k, t) { return t ? '<li>' + IC[k] + '<span>' + esc(t) + '</span></li>' : ''; };
   var pick = D.createElement('section');
   pick.className = 'nwv2-pick nwc-key'; pick.id = 'nwv2-pick'; pick.setAttribute('aria-label', 'Ask about a room');
