@@ -11,6 +11,8 @@ for p in os.environ['PAGES'].split()[:12]:
     host = urllib.parse.urlparse(p).netloc.replace('www.', '')
     print('RES LINKS', ' '.join(sorted({urllib.parse.urljoin(p, x).split('#')[0].split('?')[0] for x in re.findall(r'<a[^>]+href=["\']([^"\']+)', h) if host in urllib.parse.urljoin(p, x)}))[:1800])
     print('RES PAGE', p, len(h))
+    if len(h) < 1500 or re.search(r'sgcaptcha|cf-chl|captcha-delivery', h[:3000]):
+        print('RES STOP: this looks like a human check or a block. Do not ask this site again.', h[:300]); break
     t = re.sub(r'<(script|style|svg|noscript)\b.*?</\1>', ' ', h, flags=re.S | re.I)
     t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' | ', t)))
     t = re.sub(r'(\| )+', '| ', t)

@@ -14,6 +14,8 @@ def get(u):
         return str(e)[:90]
 S = Image.new('RGB', (W * N, H * -(-len(us) // N)), 'white')
 d = ImageDraw.Draw(S)
+if isinstance(get(us[0]), str):
+    raise SystemExit('RES STOP: the first picture did not open. If the site shows a human check, do not ask it again.')
 with ThreadPoolExecutor(8) as p:
     for k, i in enumerate(p.map(get, us)):
         x, y = k % N * W, k // N * H
