@@ -176,6 +176,8 @@ def words(v, h, rooms):
     lines = []
     for r in rooms:
         bits = [r['name']]
+        if r.get('sleeps'):
+            bits.append(f"sleeps {'up to ' if r['sleeps'] > 2 else ''}{r['sleeps']}")
         if r.get('size_m2'):
             bits.append(f"{float(r['size_m2']):g} m²")
         if r.get('bathroom'):
@@ -183,6 +185,8 @@ def words(v, h, rooms):
         bits.append(money(r['price'], r['currency']) + (' for 4 weeks' if r.get('per') == '4 weeks'
                                                              else f" a {r.get('per') or 'month'}") if r.get('price') is not None
                     else 'price on request')
+        if r.get('price') is not None and r.get('price_for'):
+            bits[-1] += ' for 1 person' if r['price_for'] == 1 else f" for {r['price_for']} people"
         lines.append(', '.join(bits))
     ul('Rooms and prices', lines)
     if lines:
@@ -452,7 +456,7 @@ def write_pages(live):
                 'google_reviews_snapshot,website_publish_requested_at&order=name') or []
     homes = {h['venue_id']: h for h in sb('coliving_homes?select=*') or []}
     rooms = {}
-    for r in sb('coliving_rooms?status=eq.live&select=venue_id,name,size_m2,price,per,currency,bathroom,free_from,ref'
+    for r in sb('coliving_rooms?status=eq.live&select=venue_id,name,size_m2,sleeps,price_for,price,per,currency,bathroom,free_from,ref'
                 '&order=price.asc.nullslast,ref.asc&limit=5000') or []:
         rooms.setdefault(r['venue_id'], []).append(r)
     now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()  # noqa: E731

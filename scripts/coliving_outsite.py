@@ -36,7 +36,8 @@ def parse(md):
             continue
         price, cur = number(f[7]), f[7][-3:]
         if price and re.fullmatch('[A-Z]{3}', cur):
-            rooms[slug(f[0])] = {'price': price, 'currency': cur, 'size': number(f[4])}
+            rooms[slug(f[0])] = {'price': price, 'currency': cur, 'size': number(f[4]),
+                                 'sleeps': int(number(f[2]) or 0) or None}
     if not rooms:
         return None
     rates = re.search(r'## Member rates(.*?)(?:\n## |\Z)', md, re.S)
@@ -73,6 +74,8 @@ def compare(rooms, page):
             say.append([r['name'], f"{cash(old, got['currency'])} to {cash(got['price'], got['currency'])} a month"])
         if got['size'] and float(r['size_m2'] or 0) != got['size']:
             patch['size_m2'] = got['size']
+        if got['sleeps'] and r.get('sleeps') != got['sleeps']:
+            patch['sleeps'] = got['sleeps']
         save.append((r['id'], patch))
     return save, say, look
 
@@ -93,7 +96,7 @@ def run(sb, get, now, dry):
         if page[1]:
             look.append(f'{name} is now for Outsite members only')
         rooms = sb(f"coliving_rooms?venue_id=eq.{h['venue_id']}"
-                   '&select=id,ref,name,price,currency,size_m2,status,owner_set_at') or []
+                   '&select=id,ref,name,price,currency,size_m2,sleeps,status,owner_set_at') or []
         live = [r for r in rooms if r['status'] == 'live']
         save, say, see = compare(rooms, page[0])
         if live and sum(1 for _, p in save if p.get('status') == 'removed') == len(live):
