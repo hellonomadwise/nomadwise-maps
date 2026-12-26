@@ -1,0 +1,18 @@
+"""Read only: the picture addresses on a home's own public pages, in page
+order with the nearest heading. PAGES holds the addresses."""
+import os, re, urllib.parse, urllib.request
+for p in os.environ['PAGES'].split()[:12]:
+    try:
+        q = urllib.request.Request(p, headers={'User-Agent': 'Mozilla/5.0 (Nomadwise photo check)'})
+        h = urllib.request.urlopen(q, timeout=60).read().decode('utf-8', 'replace')
+    except Exception as e:
+        print('RES', p, str(e)[:90]); continue
+    head, seen = '', set()
+    print('RES PAGE', p, len(h))
+    for m in re.finditer(r'<h[1-5][^>]*>(.*?)</h[1-5]>|((?:https?:)?//[^\s"\'()<>\\]+?\.(?:jpe?g|png|webp))', h, re.S | re.I):
+        if m[1] is not None:
+            head = re.sub(r'<[^>]+>|\s+', ' ', m[1]).strip()[:60]; continue
+        u = urllib.parse.urljoin(p, m[2])
+        k = re.sub(r'-\d+x\d+(?=\.\w+$)', '', u)
+        if k in seen: continue
+        seen.add(k); print('RES', f'[{head}]', k)
