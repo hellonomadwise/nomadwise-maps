@@ -40,7 +40,10 @@ def fyc():
     for u in re.findall(r'<loc>[^<]*(/coliving/[^<]+)</loc>', get('https://findyourcoliving.com/sitemap-colivings.xml')):
         if u not in seen: rec('FindYourColiving', '', '', '', 'sitemap only', u)
 def cc():
-    for x in json.loads(get('https://coliving.community/spaces.json')):
+    d = json.loads(get('https://coliving.community/spaces.json'))
+    print('RES NOTE', {k: v if not isinstance(v, (list, dict)) else len(v) for k, v in d.items()})
+    v = d['spaces']
+    for x in (v if isinstance(v, list) else [dict(b, id=a) for a, b in v.items()]):
         if not isinstance(x, dict): print('RES NOTE', str(x)[:300]); continue
         rec('coliving.community', x.get('name') or '', f"{x.get('lat')},{x.get('lon')}", x.get('country') or '', '', x.get('web') or '')
 def mm():
@@ -56,8 +59,30 @@ def cy():
                 i = x['item']; a = i.get('address') or {}; n += 1
                 rec('Coliving Community', i['name'], a.get('addressLocality') or '', a.get('addressCountry') or '', '', i.get('url') or '')
         if not n: break
+def mc():
+    # Mapmelon's own country pages say which country each home is in
+    h = get('https://www.mapmelon.com/sitemap.xml')
+    subs = re.findall(r'<loc>([^<]+\.xml)</loc>', h)
+    for u in subs: h += get(u)
+    cs = sorted(set(re.findall(r'https://www\.mapmelon\.com/countries/[a-z-]+(?=<)', h)))
+    print('RES NOTE mapmelon', len(cs), 'countries', len(set(re.findall(r'mapmelon\.com/colivings/([a-z0-9-]+)<', h))), 'homes in its sitemap', subs[:9])
+    for u in cs:
+        for k, b in re.findall(r'href="(/colivings/[a-z0-9-]+)"(.*?)</a>', get(u), re.S):
+            s = segs('<a ' + b); rec('Mapmelon', s[0] if s else '', ' '.join(s[1:4])[:80], u.split('/')[-1], '', k)
+def fx():
+    # the sixty homes that sit on no country page: name and address from their own page
+    cs = re.findall(r'<loc>([^<]+)</loc>', get('https://findyourcoliving.com/sitemap-countries.xml'))
+    seen = set()
+    for u in cs: seen |= set(re.findall(r'/coliving/[^"/]+/\d+', get(u)))
+    for u in re.findall(r'<loc>[^<]*(/coliving/[^<]+)</loc>', get('https://findyourcoliving.com/sitemap-colivings.xml')):
+        if u in seen: continue
+        try: h = get('https://findyourcoliving.com' + u)
+        except Exception as e: print('RES NOTE', u, repr(e)[:60]); continue
+        t = html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S).group(1)) if '<h1' in h else ''
+        a = re.search(r'"address":(\{.*?\}|"[^"]*")', h)
+        rec('FindYourColiving', re.sub(r'<[^>]+>|\s+', ' ', t).strip(), a.group(1)[:200] if a else '', '', 'own page', u)
 def run(f):
     try: f()
     except Exception as e: print('RES STOPPED', f.__name__, repr(e)[:200])
-with ThreadPoolExecutor(5) as ex: list(ex.map(run, (cc,)))
+with ThreadPoolExecutor(5) as ex: list(ex.map(run, (cc, mc, fx)))
 for r in out: print('RES REC ' + json.dumps(r, ensure_ascii=False))
