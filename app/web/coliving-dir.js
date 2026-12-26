@@ -166,7 +166,7 @@
     if (!FRONT && (opened || !wide())) return x + l.map(chip).join('') + (more && wide() ? '<button type="button" class="nwl-ach nwl-amore">Fewer areas</button>' : '');
     var on = l.filter(function (p) { return p.k === S.loc; })[0], top = l.slice(0, AM); if (on && top.indexOf(on) < 0) top[top.length - 1] = on;
     var b = !more ? '' : FRONT ? '<button type="button" class="nwl-ach nwcd-all" aria-haspopup="dialog">' + ico(I.search) + 'Find a place</button>' : '<button type="button" class="nwl-ach nwl-amore">+' + (l.length - AM) + ' more</button>';
-    return wide() ? x + top.map(chip).join('') + b : b + x + top.map(chip).join('');
+    return FRONT || !wide() ? b + x + top.map(chip).join('') : x + top.map(chip).join('') + b; // Find a place comes first (Jonathan, 26 Dec 2026)
   }
   var AREA = null, PARTS = {
     Europe: 'albania andorra austria belgium bosnia and herzegovina bulgaria croatia cyprus czech republic czechia denmark england estonia finland france georgia germany greece hungary iceland ireland italy kosovo latvia lithuania luxembourg malta moldova montenegro netherlands north macedonia northern ireland norway poland portugal romania scotland serbia slovakia slovenia spain sweden switzerland turkey ukraine united kingdom wales',
