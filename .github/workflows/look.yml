@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       urls: {description: 'Picture addresses, separated by spaces', default: ''}
+      people: {description: 'Or pages to read for how many people a room is for', default: ''}
       pages: {description: 'Or pages to list the pictures of', default: ''}
 permissions:
   contents: read
@@ -16,5 +17,6 @@ jobs:
       - env:
           URLS: ${{ inputs.urls }}
           PAGES: ${{ inputs.pages }}
+          PEOPLE: ${{ inputs.people }}
         run: |
-          if [ -n "$PAGES" ]; then python3 scripts/checks/page_pics.py; else pip install -q pillow && python3 scripts/checks/look.py; fi
+          if [ -n "$PEOPLE" ]; then python3 scripts/checks/people.py; elif [ -n "$PAGES" ]; then python3 scripts/checks/page_pics.py; else pip install -q pillow && python3 scripts/checks/look.py; fi
