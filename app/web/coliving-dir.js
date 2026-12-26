@@ -48,7 +48,7 @@
   var LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
   var TUB = 'M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM6 12V5a2 2 0 0 1 2-2h3v2.25M4 21l1-1.5M20 21l-1-1.5';
   var SUN = 'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7.7M18.4 5.6l-.7.7M17.7 17.7l.7.7M6.3 17.7l-.7.7';
-  var HOUSE = 'M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7', PAGE = 24;
+  var HOUSE = 'M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7', PAGE = 24, BUNK = 'M4 4v16M20 4v16M4 9h16M4 17h16M7 9V6.5h5V9M7 17v-2.5h5V17';
   var ALL = [], L_ = [], PL = {}, HERE = null, root, maps = {}, opened = false, AM = 9, shownN = PAGE, busyT = 0;
   // The part of the map the visitor has moved to. Set only by the visitor's own
   // zoom or drag; the list then shows the homes inside it (Jonathan, 26 Dec 2026).
@@ -74,7 +74,9 @@
     { k: 'big', n: 'Room over 15 m\u00b2', i: I.grow, room: function (r) { return +r.m > 15; } },
     { k: 'small', n: 'Up to 5 Bedrooms', i: HOUSE, home: function (h) { return h.b && h.b <= 5; } },
     { k: 'work', n: 'Coworking on Site', i: I.desk, home: function (h) { return h.w; } },
-    { k: 'short', n: 'Stays Under a Month', i: I.clock, home: function (h) { return h.md && h.md < 28; } }];
+    { k: 'short', n: 'Stays Under a Month', i: I.clock, home: function (h) { return h.md && h.md < 28; } },
+    // A bed in a shared room (Jonathan, 26 Dec 2026). Its price has its own line and never is the main one.
+    { k: 'dorm', n: 'Shared Rooms', i: BUNK, home: function (h) { return !!h.sh; } }];
   function live(c) { var n = L_.filter(function (h) { return c.home ? c.home(h) : h.r.some(c.room); }).length; return n && n < L_.length && (!c.on || c.on()); }
   // The price slider compares prices of one kind only: by the month, in the
   // currency most of the page's rooms use. Nothing is worked out or converted.
@@ -111,7 +113,9 @@
   function lowM(h) { var b = low(h); return b && !b.u && b.c === CUR ? b.p : null; }
   function free(h) { return rooms(h).map(function (r) { return r.f; }).filter(Boolean).sort()[0] || null; }
   function per(u) { return u === '4 weeks' ? ' for 4 weeks' : ' a ' + (u || 'month'); }
-  function price(h) { var b = low(h); return b ? '<b>From ' + esc(cash(b.p, b.c)) + '</b>' + per(b.u) : 'Price on request'; }
+  function sharedP(h) { return h.sh && h.sh.p ? '<b>' + esc(cash(+h.sh.p, h.sh.c)) + '</b>' + per(h.sh.u) : ''; }
+  function beds(h) { return h.sh && h.r.length ? '<div class="nwcd-bed">' + (sharedP(h) ? 'Shared room from ' + sharedP(h) : 'Shared room, ask for the price') + '</div>' : ''; }
+  function price(h) { if (!h.r.length && sharedP(h)) return 'Bed from ' + sharedP(h); var b = low(h); return b ? '<b>From ' + esc(cash(b.p, b.c)) + '</b>' + per(b.u) : 'Price on request'; }
   function when(h) { var f = free(h); if (!f) return 'Ask for free dates'; if (f <= TODAY) return 'Room available now'; var p = f.split('-'); return 'Next room free ' + (+p[2]) + ' ' + MON[p[1] - 1] + ' ' + p[0]; }
   function inside(h) {
     if (typeof h.a !== 'number' || typeof h.o !== 'number') return false;
@@ -142,7 +146,7 @@
   function href(h) { return '/coliving/' + h.s; }
   function kind(h) { var p = place(h).n; return 'Coliving \u00b7 ' + esc(BIG() ? (h.l ? h.l + ', ' + p : p) : h.l || p); }
   function tags(h) {
-    var t = CH.filter(function (c) { return c.k !== 'big' && c.k !== 'small' && (c.home ? c.home(h) : h.r.some(c.room)); });
+    var t = CH.filter(function (c) { return c.k !== 'big' && c.k !== 'small' && c.k !== 'dorm' && (c.home ? c.home(h) : h.r.some(c.room)); });
     t.sort(function (a, b) { return (S.chips[b.k] ? 1 : 0) - (S.chips[a.k] ? 1 : 0); });
     return t.slice(0, 2).map(function (c) { return '<span class="nwl-tag">' + ico(c.i) + c.n + '</span>'; }).join('');
   }
@@ -151,7 +155,7 @@
     var n = rooms(h).length;
     return '<a class="nwl-card" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-n="' + i + '"><div class="nwl-ph">' + pic(h) + '</div><div class="nwl-type">' + kind(h) + '</div><h3 class="nwl-name">' + esc(h.n) + '</h3>' +
       (filtering() ? '<div class="nwcd-fit">' + n + (n === 1 ? ' room fits' : ' rooms fit') + '</div>' : '') + lines(h) +
-      (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div><div class="nwl-tags">' + tags(h) + '</div></a>';
+      (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + '<div class="nwl-tags">' + tags(h) + '</div></a>';
   }
   function chips() {
     return CH.filter(live).map(function (c) { var on = !!S.chips[c.k]; return '<button type="button" class="nwl-chip' + (on ? ' on' : '') + '" data-k="' + c.k + '" aria-pressed="' + on + '">' + ico(on ? I.check : c.i) + c.n + '</button>'; }).join('');
@@ -291,7 +295,7 @@
         var p = mp.latLngToLayerPoint([h.a, h.o]), b = low(h), t = b ? cash(b.p, b.c) + (b.u ? per(b.u) : '') : '', w = b && b.u ? 96 : 56;
         var lab = b && !taken.some(function (q) { return Math.abs(q.x - p.x) < w && Math.abs(q.y - p.y) < 27; }); if (lab) taken.push(p);
         L.marker([h.a, h.o], { keyboard: false, title: h.n, zIndexOffset: lab ? 500 : 0, icon: lab ? L.divIcon({ className: 'nwl-pin nwl-lab', html: '<b>' + esc(t) + '</b>', iconSize: [0, 0] }) : L.divIcon({ className: 'nwl-hpin sm', html: ico(BED), iconSize: [20, 20], iconAnchor: [10, 10] }) })
-          .bindPopup('<a class="nwl-hpop" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-from="map"><div class="nwl-hph">' + pic(h) + '</div><div class="nwl-type">' + kind(h) + '</div><div class="nwl-hn">' + esc(h.n) + '</div>' + lines(h) + '<div class="nwl-hp">' + price(h) + '</div></a>', { closeButton: false, className: 'nwl-pop', maxWidth: 320, minWidth: 100, offset: [0, -8], autoPanPadding: [16, 60] })
+          .bindPopup('<a class="nwl-hpop" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-from="map"><div class="nwl-hph">' + pic(h) + '</div><div class="nwl-type">' + kind(h) + '</div><div class="nwl-hn">' + esc(h.n) + '</div>' + lines(h) + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + '</a>', { closeButton: false, className: 'nwl-pop', maxWidth: 320, minWidth: 100, offset: [0, -8], autoPanPadding: [16, 60] })
           .on('click', function () { track('coliving_dir_pin', { home: h.s }); }).addTo(M.g);
       });
     });
@@ -629,7 +633,7 @@
     ".nwcd-hero .nwcd-sub{margin:4px 0 0;padding:0;font:300 16px/1.45 Roboto,system-ui,sans-serif;color:#5D5D5D;text-align:left;max-width:none}",
     ".nwcd-fit{margin:-2px 12px 8px;font:500 13px/1.3 Roboto,system-ui,sans-serif;color:#D92F3A}",
     ".nwcd .nwl-card .nwl-hf{margin:0 12px 6px}.nwcd .nwl-card .nwl-hp{margin:4px 12px 0}.nwcd .nwl-card .nwl-tags:empty{margin:0 0 14px}.nwcd .nwl-card .nwl-type{margin-top:12px}.nwcd .nwl-card .nwcd-last{margin-bottom:14px}",
-    ".nwcd-mt{font-size:12px;color:#5E6670}.nwcd-mw{font-size:12px;line-height:1.35;color:#444B53}",
+    ".nwcd-bed{margin:2px 12px 0;font-size:14px;line-height:1.4;color:#5B6470}.nwl-hpop .nwcd-bed{margin:2px 0 0}.nwcd-bed b{font-weight:500;color:#2C2C2C}.nwcd-bed+.nwl-tags{margin-top:10px}.nwcd-mt{font-size:12px;color:#5E6670}.nwcd-mw{font-size:12px;line-height:1.35;color:#444B53}",
     ".nwcd-sec{margin:48px 0 0;border-top:1px solid #E3E5E8;padding-top:32px}.nwcd-sec h2{margin:0 0 4px;font:700 22px/1.3 Roboto,system-ui,sans-serif;color:#2C2C2C}.nwcd-s{margin:0 0 18px;font-size:15px;line-height:1.5;color:#5B6470}",
     ".nwcd-row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}",
     ".nwcd-btn{display:inline-block;margin:20px 0 0;padding:11px 18px;border:1px solid #E3E5E8;border-radius:8px;color:#2C2C2C;text-decoration:none;font:500 15px/1.3 Roboto,system-ui,sans-serif}.nwcd-btn:hover{border-color:#2C2C2C;color:#2C2C2C}",

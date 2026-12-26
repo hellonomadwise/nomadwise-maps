@@ -8,10 +8,12 @@ window.__nwColiving = function (raw, A) {
   var IC = { size: I('<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>'), bath: I('<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/>'),
     cal: I('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'), clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
     bed: I('<path d="M3 18v-6h18v6M3 15h18M5 12V7h14v5"/>'), ok: I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
-    ppl: I('<circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M16 4.7a3.5 3.5 0 0 1 0 6.6M21 20v-1a5 5 0 0 0-3.5-4.8"/>') };
+    bunk: I('<path d="M4 4v16M20 4v16M4 9h16M4 17h16M7 9V6.5h5V9M7 17v-2.5h5V17"/>'), ppl: I('<circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M16 4.7a3.5 3.5 0 0 1 0 6.6M21 20v-1a5 5 0 0 0-3.5-4.8"/>') };
   // Who a room is for and who its price is for (migration 455): only where the home's own site says so.
-  var zz = function (r) { return r.sleeps ? 'Sleeps ' + (r.sleeps > 2 ? 'up to ' : '') + r.sleeps : ''; };
-  var who = function (r) { return r.price == null || !r['for'] ? '' : r['for'] === 1 ? '1 person' : r['for'] + ' people'; };
+  // A bed in a shared room (migration 456) sits in its own group and never sets the main price.
+  var OWNR = R.filter(function (r) { return !r.dorm; }), DORM = R.filter(function (r) { return r.dorm; }), MAIN = OWNR.length ? OWNR : DORM;
+  var zz = function (r) { return !r.dorm && r.sleeps ? 'Sleeps ' + (r.sleeps > 2 ? 'up to ' : '') + r.sleeps : ''; };
+  var who = function (r) { return r.price != null && r.dorm ? '1 bed' : r.price == null || !r['for'] ? '' : r['for'] === 1 ? '1 person' : r['for'] + ' people'; };
   var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var now = new Date(), iso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   var day = function (d) { var p = String(d).split('-'); return +p[2] + ' ' + M[p[1] - 1] + ' ' + p[0]; };
@@ -49,7 +51,7 @@ window.__nwColiving = function (raw, A) {
     '.nwc ul.nwc-in{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;border:1px solid #E3E5E8;border-radius:8px;padding:16px 18px 10px}' +
     '.nwc-t{border:1px solid #E3E5E8;border-radius:8px;overflow:hidden}.nwc-r{display:grid;grid-template-columns:minmax(0,1fr) 116px 100px;border-top:1px solid #EEF0F2}.nwc-r:first-child{border-top:0}' +
     '.nwc-r>div{padding:14px 16px}.nwc-r>div+div{border-left:1px solid #EEF0F2}.nwc-hd>div{padding:10px 16px;background:#F7F8FA;font-size:12.5px;font-weight:700;color:#5B636E}' +
-    '.nwc-r h3{margin:0 0 8px;font:700 15.5px/1.35 Roboto,sans-serif}.nwc-pr b{display:block;font-size:20px;font-weight:700}.nwc-pr small{font-size:12.5px;color:#5B636E}.nwc-who{display:block}' +
+    '.nwc-r h3{margin:0 0 8px;font:700 15.5px/1.35 Roboto,sans-serif}.nwc-pr b{display:block;font-size:20px;font-weight:700}.nwc-pr small{font-size:12.5px;color:#5B636E}.nwc-who{display:block}.nwc-gh{padding:12px 18px;background:#FAFAFB;border-top:1px solid #E3E5E8;color:#2C2C2C;font-size:15px;line-height:1.4}.nwc-hd+.nwc-gh{border-top:0}.nwc-gh b{display:block;font-weight:700}.nwc-gh span{font-size:13.5px;color:#5B636E}.nwc-bed{margin:4px 0 0!important;font-size:15px;line-height:1.45;color:#2C2C2C}.nwc-bed b{font-weight:700}' +
     '.nwc-b,.nwc-more{min-height:44px;width:100%;border:1px solid #FF444F;border-radius:8px;background:#fff;color:#FF444F;font:500 14.5px/1.2 Roboto,sans-serif;cursor:pointer}.nwc-b:hover{background:#FFF1F2}' +
     '.nwc-more{margin:12px 0 0;border-color:#E3E5E8;color:#2C2C2C}.nwc-more:hover{color:#FF444F}.nwc-x{display:none}.nwc-all .nwc-x{display:grid}.nwc .nwc-n,.nwc-key .nwc-pn{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:#5B636E}.nwc-key .nwc-pn{margin:6px 0 12px}' +
     '.nwc-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45);font-family:Roboto,sans-serif;color:#2C2C2C}.nwc-d{position:relative;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:24px;border-radius:8px;background:#fff}' +
@@ -66,7 +68,7 @@ window.__nwColiving = function (raw, A) {
     '.nwc-gt{padding:36px 8px 8px 0}.nwc-gt h2{margin:0 0 14px}.nwc-gt ul{list-style:none;margin:0;padding:0}.nwc-gt li{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:15px}.nwc-gt li svg{flex:0 0 17px;width:17px;height:17px;color:#FF444F}.nwc-gpr{margin:18px 0 14px;font-size:14px;color:#5B636E}.nwc-gpr b{font-size:26px;color:#2C2C2C}' +
     '@media (max-width:767px){.nwc-in1{display:block}.nwc-ph{display:block;width:calc(100% + 32px);height:auto;aspect-ratio:16/10;margin:-16px -16px 14px;border-radius:8px 8px 0 0}.nwc-g{display:block;padding:12px}.nwc-g .nwc-c{top:20px;right:20px;z-index:2;border-radius:8px;background:#fff;line-height:1}.nwc-big{max-height:none}.nwc-gt{padding:16px 4px 4px}.nwc-gt h2{margin:0 0 12px}.nwc-gpr{margin:14px 0 12px}}' +
     '.nwc-bar{display:none}@media (min-width:768px){#rooms.nwc{padding-top:28px}}@media (max-width:767px){.nwc h2{font-size:17px}.nwc ul.nwc-in{grid-template-columns:1fr}.nwc-t{border:0;border-radius:0;overflow:visible}.nwc-t .nwc-hd{display:none}.nwc-r{display:block;margin:0 0 12px;padding:16px;border:1px solid #E3E5E8 !important;border-radius:8px}.nwc-r>div{padding:0;border:0 !important}.nwc-all .nwc-x{display:block}.nwc-x{display:none}' +
-    '.nwc-pr{margin:12px 0 0;padding:12px 14px 4px !important;border-radius:8px 8px 0 0;background:#F7F8FA}.nwc-pr b{display:inline;font-size:22px}.nwc-who{display:inline}.nwc-who:before{content:", "}.nwc-bt{padding:8px 14px 14px !important;border-radius:0 0 8px 8px;background:#F7F8FA}.nwc-f{grid-template-columns:1fr}.nwc-d{padding:20px 16px}' +
+    '.nwc-pr{margin:12px 0 0;padding:12px 14px 4px !important;border-radius:8px 8px 0 0;background:#F7F8FA}.nwc-pr b{display:inline;font-size:22px}.nwc-gh{margin:0 0 12px;padding:0;border:0;background:none;font-size:16px}.nwc-r+.nwc-gh{margin-top:24px}.nwc-who{display:inline}.nwc-who:before{content:", "}.nwc-bt{padding:8px 14px 14px !important;border-radius:0 0 8px 8px;background:#F7F8FA}.nwc-f{grid-template-columns:1fr}.nwc-d{padding:20px 16px}' +
     '.nwc-bar{position:fixed;left:0;right:0;bottom:0;z-index:1001;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E3E5E8;font:400 13px/1.35 Roboto,sans-serif;color:#5B636E}.nwc-bar b{display:block;font-size:16px;color:#2C2C2C}.nwc-bar .nwv2-go{white-space:nowrap}body.nwc-page{padding-bottom:76px;--nw-chat-lift:66px}}' +
     '.nwc-own [data-cl=photos]>img,.nwc-own [data-cl=site]{display:none!important}';
   D.head.appendChild(st);
@@ -91,22 +93,23 @@ window.__nwColiving = function (raw, A) {
   var fx = q('.nwv2-facts');
   if (fx) {
     var kd = D.createElement('div'); kd.className = 'nwc-kind';
-    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>' + (c.partner ? '<span>' + IC.ok + 'Nomadwise partner</span>' : '') + 'Your own room in a shared home';
+    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>' + (c.partner ? '<span>' + IC.ok + 'Nomadwise partner</span>' : '') + (!DORM.length ? 'Your own room in a shared home' : OWNR.length ? 'Your own room, or a bed in a shared room' : 'A bed in a shared room');
     fx.insertBefore(kd, fx.firstChild);
   }
   A.photos(name);
 
   var U = { month: 0, '4 weeks': 1, week: 2, night: 3 }, un = function (r) { return U[r.per] || 0; };
-  var priced = R.filter(function (r) { return r.price != null; }).sort(function (a, b) { return un(a) - un(b) || a.price - b.price; });
-  var from = priced.length ? 'From ' + cash(priced[0]) : 'Price on request', next = R.filter(function (r) { return r.free_from && !r.full; })[0];
+  var priced = MAIN.filter(function (r) { return r.price != null; }).sort(function (a, b) { return un(a) - un(b) || a.price - b.price; });
+  var from = priced.length ? 'From ' + cash(priced[0]) : 'Price on request', next = MAIN.filter(function (r) { return r.free_from && !r.full; })[0];
   var stay = c.min_stay ? 'Minimum stay ' + c.min_stay + ' days' : '';
   var fromPm = priced.length ? pm(priced[0]) : '';
+  var bed = OWNR.length ? DORM.filter(function (r) { return r.price != null; }).sort(function (a, b) { return un(a) - un(b) || a.price - b.price; })[0] : null;
   // A home that caps utilities or adds one-off fees says so in its own words, in place of "bills included".
   var note = c.price_note || '', bills = note || !priced.length ? '' : ', bills included';
   var li = function (k, t) { return t ? '<li>' + IC[k] + '<span>' + esc(t) + '</span></li>' : ''; };
   var pick = D.createElement('section');
   pick.className = 'nwv2-pick nwc-key'; pick.id = 'nwv2-pick'; pick.setAttribute('aria-label', 'Ask about a room');
-  pick.innerHTML = '<div class="nwv2-pr"><b>' + esc(from) + '</b>' + fromPm + bills + '</div>' + (note ? '<p class="nwc-n nwc-pn">' + esc(note) + '</p>' : '') + '<ul>' + li('clock', stay) +
+  pick.innerHTML = '<div class="nwv2-pr"><b>' + esc(from) + '</b>' + fromPm + bills + '</div>' + (bed ? '<p class="nwc-bed">Bed in a shared room from <b>' + esc(cash(bed)) + '</b>' + pm(bed) + '</p>' : '') + (note ? '<p class="nwc-n nwc-pn">' + esc(note) + '</p>' : '') + '<ul>' + li('clock', stay) +
     li('cal', next ? (next.free_from <= iso ? 'A room is available now' : 'Next room free ' + day(next.free_from)) : '') + li('bed', c.bedrooms ? c.bedrooms + ' bedrooms in the home' : '') +
     '</ul><button type="button" class="nwv2-go">Ask about a room</button>';
   host.insertBefore(pick, host.firstChild);
@@ -115,8 +118,13 @@ window.__nwColiving = function (raw, A) {
   var pic = function (u, w, h) { return /static\.wixstatic\.com\/media\/[^\/]+$/.test(u) ? u + '/v1/fill/w_' + w + ',h_' + h + ',q_85/room.jpg' : u; };
   var shots = function (r) { return Array.isArray(r.photos) ? r.photos : []; };
   var sec = D.createElement('section'); sec.className = 'nwc nwp'; sec.id = 'rooms';
+  var facts = function (r) { return r.dorm ? li('bunk', r.beds ? r.beds + ' beds in the room' : '') + li('ppl', r.mix) : li('ppl', zz(r)); };
+  var head = function (r, i) {
+    if (!DORM.length || !OWNR.length || (i && R[i - 1].dorm === r.dorm)) return '';
+    return '<div class="nwc-gh"><b>' + (r.dorm ? 'Shared rooms' : 'Private rooms') + '</b><span>' + (r.dorm ? 'Your own bed in a room with other residents' : 'The room is yours alone') + '</span></div>';
+  };
   var rows = R.map(function (r, i) {
-    return '<div class="nwc-r' + (i > 4 ? ' nwc-x' : '') + '"><div class="nwc-in1">' + (shots(r).length ? '<button type="button" class="nwc-ph" data-i="' + i + '" aria-label="See photos of ' + esc(r.name) + '"><img src="' + esc(pic(shots(r)[0], 688, 516)) + '" alt="' + esc(r.name) + ' at ' + esc(name) + '" loading="lazy" decoding="async"><i>' + shots(r).length + (shots(r).length === 1 ? ' photo' : ' photos') + '</i></button>' : '') + '<div class="nwc-tx"><h3>' + esc(r.name) + '</h3><ul>' + li('ppl', zz(r)) + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) +
+    return head(r, i) + '<div class="nwc-r' + (i > 4 && !r.dorm ? ' nwc-x' : '') + '"><div class="nwc-in1">' + (shots(r).length ? '<button type="button" class="nwc-ph" data-i="' + i + '" aria-label="See photos of ' + esc(r.name) + '"><img src="' + esc(pic(shots(r)[0], 688, 516)) + '" alt="' + esc(r.name) + ' at ' + esc(name) + '" loading="lazy" decoding="async"><i>' + shots(r).length + (shots(r).length === 1 ? ' photo' : ' photos') + '</i></button>' : '') + '<div class="nwc-tx"><h3>' + esc(r.name) + '</h3><ul>' + facts(r) + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) +
       '</ul></div></div><div class="nwc-pr"><b>' + esc(cash(r)) + '</b> <small>' + pm(r).trim() + (who(r) ? '<span class="nwc-who">' + who(r) + '</span>' : '') + '</small></div><div class="nwc-bt"><button type="button" class="nwc-b" data-i="' + i + '" aria-label="Ask about ' + esc(r.name) + '">Ask</button></div></div>';
   }).join('');
   sec.innerHTML = (c.shared.length ? '<section class="nwc"><h2>Shared spaces</h2><div class="nwc-tags">' + c.shared.map(function (t) { return '<span>' + IC.ok + esc(t) + '</span>'; }).join('') + '</div></section>' : '') +
@@ -124,7 +132,7 @@ window.__nwColiving = function (raw, A) {
     (c.about ? '<section class="nwc"><h2>About ' + esc(name) + '</h2><p>' + esc(c.about) + '</p>' + (c.stay_note ? '<p>' + esc(c.stay_note) + '</p>' : '') + '</section>' : '') +
     (c.included.length ? '<section class="nwc"><h2>Included in the rent</h2><ul class="nwc-in">' + c.included.map(function (t) { return li('ok', t); }).join('') + '</ul></section>' : '') +
     '<section class="nwc"><h2>Rooms and prices</h2><div class="nwc-t"><div class="nwc-r nwc-hd"><div>Room</div><div>Price</div><div></div></div>' + rows + '</div>' +
-    (R.length > 5 ? '<button type="button" class="nwc-more">Show all ' + R.length + ' rooms</button>' : '') +
+    (OWNR.length > 5 ? '<button type="button" class="nwc-more">Show all ' + R.length + ' rooms</button>' : '') +
     '<p class="nwc-n">Prices from ' + esc(c.source) + ', checked ' + day(c.checked_on) + '. ' + (note ? esc(note) : 'Bills included.') + '</p></section>';
   host.insertBefore(sec, pick.nextSibling);
   var more = q('.nwc-more', sec);
@@ -163,7 +171,7 @@ window.__nwColiving = function (raw, A) {
     var arrow = function (d) { return '<button type="button" class="nwc-ar ' + (d > 0 ? 'nx' : 'pv') + '" aria-label="' + (d > 0 ? 'Next' : 'Previous') + ' photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (d > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7') + '"/></svg></button>'; };
     o.innerHTML = '<div class="nwc-d nwc-g" role="dialog" aria-modal="true" aria-label="Photos of ' + esc(r.name) + '"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><div class="nwc-gp"><div class="nwc-big"><img alt=""><span class="nwc-ct"></span>' + (P.length > 1 ? arrow(-1) + arrow(1) : '') + '</div>' +
       (P.length > 1 ? '<div class="nwc-th">' + P.map(function (u, k) { return '<button type="button" data-k="' + k + '" aria-label="Photo ' + (k + 1) + '"><img src="' + esc(pic(u, 240, 180)) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
-      '<div class="nwc-gt"><h2>' + esc(r.name) + '</h2><ul>' + li('ppl', zz(r)) + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) + li('clock', stay) + '</ul><div class="nwc-gpr"><b>' + esc(cash(r)) + '</b>' + pm(r) + (who(r) ? ', ' + who(r) : '') + (r.price == null ? '' : bills) + '</div><button type="button" class="nwv2-go">Ask about this room</button></div></div>';
+      '<div class="nwc-gt"><h2>' + esc(r.name) + '</h2><ul>' + facts(r) + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) + li('clock', stay) + '</ul><div class="nwc-gpr"><b>' + esc(cash(r)) + '</b>' + pm(r) + (who(r) ? ', ' + who(r) : '') + (r.price == null ? '' : bills) + '</div><button type="button" class="nwv2-go">Ask about this room</button></div></div>';
     D.body.appendChild(o);
     var big = q('.nwc-big img', o), th = [].slice.call(o.querySelectorAll('.nwc-th button'));
     var show = function (k) {
