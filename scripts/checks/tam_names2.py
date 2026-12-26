@@ -1,10 +1,11 @@
-import json, re, time, urllib.request
-def get(u):
-    time.sleep(1.2)
-    r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Nomadwise listing check)'}), timeout=60)
-    return r.geturl(), r.read(3000000).decode('utf-8', 'replace')
-u, h = get('https://coliving.community/data')
-print('RES DATA', re.sub(r'\s+', ' ', h)[:4600])
-for x in ('https://coliving.community/spaces.json',):
-    u, t = get(x); d = json.loads(t)
-    print('RES SHAPE', u, type(d).__name__, list(d)[:5] if isinstance(d, dict) else len(d), t[:900])
+import json, time, urllib.request, collections
+for acc in ('application/json', 'text/html,application/xhtml+xml', '*/*'):
+    time.sleep(1.5)
+    r = urllib.request.urlopen(urllib.request.Request('https://coliving.community/spaces.json', headers={'User-Agent': 'Mozilla/5.0 (Nomadwise listing check)', 'Accept': acc}), timeout=60)
+    t = r.read(3000000).decode('utf-8', 'replace'); d = json.loads(t)
+    print('RES SHAPE', acc, dict(r.headers).get('Content-Disposition'), type(d).__name__, len(d), t[:200])
+if isinstance(d, dict):
+    print('RES KEYS', collections.Counter(k for x in d['spaces'] for k in x))
+    for x in d['spaces']: print('RES CC ' + json.dumps([x.get('urn'), x.get('oper'), x.get('lat'), x.get('lon'), x.get('id')]))
+else:
+    for x in d: print('RES CC ' + json.dumps(x))
