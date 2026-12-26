@@ -1,0 +1,157 @@
+[
+ {
+  "cand": "Posada de la Luz",
+  "name": "Posada de la Luz",
+  "city": "Aragon",
+  "area": null,
+  "slug": "spain-aragon-posada-de-la-luz",
+  "website": "https://www.posadadelaluz.com/",
+  "google": {
+   "id": "ChIJ3dehNwCFWw0RHRK_jkhrnLA",
+   "lat": 41.4182119,
+   "lng": -1.6843134,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle Juan Carlos I 4, 50311 Torralba de Ribota, Zaragoza",
+  "source": "posadadelaluz.com",
+  "rooms_url": "https://www.posadadelaluz.com/habitaciones",
+  "min_stay": 15,
+  "stay_note": "Stays are from two weeks to six months.",
+  "bedrooms": 7,
+  "bathrooms": 4,
+  "about": "A village house in Torralba de Ribota, in the hills of Aragon, made for people who want to slow down and work on something of their own. Its seven rooms are named after women photographers, and each has a desk. There is a workroom with a library, a large kitchen with a glass gallery, and a garden under an old fig tree. Artists and writers can also use a photo lab and a craft workshop.",
+  "included": [
+   "Workroom and library",
+   "Very fast Wi-Fi",
+   "A desk in every room",
+   "Bed linen and towels"
+  ],
+  "shared": [
+   "Large equipped kitchen",
+   "Workroom and library",
+   "Living room with a balcony",
+   "Garden and terrace",
+   "Four bathrooms",
+   "Projector and music system"
+  ],
+  "price_note": "Prices are for one person for one night. A second person pays half. Stays of more than 30 days cost 10% less.",
+  "photos": [
+   "https://static.wixstatic.com/media/886aa9_a2136c5f1f544d0d80a3beb0b5cf0560~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_2843dce5953444bc9904064bd69b9cf2~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_1a99079d0d584fa596a6f236bd1d8e93~mv2.jpeg",
+   "https://static.wixstatic.com/media/886aa9_9e19fd680ad046ffb4481721e8caea00~mv2.jpg",
+   "https://static.wixstatic.com/media/205afa_b05516ee3aff459cacc2abc2685c7e9a~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_52c576cfa4a8458dbd879436290ef6e8~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_1ae1c7af0d9a4f3d8305d1789900feb8~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_c44d093a75c04b3aadcc1c583c5a5896~mv2.jpeg",
+   "https://static.wixstatic.com/media/886aa9_d94d2a18706e4bbcac5c9b40353fac03~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_241e2394ed704118b34d296c735d8a71~mv2.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "woodman",
+    "name": "La Woodman, with a desk",
+    "price": 22,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_b5e2fad3d54e412baffef040fd5a87ea~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_2857465b4b8e4f838be76a594fc7a92c~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_8ce331303aaf42d8b486c45bebd815b4~mv2.jpg"
+    ]
+   },
+   {
+    "ref": "arbus",
+    "name": "La Arbus, with a desk",
+    "price": 26,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_1a99079d0d584fa596a6f236bd1d8e93~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_ebacd88c37cf4141820ddcd6d2f6a85c~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_40e9359c100a4a49bda31e4ccc7542a7~mv2.jpeg"
+    ]
+   },
+   {
+    "ref": "goldin",
+    "name": "La Goldin, with a balcony and a desk",
+    "price": 26,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_fffb8a00557346fbbdf7822ebb670a2d~mv2.jpg",
+     "https://static.wixstatic.com/media/886aa9_8276238ef5c74a398874d61e1da1ea0d~mv2.jpg",
+     "https://static.wixstatic.com/media/886aa9_3291c4f724804335a21ba033f6b0cf18~mv2.jpg"
+    ]
+   },
+   {
+    "ref": "rinko",
+    "name": "La Rinko, with a desk",
+    "price": 28,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_241e2394ed704118b34d296c735d8a71~mv2.jpg",
+     "https://static.wixstatic.com/media/886aa9_88fd4dffe6b84898976eaa50d1c69839~mv2.jpg",
+     "https://static.wixstatic.com/media/886aa9_4e23473cd1d943ca89364dcb85c46c8c~mv2.jpg"
+    ]
+   },
+   {
+    "ref": "vivian",
+    "name": "La Vivian, with a desk",
+    "price": 30,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_840337f0060449029cdc33fe306b386d~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_09e70e7227274da5a5cc8932389fcd77~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_e54ef280e0e943d482200df8d4bff4fa~mv2.jpeg"
+    ]
+   },
+   {
+    "ref": "graciela",
+    "name": "La Graciela, with a balcony and a desk",
+    "price": 30,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_4ce5fb4c97c644aab4021d7e01c87f7d~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_262cbcd835614bd4a939a786ab989999~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_448fdf26041b45499bef91828f171fee~mv2.jpg"
+    ]
+   },
+   {
+    "ref": "sally",
+    "name": "La Sally, under the roof, with a desk",
+    "price": 34,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_2ab522809af14d6a9a38a7ed2c8ce690~mv2.jpg",
+     "https://static.wixstatic.com/media/886aa9_1abecebb135e4b3fa0e5cc3aaa6d3a79~mv2.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Stays up to six months, with 10% off after 30 days",
+   "coworking": "Workroom and library in the house",
+   "shared": "Shared kitchen, living room, garden and terrace",
+   "own_room": "7 private rooms"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 25. It also lets a separate apartment, El Molino, not listed."
+ }
+]
