@@ -8,6 +8,8 @@ for p in os.environ['PAGES'].split()[:12]:
     except Exception as e:
         print('RES', p, str(e)[:90]); continue
     head, seen = '', set()
+    host = urllib.parse.urlparse(p).netloc.replace('www.', '')
+    print('RES LINKS', ' '.join(sorted({urllib.parse.urljoin(p, x).split('#')[0].split('?')[0] for x in re.findall(r'<a[^>]+href=["\']([^"\']+)', h) if host in urllib.parse.urljoin(p, x)}))[:1800])
     print('RES PAGE', p, len(h))
     for m in re.finditer(r'<h[1-5][^>]*>(.*?)</h[1-5]>|((?:https?:)?//[^\s"\'()<>\\]+?\.(?:jpe?g|png|webp))', h, re.S | re.I):
         if m[1] is not None:
