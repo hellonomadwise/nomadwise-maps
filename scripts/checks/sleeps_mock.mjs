@@ -15,8 +15,8 @@ for (const w of [1440, 375]) {
       const h = r.querySelector('h3'), k = Object.keys(R).find(x => h.textContent.startsWith(x)); if (!k) return; n++;
       h.textContent = h.textContent.replace(/ for up to (five|four)/, '');
       r.querySelector('.nwc-tx ul').insertAdjacentHTML('afterbegin', '<li>' + U + '<span>' + R[k][1] + '</span></li>');
-      const s = r.querySelector('.nwc-pr small'); s.innerHTML = s.textContent + (innerWidth < 768 ? ', ' : '<br>') + 'for ' + R[k][0] + (R[k][0] > 1 ? ' people' : ' person');
-    }); document.querySelectorAll('.nwc-bar,.w-webflow-badge').forEach(e => e.remove()); window.scrollTo(0, 0); return n; }, R);
+      const s = r.querySelector('.nwc-pr small'); s.innerHTML = s.textContent + (innerWidth < 768 ? ', ' : '<br>') + R[k][0] + (R[k][0] > 1 ? ' people' : ' person');
+    }); document.querySelectorAll('.nwc-bar,.w-webflow-badge,.nwh').forEach(e => e.remove()); window.scrollTo(0, 0); return n; }, R);
   console.log('RES', w, 'rooms', n); await p.evaluate(() => document.querySelector('#rooms .nwc-t').scrollIntoView()); await p.waitForTimeout(3000);
   const el = p.locator('.nwc-t'); await el.screenshot({ path: `shots/${w}.jpg`, type: 'jpeg', quality: 72 });
   const t = fs.readFileSync(`shots/${w}.jpg`).toString('base64'); for (let i = 0; i < t.length; i += 4000) console.log(`PIC ${w} ${t.slice(i, i + 4000)}`);
