@@ -1,6 +1,6 @@
 """Read only: the picture addresses on a home's own public pages, in page
 order with the nearest heading. PAGES holds the addresses."""
-import os, re, urllib.parse, urllib.request
+import html, os, re, urllib.parse, urllib.request
 for p in os.environ['PAGES'].split()[:12]:
     try:
         q = urllib.request.Request(p, headers={'User-Agent': 'Mozilla/5.0 (Nomadwise photo check)'})
@@ -11,6 +11,11 @@ for p in os.environ['PAGES'].split()[:12]:
     host = urllib.parse.urlparse(p).netloc.replace('www.', '')
     print('RES LINKS', ' '.join(sorted({urllib.parse.urljoin(p, x).split('#')[0].split('?')[0] for x in re.findall(r'<a[^>]+href=["\']([^"\']+)', h) if host in urllib.parse.urljoin(p, x)}))[:1800])
     print('RES PAGE', p, len(h))
+    t = re.sub(r'<(script|style|svg|noscript)\b.*?</\1>', ' ', h, flags=re.S | re.I)
+    t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' | ', t)))
+    t = re.sub(r'(\| )+', '| ', t)
+    for i in range(0, min(len(t), 14000), 1500):
+        print('RES TEXT', t[i:i + 1500])
     for m in re.finditer(r'<h[1-5][^>]*>(.*?)</h[1-5]>|((?:https?:)?//[^\s"\'()<>\\]+?\.(?:jpe?g|png|webp))', h, re.S | re.I):
         if m[1] is not None:
             head = re.sub(r'<[^>]+>|\s+', ' ', m[1]).strip()[:60]; continue
