@@ -1,0 +1,26 @@
+{
+  "started": "2026-12-26T11:08:52.035161+00:00",
+  "items_read": 1671,
+  "live_items": 1543,
+  "sitemap_source": "snapshot 2026-09-12",
+  "matched_by_place_id": 1589,
+  "matched_by_cms_id": 15,
+  "inserted": 0,
+  "updated": 600,
+  "marked_removed": 0,
+  "status_counts": {
+    "released": 1534,
+    "retired": 67,
+    "removed": 3
+  },
+  "no_place_id": [],
+  "inserted_names": [],
+  "skipped_not_live_new": 28,
+  "queued_for_site": 0,
+  "created_on_site": [],
+  "needs_location": [],
+  "errors": [
+    "write failed: {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"WatchHouse asked not to be listed on Nomadwise, so it cannot be added.\"}"
+  ],
+  "finished": "2026-12-26T11:09:20.093442+00:00"
+}
