@@ -41,6 +41,7 @@ def fyc():
         if u not in seen: rec('FindYourColiving', '', '', '', 'sitemap only', u)
 def cc():
     for x in json.loads(get('https://coliving.community/spaces.json')):
+        if not isinstance(x, dict): print('RES NOTE', str(x)[:300]); continue
         rec('coliving.community', x.get('name') or '', f"{x.get('lat')},{x.get('lon')}", x.get('country') or '', '', x.get('web') or '')
 def mm():
     h = get('https://www.mapmelon.com/colivings')
@@ -58,5 +59,5 @@ def cy():
 def run(f):
     try: f()
     except Exception as e: print('RES STOPPED', f.__name__, repr(e)[:200])
-with ThreadPoolExecutor(5) as ex: list(ex.map(run, (db, fyc, cc, mm, cy)))
+with ThreadPoolExecutor(5) as ex: list(ex.map(run, (cc,)))
 for r in out: print('RES REC ' + json.dumps(r, ensure_ascii=False))
