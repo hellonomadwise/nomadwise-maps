@@ -1,0 +1,353 @@
+[
+ {
+  "cand": "Bedndesk",
+  "name": "Bedndesk",
+  "city": "Mallorca",
+  "area": "S'Arenal",
+  "slug": "spain-mallorca-bedndesk",
+  "website": "https://www.bedndesk.com/",
+  "google": {
+   "id": "ChIJk2kE1U6WlxIRIj5r0nSLcyE",
+   "lat": 39.5011006,
+   "lng": 2.7524227,
+   "status": "OPERATIONAL"
+  },
+  "address": "Carrer Maria Antònia Salvà 22, 07600 S'Arenal, Mallorca",
+  "source": "bedndesk.com",
+  "rooms_url": "https://www.bedndesk.com/coliving/",
+  "min_stay": 5,
+  "stay_note": "Stays start at five nights. A month costs less per night.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A townhouse one block from the beach in S'Arenal, run by two former digital nomads who first met there. There are four kinds of private room, each with a desk. The coworking space takes up the ground floor and comes with your room, along with a meeting room for calls. Residents share the kitchen, living room, dining room, patio and bathrooms.",
+  "included": [
+   "Hot desk in the coworking space",
+   "High-speed Wi-Fi",
+   "Meeting room for private calls",
+   "A desk in every room"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Coworking space",
+   "Living room",
+   "Dining room",
+   "Patio",
+   "Shared bathrooms"
+  ],
+  "price_note": "Prices are for a month from November to March. From April to October a month costs €900 in a Budget Room, €1,300 in a Standard, €1,600 in a Deluxe and €1,800 in a Premium. A second person pays €200 more a month, except in the Budget Room.",
+  "photos": [
+   "https://www.bedndesk.com/media/indoor_images/PXL_20240316_1218317742.jpg",
+   "https://www.bedndesk.com/media/indoor_images/PXL_20240316_1212135942.jpg",
+   "https://www.bedndesk.com/media/indoor_images/kitchen.jpg",
+   "https://www.bedndesk.com/static/coliving/img/bedndesk-private-room-plus.jpg",
+   "https://www.bedndesk.com/media/indoor_images/PXL_20240316_1217286332.jpg",
+   "https://www.bedndesk.com/media/indoor_images/PXL_20240316_1213056322.jpg",
+   "https://www.bedndesk.com/media/indoor_images/2020-10-18.jpeg",
+   "https://www.bedndesk.com/media/indoor_images/PXL_20240404_105625279.jpg",
+   "https://www.bedndesk.com/media/indoor_images/PXL_20240315_1248507472.jpg",
+   "https://www.bedndesk.com/media/indoor_images/PXL_20240316_1218071522.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "budget",
+    "name": "Budget Room with a small desk",
+    "price": 750,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "sleeps": 1,
+    "photos": [
+     "https://www.bedndesk.com/media/indoor_images/WhatsApp_Image_2024-05-08_at_13.09.50.jpeg"
+    ]
+   },
+   {
+    "ref": "standard",
+    "name": "Standard Room with air conditioning",
+    "price": 950,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://www.bedndesk.com/media/indoor_images/PXL_20240315_1248507472.jpg",
+     "https://www.bedndesk.com/media/indoor_images/PXL_20240315_1248351062.jpg",
+     "https://www.bedndesk.com/media/indoor_images/PXL_20240315_1300035312.jpg"
+    ]
+   },
+   {
+    "ref": "deluxe",
+    "name": "Deluxe Room with a private sunroom",
+    "price": 1100,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://www.bedndesk.com/media/indoor_images/bedndesk-deluxe-room.jpg",
+     "https://www.bedndesk.com/media/indoor_images/PXL_20240315_1301177742.jpg"
+    ]
+   },
+   {
+    "ref": "premium",
+    "name": "Premium Room with a large private terrace",
+    "price": 1250,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://www.bedndesk.com/static/coliving/img/bedndesk-private-room-plus.jpg",
+     "https://www.bedndesk.com/media/indoor_images/Casa_2_of_9.jpg",
+     "https://www.bedndesk.com/media/indoor_images/2020-10-18.jpeg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly prices on its own site",
+   "coworking": "Coworking space on the ground floor",
+   "shared": "Shared kitchen, living room and patio",
+   "own_room": "Private rooms only"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 4.7 from 71. Coworking prices exclude VAT; the room page does not say."
+ },
+ {
+  "cand": "Coco Surfhouse",
+  "name": "Coco Surfhouse",
+  "city": "Fuerteventura",
+  "area": "Corralejo",
+  "slug": "spain-fuerteventura-coco-surfhouse",
+  "website": "https://www.cocosurfhouse.com/",
+  "google": {
+   "id": "ChIJdb0_igU1RgwRVNli2qhdfmM",
+   "lat": 28.7275657,
+   "lng": -13.8657189,
+   "status": "OPERATIONAL"
+  },
+  "address": "Royal Park Village, Calle El Médano 3, casa 34, 35660 Corralejo, Fuerteventura",
+  "source": "cocosurfhouse.com",
+  "rooms_url": "https://www.cocosurfhouse.com/rooms/",
+  "min_stay": 3,
+  "stay_note": "You can book from 3 to 30 nights. For longer stays, ask the house.",
+  "bedrooms": 5,
+  "bathrooms": null,
+  "about": "A small surf house for adults within walking distance of the centre of Corralejo. It has four private rooms and one room with six bunks, each with its own curtain, lamp and shelves. The coworking room has extra monitors and free coffee, and it is only for people staying in the house. Evenings often mean a barbecue or paella on the terrace.",
+  "included": [
+   "Coworking room, Monday to Saturday from 7:00 to 19:00",
+   "Wi-Fi tested at 516 Mb/s",
+   "Coffee and tea",
+   "Community events"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living areas",
+   "Coworking room",
+   "Pool and garden",
+   "Rooftop terrace",
+   "Barbecue"
+  ],
+  "price_note": "These are the lowest prices for one night, with taxes included. You pay half when you book, and it is refunded if you cancel at least five days before you arrive.",
+  "photos": [
+   "https://www.cocosurfhouse.com/images/blog/digital-nomad-corralejo.jpg",
+   "https://www.cocosurfhouse.com/images/house/coworking.jpg",
+   "https://www.cocosurfhouse.com/images/rooms/double-room-top-floor/coco_rooms_5.jpg",
+   "https://www.cocosurfhouse.com/images/house/coliving-dinner.jpg",
+   "https://www.cocosurfhouse.com/images/rooms/double-room-2/p1200701.jpg",
+   "https://www.cocosurfhouse.com/images/blog/surf-and-work-fuerteventura.jpg",
+   "https://www.cocosurfhouse.com/images/rooms/twin-room/1660471170806.jpg",
+   "https://www.cocosurfhouse.com/images/gallery/coco-5.jpg",
+   "https://www.cocosurfhouse.com/images/rooms/luxury-dorm/p1200577.jpg",
+   "https://www.cocosurfhouse.com/images/rooms/double-room-balcony/p1200640.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Double or twin room, lowest price",
+    "price": 50,
+    "cur": "EUR",
+    "per": "night",
+    "bath": null,
+    "sleeps": 2,
+    "photos": [
+     "https://www.cocosurfhouse.com/images/rooms/double-room-top-floor/coco_rooms_5.jpg",
+     "https://www.cocosurfhouse.com/images/rooms/double-room-2/p1200701.jpg"
+    ]
+   },
+   {
+    "ref": "balcony",
+    "name": "Double room with a private balcony",
+    "price": 55,
+    "cur": "EUR",
+    "per": "night",
+    "bath": null,
+    "sleeps": 2,
+    "photos": []
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a room with six bunks",
+    "price": 28,
+    "cur": "EUR",
+    "per": "night",
+    "bath": null,
+    "dorm": true,
+    "photos": [
+     "https://www.cocosurfhouse.com/images/rooms/luxury-dorm/p1200577.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Stays up to 30 nights, and longer on request",
+   "coworking": "Coworking room for residents only",
+   "shared": "Shared kitchen, living areas, pool and rooftop",
+   "own_room": "4 private rooms and 1 shared room"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 88. No photo of the kitchen on its site; the text names it."
+ },
+ {
+  "cand": "Posada de la Luz",
+  "name": "Posada de la Luz",
+  "city": "Aragon",
+  "area": null,
+  "slug": "spain-aragon-posada-de-la-luz",
+  "website": "https://www.posadadelaluz.com/",
+  "google": {
+   "id": "ChIJ3dehNwCFWw0RHRK_jkhrnLA",
+   "lat": 41.4182119,
+   "lng": -1.6843134,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle Juan Carlos I 4, 50311 Torralba de Ribota, Zaragoza",
+  "source": "posadadelaluz.com",
+  "rooms_url": "https://www.posadadelaluz.com/habitaciones",
+  "min_stay": 15,
+  "stay_note": "Stays are from two weeks to six months.",
+  "bedrooms": 7,
+  "bathrooms": 4,
+  "about": "A village house in Torralba de Ribota, in the hills of Aragon, made for people who want to slow down and work on something of their own. Its seven rooms are named after women photographers, and each has a desk. There is a workroom with a library, a large kitchen with a glass gallery, and a garden under an old fig tree. Artists and writers can also use a photo lab and a craft workshop.",
+  "included": [
+   "Workroom and library",
+   "Very fast Wi-Fi",
+   "A desk in every room",
+   "Bed linen and towels"
+  ],
+  "shared": [
+   "Large equipped kitchen",
+   "Workroom and library",
+   "Living room with a balcony",
+   "Garden and terrace",
+   "Four bathrooms",
+   "Projector and music system"
+  ],
+  "price_note": "Prices are for one person for one night. A second person pays half. Stays of more than 30 days cost 10% less.",
+  "photos": [
+   "https://static.wixstatic.com/media/886aa9_a2136c5f1f544d0d80a3beb0b5cf0560~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_2843dce5953444bc9904064bd69b9cf2~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_1a99079d0d584fa596a6f236bd1d8e93~mv2.jpeg",
+   "https://static.wixstatic.com/media/886aa9_9e19fd680ad046ffb4481721e8caea00~mv2.jpg",
+   "https://static.wixstatic.com/media/205afa_b05516ee3aff459cacc2abc2685c7e9a~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_52c576cfa4a8458dbd879436290ef6e8~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_1ae1c7af0d9a4f3d8305d1789900feb8~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_c44d093a75c04b3aadcc1c583c5a5896~mv2.jpeg",
+   "https://static.wixstatic.com/media/886aa9_d94d2a18706e4bbcac5c9b40353fac03~mv2.jpg",
+   "https://static.wixstatic.com/media/886aa9_241e2394ed704118b34d296c735d8a71~mv2.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "woodman",
+    "name": "La Woodman, with a desk",
+    "size": "11 m²",
+    "price": 22,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": []
+   },
+   {
+    "ref": "arbus",
+    "name": "La Arbus, with a desk",
+    "size": "15 m²",
+    "price": 26,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_1a99079d0d584fa596a6f236bd1d8e93~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_ebacd88c37cf4141820ddcd6d2f6a85c~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_40e9359c100a4a49bda31e4ccc7542a7~mv2.jpeg"
+    ]
+   },
+   {
+    "ref": "goldin",
+    "name": "La Goldin, with a balcony and a desk",
+    "size": null,
+    "price": 26,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": []
+   },
+   {
+    "ref": "rinko",
+    "name": "La Rinko, with a desk",
+    "size": null,
+    "price": 28,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_241e2394ed704118b34d296c735d8a71~mv2.jpg",
+     "https://static.wixstatic.com/media/886aa9_88fd4dffe6b84898976eaa50d1c69839~mv2.jpg",
+     "https://static.wixstatic.com/media/886aa9_4e23473cd1d943ca89364dcb85c46c8c~mv2.jpg"
+    ]
+   },
+   {
+    "ref": "vivian",
+    "name": "La Vivian, with a desk",
+    "size": "18 m²",
+    "price": 30,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://static.wixstatic.com/media/886aa9_840337f0060449029cdc33fe306b386d~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_09e70e7227274da5a5cc8932389fcd77~mv2.jpeg",
+     "https://static.wixstatic.com/media/886aa9_e54ef280e0e943d482200df8d4bff4fa~mv2.jpeg"
+    ]
+   },
+   {
+    "ref": "graciela",
+    "name": "La Graciela, with a balcony and a desk",
+    "size": null,
+    "price": 30,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": []
+   },
+   {
+    "ref": "sally",
+    "name": "La Sally, under the roof, with a desk",
+    "size": null,
+    "price": 34,
+    "cur": "EUR",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": []
+   }
+  ],
+  "yes": {
+   "monthly": "Stays up to six months, with 10% off after 30 days",
+   "coworking": "Workroom and library in the house",
+   "shared": "Shared kitchen, living room, garden and terrace",
+   "own_room": "7 private rooms"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 25. It also lets a separate apartment, El Molino, not listed."
+ }
+]
