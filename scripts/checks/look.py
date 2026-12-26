@@ -8,7 +8,7 @@ us = os.environ['URLS'].split()[:60]
 W, H, N = 300, 210, 6
 def get(u):
     try:
-        q = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Nomadwise photo check)', 'Accept': 'image/webp,image/*'})
+        q = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Nomadwise photo check)'})
         return Image.open(io.BytesIO(urllib.request.urlopen(q, timeout=60).read())).convert('RGB')
     except Exception as e:
         return str(e)[:90]
