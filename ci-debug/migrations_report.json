@@ -1,0 +1,13 @@
+{
+  "newly_applied": [],
+  "failed": [],
+  "error": null,
+  "share_pages": {
+    "venues": 1775,
+    "found": 10579,
+    "with_picture": 12319,
+    "skipped": 858,
+    "live_picture": true,
+    "seconds": 8.7
+  }
+}
