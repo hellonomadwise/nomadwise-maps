@@ -22,7 +22,7 @@ for (const w of [1440, 375]) {
     d.querySelector('ul').innerHTML = '<li>' + BUNK + '<span>4 or 5 beds in the room</span></li><li>' + PPL + '<span>Mixed room or women only</span></li><li>' + TUB + '<span>Bathroom shared</span></li>';
     d.querySelector('.nwc-pr b').textContent = '\u20ac686'; d.querySelector('.nwc-pr small').innerHTML = 'a month<span class="nwc-who">1 bed</span>';
     const im = d.querySelector('.nwc-ph img'); im.loading = 'eager'; im.removeAttribute('srcset'); im.src = G + '653e785943889296cd863da8_Girls-Quad-3.webp'; d.querySelector('.nwc-ph i').textContent = '2 photos';
-    r.before(g('Private rooms', 'A room to yourself, with a door you can lock')); t.append(g('Shared rooms', 'Your own bed in a room with other residents'), d);
+    r.before(g('Private rooms', 'The room is yours alone')); t.append(g('Shared rooms', 'Your own bed in a room with other residents'), d);
     const pr = document.querySelector('.nwv2-pick .nwv2-pr'); if (pr) { pr.insertAdjacentHTML('afterend', '<p class="mk-b">Bed in a shared room from <b>\u20ac686</b> a month</p>'); out.push('box'); }
     window.scrollTo(0, 0); return out.join(',');
   })); await p.waitForTimeout(3500);
