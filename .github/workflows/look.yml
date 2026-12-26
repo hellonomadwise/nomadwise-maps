@@ -1,0 +1,17 @@
+name: Look at photos
+# Read only. A contact sheet of pictures from a home's own site.
+on:
+  workflow_dispatch:
+    inputs:
+      urls: {description: 'Picture addresses, separated by spaces', required: true}
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          URLS: ${{ inputs.urls }}
+        run: pip install -q pillow && python3 scripts/checks/look.py
