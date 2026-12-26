@@ -7586,3 +7586,15 @@ start and end where the header's logo and menu do: 1152px at most, 24px
 each side. The numbers are in prices.js, locations.js and
 coliving-dir.js. This replaces the 1320px laptop width of Nov and Dec.
 Blog pages are not touched.
+
+## 26 Dec 2026: page counts leave out crawler networks (migration 453)
+
+Jonathan: "Yes please", to stopping automated visits being counted in
+Nomad Maps view numbers. From 19 to 24 Dec a crawler on a Singapore
+cloud network (ACEVILLE PTE. LTD., 43.172.x and 43.173.x) opened about
+150 listing pages a day, each from a new address with an ordinary
+Windows Chrome user agent, and stayed past the 5 second rule. Views
+read 110 to 200 a day against a normal 40 to 90. page_hit now refuses a
+hit from any network in the table page_hit_skip_networks (data-centre
+ranges only). To leave out another network, add a row to that table.
+The counts already stored for 19 to 24 Dec are not changed.
