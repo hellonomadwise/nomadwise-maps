@@ -1,0 +1,951 @@
+[
+ {
+  "cand": "Nomadico Taghazout",
+  "name": "Nomadico Downtown Tamraght",
+  "city": "Tamraght",
+  "area": null,
+  "slug": "morocco-tamraght-nomadico-downtown",
+  "website": "https://www.nomadico.io/taghazout-downtown-tamraght",
+  "google": {
+   "id": "ChIJ10NFILWzsw0Rjrkhrik0woo",
+   "lat": 30.5153133,
+   "lng": -9.6798442,
+   "status": "OPERATIONAL"
+  },
+  "address": "Hay Ait Soual, Tamraght, Agadir 80500",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/downtown-tamraght",
+  "min_stay": null,
+  "stay_note": "Open all year.",
+  "bedrooms": 11,
+  "bathrooms": null,
+  "about": "Two houses a few minutes apart in the village of Tamraght, near Taghazout, with cafes, surf shops and the beach within walking distance. Abdel's house has a rooftop coworking space with views of the sea and the mountains. Louise's house has a big kitchen table by the roof terrace and another table to work at downstairs. Everyone can use both houses, and a community manager plans surf trips, dinners and bonfires.",
+  "included": [
+   "Coworking space",
+   "Fast Wi-Fi",
+   "A desk in every room",
+   "Weekly cleaning",
+   "Community events"
+  ],
+  "shared": [
+   "Kitchens",
+   "Rooftop coworking space",
+   "Roof terraces",
+   "Lounge"
+  ],
+  "price_note": "These are the lowest prices for a month. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_0490ad629a524ecea64fd847a6c687aa~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_f9221194a86a430386137ffa16d5ca31~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_83b4e8dbd4c549518c56a7a8a2835f1c~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_8f12d556046a4e93bbdbd58e517d0a3b~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_b0b12f81bcef40bd988505ef790b41ec~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_97d3bc355d2048f791548c7b9b202981~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_22a0ded628884558aeb230f871e7cacb~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_a3d6cda457864b90a8287ea132327f55~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_ab0f08f4f2ab4766bb9356924dd40422~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_816df7654dea4bf08f60dcb960c7a8ed~mv2.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk, lowest price",
+    "price": 715,
+    "cur": "EUR",
+    "per": "month",
+    "bath": null,
+    "photos": [
+     "https://static.wixstatic.com/media/d04e79_8f12d556046a4e93bbdbd58e517d0a3b~mv2.jpeg",
+     "https://static.wixstatic.com/media/d04e79_a3d6cda457864b90a8287ea132327f55~mv2.jpg"
+    ]
+   },
+   {
+    "ref": "shared",
+    "name": "Bed in a shared room with a desk, lowest price",
+    "price": 490,
+    "cur": "EUR",
+    "per": "month",
+    "bath": null,
+    "dorm": true,
+    "photos": []
+   }
+  ],
+  "yes": {
+   "monthly": "Prices for four weeks or a month on its own site",
+   "coworking": "Rooftop coworking space",
+   "shared": "Shared kitchen and common areas",
+   "own_room": "8 private rooms, 2 studios and 1 shared room"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 4.9 from 91."
+ },
+ {
+  "cand": "Nomadico Rio de Janeiro",
+  "name": "Nomadico Rio de Janeiro",
+  "city": "Rio de Janeiro",
+  "area": "Santa Teresa",
+  "slug": "brazil-rio-de-janeiro-nomadico",
+  "website": "https://www.nomadico.io/rio-de-janeiro-coliving",
+  "google": {
+   "id": "ChIJfSL6eAB_mQARbnhJdYEmMws",
+   "lat": -22.9164875,
+   "lng": -43.1797115,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua Gonçalves Fontes 33, Santa Teresa, Rio de Janeiro",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/rio-de-janeiro",
+  "min_stay": null,
+  "stay_note": "Open all year.",
+  "bedrooms": 11,
+  "bathrooms": null,
+  "about": "An artist's guesthouse on the hill of Santa Teresa, close to Lapa, with a garden and roof terrace that look over the city. The coworking room has air conditioning, a table for eight and its own small kitchen. There are ten private rooms and one shared room, and other travellers sometimes stay in the house too. A community manager lives on site and plans dinners, hikes and samba nights.",
+  "included": [
+   "Coworking space",
+   "Fast Wi-Fi",
+   "A desk in every room",
+   "Weekly cleaning",
+   "Community events"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Coworking room",
+   "Garden",
+   "Roof terrace",
+   "Games"
+  ],
+  "price_note": "The price is the lowest for a month, in US dollars. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_b2b0c46c48054dbea514b5f8b33877c5~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_01945eb4b2104f55904de638f1272f1a~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_b51b4f65a3c64777933dc0d0ea8ae2b5~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_f32ac58369e34492a42df3035a54adec~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_5165169a78004013a254426abd707540~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_2353217867034119bb9a03e05ab07329~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_74f217751db54030998a2c49b921a9a6~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_820c4c983d5c48abb9bf640c41c447bc~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_76fed6f8832146d59b66150f5c7af2d4~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_b36f0e0751ae44d98e68be5a2bf7cc92~mv2.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk, lowest price",
+    "price": 686,
+    "cur": "USD",
+    "per": "month",
+    "bath": null,
+    "photos": [
+     "https://static.wixstatic.com/media/d04e79_f32ac58369e34492a42df3035a54adec~mv2.jpeg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Prices for four weeks or a month on its own site",
+   "coworking": "Coworking room with air conditioning",
+   "shared": "Shared kitchen and common areas",
+   "own_room": "10 private rooms"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 16. It also has a shared room (from USD 487), left out until it has 25 reviews."
+ },
+ {
+  "cand": "Nomadico Florianópolis",
+  "name": "Nomadico Florianópolis",
+  "city": "Florianópolis",
+  "area": null,
+  "slug": "brazil-florianopolis-nomadico",
+  "website": "https://www.nomadico.io/florianopolis-coliving",
+  "google": {
+   "id": "ChIJmaNeUQA_J5URGLmji8vfxTc",
+   "lat": -27.5714141,
+   "lng": -48.4303929,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua Manoel Pedro da Silveira 111, Barra da Lagoa, Florianópolis",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/floripa-brazil",
+  "min_stay": null,
+  "stay_note": "All three homes are open from 1 March to 20 December. Only Cle's home is open from 21 December to 28 February.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "Three homes that work as one community in Barra da Lagoa, a fishing village on the east coast of the island. Cle's home has a pool, a fire pit and the main workspace. Patricia's home has a roof terrace, a garden and a small coworking area. Charlana's home has ten studios, five minutes on foot from the main workspace. A community manager plans group dinners, hikes and samba nights.",
+  "included": [
+   "Coworking space",
+   "Fast Wi-Fi",
+   "A desk in every room",
+   "Weekly cleaning",
+   "Community events"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Workspaces",
+   "Pool",
+   "Garden",
+   "Roof terrace",
+   "Fire pit",
+   "Laundry"
+  ],
+  "price_note": "The price is the lowest for four weeks, in US dollars. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_31c7d54d521c45e2a1e74cefafa136d6~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_77a025804eb0439b938d78c5d724dd8e~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_f55d130888184e74b4e0804fecb71177~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_fba67194bc6746d69b101181171601d1~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_c7dbe1f8ca3344e58797e23a3c3ab417~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_062234c6ad634ba7b8fef966c746c75b~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_b1851882ca114afbb8dc83901a0e7584~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_c39d7ee3098a42c689ee92717b3ce526~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_8db25f84eabb49679f5ab284567f271f~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_7769ba38c3ff4e57bce249205a3a7412~mv2.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk, lowest price",
+    "price": 770,
+    "cur": "USD",
+    "per": "4 weeks",
+    "bath": null,
+    "photos": [
+     "https://static.wixstatic.com/media/d04e79_fba67194bc6746d69b101181171601d1~mv2.jpg",
+     "https://static.wixstatic.com/media/d04e79_b1851882ca114afbb8dc83901a0e7584~mv2.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Prices for four weeks or a month on its own site",
+   "coworking": "Workspaces in two of the three homes",
+   "shared": "Shared kitchen and common areas",
+   "own_room": "9 private rooms and 10 studios"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 16. It also has shared rooms (from USD 380), left out until it has 25 reviews."
+ },
+ {
+  "cand": "Nomadico Puerto Escondido",
+  "name": "Nomadico Puerto Escondido Centro",
+  "city": "Puerto Escondido",
+  "area": null,
+  "slug": "mexico-puerto-escondido-nomadico-centro",
+  "website": "https://www.nomadico.io/puerto-escondido-centro",
+  "google": {
+   "id": "ChIJh1TjiLL3uIURmPXLfXDPUh8",
+   "lat": 15.8605268,
+   "lng": -97.070625,
+   "status": "OPERATIONAL"
+  },
+  "address": "Camino a Puerto Angelito 206, Hidalgo, 71980 Puerto Escondido, Oaxaca",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/centro-puerto-escondido",
+  "min_stay": null,
+  "stay_note": "Open from April to July and from September to December.",
+  "bedrooms": 10,
+  "bathrooms": null,
+  "about": "A family house with a pool in a quiet part of the centre, about 15 minutes on foot from Playa Angelito. The coworking room has Starlink and fibre internet, air conditioning and a view of the bay, and there is a separate room for calls. Hammocks and a gym corner are up on the roof. Other guests sometimes stay in the house as well.",
+  "included": [
+   "Coworking space",
+   "Fast Wi-Fi",
+   "A desk in every room",
+   "Weekly cleaning",
+   "Community events",
+   "Air conditioning"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking room with a sea view",
+   "Call room",
+   "Pool",
+   "Rooftop",
+   "Projector and board games"
+  ],
+  "price_note": "These are the lowest prices for four weeks, in US dollars. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_35f0aa88a3944f328d1dc12997069f22~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_a084614dd5f946d88f8157ac0a81e1f3~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_e51a83a7e2d148708952d4fe867c0d4a~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_b7059c602f8f402e9a37924e13c2302f~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_eb7c13ea6cfb45dca337542832c711d0~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_44cb2dde499f47cdbd60c6ecf0825728~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_8132e101ddfa46bb8974110395a332c1~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_5d715ccda5a24e4d8278710bbed3c18b~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_e42e7c280ef248e78bea89dc14cbcf05~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_e4d96dc8aeb841b3a6094cc06d70df42~mv2.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk, lowest price",
+    "price": 1179,
+    "cur": "USD",
+    "per": "4 weeks",
+    "bath": null,
+    "photos": [
+     "https://static.wixstatic.com/media/d04e79_e51a83a7e2d148708952d4fe867c0d4a~mv2.jpg"
+    ]
+   },
+   {
+    "ref": "shared",
+    "name": "Bed in a shared room, lowest price",
+    "price": 1022,
+    "cur": "USD",
+    "per": "4 weeks",
+    "bath": null,
+    "dorm": true,
+    "photos": []
+   }
+  ],
+  "yes": {
+   "monthly": "Prices for four weeks or a month on its own site",
+   "coworking": "Coworking room with air conditioning",
+   "shared": "Shared kitchen and common areas",
+   "own_room": "9 private rooms and 1 shared room"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 4.9 from 26. The overview page for the town says from USD 1,046; the page of this home says 1,179, which is used. Its Zicatela home is separate."
+ },
+ {
+  "cand": "Nomadico Bansko",
+  "name": "Nomadico Bansko",
+  "city": "Bansko",
+  "area": null,
+  "slug": "bulgaria-bansko-nomadico",
+  "website": "https://www.nomadico.io/bansko-coliving",
+  "google": {
+   "id": "ChIJxZkzi5qvqxQRsJ3BDOoJVC0",
+   "lat": 41.8299711,
+   "lng": 23.4810281,
+   "status": "OPERATIONAL"
+  },
+  "address": "Pirin Street 79, 2770 Bansko",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/bansko-bulgaria",
+  "min_stay": null,
+  "stay_note": "Open from March to August.",
+  "bedrooms": 16,
+  "bathrooms": null,
+  "about": "Two homes in the upper part of Bansko, about 15 minutes on foot from the centre. The main one is a family inn with 13 rooms, mountain views, a fireplace and a restaurant. The other is a protected house from 1872 with three rooms. Your stay includes Nestwork, a coworking space in town, and there is a desk in every room for quieter days.",
+  "included": [
+   "Nestwork coworking space",
+   "Fibre Wi-Fi",
+   "A desk in every room",
+   "Weekly cleaning",
+   "Community events"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Living rooms",
+   "Fireplace lounge",
+   "Outdoor space",
+   "Board games"
+  ],
+  "price_note": "The price is the lowest for a month. Laundry costs €10 a load. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_75a2b5bd20a8405e8d18a551906eaaab~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_61b1ae1ecfaf4da48d266eb26c9ea896~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_f0959deec6d245deb5efe8ad117d96a0~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_e5468791384649c38395b6974da84590~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_7424dbe23b014aadaf4f970977a7e086~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_7332ce216837441e8e6e874045ebe6db~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_fdc3b1e697e341648de04b91c1744ff1~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_f28cef25e1544197b4fd7bcbe8a55ae7~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_6c45f9347eb94188bf2bff6ce696bacc~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_a2dca3cf248e47889355907be73ca39b~mv2.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk, lowest price",
+    "price": 690,
+    "cur": "EUR",
+    "per": "month",
+    "bath": null,
+    "photos": [
+     "https://static.wixstatic.com/media/d04e79_e5468791384649c38395b6974da84590~mv2.jpeg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Prices for four weeks or a month on its own site",
+   "coworking": "Nestwork coworking space, included in the stay",
+   "shared": "Shared kitchen and common areas",
+   "own_room": "16 private rooms"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 4.9 from 18. The 10% spring offer is not shown."
+ },
+ {
+  "cand": "Nomadico Antigua",
+  "name": "Nomadico Antigua",
+  "city": "Antigua Guatemala",
+  "area": null,
+  "slug": "guatemala-antigua-nomadico",
+  "website": "https://www.nomadico.io/antigua-coliving",
+  "google": {
+   "id": "ChIJe6MZfQAPiYURuZNs_UfoGAY",
+   "lat": 14.548094,
+   "lng": -90.719529,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle del Agua 113B, Santa Ana, Antigua Guatemala",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/antigua-guatemala",
+  "min_stay": null,
+  "stay_note": "Open all year.",
+  "bedrooms": 11,
+  "bathrooms": null,
+  "about": "A large country house in Santa Ana, 20 to 25 minutes on foot from the centre of Antigua, with volcano views and a garden full of animals. The family who own it live on the property. You can work at your own desk, in the shared indoor areas or on the terraces, with Starlink and a second line as backup. A community manager plans dinners and volcano hikes.",
+  "included": [
+   "Shared work areas",
+   "Starlink Wi-Fi with a backup line",
+   "A desk in every room",
+   "Weekly cleaning",
+   "Community events"
+  ],
+  "shared": [
+   "Kitchen",
+   "Indoor work areas",
+   "Large terrace",
+   "Garden",
+   "Patio"
+  ],
+  "price_note": "The price is the lowest for four weeks, in US dollars. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_5da7e12dbbd64b26af6a8f16f3bd81ed~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_190a7435676848e2ac40bccaa37dd20a~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_c89600158c16441d9ceda38f88d70b4e~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_106cd60347334f3f80c4d1af56de9f16~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_8ac70c9c19c54ae38a3ed249e02cb47a~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_cf5ec3de24764d3fa79c88ccf3a7b2a5~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_0fdcdaa59ac9430db3b94acbaae369ea~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_d60cf562a2ec46c280bef1d95358ad30~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_8e098cbca751430382e947ac1a451c58~mv2.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk, lowest price",
+    "price": 890,
+    "cur": "USD",
+    "per": "4 weeks",
+    "bath": null,
+    "photos": [
+     "https://static.wixstatic.com/media/d04e79_c89600158c16441d9ceda38f88d70b4e~mv2.jpeg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Prices for four weeks or a month on its own site",
+   "coworking": "Shared indoor and outdoor work areas",
+   "shared": "Shared kitchen and common areas",
+   "own_room": "11 private rooms"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 11. The 10% offer until 31 December is not shown."
+ },
+ {
+  "cand": "NomaVillage",
+  "name": "Noma Village",
+  "city": "Algarve",
+  "area": "Lagos",
+  "slug": "portugal-algarve-noma-village",
+  "website": "https://nomavillage.com/",
+  "google": {
+   "id": "ChIJQydsE3oxGw0RHzc_Gk4zuKc",
+   "lat": 37.0925267,
+   "lng": -8.6828956,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua da Torre Pequena, Lote 18, 8600-551 Lagos",
+  "source": "nomavillage.com",
+  "rooms_url": "https://nomavillage.com/rooms",
+  "min_stay": null,
+  "stay_note": "Open from October to the end of April. You book after a short call with the team.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "Three houses around two pools in Lagos, close to the cliffs and the beach. Every room is private, with its own bathroom and a desk. There are two coworking spaces: a large flat with a balcony and sea view, and a small studio in the second house. People share weekly meals, yoga on Thursdays and sunset trips.",
+  "included": [
+   "Two coworking spaces",
+   "Wi-Fi at 500 Mb/s",
+   "Cleaning",
+   "Towels and bed linen",
+   "Coffee and tea",
+   "Air conditioning and heating"
+  ],
+  "shared": [
+   "Two fully equipped kitchens",
+   "Coworking spaces",
+   "Lounge",
+   "Two pools",
+   "Rooftop terrace",
+   "Laundry"
+  ],
+  "price_note": "The price is for a month. Two weeks cost €550.",
+  "photos": [
+   "https://nomavillage.com/images/noma_background.webp",
+   "https://nomavillage.com/images/room3.jpg",
+   "https://nomavillage.com/images/cowork.jpg",
+   "https://nomavillage.com/images/pool.jpg",
+   "https://nomavillage.com/images/bedroom.jpg",
+   "https://nomavillage.com/cozy-reading-nook-with-books-and-plants.jpg",
+   "https://nomavillage.com/images/community2.jpg",
+   "https://nomavillage.com/images/yoga.jpg",
+   "https://nomavillage.com/images/room4.jpg",
+   "https://nomavillage.com/images/community6.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "premium",
+    "name": "Premium Room with a desk",
+    "size": 25,
+    "price": 990,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://nomavillage.com/images/room3.jpg",
+     "https://nomavillage.com/images/bedroom.jpg",
+     "https://nomavillage.com/images/room4.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly price on its own site",
+   "coworking": "Two coworking spaces, open day and night",
+   "shared": "Two shared kitchens, lounge and pools",
+   "bathrooms": "Every room has its own bathroom",
+   "own_room": "Private rooms only"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 4.8 from 18. Some room photos on its site may be computer made, so they were not used."
+ },
+ {
+  "cand": "Quinta da Carvalheira",
+  "name": "Quinta da Carvalheira",
+  "city": "Soure",
+  "area": null,
+  "slug": "portugal-soure-quinta-da-carvalheira",
+  "website": "https://quintadacarvalheira.com/",
+  "google": {
+   "id": "ChIJoRQpYohfIg0RTWh2YeNHtqI",
+   "lat": 40.0374852,
+   "lng": -8.5565591,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua da Carvalheira 10, 3130-600 Soure",
+  "source": "quintadacarvalheira.com",
+  "rooms_url": "https://www.quintadacarvalheira.com/coliving",
+  "min_stay": null,
+  "stay_note": "You can stay by the day or by the week. The house arranges your stay after a call.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A 17th-century farm in Soure, near the Sicó hills, run on permaculture principles with a vegetable garden, cats and ducks. Residents work in a coworking space and share vegetarian meals made with food from the garden and the neighbours. The house runs yoga and pilates classes and lends bikes and climbing gear. There is one private double room, and two shared rooms.",
+  "included": [
+   "Coworking space",
+   "Wi-Fi",
+   "Weekly cleaning",
+   "Local, seasonal food",
+   "Yoga and pilates",
+   "Bed linen and towels"
+  ],
+  "shared": [
+   "Farmhouse kitchen",
+   "Coworking space",
+   "Living room",
+   "Garden",
+   "Bikes and climbing gear"
+  ],
+  "price_note": "The price is the lowest for a week. One night costs from €51.",
+  "photos": [
+   "https://static.wixstatic.com/media/13cda4_5925b38fc6ba4b1cb3ce11c527647bbd~mv2.jpg",
+   "https://static.wixstatic.com/media/13cda4_21a9bdd5d163491aa2122c4b69a30749~mv2.jpg",
+   "https://static.wixstatic.com/media/13cda4_101b2617abe64816897b2bfd997cdb4d~mv2.jpg",
+   "https://static.wixstatic.com/media/13cda4_c39399c2d70f4156990df9e816bcacda~mv2.jpg",
+   "https://static.wixstatic.com/media/13cda4_571c5c27a5964fdab9e20874ac4b07ac~mv2.jpg",
+   "https://static.wixstatic.com/media/13cda4_63068c0dd22c4158946c6f1a20a8b10c~mv2.png",
+   "https://static.wixstatic.com/media/c4ae03_5befa7243e3440c8afd026cfa012bcb0~mv2.png",
+   "https://static.wixstatic.com/media/c4ae03_e9a8fa011f7a422191e1745e690fb79e~mv2.jpg",
+   "https://static.wixstatic.com/media/c4ae03_b79481f1b0834f80924ece866ffffccf~mv2.jpg",
+   "https://static.wixstatic.com/media/13cda4_e19875764d924de6a4aff7a5bc4d28b4f003.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "oliveira",
+    "name": "Oliveira Room with a double bed and a desk",
+    "price": 339,
+    "cur": "EUR",
+    "per": "week",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/13cda4_571c5c27a5964fdab9e20874ac4b07ac~mv2.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Weekly price on its own site",
+   "coworking": "Coworking space in the farmhouse",
+   "shared": "Shared kitchen, living room and garden",
+   "own_room": "One private room"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 21. The two shared rooms are left out until it has 25 reviews."
+ },
+ {
+  "cand": "Quinta do Bom Despacho",
+  "name": "Quinta do Bom Despacho",
+  "city": "Azores",
+  "area": "Ponta Delgada",
+  "slug": "portugal-azores-quinta-do-bom-despacho",
+  "website": "https://quintadobomdespacho.com/en/",
+  "google": {
+   "id": "ChIJqzPZnt0qQwsRWTjPNdiv2nY",
+   "lat": 37.749314,
+   "lng": -25.685108,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua do Lagedo 62, 9500-213 Ponta Delgada",
+  "source": "quintadobomdespacho.com",
+  "rooms_url": "https://quintadobomdespacho.com/coliving-comunidade-acores/",
+  "min_stay": null,
+  "stay_note": "A coliving from October to April, with rooms by the week. From May to September it hosts groups.",
+  "bedrooms": 10,
+  "bathrooms": null,
+  "about": "A historic manor house in large gardens on the edge of Ponta Delgada, on the island of São Miguel. From October to April it becomes a coliving for people who care about living sustainably. One of the rooms turns into a coworking space with desks, and there are more places to work in the halls and outdoors. Residents share kitchens, living rooms and a natural swimming pool.",
+  "included": [
+   "Coworking space",
+   "Wi-Fi",
+   "Laundry",
+   "Electric car charging"
+  ],
+  "shared": [
+   "Kitchens",
+   "Living rooms",
+   "Coworking space",
+   "Gardens",
+   "Natural pool",
+   "Barbecue and fire pit"
+  ],
+  "price_note": "The house only shows prices once you choose dates, so ask for a price for your stay.",
+  "photos": [
+   "https://quintadobomdespacho.com/wp-content/uploads/2023/11/pb2-2195-scaled.jpg",
+   "https://quintadobomdespacho.com/wp-content/uploads/2025/01/ac-c-p4165674-scaled.jpg",
+   "https://quintadobomdespacho.com/wp-content/uploads/2025/01/ac-c-p4165499-scaled.jpg",
+   "https://quintadobomdespacho.com/wp-content/uploads/2023/06/2b.jpg",
+   "https://quintadobomdespacho.com/wp-content/uploads/2025/01/ac-c-p4165624-2-scaled.jpg",
+   "https://quintadobomdespacho.com/wp-content/uploads/2023/06/3b.jpg",
+   "https://quintadobomdespacho.com/wp-content/uploads/2023/11/dsc09256-scaled.jpg",
+   "https://quintadobomdespacho.com/wp-content/uploads/2023/11/ac-c-p4165464-scaled-e1699366623808.jpg",
+   "https://quintadobomdespacho.com/wp-content/uploads/2023/06/4a.jpg",
+   "https://quintadobomdespacho.com/wp-content/uploads/2025/01/ac-c-p4165290-2-scaled.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "private-bath",
+    "name": "Double room",
+    "cur": "EUR",
+    "per": "week",
+    "bath": "Private bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://quintadobomdespacho.com/wp-content/uploads/2023/06/2b.jpg",
+     "https://quintadobomdespacho.com/wp-content/uploads/2023/06/3b.jpg"
+    ]
+   },
+   {
+    "ref": "shared-bath",
+    "name": "Room with a shared bathroom",
+    "cur": "EUR",
+    "per": "week",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://quintadobomdespacho.com/wp-content/uploads/2023/06/4b.jpg",
+     "https://quintadobomdespacho.com/wp-content/uploads/2023/06/6c.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Rooms by the week from October to April",
+   "coworking": "Coworking space with desks",
+   "shared": "Shared kitchens, living rooms and gardens",
+   "own_room": "Private rooms only"
+  },
+  "note": "Read on its own website and booking page, 26 Dec 2026. Google 4.8 from 147. Prices only by date."
+ },
+ {
+  "cand": "Navitas Coliving",
+  "name": "Navitas Coliving",
+  "city": "Marche",
+  "area": "Civitanova Marche",
+  "slug": "italy-marche-navitas-coliving",
+  "website": "https://navitascoliving.com/en/",
+  "google": {
+   "id": "ChIJ_f7TR4ZzMhMRacZBOn0geko",
+   "lat": 43.3442846,
+   "lng": 13.6907621,
+   "status": "OPERATIONAL"
+  },
+  "address": "Contrada Foce Asola 29, 62012 Civitanova Marche",
+  "source": "navitascoliving.com",
+  "rooms_url": "https://navitascoliving.com/en/rooms/",
+  "min_stay": 7,
+  "stay_note": null,
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A restored country house on a hill in the Marche, with an infinity pool that looks out to the sea. The coworking space has desks with a view of the valley, a meeting room and a printer. Rooms range from doubles to small apartments, and some have their own hob and fridge. The shared kitchen is open day and night, and the hosts run regular events. A car helps here.",
+  "included": [
+   "Coworking space",
+   "Fast Wi-Fi",
+   "Bed linen and towels"
+  ],
+  "shared": [
+   "Fully equipped kitchen, open 24 hours",
+   "Coworking space",
+   "Infinity pool",
+   "Garden",
+   "Washing machine and dryer"
+  ],
+  "price_note": "Navitas does not show prices on its site, so ask for a price for your stay.",
+  "photos": [
+   "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-86.jpg",
+   "https://navitascoliving.com/wp-content/uploads/2021/01/coworking.jpg",
+   "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-1543.jpg",
+   "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-1323.jpg",
+   "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-1587.jpg",
+   "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-1432.jpg",
+   "https://navitascoliving.com/wp-content/uploads/2021/01/Coliving-1005.jpg",
+   "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-652.jpg",
+   "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-1226.jpg",
+   "https://navitascoliving.com/wp-content/uploads/2021/01/Coliving-1645.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "double",
+    "name": "Double room",
+    "cur": "EUR",
+    "per": "month",
+    "bath": null,
+    "sleeps": 2,
+    "photos": [
+     "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-1323.jpg",
+     "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-1226.jpg"
+    ]
+   },
+   {
+    "ref": "loft",
+    "name": "Loft room with a hob and four beds",
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": 4,
+    "photos": [
+     "https://navitascoliving.com/wp-content/uploads/2021/01/Coliving-1005.jpg",
+     "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-1139.jpg"
+    ]
+   },
+   {
+    "ref": "apartment",
+    "name": "Small apartment with its own kitchen",
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://navitascoliving.com/wp-content/uploads/2021/02/Coliving-1587.jpg",
+     "https://navitascoliving.com/wp-content/uploads/2021/01/Coliving-1645.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Stays of seven nights or longer, for remote workers",
+   "coworking": "Coworking space with a view over the valley",
+   "shared": "Shared kitchen, pool and garden",
+   "own_room": "Private rooms and apartments"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 4.9 from 79. No prices on its site."
+ },
+ {
+  "cand": "Aldea Sabatinga",
+  "name": "Aldea Sabatinga",
+  "city": "Manizales",
+  "area": null,
+  "slug": "colombia-manizales-aldea-sabatinga",
+  "website": "https://aldeasabatinga.com/",
+  "google": {
+   "id": "ChIJs6UP7Ph7R44RbKblKf7B7P8",
+   "lat": 5.0577438,
+   "lng": -75.5702455,
+   "status": "OPERATIONAL"
+  },
+  "address": "Vereda San Peregrino, Manizales, Caldas",
+  "source": "aldeasabatinga.com",
+  "rooms_url": "https://aldeasabatinga.com/",
+  "min_stay": null,
+  "stay_note": "Prices per night fall with each extra week, up to a month.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A small village of tiled houses in the coffee region of Colombia, in the countryside outside Manizales. Rooms are large, with their own bathroom, a desk and mountain views. Residents share a big open kitchen, a living room and coworking areas, and there are yoga sessions and guided walks. Hammocks, a fire pit and bikes are there for everyone.",
+  "included": [
+   "Coworking areas",
+   "High-speed Wi-Fi",
+   "A desk in every room",
+   "Yoga and guided walks",
+   "Bikes"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Coworking areas",
+   "Living room",
+   "Terraces and hammocks",
+   "Fire pit",
+   "Private trails"
+  ],
+  "price_note": "Prices are for one person for a month. A couple pays 20% more for stays of 14 nights or longer. Stays under a week cost USD 80 a night, with breakfast. You pay half when you book.",
+  "photos": [
+   "https://aldeasabatinga.com/Fotos/fotos%201/1ABpOkY5Lz.webp",
+   "https://aldeasabatinga.com/Fotos/11.jpeg",
+   "https://aldeasabatinga.com/Fotos/livingroom2.jpg",
+   "https://aldeasabatinga.com/Fotos/7.jpeg",
+   "https://aldeasabatinga.com/Fotos/3.jpeg",
+   "https://aldeasabatinga.com/Fotos/normal/1.jpeg",
+   "https://aldeasabatinga.com/Fotos/fotos%201/xz1MjCczu8.webp",
+   "https://aldeasabatinga.com/Fotos/8.jpeg",
+   "https://aldeasabatinga.com/Fotos/pergola2.jpg",
+   "https://aldeasabatinga.com/Fotos/duplex/1.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "standard",
+    "name": "Standard room with a desk",
+    "size": 25,
+    "price": 630,
+    "cur": "USD",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://aldeasabatinga.com/Fotos/normal/3.jpeg",
+     "https://aldeasabatinga.com/Fotos/normal/2.jpeg"
+    ]
+   },
+   {
+    "ref": "premium",
+    "name": "Premium room with a wooden deck and a desk",
+    "price": 690,
+    "cur": "USD",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://aldeasabatinga.com/habitacion%203/3.jpeg",
+     "https://aldeasabatinga.com/habitacion%203/5.jpeg",
+     "https://aldeasabatinga.com/habitacion%203/4.jpeg"
+    ]
+   },
+   {
+    "ref": "duplex",
+    "name": "Duplex with a balcony and a mountain view",
+    "size": 46,
+    "price": 760,
+    "cur": "USD",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://aldeasabatinga.com/Fotos/duplex/2.jpeg",
+     "https://aldeasabatinga.com/Fotos/duplex/1.jpeg",
+     "https://aldeasabatinga.com/Fotos/duplex/3.jpeg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly prices on its own site",
+   "coworking": "Coworking areas and a desk in every room",
+   "shared": "Shared kitchen, living room and terraces",
+   "bathrooms": "Every room has its own bathroom",
+   "own_room": "Private rooms only"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 4.9 from 73."
+ },
+ {
+  "cand": "Swiss Alps Coliving",
+  "name": "Swiss Alps Coliving",
+  "city": "Valais",
+  "area": "Liddes",
+  "slug": "switzerland-valais-swiss-alps-coliving",
+  "website": "https://swissalpscoliving.com/",
+  "google": {
+   "id": "ChIJN3DbeJ3NjkcRKHnhGCXoNB0",
+   "lat": 45.9927684,
+   "lng": 7.184947,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rue du Fond de Ville 9, 1945 Liddes",
+  "source": "swissalpscoliving.com",
+  "rooms_url": "https://swissalpscoliving.com/",
+  "min_stay": 7,
+  "stay_note": "Prices are published for 7 and 28 nights.",
+  "bedrooms": 10,
+  "bathrooms": null,
+  "about": "An old hotel in the mountain village of Liddes, bought in 2023 by a group of remote workers from around the world and turned into a coliving. Ten rooms sleep up to 22 people. The work area has ergonomic chairs, a standing desk and plenty of light. A community manager lives in the house, and people hike, ski, cook and do yoga together.",
+  "included": [
+   "Work area with ergonomic chairs",
+   "High-speed Wi-Fi",
+   "Bed linen",
+   "Community events"
+  ],
+  "shared": [
+   "Large kitchen",
+   "Dining area and bar",
+   "Work area",
+   "Living room",
+   "Yoga room"
+  ],
+  "price_note": "Prices are for 28 nights. A week costs CHF 588 in a private room or CHF 275 in a shared room.",
+  "photos": [
+   "https://static.tildacdn.one/tild6131-6534-4238-b131-653137646262/2024-05-16_1.jpg",
+   "https://static.tildacdn.one/tild6162-3335-4166-b036-636564383532/2024-05-16_2.jpg",
+   "https://static.tildacdn.one/tild6537-6134-4233-b439-323239313930/IMG_4612jpg.webp",
+   "https://static.tildacdn.one/tild3135-3635-4661-a233-613737626139/DSC04186.jpg",
+   "https://static.tildacdn.one/tild6632-3061-4238-a139-313033663734/unnamed_2.jpg",
+   "https://static.tildacdn.one/tild6166-6633-4234-b063-643135636136/20231024_Swiss_Alps_.jpg",
+   "https://static.tildacdn.one/tild3663-6338-4136-b838-643230353136/room_7-04154.jpg",
+   "https://static.tildacdn.one/tild6633-3133-4838-a362-373635353566/IMG_4617jpg.webp",
+   "https://static.tildacdn.one/tild3337-3863-4364-b932-626538353036/noroot.png",
+   "https://static.tildacdn.one/tild6131-3366-4665-b736-313338366339/4bedded-04198jpg.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "double",
+    "name": "Private room with a double bed",
+    "price": 1500,
+    "cur": "CHF",
+    "per": "4 weeks",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.tildacdn.one/tild3135-3635-4661-a233-613737626139/DSC04186.jpg"
+    ]
+   },
+   {
+    "ref": "twin",
+    "name": "Private room with two single beds",
+    "price": 1500,
+    "cur": "CHF",
+    "per": "4 weeks",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.tildacdn.one/tild3663-6338-4136-b838-643230353136/room_7-04154.jpg"
+    ]
+   },
+   {
+    "ref": "shared",
+    "name": "Bed in a shared room for four",
+    "price": 700,
+    "cur": "CHF",
+    "per": "4 weeks",
+    "bath": "Private bathroom",
+    "dorm": true,
+    "photos": [
+     "https://static.tildacdn.one/tild6131-3366-4665-b736-313338366339/4bedded-04198jpg.webp"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Prices for 28 nights on its own site",
+   "coworking": "Work area with ergonomic chairs and a standing desk",
+   "shared": "Shared kitchen, living room and dining area",
+   "own_room": "Private rooms and shared rooms for four"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 36, under the name Coliving Frilingue Auberge des Alpes."
+ }
+]
