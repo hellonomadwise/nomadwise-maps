@@ -1,0 +1,17 @@
+name: Add checked homes
+on:
+  workflow_dispatch:
+    inputs:
+      file: { description: 'File in homes/, without .json', required: true }
+permissions: { contents: read }
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/homes_add.py
+        env:
+          FILE: ${{ inputs.file }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

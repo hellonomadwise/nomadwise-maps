@@ -1,0 +1,387 @@
+[
+ {
+  "cand": "Growth Coliving",
+  "name": "Growth Coliving",
+  "city": "Galicia",
+  "area": null,
+  "slug": "spain-galicia-growth-coliving",
+  "website": "https://growthcoliving.com/en/",
+  "google": {
+   "id": "ChIJq4pj6l1fJQ0RNvaCpLqWww4",
+   "lat": 42.141257,
+   "lng": -8.2346759,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle Pousa 3, Crecente, 36420 Pontevedra",
+  "source": "growthcoliving.com",
+  "rooms_url": "https://growthcoliving.com/en/prices-room/",
+  "min_stay": 7,
+  "stay_note": "Prices are published from 17 March to 21 December, for a week, 15 days or a month.",
+  "bedrooms": 10,
+  "bathrooms": 10,
+  "about": "A family country house in Crecente, close to the Miño river and the border with Portugal. It has ten private rooms with their own bathroom, a desk and an office chair, plus two shared workspaces, one looking over the forest. Two residents cook dinner each evening and everyone eats together. Outside there is a pool, a barbecue and a vegetable garden, and outdoor hot springs are about 20 minutes away by car.",
+  "included": [
+   "Coworking space with monitors",
+   "High-speed Wi-Fi",
+   "Simple breakfast every day",
+   "Weekly cleaning of your room",
+   "Coffee, tea and fruit",
+   "Bills included"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Two coworking spaces",
+   "Living room with a fireplace",
+   "Pool",
+   "Terraces with a barbecue",
+   "Garden"
+  ],
+  "price_note": "The price is for one person for a month in low season, from 17 March to 15 July and from 15 September to 21 December. In high season a month costs €33 a night. A week is €259 in low season.",
+  "photos": [
+   "https://growthcoliving.com/wp-content/uploads/2023/05/n9YEbwumv7.jpeg",
+   "https://growthcoliving.com/wp-content/uploads/2023/05/2hOlf3Xqmq.jpeg",
+   "https://growthcoliving.com/wp-content/uploads/2023/05/1mxJ9i7ejp.jpeg",
+   "https://growthcoliving.com/wp-content/uploads/2023/05/community_dQKa9Ji8ju.jpeg",
+   "https://growthcoliving.com/wp-content/uploads/2023/05/PDcFZKWp7F.jpeg",
+   "https://growthcoliving.com/wp-content/uploads/2023/08/IMG_5576-scaled.jpg",
+   "https://growthcoliving.com/wp-content/uploads/2023/08/IMG_5129.png",
+   "https://growthcoliving.com/wp-content/uploads/2023/05/n0DaOybZtO.jpeg",
+   "https://growthcoliving.com/wp-content/uploads/2023/05/community_gIt5aOOey5.jpeg",
+   "https://growthcoliving.com/wp-content/uploads/2023/04/DSC00497-scaled.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk",
+    "price": 475,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://growthcoliving.com/wp-content/uploads/2023/05/1mxJ9i7ejp.jpeg",
+     "https://growthcoliving.com/wp-content/uploads/2023/05/n0DaOybZtO.jpeg",
+     "https://growthcoliving.com/wp-content/uploads/2023/05/PDcFZKWp7F.jpeg",
+     "https://growthcoliving.com/wp-content/uploads/2023/05/zaGSBAEFmb.jpeg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly price on its own site",
+   "coworking": "Two coworking spaces with desks and monitors",
+   "shared": "Shared kitchen, living room and pool",
+   "bathrooms": "Every room has its own bathroom",
+   "own_room": "10 private rooms"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 4.8 from 37. Its site shows no prices from 21 December to 17 March."
+ },
+ {
+  "cand": "FEM Coliving",
+  "name": "FEM Coliving",
+  "city": "Catalonia",
+  "area": null,
+  "slug": "spain-catalonia-fem-coliving",
+  "website": "https://femcoliving.com/",
+  "google": {
+   "id": "ChIJNaIM-NpJpRIRzakKp-fxIb0",
+   "lat": 42.2563006,
+   "lng": 2.3453824,
+   "status": "OPERATIONAL"
+  },
+  "address": "Mas La Folcrà, C-38 km 2, 17860 Sant Joan de les Abadesses, Girona",
+  "source": "femcoliving.com",
+  "rooms_url": "https://femcoliving.com/reserva/",
+  "min_stay": 30,
+  "stay_note": "Stays are from one to four months.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A 14th-century farmhouse in the Catalan Pyrenees, about an hour and a half by car from Barcelona, shared with a small working farm. Six to eight people live here at a time, all of them working, so the house is quiet by day and sociable in the evening. There is a coworking space, a desk in the rooms and a kitchen where people often cook together. Hiking, cycling and skiing are close by, and residents can use a shared car.",
+  "included": [
+   "Coworking space",
+   "Desk in your room",
+   "Wi-Fi"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking space",
+   "Living room with a fireplace",
+   "Gallery and patio",
+   "Vegetable garden",
+   "Shared car, paid by use"
+  ],
+  "price_note": "The price is for one person for one month from November to June. From two months it is €740 a month. From July to October a month costs €860, or €775 from two months. A couple or two friends sharing a room pay less each. You pay a €350 deposit, plus about €27 a month for shared food and cleaning.",
+  "photos": [
+   "https://femcoliving.com/wp-content/uploads/2023/03/FEM-coliving-coworking-pirineo-catalunya-espana-mas-la-folcra.webp",
+   "https://femcoliving.com/wp-content/uploads/2023/01/fem-coliving-coworking-pirineus-coworking-galeria.webp",
+   "https://femcoliving.com/wp-content/uploads/2023/01/fem-coliving-coworking-pirineus-habitacions.webp",
+   "https://femcoliving.com/wp-content/uploads/2023/01/fem-coliving-coworking-pirineus-galeria.webp",
+   "https://femcoliving.com/wp-content/uploads/2023/03/FEM-coliving-coworking-pirineus-catalunya-espana-teletrabajo-rural-freelance-emprendedor.webp",
+   "https://femcoliving.com/wp-content/uploads/2023/01/fem-coliving-coworking-pirineus-cuina.webp",
+   "https://femcoliving.com/wp-content/uploads/2023/01/fem-coliving-coworking-pirineus-teletrabajo.webp",
+   "https://femcoliving.com/wp-content/uploads/2023/03/FEM-coliving-coworking-pirineo-catalunya-espana-barbacoa-amigos-comunidad.webp",
+   "https://femcoliving.com/wp-content/uploads/2023/03/Marta-Minguez-FEM-Coliving-Coworking-Pirineos-Catalunya-Espana.webp",
+   "https://femcoliving.com/wp-content/uploads/2023/03/FEM-coliving-coworking-pirineo-catalunya-espana-riu-picnic-amics.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk",
+    "price": 790,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://femcoliving.com/wp-content/uploads/2023/01/fem-coliving-coworking-pirineus-habitacions.webp",
+     "https://femcoliving.com/wp-content/uploads/2023/01/fem-coliving-coworking-pirineus-teletrabajo.webp"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly prices on its own site",
+   "coworking": "Coworking space in the farmhouse",
+   "shared": "Shared kitchen, living room and patio",
+   "own_room": "All rooms are private"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 89. Bathrooms are shared by two people at most. December offer until the 24th not shown."
+ },
+ {
+  "cand": "Kalart",
+  "name": "Kalart Coliving",
+  "city": "Catalonia",
+  "area": null,
+  "slug": "spain-catalonia-kalart-coliving",
+  "website": "https://www.kalart.org/en",
+  "google": {
+   "id": "ChIJXVLyE43NpBIRKJOSf9RX7qU",
+   "lat": 41.7144362,
+   "lng": 2.4269782,
+   "status": "OPERATIONAL"
+  },
+  "address": "Can Garballer Nou, BV-5301 km 6.5, 08461 Sant Esteve de Palautordera, Barcelona",
+  "source": "kalart.org",
+  "rooms_url": "https://www.kalart.org/en/rooms",
+  "min_stay": 30,
+  "stay_note": "Short stays are from one to six months. Longer stays are from six to twelve months.",
+  "bedrooms": 15,
+  "bathrooms": null,
+  "about": "A farmhouse and cottage at the foot of the Montseny Natural Park, 50 minutes from Barcelona by train. Fifteen private rooms share a coworking space for eight, two kitchens, a lounge and a studio for yoga and workshops. On weekdays residents take turns to cook a vegetarian lunch for everyone. The village, with its cafes and supermarket, is 500 metres away.",
+  "included": [
+   "Coworking space",
+   "High-speed Wi-Fi",
+   "A desk and double bed in every room",
+   "Two bikes to share",
+   "Community events"
+  ],
+  "shared": [
+   "Two kitchens",
+   "Coworking space",
+   "Lounge",
+   "Studio for yoga and workshops",
+   "Terraces and patio",
+   "Vegetable garden"
+  ],
+  "price_note": "Kalart gives you a monthly price after you apply, depending on the season and the room. It asks for a €200 deposit. Lunch ingredients are paid separately.",
+  "photos": [
+   "https://cdn.sanity.io/images/dz8boy3g/production/980fd2c3bb30af735479d85e013513a76845afee-900x900.jpg",
+   "https://cdn.sanity.io/images/dz8boy3g/production/a99f5358d4262f88d100f3af39240b893741ac23-800x600.jpg",
+   "https://cdn.sanity.io/images/dz8boy3g/production/44f277f2b5d423db8cccaac37635f5c626116614-1536x1152.jpg",
+   "https://cdn.sanity.io/images/dz8boy3g/production/e6bc42fcafafbfa7719f15e7dafb850f319b7011-1600x1066.jpg",
+   "https://cdn.sanity.io/images/dz8boy3g/production/da70be60d3b4ac848ad5de966d50862a4db5c7d5-800x600.jpg",
+   "https://cdn.sanity.io/images/dz8boy3g/production/38451d9782d74c75bb97edf6b90717a705287d57-1600x1066.jpg",
+   "https://cdn.sanity.io/images/dz8boy3g/production/ebb0f9f73e03e3eefa453d49c1744f29f4877abe-1080x806.jpg",
+   "https://cdn.sanity.io/images/dz8boy3g/production/99ef0ee7f0d412d44e0a1a322eb990c34feb29ae-800x600.jpg",
+   "https://cdn.sanity.io/images/dz8boy3g/production/f924c78d2d0df53431ee0f0ae5e97d72017a7373-800x600.jpg",
+   "https://cdn.sanity.io/images/dz8boy3g/production/897324aef0c4fd433dcf3606fa9f57d7d17549d2-800x600.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "kaliu",
+    "name": "Room Kaliu, with a desk",
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://cdn.sanity.io/images/dz8boy3g/production/e6bc42fcafafbfa7719f15e7dafb850f319b7011-1600x1066.jpg"
+    ]
+   },
+   {
+    "ref": "roots",
+    "name": "Room Roots, with a desk",
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://cdn.sanity.io/images/dz8boy3g/production/38451d9782d74c75bb97edf6b90717a705287d57-1600x1066.jpg"
+    ]
+   },
+   {
+    "ref": "llar",
+    "name": "Room Llar, with a desk",
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://cdn.sanity.io/images/dz8boy3g/production/f924c78d2d0df53431ee0f0ae5e97d72017a7373-800x600.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Stays from one month",
+   "coworking": "Coworking space for eight people",
+   "shared": "Two shared kitchens, lounge and terraces",
+   "own_room": "15 private rooms"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 49. Its site gives no price."
+ },
+ {
+  "cand": "Nomadico Tarifa",
+  "name": "Nomadico Tarifa",
+  "city": "Tarifa",
+  "area": null,
+  "slug": "spain-tarifa-nomadico",
+  "website": "https://www.nomadico.io/tarifa-coliving",
+  "google": {
+   "id": "ChIJ_VbyOXyPDA0RnBk1vLBGBSM",
+   "lat": 36.0135068,
+   "lng": -5.6044264,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle María Antonia Toledo 12, 11380 Tarifa, Cádiz",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/tarifa-spain",
+  "min_stay": null,
+  "stay_note": "Open as a coliving from 18 October to 26 March. Stays of 14, 21 and 28 nights or more cost less.",
+  "bedrooms": 19,
+  "bathrooms": null,
+  "about": "Two houses five minutes apart in the old town of Tarifa, a ten-minute walk from the beach. The larger one has 14 private rooms and a rooftop with views to Morocco. The smaller one has five rooms and the coworking space on its ground floor, and everyone can use both. A community manager plans dinners, surf lessons and yoga on the roof. In summer the houses are hostels.",
+  "included": [
+   "Coworking space",
+   "Fibre Wi-Fi",
+   "A desk in every room",
+   "Weekly cleaning",
+   "Community events"
+  ],
+  "shared": [
+   "Fully equipped kitchens",
+   "Coworking space with screens",
+   "Rooftop terraces",
+   "TV room",
+   "Washing machine"
+  ],
+  "price_note": "The price is the lowest for a month. You pay a small deposit to book, and it is refunded in full if you cancel at least a month before you arrive.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_6a88d1bf93da4f8d87279e9b423d5184~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_2ccdc9b6b11b451c8901c7f9aabe6285~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_63f8e0d72d474d308fa7ec020fcddf06~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_67a60389852b483ba0f9427ada7de20e~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_ff9fa168a4ef40589fad2c0d1d8116a7~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_2cf80a6d76ed4107a88b4a63992129e1~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_94bd590eef254f47931e710367c1d1bf~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_db2767fc878e4ec3bd7637a957d6973f~mv2.jpg",
+   "https://static.wixstatic.com/media/030c44_ff05444ea8c741c49cd2ae3fa6679567~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_6346f5e3a82a43a299ddbd2fdf76d96d~mv2.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk, lowest price",
+    "price": 688,
+    "cur": "EUR",
+    "per": "month",
+    "bath": null,
+    "photos": [
+     "https://static.wixstatic.com/media/d04e79_63f8e0d72d474d308fa7ec020fcddf06~mv2.jpg",
+     "https://static.wixstatic.com/media/d04e79_ff9fa168a4ef40589fad2c0d1d8116a7~mv2.jpg",
+     "https://static.wixstatic.com/media/d04e79_db2767fc878e4ec3bd7637a957d6973f~mv2.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly prices on its own site",
+   "coworking": "Coworking space with screens",
+   "shared": "Shared kitchens, TV room and rooftops",
+   "own_room": "19 private rooms"
+  },
+  "note": "Read on its own website and booking page, 26 Dec 2026. Google 5.0 from 26. A 10% December code is not shown."
+ },
+ {
+  "cand": "Nomadico Mallorca",
+  "name": "Nomadico Búger",
+  "city": "Mallorca",
+  "area": "Búger",
+  "slug": "spain-mallorca-nomadico-buger",
+  "website": "https://www.nomadico.io/mallorca-buger",
+  "google": {
+   "id": "ChIJ5_g6NT3PlxIRSIK6AkG1WCQ",
+   "lat": 39.7617302,
+   "lng": 2.978895,
+   "status": "OPERATIONAL"
+  },
+  "address": "Polígono 2, Parcela 38, 07311 Búger, Mallorca",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/category/mallorca-spain-europe",
+  "min_stay": null,
+  "stay_note": "Open from 1 March to 2 August and from 20 September to 30 November.",
+  "bedrooms": 5,
+  "bathrooms": null,
+  "about": "A country house with a pool and a large garden, a short walk from the village of Búger in the north of Mallorca. The coworking space is a second house next door, with air conditioning and its own kitchen. Esteve and Ana, the family who own it, live from the land around the house, and Ana cooks paella for everyone every two weeks. The beach at Alcúdia is 20 minutes away by car.",
+  "included": [
+   "Coworking space",
+   "Fibre Wi-Fi",
+   "A desk in every room",
+   "Weekly cleaning",
+   "Community events",
+   "Paella every two weeks"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Coworking house",
+   "Pool",
+   "Garden with hammocks",
+   "Fire pit and barbecue",
+   "Washing machine"
+  ],
+  "price_note": "These are the lowest prices for a month. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_d43865f9d6af446888a768fe4ebe41b5~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_3cb23d2d95714e78bbf1eeea4b6179a3~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_e3d2a74a7dc14419806d34b960e8cbf6~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_39656f00726d4c9a9b41e2eb81b74a7b~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_49d1e1b86c134759ab74a38e3c765ade~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_5c2fdcdd14944e19bf0dccc334f76a04~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_e8a92764dc8c471c9f5ac973cea32bce~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_a7177322677d4ca8a2fda0861286c9df~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_a6c5d92fcc0d40dd8b8f5c063cecd2b9~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_8d5e4c64d3644db9bad60148e0fb6431~mv2.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room with a desk, lowest price",
+    "price": 890,
+    "cur": "EUR",
+    "per": "month",
+    "bath": null,
+    "photos": [
+     "https://static.wixstatic.com/media/d04e79_39656f00726d4c9a9b41e2eb81b74a7b~mv2.jpeg"
+    ]
+   },
+   {
+    "ref": "shared",
+    "name": "Bed in a shared room with a desk, lowest price",
+    "price": 490,
+    "cur": "EUR",
+    "per": "month",
+    "bath": null,
+    "dorm": true,
+    "photos": []
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly prices on its own site",
+   "coworking": "A second house next door for work",
+   "shared": "Shared kitchen, pool and garden",
+   "own_room": "4 private rooms and 1 shared room"
+  },
+  "note": "Read on its own website, 26 Dec 2026. Google 5.0 from 35. The house in Llubí is a separate home with no reviews of its own."
+ }
+]
