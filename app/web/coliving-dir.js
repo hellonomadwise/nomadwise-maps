@@ -60,6 +60,8 @@
   function track(ev, p) { try { if (window.posthog && posthog.capture) { p = p || {}; p.page = SLUG || 'front'; posthog.capture(ev, p); } } catch (e) {} }
   function wide() { return window.innerWidth > 991; }
   function fold(s) { s = String(s || ''); return (s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s).toLowerCase().replace(/[\u2018\u2019]/g, "'"); }
+  // Places English puts 'the' before (the same list as in webflow_homes.py)
+  function the(n) { return /^(Azores|Algarve|Pyrenees|French Alps|United States|United Kingdom|Philippines|Netherlands|Canary Islands|Dominican Republic|Czech Republic|Maldives|Dolomites|Alps|Gothic Quarter)$/.test(n || '') ? 'the ' + n : n; }
   function cash(n, c) { return ({ EUR: '\u20ac', GBP: '\u00a3', USD: 'US$' }[c] || (c || '') + ' ') + Number(n).toLocaleString('en-GB', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
   var MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), ML = 'January February March April May June July August September October November December'.split(' ');
   function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -313,7 +315,7 @@
     var x = $('extra');
     if (BIG()) {
       var l = counts(), top = l.slice(0, 8), rest = l.slice(8);
-      x.innerHTML = '<h2>Coliving by place' + (FRONT ? '' : ' in ' + esc(HERE.n)) + '</h2><p class="nwcd-s">Every home, with its rooms, prices and free dates.</p><div class="nwcd-row4">' + top.map(function (p) {
+      x.innerHTML = '<h2>Coliving by place' + (FRONT ? '' : ' in ' + esc(the(HERE.n))) + '</h2><p class="nwcd-s">Every home, with its rooms, prices and free dates.</p><div class="nwcd-row4">' + top.map(function (p) {
         var a = L_.filter(function (h) { return h.g === p.k; }), f = a.filter(function (h) { return h.s === 'spain-barcelona-haaus-urgell'; })[0] || a[0], b = null;
         a.forEach(function (h) { var z = low(h); if (z && (!b || z.z < b.z || (z.z === b.z && z.c === b.c && z.p < b.p))) b = z; });
         return '<a class="nwl-card" href="' + esc(link(p.k)) + '" data-place="' + esc(p.k) + '"><div class="nwl-ph">' + pic(f) + '</div><div class="nwl-type">' + esc(p.c) + '</div><h3 class="nwl-name">' + esc(p.n) + '</h3><div class="nwl-hf">' + ico(BED) + p.x + (p.x === 1 ? ' home' : ' homes') + '</div><div class="nwl-hp nwcd-last">' + (b ? '<b>From ' + esc(cash(b.p, b.c)) + '</b>' + per(b.u) : 'Ask for prices') + '</div></a>';
@@ -331,9 +333,9 @@
         if (a.length < 2) return;
         a.sort(function (p, q) { return (q.pv || 0) - (p.pv || 0) || (q.v || 0) - (p.v || 0); });
         var f = a.filter(function (r) { return r.t === 'f'; }), c = a.filter(function (r) { return r.t !== 'f'; }), four = f.slice(0, 2).concat(c.slice(0, 2)); if (four.length < 4) four = a.slice(0, 4);
-        x.innerHTML = '<h2>Places to work in ' + esc(W.n) + '</h2><p class="nwcd-s">Cafes and coworking spaces to work from while you stay.</p><div class="nwcd-row4">' + four.map(function (r) {
+        x.innerHTML = '<h2>Places to work in ' + esc(the(W.n)) + '</h2><p class="nwcd-s">Cafes and coworking spaces to work from while you stay.</p><div class="nwcd-row4">' + four.map(function (r) {
           return '<a class="nwl-card" href="/coworking/' + esc(r.s) + '" data-work="' + esc(r.s) + '"><div class="nwl-ph"></div><div class="nwl-type">' + (r.t === 'f' ? 'Cafe' : 'Coworking space') + (r.ln ? ' \u00b7 ' + esc(r.ln) : '') + '</div><h3 class="nwl-name">' + esc(r.n) + '</h3><div class="nwl-facts nwcd-last">' + (r.r ? '<span class="nwl-f"><svg class="nwl-i nwl-star" viewBox="0 0 24 24" fill="currentColor"><path d="' + I.star + '"/></svg><b>' + Number(r.r).toFixed(1) + '</b>' + (r.v ? '<i>(' + Number(r.v).toLocaleString('en-GB') + ')</i>' : '') + '</span>' : '') + (r.w ? '<span class="nwl-f">' + ico(I.wifi) + Math.round(r.w) + ' Mbps</span>' : '') + '</div></a>';
-        }).join('') + '</div><a class="nwcd-btn" href="' + esc(to) + '">See all places to work in ' + esc(W.n) + '</a>';
+        }).join('') + '</div><a class="nwcd-btn" href="' + esc(to) + '">See all places to work in ' + esc(the(W.n)) + '</a>';
         x.hidden = false;
         [].forEach.call(x.querySelectorAll('[data-work]'), function (el) {
           fetch('/coworking/' + el.getAttribute('data-work')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
@@ -363,7 +365,7 @@
   function trail() {
     var a = steps(), sep = ico('M9 6l6 6l-6 6'), up = PL[HERE.u];
     var by = Object.keys(PL).map(function (k) { return PL[k]; }).filter(function (p) { return p.lv === LV && p.u === HERE.u; }).sort(function (x, y) { return fold(x.n) < fold(y.n) ? -1 : 1; });
-    var lab = LV === 'c' ? 'Other countries' : LV === 'l' ? 'Other areas in ' + (up || {}).n : 'Other places in ' + (up || {}).n;
+    var lab = LV === 'c' ? 'Other countries' : LV === 'l' ? 'Other areas in ' + (up || {}).n : 'Other places in ' + the((up || {}).n);
     return '<nav class="nwcd-bc" aria-label="Breadcrumb"><a' + (a.length > 1 ? ' class="nwcd-far"' : '') + ' href="/coliving">Coliving</a>' + a.map(function (p, i) {
       var fl = p.f ? '<img class="nwcd-fl" src="' + esc(p.f) + '" alt="" width="20" height="15">' : '';
       if (p !== HERE) return ico('M9 6l6 6l-6 6', 'nwcd-far') + '<a' + (i < a.length - 2 ? ' class="nwcd-far"' : '') + ' href="' + esc(link(p.s)) + '">' + fl + esc(p.n) + '</a>';

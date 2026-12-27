@@ -269,6 +269,30 @@ def flags(places):
                 p['flag'] = url
 
 
+# Places English puts 'the' before.
+THE = {'Azores', 'Algarve', 'Pyrenees', 'French Alps', 'United States', 'United Kingdom', 'Philippines', 'Netherlands',
+       'Canary Islands', 'Dominican Republic', 'Czech Republic', 'Maldives', 'Dolomites', 'Alps', 'Gothic Quarter'}
+SIGN = {'EUR': '\u20ac', 'GBP': '\u00a3', 'USD': 'US$'}
+
+
+def the(name):
+    return f'the {name}' if name in THE else name
+
+
+def cost(p, c):
+    return f"{SIGN.get(c, c + ' ')}{float(p):,.0f}"
+
+
+def from_price(homes):
+    """The lowest monthly price of a private room, in the money most homes there use."""
+    m = [x for x in homes if x.get('p') and x.get('u') == 'month']
+    if len(m) < 3:
+        return ''
+    cur = [x['c'] for x in m]
+    top = max(sorted(set(cur)), key=cur.count)
+    return cost(min(float(x['p']) for x in m if x['c'] == top), top)
+
+
 def place_pages(shots):
     """The places' own pages (/coliving/spain, /coliving/barcelona and
     /coliving/barcelona-sant-andreu, migration 438): one item each in the
@@ -277,9 +301,10 @@ def place_pages(shots):
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     for p in sb('rpc/coliving_place_pages', 'POST', {}) or []:
         try:
-            n, where, lv = p['homes'], p['name'], p.get('level') or 'region'
+            n, lv = p['homes'], p.get('level') or 'region'
+            plain, where = p['name'], the(p['name'])
             # In Spain; in Barcelona, Spain; in Sant Andreu, Barcelona.
-            full = where if lv == 'country' else f"{where}, {p['parent'] if lv == 'location' and p.get('parent') else p['country']}"
+            full = where if lv == 'country' else f"{where}, {the(p['parent']) if lv == 'location' and p.get('parent') else the(p['country'])}"
             me = DIRECTORY['all'].get(p['id']) or {}
             up, q = [], DIRECTORY['all'].get(me.get('parent_id'))
             while q and len(up) < 2:
@@ -287,14 +312,17 @@ def place_pages(shots):
                 q = DIRECTORY['all'].get(q.get('parent_id'))
             rows = ''.join(
                 f"<li><a href=\"/coliving/{e(x['s'])}\">{e(x['n'])}</a>"
-                + (f", {e(x['a'])}" if x.get('a') and x['a'].lower() != where.lower() else '')
-                + (f", {x['b']} bedrooms" if x.get('b') else '') + '</li>' for x in p['list'])
+                + (f", {e(x['a'])}" if x.get('a') and x['a'].lower() != plain.lower() else '')
+                + (f", {x['b']} bedrooms" if x.get('b') else '')
+                + (f", from {e(cost(x['p'], x['c']))} {'for 4 weeks' if x['u'] == '4 weeks' else 'a ' + e(x['u'])}" if x.get('p') else '')
+                + (f", minimum stay {x['d']} days" if (x.get('d') or 0) > 1 else '') + '</li>' for x in p['list'])
+            low = from_price(p['list'])
             f = {'name': f'Coliving in {where}', 'slug': p['slug'], 'page-kind': 'place',
                  'h1-label': f'Coliving in {full}',
                  'title-tag': f'Coliving in {full}: Rooms by the Month',
-                 'meta-description': f'Compare {n} coliving homes in {full}, with monthly prices, minimum stays, '
-                                     'free dates and cafes and coworking spaces nearby.',
-                 'breadcrumb': '<p><a href="/coliving">Coliving</a> / ' + ' / '.join(up + [e(where)]) + '</p>',
+                 'meta-description': f'Compare {n} coliving homes in {full}, ' + (f'from {low} a month. ' if low else '')
+                                     + ('See' if low else 'with') + ' room prices, minimum stays, free dates and cafes and coworking spaces nearby.',
+                 'breadcrumb': '<p><a href="/coliving">Coliving</a> / ' + ' / '.join(up + [e(plain)]) + '</p>',
                  'body': f'<h2>All {n} coliving homes in {e(where)}</h2><ul>{rows}</ul>'}
             h = hashlib.sha256(json.dumps([f, p.get('photo')], sort_keys=True).encode()).hexdigest()[:24]
             item, wrote = p.get('item'), False
