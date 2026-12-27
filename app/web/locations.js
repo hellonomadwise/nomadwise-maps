@@ -779,6 +779,7 @@
     if (a) TILE.push(tile('stay', a));
   }
   var shownN = 0;
+  var PT_SWAP = Math.random() < 0.5;
   function placeTiles(n) {
     if (!grid) return;
     shownN = n;
@@ -793,7 +794,15 @@
     // A page needs at least four spaces of its own to carry a partner tile
     // (Jonathan, 2 Dec 2026; the same rule is to apply to region and country pages).
     if (CARDS.length < 4) show = 0;
-    TILE.forEach(function (t, i) {
+    // Ubigi keeps the first place. The tiles after it (SafetyWing and
+    // "Where to stay") swap places at random, decided once per page view, so
+    // each gets the second place about half the time (Jonathan, 27 Dec 2026).
+    var ub = TILE.filter(function (t) { return t.getAttribute('data-pt') === 'ubigi'; });
+    var rest = TILE.filter(function (t) { return t.getAttribute('data-pt') !== 'ubigi'; });
+    rest.sort(function (a, b) { return a.getAttribute('data-pt') < b.getAttribute('data-pt') ? -1 : 1; });
+    if (PT_SWAP) rest.reverse();
+    ub.concat(rest).forEach(function (t, i) {
+      t.setAttribute('data-pos', i >= show ? '' : String(i + 1));
       if (i >= show) return;
       grid.insertBefore(t, n > 5 ? (cards[4 + i * 6] || null) : null);
     });
@@ -2064,7 +2073,7 @@
       if (e.target.closest('.nwl-show')) setMapSize('normal', true);
       var card = e.target.closest('.nwl-card');
       var pt = e.target.closest ? e.target.closest('.nwl-pt') : null;
-      if (pt) track('location_partner_click', { partner: pt.getAttribute('data-pt') });
+      if (pt) track('location_partner_click', { partner: pt.getAttribute('data-pt'), pos: +pt.getAttribute('data-pos') || null, order: PT_SWAP ? 'stay-first' : 'safetywing-first' });
       if (card) track('location_card_click', { slug: card.getAttribute('data-s'), position: +card.getAttribute('data-n') + 1, from: 'grid', map: wide() ? S.map : 'phone' });
     });
     sheet.addEventListener('click', function (e) {
