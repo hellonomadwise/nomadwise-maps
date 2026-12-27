@@ -3,7 +3,9 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 fs.mkdirSync('shots', { recursive: true });
-const js = fs.readFileSync('app/web/coliving-dir.js', 'utf8');
+// The build fills in the site's public address and key: take them from the live file.
+const live = await (await fetch('https://nomadmaps.io/coliving-dir.js')).text(), got = /SB = '([^']+)', SBK = '([^']+)'/.exec(live);
+const js = fs.readFileSync('app/web/coliving-dir.js', 'utf8').replace("'__NW_SUPABASE_URL__'", "'" + got[1] + "'").replace("'__NW_SUPABASE_KEY__'", "'" + got[2] + "'");
 const pages = (process.env.ONLY || 'barcelona,spain').split(',');
 const b = await chromium.launch();
 const c = await b.newContext({ viewport: { width: 393, height: 760 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
