@@ -30,8 +30,11 @@ for (const k of pages) {
     console.log('RES', k, n, JSON.stringify(m));
     await p.screenshot({ path: `shots/${k}-${n}.jpg`, type: 'jpeg', quality: 60 });
   };
-  const swipe = async n => { const t = await c.newCDPSession(p); const y = 660;
-    for (let i = 0; i < n; i++) { await t.send('Input.synthesizeScrollGesture', { x: 300, y, xDistance: -260, speed: 1200, gestureSourceType: 'touch' }); await p.waitForTimeout(700); } };
+  const t = await c.newCDPSession(p);
+  const swipe = async n => { for (let i = 0; i < n; i++) {
+    const at = (type, x) => t.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 690 }] });
+    await at('touchStart', 340); for (let x = 320; x >= 60; x -= 20) { await at('touchMove', x); await p.waitForTimeout(16); } await at('touchEnd'); await p.waitForTimeout(1100);
+  } };
   if (process.env.WIDTHS === 'debug') {
     console.log('RES', k, 'debug', JSON.stringify(await p.evaluate(async () => {
       const s = document.getElementById('nwcd-strip'), o = {}, w = n => new Promise(r => setTimeout(r, n)); let ev = 0, mut = 0; s.addEventListener('scroll', () => ev++); new MutationObserver(() => mut++).observe(s, { childList: true });
@@ -39,6 +42,7 @@ for (const k of pages) {
       s.scrollLeft = 700; o.now = s.scrollLeft; await w(600); o.later = s.scrollLeft; o.ev = ev; o.mut = mut; s.scrollTo({ left: 1400, behavior: 'smooth' }); await w(1200); o.smooth = s.scrollLeft; o.ev2 = ev; o.mut2 = mut; const r = s.getBoundingClientRect(); o.box = [r.top, r.bottom]; o.at = document.elementFromPoint(300, r.top + 60).className; s.scrollLeft = 0; await w(500); return o; })));
   }
   await see('open'); await swipe(1); await see('swipe1'); await swipe(2); await see('swipe3'); await swipe(4); await see('swipe7');
+  await p.evaluate(() => document.querySelector('#nwcd-map2 .leaflet-control-zoom-in').click()); await p.waitForTimeout(1500); await see('zoom1'); await swipe(2); await see('zoom2');
   // A tap on another price: its card comes to the middle
   const tap = await p.evaluate(() => { const t = document.getElementById('nwcd-strip').getBoundingClientRect().top; const e = [...document.querySelectorAll('#nwcd-map2 .nwl-lab:not(.nwcd-sel) b')].find(e => { const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; return x > 60 && x < innerWidth - 20 && y > 130 && y < t - 20 && document.elementFromPoint(x, y) === e; }); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: e.textContent }; });
   if (tap) { await p.touchscreen.tap(tap.x, tap.y); await p.waitForTimeout(1800); console.log('RES', k, 'tapped', tap.t); await see('tap'); }
