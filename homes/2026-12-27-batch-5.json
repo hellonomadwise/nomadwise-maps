@@ -1,0 +1,336 @@
+[
+ {
+  "cand": "Somewhere Different",
+  "name": "Somewhere Different Blackpool",
+  "city": "Blackpool",
+  "area": null,
+  "slug": "united-kingdom-blackpool-somewhere-different",
+  "website": "https://www.somewheredifferent.com/uk/",
+  "google": {
+   "id": "ChIJD7E66AxEe0gRb_mgLKfm_LI",
+   "lat": 53.8052761,
+   "lng": -3.0509215,
+   "status": "OPERATIONAL"
+  },
+  "address": "27 Lonsdale Road, Blackpool FY1 6EE",
+  "source": "somewheredifferent.com",
+  "rooms_url": "https://www.somewheredifferent.com/uk/coliving/",
+  "min_stay": null,
+  "stay_note": "You can stay for up to 90 days in any 180. The house is only for people who work online, and it checks this before you arrive.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A four-storey Victorian house five minutes from the beach in Blackpool, run as a coliving for remote workers. There are two places to work: a bright coworking room with monitors and wired internet, and a quiet room for calls that turns into a games and film room in the evening. Residents share a big sunny kitchen with their own fridge shelf, and often cook together on Sundays.",
+  "included": [
+   "Two coworking rooms",
+   "Wi-Fi at 1,000 Mb/s with a backup line",
+   "Monitors",
+   "Towels"
+  ],
+  "shared": [
+   "Large kitchen",
+   "Dining area",
+   "Coworking room",
+   "Quiet room for calls",
+   "Games and TV room"
+  ],
+  "price_note": "The price is the lowest for 28 days. By the night, rooms cost from £28 for a single to £50 for a double with its own bathroom.",
+  "photos": [
+   "https://www.somewheredifferent.com/wp-content/uploads/2026/05/whole-house-2.jpg",
+   "https://www.somewheredifferent.com/wp-content/uploads/coworking-coliving-uk-8-of-11.jpg",
+   "https://www.somewheredifferent.com/wp-content/uploads/siberian_travel_blogger_blackpool-128-of-198.jpg",
+   "https://www.somewheredifferent.com/wp-content/uploads/2026/05/2-1.jpg",
+   "https://www.somewheredifferent.com/wp-content/uploads/2026/05/1-6.jpg",
+   "https://www.somewheredifferent.com/wp-content/uploads/2026/05/ensuite-1.jpg",
+   "https://www.somewheredifferent.com/wp-content/uploads/coliving-blackpool-15-1536x1022-1.jpg",
+   "https://www.somewheredifferent.com/wp-content/uploads/2026/05/7-4.jpg",
+   "https://www.somewheredifferent.com/wp-content/uploads/2026/05/2-9.jpg",
+   "https://www.somewheredifferent.com/wp-content/uploads/siberian_travel_blogger_blackpool-116-of-198.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "single",
+    "name": "Single room with a sink, lowest price",
+    "size": 6,
+    "price": 400,
+    "cur": "GBP",
+    "per": "4 weeks",
+    "bath": "Shared bathroom",
+    "sleeps": 1,
+    "photos": [
+     "https://www.somewheredifferent.com/wp-content/uploads/2026/11/rooms-03.jpg"
+    ]
+   },
+   {
+    "ref": "large-single",
+    "name": "Large single room with a desk and a sink",
+    "price": 35,
+    "cur": "GBP",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 1,
+    "photos": [
+     "https://www.somewheredifferent.com/wp-content/uploads/2026/05/1-6.jpg",
+     "https://www.somewheredifferent.com/wp-content/uploads/2026/05/7-4.jpg"
+    ]
+   },
+   {
+    "ref": "double",
+    "name": "Double room with two desks and a sink",
+    "size": 16.4,
+    "price": 40,
+    "cur": "GBP",
+    "per": "night",
+    "bath": "Shared bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://www.somewheredifferent.com/wp-content/uploads/2026/05/2-1.jpg",
+     "https://www.somewheredifferent.com/wp-content/uploads/2026/05/2-9.jpg"
+    ]
+   },
+   {
+    "ref": "ensuite",
+    "name": "Double room with a large desk",
+    "size": 14,
+    "price": 50,
+    "cur": "GBP",
+    "per": "night",
+    "bath": "Private bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://www.somewheredifferent.com/wp-content/uploads/2026/05/ensuite-1.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Price for 28 days on its own site",
+   "coworking": "Coworking room and a quiet room for calls",
+   "shared": "Shared kitchen, dining area and games room",
+   "own_room": "Private rooms only"
+  },
+  "note": "Read on its own website, 27 Dec 2026. Google 4.6 from 36. Photos of the kitchen and rooms are on its room pages."
+ },
+ {
+  "cand": "Zeta House",
+  "name": "Zeta House",
+  "city": "Austin",
+  "area": "East Austin",
+  "slug": "united-states-austin-zeta-house",
+  "website": "https://zeta.house/",
+  "google": {
+   "id": "ChIJrT96W-a1RIYRXHprG0MrVtE",
+   "lat": 30.260383,
+   "lng": -97.7302615,
+   "status": "OPERATIONAL"
+  },
+  "address": "1310 East 2nd Street, Austin, TX 78702",
+  "source": "zeta.house",
+  "rooms_url": "https://zeta.house/membership",
+  "min_stay": 30,
+  "stay_note": "You can stay month by month, and stays of six or twelve months cost less. The house meets you on a video call first.",
+  "bedrooms": 6,
+  "bathrooms": null,
+  "about": "A house for six in East Austin with its own coworking office, open day and night. The office has sit-stand desks, whiteboards and fast wired internet, and opens on to a lounge with books and board games. Residents share a fully equipped kitchen, an outdoor deck and a backyard. A community manager lives on site and organises dinners and meetups.",
+  "included": [
+   "Coworking office",
+   "Wi-Fi at 1 Gb/s",
+   "Bills",
+   "Cleaning of shared areas",
+   "Bed linen and towels"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Coworking office",
+   "Lounge",
+   "Outdoor deck and backyard"
+  ],
+  "price_note": "Prices are for one month and include the office, bills and cleaning. There is also a first cleaning fee of US$90 to US$120.",
+  "photos": [
+   "https://zeta.house/images/office/lounge-wide.jpg",
+   "https://zeta.house/images/office/office-chairs-wide.jpg",
+   "https://zeta.house/images/rooms/b1/b1-bed-wide.jpg",
+   "https://zeta.house/images/office/lounge-with-tv.jpg",
+   "https://zeta.house/images/rooms/a2/a2-bed-wide-high.jpg",
+   "https://zeta.house/images/rooms/c2/c2-bed-wide.jpg",
+   "https://zeta.house/images/rooms/b2/b2-bed-wide.jpg",
+   "https://zeta.house/images/rooms/c1/c1-bed-wide.jpg",
+   "https://zeta.house/images/office/lounge-tall.jpg",
+   "https://zeta.house/images/rooms/a2/a2-entry-tall.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "c1",
+    "name": "Room C1 with a double bed and a chair",
+    "price": 1450,
+    "cur": "USD",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://zeta.house/images/rooms/c1/c1-bed-wide.jpg"
+    ]
+   },
+   {
+    "ref": "c2",
+    "name": "Room C2 with a double bed and a desk",
+    "price": 1550,
+    "cur": "USD",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://zeta.house/images/rooms/c2/c2-bed-wide.jpg"
+    ]
+   },
+   {
+    "ref": "b",
+    "name": "Room B1 or B2 with a queen bed and a desk",
+    "price": 1850,
+    "cur": "USD",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://zeta.house/images/rooms/b1/b1-bed-wide.jpg",
+     "https://zeta.house/images/rooms/b2/b2-bed-wide.jpg"
+    ]
+   },
+   {
+    "ref": "a",
+    "name": "Room A1 or A2 with a large bed and a desk",
+    "price": 2100,
+    "cur": "USD",
+    "per": "month",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://zeta.house/images/rooms/a2/a2-bed-wide-high.jpg",
+     "https://zeta.house/images/rooms/a2/a2-entry-tall.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Month by month prices on its own site",
+   "coworking": "Its own coworking office, open day and night",
+   "shared": "Shared kitchen, lounge and deck",
+   "own_room": "6 private rooms"
+  },
+  "note": "Read on its own website, 27 Dec 2026. Google 4.9 from 11. Photos of the office and lounge are on its office page."
+ },
+ {
+  "cand": "Horizonte Coliving Santa Tereza",
+  "name": "Horizonte Coliving Santa Tereza",
+  "city": "Belo Horizonte",
+  "area": "Santa Tereza",
+  "slug": "brazil-belo-horizonte-horizonte-coliving-santa-tereza",
+  "website": "https://www.horizontecoliving.com/santaterezabh",
+  "google": {
+   "id": "ChIJUUy9M3WZpgARjOYf_nJP1oM",
+   "lat": -19.9163394,
+   "lng": -43.9221643,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua Eurita 84, Santa Tereza, Belo Horizonte",
+  "source": "horizontecoliving.com",
+  "rooms_url": "https://www.horizontecoliving.com/quartos-santa-tereza",
+  "min_stay": 5,
+  "stay_note": "Stays of one to six months are suggested. The house meets you on a video call before it confirms.",
+  "bedrooms": 9,
+  "bathrooms": null,
+  "about": "A yellow house in Santa Tereza, the old music quarter of Belo Horizonte, with nine private rooms. The ground floor has a quiet coworking room with office chairs, and upstairs there is a small living room. Residents have their own equipped kitchen, and the leafy backyard holds a cafe with live music and a table kept for them. It has its own entrance, so the house stays calm.",
+  "included": [
+   "Coworking room",
+   "Fast Wi-Fi",
+   "Bills",
+   "Cleaning of shared areas",
+   "A desk and a small fridge in the rooms"
+  ],
+  "shared": [
+   "Equipped kitchen",
+   "Coworking room",
+   "Living room",
+   "Backyard with a cafe"
+  ],
+  "price_note": "Prices are for one person for one month. Three or six months cost less a month, and a second person pays R$550 more. You pay half of the first month to book, and there is no deposit.",
+  "photos": [
+   "https://static.wixstatic.com/media/7728be_10650ac774d74db08527351371947a53~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+   "https://static.wixstatic.com/media/7728be_fc02ec50f6c14c129836272da89bd86b~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+   "https://static.wixstatic.com/media/7728be_42a64354c8724c18a417c69059e6e933~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+   "https://static.wixstatic.com/media/7728be_93081b38638d4876a3843a54267a8114~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+   "https://static.wixstatic.com/media/7728be_b8d2978a7e794148aa47dd31c06e05cb~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+   "https://static.wixstatic.com/media/7728be_9283a56e5a5f49338a4157b7dcee4e11~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+   "https://static.wixstatic.com/media/7728be_37dab988eae84e97969e23ad7b9cc0c5~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+   "https://static.wixstatic.com/media/7728be_ef4cb528eaa24c328d8a09e7079ba123~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+   "https://static.wixstatic.com/media/7728be_62bf97d49daf46b69d36c8de9c605055~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+   "https://static.wixstatic.com/media/7728be_cdb30e2c14ae49e799e1ae30bad5b92c~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "q08",
+    "name": "Quarto 08 with a single bed and a desk",
+    "size": 9,
+    "price": 2600,
+    "cur": "BRL",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [],
+    "for": 1
+   },
+   {
+    "ref": "q01",
+    "name": "Quarto 01 with a double bed and a desk",
+    "size": 9.5,
+    "price": 2800,
+    "cur": "BRL",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/7728be_42a64354c8724c18a417c69059e6e933~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+     "https://static.wixstatic.com/media/7728be_9c7e4bf6752d48a7b5f51949bab7de92~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg"
+    ],
+    "for": 1
+   },
+   {
+    "ref": "q03",
+    "name": "Quarto 03 with a double bed and a desk",
+    "size": 13,
+    "price": 2900,
+    "cur": "BRL",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/7728be_37dab988eae84e97969e23ad7b9cc0c5~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+     "https://static.wixstatic.com/media/7728be_3d44b23919e6443c875c67cea53a9031~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg"
+    ],
+    "for": 1
+   },
+   {
+    "ref": "q02",
+    "name": "Quarto 02 with a double bed and a desk",
+    "size": 17,
+    "price": 3000,
+    "cur": "BRL",
+    "per": "month",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/7728be_ef4cb528eaa24c328d8a09e7079ba123~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg",
+     "https://static.wixstatic.com/media/7728be_cffd9179c345477986d4320b3962b81d~mv2.jpg/v1/fit/w_1600,h_1600,q_85/a.jpg"
+    ],
+    "for": 1
+   },
+   {
+    "ref": "s09",
+    "name": "Suíte 09 with a double bed, a desk and a balcony",
+    "size": 20,
+    "price": 3650,
+    "cur": "BRL",
+    "per": "month",
+    "bath": "Private bathroom",
+    "photos": [],
+    "for": 1
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly prices on its own site",
+   "coworking": "Coworking room with office chairs",
+   "shared": "Shared kitchen, living room and backyard",
+   "own_room": "9 private rooms"
+  },
+  "note": "Read on its own website, 27 Dec 2026. Google 5.0 from 27. The second house of Horizonte; the first (Mangabeiras) is live."
+ }
+]
