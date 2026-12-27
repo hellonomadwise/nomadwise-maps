@@ -1,0 +1,264 @@
+[
+ {
+  "cand": "ZAG Coliving",
+  "by": "second look chat, 27 Dec",
+  "name": "ZAG Coliving",
+  "city": "Punta del Este",
+  "area": null,
+  "slug": "uruguay-punta-del-este-zag-coliving",
+  "website": "https://zag.uy/",
+  "google": {
+   "id": "ChIJJ9MUQkAFdZURVDtlzrFXO9E",
+   "lat": -34.9676334,
+   "lng": -54.9489204,
+   "status": "OPERATIONAL"
+  },
+  "address": "El Foque 759, Punta del Este, Uruguay",
+  "source": "zag.uy",
+  "rooms_url": "https://zag.uy/",
+  "min_stay": null,
+  "stay_note": null,
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A coliving building with a painted front near the sea in Punta del Este. Everyone has a private room with its own bathroom, a desk and a small fridge. The coworking room on the ground floor looks out to the sea, and there is a big shared kitchen and dining room, a cinema room and a reading room. There are two pools, one indoors and heated and one in the garden.",
+  "included": [
+   "Coworking room",
+   "Wi-Fi",
+   "Bills",
+   "Cleaning"
+  ],
+  "shared": [
+   "Equipped kitchen",
+   "Dining room",
+   "Coworking room",
+   "Cinema room",
+   "Reading room",
+   "Heated indoor pool",
+   "Garden with a pool"
+  ],
+  "price_note": null,
+  "photos": [
+   "https://zag.uy/wp-content/uploads/2026/02/zag-cowork-1-e1770315696999.webp",
+   "https://zag.uy/wp-content/uploads/2023/06/gak09.jpg",
+   "https://zag.uy/wp-content/uploads/2023/06/espacio17-jpg.webp",
+   "https://zag.uy/wp-content/uploads/2023/06/hab02-jpg.webp",
+   "https://zag.uy/wp-content/uploads/2023/06/espacio18-jpg.webp",
+   "https://zag.uy/wp-content/uploads/2023/06/espacio01-jpg.webp",
+   "https://zag.uy/wp-content/uploads/2023/06/espacio04-jpg.webp",
+   "https://zag.uy/wp-content/uploads/2023/06/espacio13-jpg.webp",
+   "https://zag.uy/wp-content/uploads/2023/06/hab04-jpg.webp",
+   "https://zag.uy/wp-content/uploads/2023/06/espacio08-jpg.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "standard",
+    "name": "Standard room with a desk and a small fridge",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://zag.uy/wp-content/uploads/2023/06/hab14-jpg.webp",
+     "https://zag.uy/wp-content/uploads/2023/06/hab01-jpg.webp"
+    ]
+   },
+   {
+    "ref": "suite",
+    "name": "Suite with a desk and a small fridge",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://zag.uy/wp-content/uploads/2023/06/hab02-jpg.webp",
+     "https://zag.uy/wp-content/uploads/2023/06/hab07-jpg.webp",
+     "https://zag.uy/wp-content/uploads/2023/06/hab03-jpg.webp"
+    ]
+   }
+  ],
+  "yes": {
+   "coworking": "Coworking room on the ground floor",
+   "shared": "Shared kitchen, dining room, cinema room and reading room",
+   "own_room": "Private rooms with their own bathroom"
+  },
+  "note": "Read on its own website, 27 Dec 2026. Google 4.2 from 141. The site shows an old offer (from US$650 until 31 July), so the price is on request."
+ },
+ {
+  "cand": "WorkNomads LAB Coliving",
+  "by": "second look chat, 27 Dec",
+  "name": "WorkNomads LAB Coliving",
+  "city": "Sofia",
+  "area": null,
+  "slug": "bulgaria-sofia-worknomads-lab-coliving",
+  "website": "https://www.worknomadshotel.com/longstay-and-coliving/",
+  "google": {
+   "id": "ChIJY4NJEKCFqkARxOhUL2Z-3UQ",
+   "lat": 42.6535124,
+   "lng": 23.3465247,
+   "status": "OPERATIONAL"
+  },
+  "address": "Doctor Yordan Yosifov 1a, 1700 Sofia, Bulgaria",
+  "source": "worknomadshotel.com",
+  "rooms_url": "https://www.worknomadshotel.com/longstay-and-coliving/",
+  "min_stay": 30,
+  "stay_note": "Coliving stays are from one to six months. The same building is also a hotel, with rooms by the night.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A hotel in the south of Sofia that also rents its large rooms by the month to remote workers. The coworking floor has 60 desks and six meeting rooms and is open day and night. Residents share communal kitchens, a cinema room and places to sit together, and there is a gym and a laundry room. The Igloo rooms are 40 m² and the Yurt rooms are 60 m², each with a desk, a fridge and its own bathroom.",
+  "included": [
+   "Coworking space, open day and night",
+   "Wi-Fi",
+   "Bills",
+   "Weekly cleaning with fresh bed linen and towels",
+   "Laundry room",
+   "Gym"
+  ],
+  "shared": [
+   "Communal kitchens",
+   "Coworking space",
+   "Cinema room",
+   "Lounge areas"
+  ],
+  "price_note": "The price is the lowest for one month and includes coworking, bills and weekly cleaning. Parking is €90 a month more.",
+  "photos": [
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/09/WorkNomads-Juni2024-HR-%C2%A9BuroBonito-310.jpg?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/09/WorkNomads-Juni2024-HR-%C2%A9BuroBonito-125.jpg?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/09/WorkNomads-Juni2024-HR-%C2%A9BuroBonito-391.jpg?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/09/WorkNomads-October2024-HR-%C2%A9BuroBonito-48-1.jpg?auto=format&crop=faces%2Centropy&ar=4%3A5&fit=crop&q=60&w=1400",
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/09/b44c9038-9e63-413d-8748-0133f48014b2.avif?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/09/WorkNomads-October2024-HR-%C2%A9BuroBonito-33.jpg?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/09/c920a9d9-2e48-40df-b0bf-45cd190f1295.avif?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/09/e73791bf-e7f0-4e1f-b580-ff577ae39be7.avif?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/10/8.jpg?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+   "https://wp-assets-sh.imgix.net/sites/22509/2025/09/3aade617-abfc-4617-aaf2-2810fdfcec39.avif?ar=3%3A2&auto=format&fit=crop&q=60&w=1400"
+  ],
+  "rooms": [
+   {
+    "ref": "coliving",
+    "name": "Igloo or Yurt room with a queen bed and a desk, lowest price",
+    "price": 1095,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://wp-assets-sh.imgix.net/sites/22509/2025/09/c920a9d9-2e48-40df-b0bf-45cd190f1295.avif?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+     "https://wp-assets-sh.imgix.net/sites/22509/2025/09/WorkNomads-Juni2024-HR-%C2%A9BuroBonito-125.jpg?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+     "https://wp-assets-sh.imgix.net/sites/22509/2025/09/b44c9038-9e63-413d-8748-0133f48014b2.avif?ar=3%3A2&auto=format&fit=crop&q=60&w=1400",
+     "https://wp-assets-sh.imgix.net/sites/22509/2025/09/bab5cde6-375d-4718-aa27-3905adb43686.avif?ar=3%3A2&auto=format&fit=crop&q=60&w=1400"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly price on its own site",
+   "coworking": "60 desks, open day and night",
+   "shared": "Communal kitchens and a cinema room",
+   "own_room": "Private rooms with their own bathroom"
+  },
+  "note": "Read on its own website, 27 Dec 2026. Google 4.4 from 547."
+ },
+ {
+  "cand": "The Base Berlin One",
+  "by": "second look chat, 27 Dec",
+  "name": "The Base Berlin One",
+  "city": "Berlin",
+  "area": "Pankow",
+  "slug": "germany-berlin-the-base-berlin-one",
+  "website": "https://www.jointhebase.co/berlin",
+  "google": {
+   "id": "ChIJzdCX-BZTqEcRhw1bqtpDQv8",
+   "lat": 52.5719252,
+   "lng": 13.4034028,
+   "status": "OPERATIONAL"
+  },
+  "address": "Pestalozzistraße 5-8, 13187 Berlin",
+  "source": "jointhebase.co",
+  "rooms_url": "https://www.jointhebase.co/berlin/apartments",
+  "min_stay": 28,
+  "stay_note": "You can stay from 28 nights, and register your address here. There is no deposit.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "Furnished studios in Pankow, in the north of Berlin, with a coworking floor in the same building. Each studio has its own kitchenette, bathroom and desk. Residents share community kitchens, lounges, a cinema room and a gym that is open day and night. There are regular dinners, runs and film nights on the roof terrace, and Pankow station is a ten minute walk away.",
+  "included": [
+   "Coworking space",
+   "Wi-Fi at 1 Gb/s",
+   "Bills",
+   "Cleaning",
+   "Gym",
+   "Community events"
+  ],
+  "shared": [
+   "Community kitchens",
+   "Coworking space",
+   "Lounges",
+   "Cinema room",
+   "Gym",
+   "Roof terrace"
+  ],
+  "price_note": "Prices are the lowest for one month, for longer stays. Shorter stays cost more. There is no deposit.",
+  "photos": [
+   "https://cdn.sanity.io/images/2so9dahv/production/2ef66758c37f0ba9871e98fae84ef26975422881-2500x1667.jpg?w=1600",
+   "https://cdn.sanity.io/images/2so9dahv/production/8b969af075849eb32dae3b20ab4929076c3610d5-2500x1667.jpg?w=1600",
+   "https://cdn.sanity.io/images/2so9dahv/production/34bf32913b3e6761a5c9b247cd146ee19b7d7877-2048x1365.jpg?w=1600",
+   "https://cdn.sanity.io/images/2so9dahv/production/be522636494b82911d6280aa067b1e0c870f08c4-2048x1365.jpg?w=1600",
+   "https://cdn.sanity.io/images/2so9dahv/production/15d5f3572cd4ef9ef10bbb5d55ea94b5c3feb6b3-2000x1500.jpg?w=1600",
+   "https://cdn.sanity.io/images/2so9dahv/production/4e5b9b1e26a7b008b9210cfddc1966ce5a64e7f6-2500x1667.jpg?w=1600",
+   "https://cdn.sanity.io/images/2so9dahv/production/9425fd30e8a1a4c1bd1a65f06a99d19ad807f472-2048x1365.jpg?w=1600",
+   "https://cdn.sanity.io/images/2so9dahv/production/0ea66e2efeb84fa37bcdb3a5c1a986939b195d53-2000x1500.jpg?w=1600",
+   "https://cdn.sanity.io/images/2so9dahv/production/4083580f59ad089c263192bc140b6d85f4676674-2048x1365.jpg?w=1600",
+   "https://cdn.sanity.io/images/2so9dahv/production/5dca742fcc2d37ffa9e0ef13ad4cfbac4f411db9-2048x1365.jpg?w=1600"
+  ],
+  "rooms": [
+   {
+    "ref": "base",
+    "name": "The Base studio with a queen bed, lowest price",
+    "size": 20,
+    "price": 1179,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cdn.sanity.io/images/2so9dahv/production/53353e80b36744b6fdb351d1a4f81e11e3ea9f27-2048x1365.jpg?w=1600",
+     "https://cdn.sanity.io/images/2so9dahv/production/699741609f70642edbce8d94715d0220673ced17-2048x1365.jpg?w=1600"
+    ]
+   },
+   {
+    "ref": "grand",
+    "name": "The Grand studio with a queen bed, lowest price",
+    "size": 25,
+    "price": 1399,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cdn.sanity.io/images/2so9dahv/production/c082a88ae8089f7274bc948dcd94127bd539913b-2048x1365.jpg?w=1600",
+     "https://cdn.sanity.io/images/2so9dahv/production/b4b522c497bc188534c51f0ca30c33847164c5f0-2048x1365.jpg?w=1600"
+    ]
+   },
+   {
+    "ref": "base-balcony",
+    "name": "The Base studio with a balcony, lowest price",
+    "size": 23,
+    "price": 1499,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cdn.sanity.io/images/2so9dahv/production/34bf32913b3e6761a5c9b247cd146ee19b7d7877-2048x1365.jpg?w=1600",
+     "https://cdn.sanity.io/images/2so9dahv/production/4083580f59ad089c263192bc140b6d85f4676674-2048x1365.jpg?w=1600"
+    ]
+   },
+   {
+    "ref": "grand-balcony",
+    "name": "The Grand studio with a balcony, lowest price",
+    "size": 27,
+    "price": 1599,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "photos": []
+   }
+  ],
+  "yes": {
+   "monthly": "Monthly prices on its own site",
+   "coworking": "Coworking floor in the building",
+   "shared": "Community kitchens, lounges and a cinema room",
+   "own_room": "Private studios"
+  },
+  "note": "Read on its own website, 27 Dec 2026. Google 4.4 from 683. A Christmas offer (20% off, ends 29 Dec) is not used; prices are the usual ones in its price table."
+ }
+]
