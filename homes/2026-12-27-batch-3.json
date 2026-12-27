@@ -1,0 +1,221 @@
+[
+ {
+  "cand": "Playworking Coliving",
+  "name": "Playworking",
+  "city": "Tivat",
+  "area": "Bogišići",
+  "slug": "montenegro-tivat-playworking",
+  "website": "https://www.playworking.me/",
+  "google": {
+   "id": "ChIJvaVngyAuTBMRxxBF1xJuvpk",
+   "lat": 42.3954198,
+   "lng": 18.6856409,
+   "status": "OPERATIONAL"
+  },
+  "address": "Bogišići II 9, 85323, Luštica Peninsula",
+  "source": "playworking.me",
+  "rooms_url": "https://www.playworking.me/join",
+  "min_stay": 7,
+  "stay_note": "The shortest stay is 7 days.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A house built for coliving on the Luštica Peninsula, about 15 minutes from Tivat airport. There is a large indoor working space with 600 Mbps Wi-Fi, tables to work at outside, and a private office you can book for calls. Every room is private and has its own bathroom. People cook together in the big kitchen, eat in the garden, and can use the bikes, paddle boards and kayaks at any time. The nearest small supermarkets are about two kilometres away.",
+  "included": [
+   "Coworking space",
+   "Wi-Fi at 600 Mbps",
+   "Bikes, paddle boards and kayaks",
+   "Weekly room cleaning and fresh linen",
+   "Weekly group dinner",
+   "Use of the laundry"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Large indoor working space",
+   "Private office you can book",
+   "Living room",
+   "Dining room",
+   "Terrace and balconies",
+   "Garden with a barbecue"
+  ],
+  "price_note": "These are winter prices for one person for 30 days, December to February. In October, November and March to May it is €890 for a standard room or €960 for a premium room, and from June to September €1,275 or €1,530. Two people sharing pay more. A tourism tax of €1 a day is added for the first 30 days.",
+  "photos": [
+   "https://static.wixstatic.com/media/da3ed7_3941078696cf454289ffc6c28e14073d~mv2.jpeg",
+   "https://static.wixstatic.com/media/da3ed7_dd879f1943b84d9da7837c2337b97310~mv2_d_3941_2918_s_4_2.jpg",
+   "https://static.wixstatic.com/media/da3ed7_1b7c49a997e943758e63a14c9be84c4a~mv2.jpg",
+   "https://static.wixstatic.com/media/da3ed7_db3fc1463e5d4458b1bb01f96894386f~mv2_d_3696_2539_s_4_2.jpg",
+   "https://static.wixstatic.com/media/da3ed7_6e13ab8c386241988cda9bc0ad7e27c8~mv2.jpg",
+   "https://static.wixstatic.com/media/da3ed7_ecf21e94c66b4d7eaf7dedc6cc7af078~mv2_d_4608_3072_s_4_2.jpg",
+   "https://static.wixstatic.com/media/f5a64f_e63bce444cb848dbacc905c0d0d6b97b~mv2.jpeg",
+   "https://static.wixstatic.com/media/f5a64f_2639620475dc490aae2567ca8565eee9~mv2.jpeg",
+   "https://static.wixstatic.com/media/9d2638_1c8d7daf11c5459295f95a7f8bc01497~mv2.jpg",
+   "https://static.wixstatic.com/media/da3ed7_781c2bb660464bba9d04830294f88c32~mv2.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "standard",
+    "name": "Standard room with single beds",
+    "price": 637,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": 2,
+    "for": 1,
+    "photos": [
+     "https://static.wixstatic.com/media/f5a64f_e63bce444cb848dbacc905c0d0d6b97b~mv2.jpeg",
+     "https://static.wixstatic.com/media/da3ed7_b6f2271f01c44d4e997746bd7ce63e6e~mv2_d_5184_3456_s_4_2.jpg"
+    ]
+   },
+   {
+    "ref": "premium",
+    "name": "Premium room with a double bed",
+    "price": 764,
+    "cur": "EUR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": 2,
+    "for": 1,
+    "photos": [
+     "https://static.wixstatic.com/media/da3ed7_ecf21e94c66b4d7eaf7dedc6cc7af078~mv2_d_4608_3072_s_4_2.jpg",
+     "https://static.wixstatic.com/media/da3ed7_bd3561012ecc4855bcecd6693eba8d26~mv2_d_3264_2448_s_4_2.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Prices for 30 days on its own site",
+   "coworking": "Large indoor working space",
+   "shared": "Shared kitchen, dining room and living room",
+   "own_room": "All rooms are private with their own bathroom"
+  },
+  "note": "Read on its own website, 27 Dec 2026. Google 4.5 from 72 (our record of 6 Oct 2026)."
+ },
+ {
+  "cand": "Nomad Shophouse",
+  "name": "Nomad Shophouse",
+  "city": "Kuala Lumpur",
+  "area": "Chinatown",
+  "slug": "malaysia-kuala-lumpur-nomad-shophouse",
+  "website": "https://nomadshophouse.com/",
+  "google": {
+   "id": "ChIJ4ysOnwtJzDERPDtmIILT0sU",
+   "lat": 3.1467867,
+   "lng": 101.701059,
+   "status": "OPERATIONAL"
+  },
+  "address": "20 Jalan Pudu Lama, 50200 Kuala Lumpur",
+  "source": "nomadshophouse.com",
+  "rooms_url": "https://nomadshophouse.com/live",
+  "min_stay": 7,
+  "stay_note": "The shortest stay is seven nights.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A heritage shophouse in Chinatown, Kuala Lumpur, with private rooms and a coworking space that residents can use day and night. Every room has its own desk, and the internet is 1 Gbps business fibre. There is a shared studio and lounge with a kitchen area, a gym, and free coworking on Wednesdays that brings in other remote workers. The building has no lift, and the top floor is about three storeys up.",
+  "included": [
+   "Coworking day and night",
+   "Private Wi-Fi",
+   "Bills",
+   "Weekly cleaning",
+   "Gym"
+  ],
+  "shared": [
+   "Coworking space",
+   "Studio and lounge",
+   "Kitchen area",
+   "Phone pod for calls",
+   "Gym with showers"
+  ],
+  "price_note": "Prices are for 30 nights. Seven nights cost from RM850. You get a full refund if you cancel at least three days before your stay starts.",
+  "photos": [
+   "https://nomadshophouse.com/public/assets/site-photos/about/shared-spaces.jpg",
+   "https://nomadshophouse.com/public/assets/site-photos/live/double-living-suite.jpeg",
+   "https://nomadshophouse.com/public/assets/site-photos/hero-work.jpg",
+   "https://nomadshophouse.com/public/assets/site-photos/live/single-living-suite.jpg",
+   "https://nomadshophouse.com/public/assets/site-photos/about/life-inside.jpeg",
+   "https://nomadshophouse.com/public/assets/site-photos/live/loft-suite.jpg",
+   "https://nomadshophouse.com/public/assets/site-photos/work/developer-workstations.jpg",
+   "https://nomadshophouse.com/public/assets/site-photos/about/heritage.jpg",
+   "https://nomadshophouse.com/public/assets/site-photos/meet-studio.jpg",
+   "https://nomadshophouse.com/public/assets/site-photos/live/loft-apartment.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "single-shared-floor",
+    "name": "Single room with a desk, bathroom outside the room",
+    "price": 2600,
+    "cur": "MYR",
+    "per": "month",
+    "bath": "Private bathroom outside the room",
+    "sleeps": 1,
+    "photos": [
+     "https://nomadshophouse.com/public/assets/site-photos/live/single-living-suite.jpg"
+    ]
+   },
+   {
+    "ref": "single-ensuite",
+    "name": "Single room with a desk",
+    "price": 2800,
+    "cur": "MYR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": 1,
+    "photos": [
+     "https://nomadshophouse.com/public/assets/site-photos/live/single-living-suite.jpg"
+    ]
+   },
+   {
+    "ref": "double-outside",
+    "name": "Double or twin room with a desk, bathroom outside the room",
+    "price": 2800,
+    "cur": "MYR",
+    "per": "month",
+    "bath": "Private bathroom outside the room",
+    "sleeps": 2,
+    "photos": [
+     "https://nomadshophouse.com/public/assets/site-photos/live/double-living-suite.jpeg"
+    ]
+   },
+   {
+    "ref": "double-ensuite",
+    "name": "Double or twin room with a desk",
+    "price": 3000,
+    "cur": "MYR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": 2,
+    "photos": [
+     "https://nomadshophouse.com/public/assets/site-photos/live/double-living-suite.jpeg"
+    ]
+   },
+   {
+    "ref": "loft-suite",
+    "name": "Loft suite with a desk",
+    "price": 3600,
+    "cur": "MYR",
+    "per": "month",
+    "bath": "Private bathroom",
+    "sleeps": null,
+    "photos": [
+     "https://nomadshophouse.com/public/assets/site-photos/live/loft-suite.jpg"
+    ]
+   },
+   {
+    "ref": "loft-apartment",
+    "name": "Loft apartment with its own kitchen",
+    "price": 4000,
+    "cur": "MYR",
+    "per": "month",
+    "bath": null,
+    "sleeps": null,
+    "photos": [
+     "https://nomadshophouse.com/public/assets/site-photos/live/loft-apartment.jpeg"
+    ]
+   }
+  ],
+  "yes": {
+   "monthly": "Prices for 30 nights on its own site",
+   "coworking": "Coworking space open day and night to residents",
+   "shared": "Shared studio and lounge with a kitchen area",
+   "own_room": "Private rooms and an apartment"
+  },
+  "note": "Read on its own website, 27 Dec 2026. Google 5.0 from 47 (our record of 7 Dec 2026)."
+ }
+]
