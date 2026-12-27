@@ -2356,7 +2356,11 @@
   if (PREVIEW && SLUG && !AREA && !FRAMED) {
     try {
       var pst = document.createElement('style');
-      pst.textContent = '.card_template_padding{transition:opacity .15s ease}html.nwv2-pre .card_template_padding{opacity:0;transition:none}';
+      pst.textContent = '.card_template_padding{transition:opacity .15s ease}html.nwv2-pre .card_template_padding{opacity:0;transition:none}' +
+        // Phones: the photos are the first thing on the page and need nothing
+        // from the price list, so they show at once and the rest fades in under
+        // them (Jonathan, 27 Dec 2026: "1 go"; see early() below).
+        '.card_template_padding>*{transition:opacity .15s ease}html.nwv2-pre.nwv2-early .card_template_padding{opacity:1}html.nwv2-pre.nwv2-early .card_template_padding>:not(.image-div-mobile){opacity:0;transition:none}';
       document.documentElement.classList.add('nwv2-w');
       (document.head || document.documentElement).appendChild(pst);
       document.documentElement.classList.add('nwv2-pre');
@@ -3932,13 +3936,15 @@
 
   function v2Photos(space) {
     if (document.querySelector('.nwv2-all-ph, .nwv2-ph, .nwv2-dg')) return;
-    var list = [], seen = {};
+    var list = [], small = [], seen = {};
     [].slice.call(document.querySelectorAll('.gallery__component img.gallery__image, .image-div-mobile .w-slide img, [data-cl=photos] > img')).forEach(function (im) {
       var s = im.getAttribute('src') || '';
       if (!/^https:\/\//i.test(s) || seen[s]) return;
       if (im.classList.contains('w-dyn-bind-empty') || (im.closest && im.closest('.w-condition-invisible'))) return;
       seen[s] = 1;
       list.push(s);
+      // The size the browser already fetched for the page's own slider.
+      small.push(im.currentSrc && im.complete && im.naturalWidth ? im.currentSrc : s);
     });
     if (!list.length) return;
     var n = Math.min(list.length, 3);
@@ -4125,7 +4131,7 @@
       var hh = '';
       for (var i = 0; i < n; i++) {
         hh += '<button type="button" class="t" data-i="' + i + '" aria-label="' + esc(name) + ', photo ' + (i + 1) + ' of ' + list.length +
-          '" style="background-image:url(&quot;' + esc(list[i]) + '&quot;)"></button>';
+          '" style="background-image:url(&quot;' + esc(small[i]) + '&quot;)"></button>';
       }
       g.innerHTML = hh + (list.length > 1 ? '<button type="button" class="nwv2-all-ph" data-i="0" aria-label="' + label + '">' +
         list.length + ' photos</button>' : '');
@@ -4643,6 +4649,23 @@
     document.head.appendChild(s);
   }
 
+  // The photos before the prices (27 Dec 2026). Since 26 Nov the whole page
+  // waited unseen for the price list, with the first photo already loaded:
+  // three in four phone visits saw it within 3.8 seconds, 2.4 before. A
+  // coworking or cafe page draws its photos straight away; v2() finds them
+  // there and goes on with the rest.
+  function early() {
+    if (!PREVIEW || PRE === null || COLKEY || !/^\/coworking\//.test(location.pathname)) return;
+    try {
+      CAFE = !!document.querySelector('.cafe-coworking-wrapper .cafe-type:not(.w-condition-invisible)');
+      var og = document.querySelector('meta[property="og:title"]');
+      v2Styles();
+      document.body.classList.add('nwv2');
+      v2Photos(((og && og.content) || '').split(':')[0].trim());
+      if (document.querySelector('.nwv2-ph')) document.documentElement.classList.add('nwv2-early');
+    } catch (e) {}
+  }
+
   function start() {
     if (AREA || FRAMED) return;
     ratingLabel();
@@ -4651,11 +4674,8 @@
     if (PREVIEW) wifiLoad();
     v2WorkLine();
     moreLoad();
-    fetch(URL_ + '/rest/v1/rpc/page_prices', {
-      method: 'POST',
-      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_slug: COLKEY ? 'preview:' + COLKEY : SLUG })
-    }).then(function (r) { return r.ok ? r.json() : null; })
+    early();
+    (ASK || askPrices()).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (raw) {
         if (raw && raw.coliving) { coliving(raw); return; }
         if (raw && raw.closed) showClosed(raw.closed);
@@ -4669,6 +4689,17 @@
       })
       .catch(function () { preShow(); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  // Asked for as soon as this file runs, not once the page has settled.
+  function askPrices() {
+    return fetch(URL_ + '/rest/v1/rpc/page_prices', {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_slug: COLKEY ? 'preview:' + COLKEY : SLUG })
+    });
+  }
+  var ASK = null;
+  if (document.readyState === 'loading') {
+    if (!AREA && !FRAMED && SLUG) { ASK = askPrices(); ASK.catch(function () {}); }
+    document.addEventListener('DOMContentLoaded', start);
+  } else start();
 })();
