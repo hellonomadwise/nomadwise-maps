@@ -238,11 +238,32 @@
     if (list(true).filter(function (h) { return typeof h.a === 'number'; }).every(inside)) AREA_ = null;
     if (!was && !AREA_) return;
     if (AREA_ && !was) track('coliving_dir_map_area', { homes: list().length });
-    shownN = PAGE; draw(false, true); $('strip').scrollLeft = 0;
+    shownN = PAGE; SWIPED = false; draw(false, true); $('strip').scrollLeft = 0; pick(middle(), false);
     var y = $('grid').getBoundingClientRect().top, t = root.querySelector('.nwl-flt').getBoundingClientRect().bottom;
     if (wide() && $('sheet').hidden && y < t - 40) window.scrollTo(0, window.pageYOffset + y - t - 8);
   }
   function strip(l) { return l.slice(0, 60).map(function (x) { return '<a class="nwl-mini" href="' + esc(href(x)) + '" data-h="' + esc(x.s) + '"><div class="nwl-mph">' + pic(x) + '</div><div class="nwl-mt"><div class="nwl-type">' + kind(x) + '</div><div class="nwl-mn">' + esc(x.n) + '</div><div class="nwcd-mw">' + when(x) + '</div><div class="nwl-price">' + price(x) + '</div></div></a>'; }).join(''); }
+  // The phone map (Jonathan, 27 Dec 2026): the home whose card is in the middle
+  // is the dark price on the map, and the map moves when it is out of sight.
+  // Tapping a pin brings its card. SWIPED: the visitor moved the cards, so the
+  // map may move; a map the visitor moved is left where it is.
+  var HOT = null, SWIPED = false, TAPPED = false, hotT = 0;
+  function middle() {
+    var s = $('strip'), m = s.getBoundingClientRect().left + s.clientWidth / 2, best = null, d = 1e9;
+    [].forEach.call(s.querySelectorAll('.nwl-mini'), function (c) { var r = c.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - m); if (x < d) { d = x; best = c; } });
+    return best && best.getAttribute('data-h');
+  }
+  function pick(slug, move) {
+    var M = maps.map2, h = M && slug && L_.filter(function (x) { return x.s === slug; })[0];
+    if (!M || $('sheet').hidden) return;
+    if (M.hot) { M.m.removeLayer(M.hot); M.hot = null; } HOT = slug;
+    if (!h || typeof h.a !== 'number' || typeof h.o !== 'number') return;
+    var b = low(h), far = BIG() && M.m.getZoom() < 10;
+    M.hot = L.marker([h.a, h.o], { keyboard: false, interactive: false, zIndexOffset: 20000, icon: L.divIcon({ className: 'nwl-pin nwl-lab nwcd-sel' + (far ? ' up' : ''), html: '<b>' + esc(b ? cash(b.p, b.c) + (b.u ? per(b.u) : '') : 'On request') + '</b>', iconSize: [0, 0] }) }).addTo(M.m);
+    if (!move) return;
+    var z = M.m.getSize(), p = M.m.latLngToContainerPoint([h.a, h.o]), foot = $('strip').offsetHeight;
+    if (p.x < 40 || p.x > z.x - 40 || p.y < 50 || p.y > z.y - foot - 20) { moved = 0; M.m.panBy([p.x - z.x / 2, p.y - (z.y - foot) / 2], { animate: true, duration: .35 }); }
+  }
   function top_() { var f = root.querySelector('.nwl-flt'); root.style.setProperty('--nwl-top', (60 + f.offsetHeight + 4) + 'px'); }
 
   // ------------------------------------------------------------------ map
@@ -274,8 +295,9 @@
     Object.keys(maps).forEach(function (id) {
       var M = maps[id], mp = M.m; if (!$(id).offsetWidth) return;
       var pos = l.filter(function (h) { return typeof h.a === 'number' && typeof h.o === 'number'; });
-      if (fit !== false && pos.length) mp.fitBounds(box(pos), { padding: [44, 44], maxZoom: 14, animate: false });
+      if (fit !== false && pos.length) mp.fitBounds(box(pos), { paddingTopLeft: [44, 44], paddingBottomRight: [44, id === 'map2' ? $('strip').offsetHeight + 24 : 44], maxZoom: 14, animate: false });
       M.g.clearLayers();
+      if (id === 'map2') { if (fit !== false) SWIPED = false; pick(middle(), false); }
       if (BIG() && mp.getZoom() < 10) {
         // Far out: one circle per place, and places that would sit on
         // each other share one that opens up as you zoom in.
@@ -296,9 +318,14 @@
       pos.slice().sort(function (a, b) { return (lowM(a) || 9e9) - (lowM(b) || 9e9); }).forEach(function (h) {
         var p = mp.latLngToLayerPoint([h.a, h.o]), b = low(h), t = b ? cash(b.p, b.c) + (b.u ? per(b.u) : '') : '', w = b && b.u ? 96 : 56;
         var lab = b && !taken.some(function (q) { return Math.abs(q.x - p.x) < w && Math.abs(q.y - p.y) < 27; }); if (lab) taken.push(p);
-        L.marker([h.a, h.o], { keyboard: false, title: h.n, zIndexOffset: lab ? 500 : 0, icon: lab ? L.divIcon({ className: 'nwl-pin nwl-lab', html: '<b>' + esc(t) + '</b>', iconSize: [0, 0] }) : L.divIcon({ className: 'nwl-hpin sm', html: ico(BED), iconSize: [20, 20], iconAnchor: [10, 10] }) })
-          .bindPopup('<a class="nwl-hpop" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-from="map"><div class="nwl-hph">' + pic(h) + '</div><div class="nwl-type">' + kind(h) + '</div><div class="nwl-hn">' + esc(h.n) + '</div>' + lines(h) + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + '</a>', { closeButton: false, className: 'nwl-pop', maxWidth: 320, minWidth: 100, offset: [0, -8], autoPanPadding: [16, 60] })
-          .on('click', function () { track('coliving_dir_pin', { home: h.s }); }).addTo(M.g);
+        var mk = L.marker([h.a, h.o], { keyboard: false, title: h.n, zIndexOffset: lab ? 500 : 0, icon: lab ? L.divIcon({ className: 'nwl-pin nwl-lab', html: '<b>' + esc(t) + '</b>', iconSize: [0, 0] }) : L.divIcon({ className: 'nwl-hpin sm', html: ico(BED), iconSize: [20, 20], iconAnchor: [10, 10] }) }).addTo(M.g), says = '<a class="nwl-hpop" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-from="map"><div class="nwl-hph">' + pic(h) + '</div><div class="nwl-type">' + kind(h) + '</div><div class="nwl-hn">' + esc(h.n) + '</div>' + lines(h) + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + '</a>', opt = { closeButton: false, className: 'nwl-pop', maxWidth: 320, minWidth: 100, offset: [0, -8], autoPanPadding: [16, 60] };
+        if (id !== 'map2') mk.bindPopup(says, opt);
+        mk.on('click', function () {
+          track('coliving_dir_pin', { home: h.s }); if (id !== 'map2') return;
+          var s = $('strip'), c = s.querySelector('[data-h="' + h.s + '"]');
+          if (!c) { if (!mk.getPopup()) mk.bindPopup(says, opt).openPopup(); return; }
+          TAPPED = true; pick(h.s, false); s.scrollTo({ left: c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+        });
       });
     });
   }
@@ -476,8 +503,13 @@
     var qt = 0; $('q').oninput = function () { S.q = fold(this.value.trim()); AREA_ = null; shownN = PAGE; draw(true); clearTimeout(qt); if (S.q) qt = setTimeout(function () { track('coliving_dir_search', { q: S.q, found: list().length }); }, 1200); };
     $('big').onclick = function () { mode(root.classList.contains('nwl-m-big') ? 'normal' : 'big', true); }; $('hide').onclick = function () { mode('off', true); }; $('show').onclick = function () { mode('normal', true); };
     function shut() { $('sheet').hidden = true; H.classList.remove('nwcd-lock'); }
-    $('fab').onclick = function () { $('sheet').hidden = false; H.classList.add('nwcd-lock'); $('strip').innerHTML = strip(list()); map('map2'); track('coliving_dir_phone_map'); };
+    $('fab').onclick = function () { $('sheet').hidden = false; H.classList.add('nwcd-lock'); $('strip').innerHTML = strip(list()); $('strip').scrollLeft = 0; map('map2'); track('coliving_dir_phone_map'); };
     $('sx').onclick = shut;
+    var sp = $('strip'); ['touchstart', 'wheel', 'mousedown'].forEach(function (e) { sp.addEventListener(e, function () { SWIPED = true; TAPPED = false; }, { passive: true }); });
+    sp.addEventListener('scroll', function () {
+      if (!TAPPED) { var m = middle(); if (m !== HOT) pick(m, false); }
+      clearTimeout(hotT); hotT = setTimeout(function () { TAPPED = false; pick(middle(), SWIPED); }, 140);
+    }, { passive: true });
     var fl = root.querySelector('.nwl-flt'); window.addEventListener('scroll', function () { fl.classList.toggle('stuck', wide() && fl.getBoundingClientRect().top <= 61); }, { passive: true });
     var was = wide(), rt = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (wide() !== was) { was = wide(); draw(true); if (was) map('map'); } else top_(); }, 150); });
     var k0 = 'normal'; try { k0 = localStorage.getItem('nwcd_map') || 'normal'; } catch (e) {}
@@ -582,6 +614,7 @@
     ".nwl-lab b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;background:#FF444F;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:5px 7px;font:500 12px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35)}",
     ".nwl-lab.hot b,.nwl-lab:hover b{opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}",
     ".nwl-pin.hot i,.nwl-pin:hover i{transform:scale(1.4);opacity:1;box-shadow:0 0 0 4px rgba(255,68,79,.28),0 1px 4px rgba(0,0,0,.35)}",
+    ".nwcd-sel{pointer-events:none}.nwcd-sel b{background:#2C2C2C;font-size:14px;padding:8px 10px;border-width:2px;box-shadow:0 2px 10px rgba(0,0,0,.45)}.nwcd-sel.up b{transform:translate(-50%,-200%)}",
     ".nwl-clu{background:none;border:0}",
     ".nwl-clu b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #2C2C2C;color:#2C2C2C;font:500 13px/1 Roboto,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}",
     ".nwl-clu em{position:absolute;left:17px;top:38px;transform:translateX(-50%);white-space:nowrap;font:500 11px/1 Roboto,system-ui,sans-serif;font-style:normal;color:#2C2C2C;background:#fff;border:1px solid #E3E5E8;border-radius:8px;padding:4px 6px;box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none}",

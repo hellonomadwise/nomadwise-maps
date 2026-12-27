@@ -1,0 +1,40 @@
+// Read only. The coliving phone map with THIS repo's coliving-dir.js, before it
+// is live: swipes the cards and looks at which home is marked on the map.
+import { chromium } from 'playwright';
+import fs from 'fs';
+fs.mkdirSync('shots', { recursive: true });
+const js = fs.readFileSync('app/web/coliving-dir.js', 'utf8');
+const pages = (process.env.ONLY || 'barcelona,spain').split(',');
+const b = await chromium.launch();
+const c = await b.newContext({ viewport: { width: 393, height: 760 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+await c.route('**/*', r => {
+  const u = r.request().url();
+  if (/coliving-dir\.js/.test(u)) return r.fulfill({ contentType: 'application/javascript', body: js });
+  if (/posthog|ahrefs|google-analytics|googletagmanager/.test(u) || (r.request().method() !== 'GET' && !/supabase/.test(u))) return r.abort();
+  return r.continue();
+});
+for (const k of pages) {
+  const p = await c.newPage(); p.on('pageerror', x => console.log('RES ERROR', k, String(x).slice(0, 200)));
+  await p.goto('https://www.nomadwise.io/coliving' + (k === 'front' ? '' : '/' + k), { waitUntil: 'load', timeout: 60000 });
+  await p.waitForSelector('#nwcd-fab', { timeout: 30000 }); await p.waitForTimeout(2500);
+  await p.evaluate(() => document.getElementById('nwcd-fab').click()); await p.waitForTimeout(4000);
+  const see = async n => {
+    const m = await p.evaluate(() => {
+      const s = document.getElementById('nwcd-strip'), x = innerWidth / 2;
+      const card = [...s.children].find(e => { const r = e.getBoundingClientRect(); return r.left <= x && r.right >= x; });
+      const q = document.querySelectorAll('.nwcd-sel b'), r = q[0] && q[0].getBoundingClientRect(), t = s.getBoundingClientRect().top;
+      return { card: card && card.querySelector('.nwl-mn').textContent, price: card && card.querySelector('.nwl-price').textContent, marked: q.length, says: q[0] && q[0].textContent, inView: !!r && r.left >= 0 && r.right <= innerWidth && r.top > 60 && r.bottom < t + 8, homes: s.children.length, popup: document.querySelectorAll('.leaflet-popup').length };
+    });
+    console.log('RES', k, n, JSON.stringify(m));
+    await p.screenshot({ path: `shots/${k}-${n}.jpg`, type: 'jpeg', quality: 60 });
+  };
+  const swipe = async n => { const t = await c.newCDPSession(p); const y = 660;
+    for (let i = 0; i < n; i++) { await t.send('Input.synthesizeScrollGesture', { x: 300, y, xDistance: -260, speed: 1200, gestureSourceType: 'touch' }); await p.waitForTimeout(700); } };
+  await see('open'); await swipe(1); await see('swipe1'); await swipe(2); await see('swipe3'); await swipe(4); await see('swipe7');
+  // A tap on another price: its card comes to the middle
+  const tap = await p.evaluate(() => { const t = document.getElementById('nwcd-strip').getBoundingClientRect().top; const e = [...document.querySelectorAll('#nwcd-map2 .nwl-lab:not(.nwcd-sel) b')].find(e => { const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; return x > 60 && x < innerWidth - 20 && y > 130 && y < t - 20 && document.elementFromPoint(x, y) === e; }); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: e.textContent }; });
+  if (tap) { await p.touchscreen.tap(tap.x, tap.y); await p.waitForTimeout(1800); console.log('RES', k, 'tapped', tap.t); await see('tap'); }
+  await p.close();
+}
+await b.close();
+for (const f of fs.readdirSync('shots').sort()) { const t = fs.readFileSync('shots/' + f).toString('base64'); for (let i = 0; i < t.length; i += 4000) console.log('PIC', f.replace('.jpg', ''), t.slice(i, i + 4000)); }
