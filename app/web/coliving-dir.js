@@ -226,6 +226,7 @@
     l.slice(0, end).forEach(function (x, i) { h += card(x, i); if (ad && i === 3) h += AD; });
     if (l.length > end) h += '<div class="nwcd-more"><button type="button" class="nwcd-morb">Show more homes</button></div>';
     g.innerHTML = h || (AREA_ && list(true).length ? '<div class="nwl-none"><div class="nwl-none-h">No homes in this part of the map.</div><p>Zoom out or move the map to find the nearest ones.</p><button type="button" class="nwl-btn nwl-clear nwcd-whole">Show all homes</button></div>' : '') || '<div class="nwl-none"><div class="nwl-none-h">No homes match those filters.</div><p>Try a later move-in date, a higher monthly price or fewer filters.</p><button type="button" class="nwl-btn nwl-clear">Clear filters</button></div>';
+    if (window.nwAsk) window.nwAsk(g); // the one question (ask.js)
     $('strip').innerHTML = $('sheet').hidden ? '' : strip(l);
     var sl = S.loc !== null && PL[S.loc] && PL[S.loc].pg ? PL[S.loc] : null, pl = $('plink');
     pl.hidden = !sl; if (sl) { pl.href = '/coliving/' + sl.s; pl.textContent = 'Open the ' + sl.n + ' page'; }

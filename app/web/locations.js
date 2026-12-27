@@ -1067,6 +1067,7 @@
       placePrev();
     }
     placeHomes();
+    if (window.nwAsk) window.nwAsk(grid); // the one question (ask.js)
     wantPhotos(grid);
     if (strip) {
       strip.innerHTML = list.filter(function (c) { return pos(c); }).map(function (c) { return miniHtml(c); }).join('');

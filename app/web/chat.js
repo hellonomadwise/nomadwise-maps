@@ -28,6 +28,15 @@
  *
  * The build fills in the two values below (scripts/export_map.py).
  */
+/* "Did you find what you needed?" (ask.js, migration 463), on the pages
+ * people use to choose a space. Never on articles.
+ */
+(function () {
+  try {
+    if (window.top !== window.self || !/^\/(coworking|coliving|locations|region|country)(\/[a-z0-9-]+)?\/?$/i.test(location.pathname)) return;
+    var s = document.createElement('script'); s.src = 'https://nomadmaps.io/ask.js'; s.async = true; document.head.appendChild(s);
+  } catch (e) {}
+})();
 /* /coliving used to send people to the home page, for good (a 301), and a
  * browser keeps that: whoever had been there before 24 Dec 2026 still landed
  * on the home page (Jonathan, 25 Dec 2026). Looks only in the browser's own
