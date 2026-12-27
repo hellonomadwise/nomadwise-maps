@@ -2344,6 +2344,9 @@
   // A small script in the head of the Webflow listing template adds the
   // same nwv2-pre class before first paint; preShow() below clears both.
   var PRE = null;
+  function headStart() {
+    return document.readyState === 'loading' && window.innerWidth < 768 && document.documentElement.classList.contains('nwv2-pic');
+  }
   function preShow() {
     if (PRE === null) return;
     clearTimeout(PRE);
@@ -2364,7 +2367,10 @@
       document.documentElement.classList.add('nwv2-w');
       (document.head || document.documentElement).appendChild(pst);
       document.documentElement.classList.add('nwv2-pre');
-      PRE = setTimeout(preShow, 2500);
+      // Loaded from the head, this file runs long before the page has
+      // arrived; the 2.5 seconds then count from start() instead, since
+      // the head script already shows the photos (webflow/listingpre).
+      PRE = setTimeout(preShow, headStart() ? 6500 : 2500);
     } catch (e) {}
   }
 
@@ -4678,6 +4684,7 @@
     v2WorkLine();
     moreLoad();
     early();
+    if (PRE !== null) { clearTimeout(PRE); PRE = setTimeout(preShow, 2500); }
     (ASK || askPrices()).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (raw) {
         if (raw && raw.coliving) { coliving(raw); return; }
