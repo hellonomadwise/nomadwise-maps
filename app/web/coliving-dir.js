@@ -423,6 +423,12 @@
     sh.innerHTML = '<div class="nwl-sh-top">' + S_('sx', 'nwl-x', 'button', ' type="button" aria-label="Close map"') + S_('chips2', 'nwl-chips', 'div') + '</div><div class="nwl-sh-map"><div class="nwl-mapbox"><div class="nwl-mbar"><span class="nwcd-mt">Pins show the lowest price</span></div>' + S_('map2', 'nwl-map', 'div') + '</div>' + S_('strip', 'nwl-strip', 'div') + '</div>';
     host.parentNode.insertBefore(hero, host); host.parentNode.insertBefore(root, host); D.body.appendChild(sh);
     host.parentNode.removeChild(host); H.classList.add('nwcd-on');
+    // Past the homes, the filters and the map button let go: they would cover
+    // what is written there.
+    if (!FRONT) {
+      var end = root.querySelector('.nwl-body'), fb = $('fab'), past = function () { var y = end.getBoundingClientRect().bottom, h = window.innerHeight; root.classList.toggle('nwcd-past', y < 260); fb.classList.toggle('nwcd-gone', y < h * .6); }, tick = 0;
+      window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; past(); }); }, { passive: true });
+    }
     if (CO) {
       var cm = root.querySelector('.nwcd-cm');
       if (cm) cm.onclick = function () { $('costs').classList.add('all'); cm.parentNode.removeChild(cm); track('coliving_dir_costs_all'); };
@@ -667,6 +673,7 @@
     ".nwcd .nwl-card .nwl-hf{margin:0 12px 6px}.nwcd .nwl-card .nwl-hp{margin:4px 12px 0}.nwcd .nwl-card .nwl-tags:empty{margin:0 0 14px}.nwcd .nwl-card .nwl-type{margin-top:12px}.nwcd .nwl-card .nwcd-last{margin-bottom:14px}",
     ".nwcd-bed{margin:2px 12px 0;font-size:14px;line-height:1.4;color:#5B6470}.nwl-hpop .nwcd-bed{margin:2px 0 0}.nwcd-bed b{font-weight:500;color:#2C2C2C}.nwcd-bed+.nwl-tags{margin-top:10px}.nwcd-mt{font-size:12px;color:#5E6670}.nwcd-mw{font-size:12px;line-height:1.35;color:#444B53}",
     ".nwcd-sec{margin:48px 0 0;border-top:1px solid #E3E5E8;padding-top:32px}.nwcd-sec h2{margin:0 0 4px;font:700 22px/1.3 Roboto,system-ui,sans-serif;color:#2C2C2C}.nwcd-s{margin:0 0 18px;font-size:15px;line-height:1.5;color:#5B6470}",
+    ".nwcd.nwcd-past .nwl-flt{position:relative!important;top:auto!important;box-shadow:none!important}.nwcd-gone{visibility:hidden}",
     ".nwcd-c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}.nwcd-box{border:1px solid #E3E5E8;border-radius:8px;overflow:hidden;background:#fff}",
     ".nwcd-box table{width:100%;border-collapse:collapse;margin:0;font:400 15px/1.4 Roboto,system-ui,sans-serif;color:#2C2C2C}.nwcd-box th{font-weight:400;font-size:13px;color:#5B6470;text-align:left;padding:12px 16px}.nwcd-box td{padding:11px 16px;border-top:1px solid #E3E5E8;vertical-align:top}.nwcd-box td:first-child{font-weight:500}.nwcd-box .n{text-align:right}.nwcd-box td b{font-weight:500}.nwcd-box td a{color:#2C2C2C;text-decoration:none}.nwcd-box td a:hover{color:#FF444F}",
     ".nwcd-box tr.off{display:none}.all .nwcd-box tr.off{display:table-row}.nwcd-cm{display:block;width:100%;border:0;border-top:1px solid #E3E5E8;background:#fff;padding:13px 16px;text-align:left;font:500 14px/1.4 Roboto,system-ui,sans-serif;color:#2C2C2C;cursor:pointer}.nwcd-cm:hover{color:#FF444F}",

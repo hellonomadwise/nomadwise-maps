@@ -39,7 +39,7 @@ for (const w of env('WIDTHS', ['1024', '1280', '1440', '1920', '375']).map(Numbe
       if (process.env.BOXES) console.log('RES', w, k, 'BOXES', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('.w-container')]
         .filter(e => e.getBoundingClientRect().width > 0 && !e.closest('.nwh,.nwf')).map(e => e.className.replace(/w-layout-blockcontainer |w-container/g, '') + Math.round(e.getBoundingClientRect().left) + '-' + Math.round(e.getBoundingClientRect().right)))));
       // The page's "What coliving there costs", when asked for as cost-<name>
-      if (/^cost-/.test(k)) await p.evaluate(() => { const s = document.querySelector('#nwcd-costs'); if (s) window.scrollTo(0, s.getBoundingClientRect().top + scrollY - 70); });
+      if (/^cost-/.test(k)) await p.evaluate(() => { const s = document.querySelector('#nwcd-costs'); if (s) window.scrollTo(0, s.getBoundingClientRect().top + scrollY - 70); }), await p.waitForTimeout(6000);
       await p.screenshot({ path: `shots/${w}-${k}.jpg`, type: 'jpeg', quality: 60, fullPage: /^(city|bare)/.test(k) });
       if (w === 1440 && (k === 'region' || k === 'coliving')) {
         const h = p.getByText('Hide map').first();
