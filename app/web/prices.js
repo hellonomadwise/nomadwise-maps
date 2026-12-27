@@ -4555,6 +4555,9 @@
   function v2(raw) {
     try {
       v2Styles();
+      // Drawn early for the photos: these rules must still come last.
+      var css = document.getElementById('nwv2-css');
+      if (css && css.parentNode) css.parentNode.appendChild(css);
       var top = document.querySelector('.div-block-136');
       if (top) top.classList.add('nwv2');
       var page = document.querySelector('.left-column');
