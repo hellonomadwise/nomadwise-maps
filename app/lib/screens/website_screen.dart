@@ -8164,6 +8164,9 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                         text: switch ('${a['outcome']}') {
                           'booked' => 'went with ${a['space'] ?? 'a space'}',
                           'looking' => 'is still looking',
+                          'waiting' => 'has had no reply yet',
+                          'deciding' => 'has a reply and is still deciding',
+                          'not_chosen' => 'chose another space',
                           _ => 'found somewhere else',
                         },
                         style: TextStyle(
