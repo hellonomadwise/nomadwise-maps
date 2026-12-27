@@ -293,6 +293,125 @@ def from_price(homes):
     return cost(min(float(x['p']) for x in m if x['c'] == top), top)
 
 
+def per(u):
+    return 'for 4 weeks' if u == '4 weeks' else f'a {u}'
+
+
+def span(lo, hi, c, u):
+    """€725 to €1,145 a month"""
+    lo, hi = float(lo), float(hi or lo)
+    top = cost(hi, c) if c in SIGN else f'{hi:,.0f}'
+    return (cost(lo, c) if hi <= lo else f'{cost(lo, c)} to {top}') + ' ' + per(u)
+
+
+def main_group(homes):
+    """The homes that can be compared: same money, same length of stay. By
+    the month when at least two homes do that, else what most homes use."""
+    g = {}
+    for x in homes:
+        if x.get('p'):
+            g.setdefault((x['c'], x['u']), []).append(x)
+    if not g:
+        return None, []
+    best = sorted(g, key=lambda k: (not (k[1] == 'month' and len(g[k]) > 1), -len(g[k]), k[1] != 'month', k))[0]
+    return best, g[best]
+
+
+def and_(a):
+    return a[0] if len(a) == 1 else ', '.join(a[:-1]) + ' and ' + a[-1]
+
+
+def costs(homes, where, lv, page=lambda i, n: e(n)):
+    """'What coliving in <place> costs': prices by area and four questions
+    (Jonathan, 27 Dec 2026). Everything comes from the homes' own details,
+    nothing is converted or worked out. coliving-dir.js takes this text off
+    the page and draws it, so Google and visitors get the same words: keep
+    the shape (h2, p, ul of <strong>, then h3 and p) as it is."""
+    n = len(homes)
+    (key, main) = main_group(homes)
+    if not key or n < 3:
+        return ''
+    areas = {}
+    for x in homes:
+        areas.setdefault(x.get('a') or '', []).append(x)
+    by_area = lv != 'location' and len([a for a in areas if a]) > 1 and len(areas.get('', [])) * 2 <= n
+    rows = []
+    if by_area:
+        for a, l in sorted(areas.items(), key=lambda z: (z[0] == '', -len(z[1]), z[0])):
+            k, g = main_group(l)
+            says = span(min(float(x['p']) for x in g), max(float(x['hi'] or x['p']) for x in g), *k) if k else 'price on request'
+            rows.append(f"<li><strong>{page(l[0].get('ai'), a) if a else 'Other areas'}</strong>: {len(l)} {'home' if len(l) == 1 else 'homes'}, {says}</li>")
+    else:
+        for x in sorted(homes, key=lambda z: z['n']):
+            says = span(x['p'], x.get('hi'), x['c'], x['u']) if x.get('p') else 'price on request'
+            rows.append(f"<li><strong><a href=\"/coliving/{e(x['s'])}\">{e(x['n'])}</a></strong>: {says}</li>")
+
+    def at(x):
+        return f"in {the(x['a'])}" if by_area and x.get('a') else f"at {x['n']}"
+    qa = []
+    sets = {}
+    for x in homes:
+        if x.get('p'):
+            sets.setdefault((x['c'], x['u']), []).append(x)
+    says = []
+    for (c, u), g in sorted(sets.items(), key=lambda z: (z[0] != key, -len(z[1]), z[0])):
+        if (c, u) != key and (len(g) < 2 or len(says) > 1):
+            continue
+        lo, hi = min(g, key=lambda x: float(x['p'])), max(g, key=lambda x: float(x['hi'] or x['p']))
+        low, high = cost(lo['p'], c), cost(hi['hi'] or hi['p'], c)
+        s = f"Private rooms on this page start at {low} {per(u)}" if len(g) == n else f"{'For 4 weeks' if u == '4 weeks' else 'By the ' + u}, private rooms start at {low}"
+        if high == low:
+            s += f', {at(lo)}.'
+        elif at(lo) == at(hi):
+            s += f' and go up to {high}, both {at(lo)}.' if len(g) > 1 and by_area else f' and go up to {high}, {at(lo)}.'
+        else:
+            s += f', {at(lo)}, and go up to {high}, {at(hi)}.'
+        if len(g) < n:
+            s = s[:-1] + f' ({len(g)} of the {n} homes).'
+        says.append(s)
+    a = ' '.join(says)
+    s = [x for x in homes if x.get('sp')]
+    if s:
+        k = max(sorted({(x['sc'], x['su']) for x in s}), key=lambda k: (k == key, sum((x['sc'], x['su']) == k for x in s)))
+        b = min((x for x in s if (x['sc'], x['su']) == k), key=lambda x: float(x['sp']))
+        a += f" A place in a shared room starts at {cost(b['sp'], k[0])} {per(k[1])}, at {b['n']}."
+    qa.append((f'How much does coliving in {where} cost?', a))
+    d = [x for x in homes if x.get('d')]
+    if d:
+        low = min(x['d'] for x in d)
+        who = [x['n'] for x in d if x['d'] == low]
+        day = lambda k: '1 night' if k == 1 else f'{k} days'  # noqa: E731
+        a = f"The shortest minimum stay is {day(low)}, at {and_(who) if len(who) < 4 else 'all ' + str(n) + ' homes' if len(who) == n else str(len(who)) + ' of the ' + str(n) + ' homes'}."
+        ds = [x['d'] for x in d]
+        top = max(sorted(set(ds)), key=ds.count)
+        if top != low and ds.count(top) > 2:
+            a += f' {ds.count(top)} of the {n} homes start at {day(top)}.'
+        if len(d) < n:
+            a += f" {n - len(d)} {'home does' if n - len(d) == 1 else 'homes do'} not give one."
+        qa.append(('What is the shortest stay?', a))
+    w = [x['n'] for x in homes if x.get('w')]
+    if w:
+        a = (f"All {n} homes have coworking on site or in the price." if len(w) == n
+             else f"{and_(w)} {'has' if len(w) == 1 else 'have'} coworking on site or in the price." if len(w) < 5
+             else f'{len(w)} of the {n} homes have coworking on site or in the price.')
+        qa.append(('Can I work from the house?', a + " Each home's page says what it has to work from."))
+    inc = {k: [x for x in homes if re.search(r, ' | '.join(x.get('i') or []), re.I)] for k, r in (
+        ('Wi-Fi', r'wi-?fi|internet|fibre'), ('cleaning', r'\bclean(ing|ed)\b(?! products)|housekeeping'),
+        ('bills', r'\bbills\b|utilities|electricity'))}
+    got = [f"{k}{' is included' if not i else ''} at {'all ' + str(n) if len(v) == n else len(v)}{' homes' if not i and len(v) == n else ' of the ' + str(n) + ' homes' if not i else ''}"
+           for i, (k, v) in enumerate((k, v) for k, v in inc.items() if v)]
+    if got:
+        a = and_(got) + '.'
+        a = a[0].upper() + a[1:]
+        if any(re.search(r'(utilities|bills|electricity)[^|]*up to', ' | '.join(x.get('i') or []), re.I) for x in inc['bills']):
+            a += ' Some homes include bills up to a limit.'
+        qa.append(('What is included in the price?', a + " Each home's page lists what is included and any extra fees."))
+    mixed = by_area and any(len({(x['c'], x['u']) for x in l if x.get('p')}) > 1 for l in areas.values())
+    return (f'<h2>What coliving in {e(where)} costs</h2><p>The prices of the homes on this page, as each home gives them.'
+            + (' Where homes in one place price in different ways, the most common way is shown.' if mixed else '') + '</p>'
+            f"<ul>{''.join(rows)}</ul>" + ''.join(f'<h3>{e(x)}</h3><p>{e(y)}</p>' for x, y in qa))
+
+
 def place_pages(shots):
     """The places' own pages (/coliving/spain, /coliving/barcelona and
     /coliving/barcelona-sant-andreu, migration 438): one item each in the
@@ -323,7 +442,8 @@ def place_pages(shots):
                  'meta-description': f'Compare {n} coliving homes in {full}, ' + (f'from {low} a month. ' if low else '')
                                      + ('See' if low else 'with') + ' room prices, minimum stays, free dates and cafes and coworking spaces nearby.',
                  'breadcrumb': '<p><a href="/coliving">Coliving</a> / ' + ' / '.join(up + [e(plain)]) + '</p>',
-                 'body': f'<h2>All {n} coliving homes in {e(where)}</h2><ul>{rows}</ul>'}
+                 'body': f'<h2>All {n} coliving homes in {e(where)}</h2><ul>{rows}</ul>'
+                         + costs(p['list'], where, lv, lambda i, nm: step(DIRECTORY['all'][i]) if i in DIRECTORY['pages'] and i in DIRECTORY['all'] else e(nm))}
             h = hashlib.sha256(json.dumps([f, p.get('photo')], sort_keys=True).encode()).hexdigest()[:24]
             item, wrote = p.get('item'), False
             if not item or h != p.get('hash'):

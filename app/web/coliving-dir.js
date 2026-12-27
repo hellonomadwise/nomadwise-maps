@@ -310,6 +310,30 @@
     if (k !== 'off' && wide()) setTimeout(function () { map('map'); }, 60);
   }
 
+  // ------------------------------------------- what coliving there costs
+  // Written on the page by webflow_homes.py (costs), so Google reads the same
+  // words. Here they become the table and the questions (Jonathan, 27 Dec 2026).
+  function costs(host) {
+    var h = [].filter.call(host.querySelectorAll('h2'), function (x) { return /^What coliving in .+ costs$/.test(x.textContent.trim()); })[0];
+    if (!h) return '';
+    var sub = '', rows = [], qa = [], el = h;
+    while ((el = el.nextElementSibling) && el.tagName !== 'H2') {
+      if (el.tagName === 'UL') rows = [].map.call(el.children, function (li) {
+        var s = li.querySelector('strong'), a = s && s.querySelector('a') || li.querySelector('a'), n = (s || a || li).textContent.trim(), t = li.textContent.trim().slice(n.length).replace(/^\s*:\s*/, ''), m = /^(\d+) homes?, (.+)$/.exec(t);
+        return { n: n, to: a ? a.getAttribute('href') : '', x: m ? m[1] : '', p: m ? m[2] : t };
+      });
+      else if (el.tagName === 'H3') qa.push({ q: el.textContent.trim(), a: '' });
+      else if (el.tagName === 'P') { if (qa.length) qa[qa.length - 1].a += (qa[qa.length - 1].a ? ' ' : '') + el.textContent.trim(); else sub = el.textContent.trim(); }
+    }
+    if (!rows.length) return '';
+    var area = rows.some(function (r) { return r.x; }), mon = rows.every(function (r) { return / a month$/.test(r.p) || r.p === 'price on request'; }), top = wide() ? 8 : 6, more = rows.length > top + 1;
+    return '<section class="nwcd-sec" id="nwcd-costs"><h2>' + esc(h.textContent.trim()) + '</h2><p class="nwcd-s">' + esc(sub) + '</p><div class="nwcd-c2"><div class="nwcd-box"><table><thead><tr><th>' + (area ? (LV === 'c' ? 'Place' : 'Area') : 'Home') + '</th>' + (area ? '<th class="n">Homes</th>' : '') + '<th class="n">Private room' + (mon ? ', a month' : '') + '</th></tr></thead><tbody>' + rows.map(function (r, i) {
+      var p = r.p === 'price on request' ? 'On request' : esc(mon ? r.p.replace(/ a month$/, '') : r.p).replace(/ (a|for 4) (\w+)$/, ' $1\u00a0$2').replace(/^((?:[A-Z]{3} |US\$|[^\d\s])?[\d,.]+)/, '<b>$1</b>');
+      return '<tr' + (more && i >= top ? ' class="off"' : '') + '><td>' + (r.to ? '<a href="' + esc(r.to) + '">' + esc(r.n) + '</a>' : esc(r.n)) + '</td>' + (area ? '<td class="n">' + r.x + '</td>' : '') + '<td class="n">' + p + '</td></tr>';
+    }).join('') + '</tbody></table>' + (more ? '<button type="button" class="nwcd-cm">Show all ' + rows.length + (area ? (LV === 'c' ? ' places' : ' areas') : ' homes') + '</button>' : '') + '</div>' +
+      (qa.length ? '<div class="nwcd-box">' + qa.map(function (x, i) { return '<details' + (i < (wide() ? 2 : 1) ? ' open' : '') + '><summary>' + esc(x.q) + '</summary><p>' + esc(x.a) + '</p></details>'; }).join('') + '</div>' : '') + '</div></section>';
+  }
+
   // -------------------------------------------------- the bottom sections
   function bottom() {
     var x = $('extra');
@@ -385,6 +409,7 @@
     if (!sub) { sub = D.createElement('p'); sub.textContent = FRONT ? 'Rent a room by the month in a shared home, with places to work nearby.' : 'Rent a room by the month in a shared home, with cafes and coworking spaces nearby.'; }
     h1.className = 'nwcd-h1'; sub.className = 'nwcd-sub'; hero.firstChild.appendChild(h1); hero.firstChild.appendChild(sub);
     root = D.createElement('main'); root.className = 'nwl nwcd nwl-m-normal';
+    var CO = FRONT ? '' : costs(host);
     var S_ = function (id, cls, tag, extra) { return '<' + tag + ' class="' + cls + '" id="nwcd-' + id + '"' + (extra || '') + '></' + tag + '>'; };
     var find = '<svg class="nwl-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="' + I.search + '"/></svg>';
     root.innerHTML = '<div class="nwl-flt"><div class="nwl-fp">' + S_('areas', 'nwl-areas', 'div') + S_('chips', 'nwl-chips', 'div') + '</div><div class="nwl-bar"><div class="nwl-count" aria-live="polite"><span id="nwcd-count"></span><a id="nwcd-plink" class="nwl-alink" hidden></a></div>' +
@@ -393,11 +418,16 @@
       '<div class="nwl-qw">' + find + '<input class="nwl-q" id="nwcd-q" type="search" placeholder="Search..." aria-label="Search homes"></div>' + S_('show', 'nwl-btn nwl-show', 'button', ' type="button"') + '</div></div>' +
       '<div class="nwcd-pp" id="nwcd-pp" role="dialog" aria-label="Find a place" hidden><div class="nwcd-ph"><div class="nwl-qw">' + find + '<input class="nwl-q" id="nwcd-pq" placeholder="Search a place or country" aria-label="Search a place or country"></div>' + S_('px', 'nwl-x', 'button', ' type="button" aria-label="Close"') + '</div>' + S_('pl', 'nwcd-pl', 'div') + '</div>' +
       '<div class="nwl-body">' + S_('grid', 'nwl-grid', 'div') + '<div class="nwl-mapcol"><div class="nwl-mapbox"><div class="nwl-mbar"><span class="nwcd-mt">Pins show the lowest price</span><span class="nwl-key"><span class="nwl-hkey">' + ico(BED) + '<em>Coliving</em></span></span></div>' + S_('map', 'nwl-map', 'div') + '<div class="nwl-mbtns">' + S_('big', 'nwl-mb', 'button', ' type="button"') + S_('hide', 'nwl-mb', 'button', ' type="button"') + '</div></div></div></div>' +
-      S_('extra', 'nwcd-sec', 'section') + '<div class="nwcd-own" id="nwcd-own"><b>Run a coliving home?</b><a href="/contact">Send us a message</a> and we\'ll tell you how to be listed.</div><p class="nwcd-ft">Prices come from each home\'s own website. The home confirms the current price and free dates when you ask.</p>' + S_('fab', 'nwl-btn nwl-fab', 'button', ' type="button"');
+      CO + S_('extra', 'nwcd-sec', 'section') + '<div class="nwcd-own" id="nwcd-own"><b>Run a coliving home?</b><a href="/contact">Send us a message</a> and we\'ll tell you how to be listed.</div><p class="nwcd-ft">Prices come from each home\'s own website. The home confirms the current price and free dates when you ask.</p>' + S_('fab', 'nwl-btn nwl-fab', 'button', ' type="button"');
     var sh = D.createElement('div'); sh.className = 'nwl-sheet nwcd'; sh.id = 'nwcd-sheet'; sh.hidden = true;
     sh.innerHTML = '<div class="nwl-sh-top">' + S_('sx', 'nwl-x', 'button', ' type="button" aria-label="Close map"') + S_('chips2', 'nwl-chips', 'div') + '</div><div class="nwl-sh-map"><div class="nwl-mapbox"><div class="nwl-mbar"><span class="nwcd-mt">Pins show the lowest price</span></div>' + S_('map2', 'nwl-map', 'div') + '</div>' + S_('strip', 'nwl-strip', 'div') + '</div>';
     host.parentNode.insertBefore(hero, host); host.parentNode.insertBefore(root, host); D.body.appendChild(sh);
     host.parentNode.removeChild(host); H.classList.add('nwcd-on');
+    if (CO) {
+      var cm = root.querySelector('.nwcd-cm');
+      if (cm) cm.onclick = function () { $('costs').classList.add('all'); cm.parentNode.removeChild(cm); track('coliving_dir_costs_all'); };
+      [].forEach.call(root.querySelectorAll('#nwcd-costs summary'), function (s) { s.addEventListener('click', function () { if (!s.parentNode.open) track('coliving_dir_question', { question: s.textContent }); }); });
+    }
 
     $('big').innerHTML = ico(I.grow) + 'Expand map'; $('hide').innerHTML = ico(I.x) + 'Hide map'; $('show').innerHTML = ico(I.map) + 'Show map'; $('fab').innerHTML = ico(I.map) + 'Map'; $('sx').innerHTML = $('px').innerHTML = ico(I.x);
     var now = new Date(), o = '<option value="">Move in</option><option value="' + TODAY + '">Room free now</option>';
@@ -637,6 +667,10 @@
     ".nwcd .nwl-card .nwl-hf{margin:0 12px 6px}.nwcd .nwl-card .nwl-hp{margin:4px 12px 0}.nwcd .nwl-card .nwl-tags:empty{margin:0 0 14px}.nwcd .nwl-card .nwl-type{margin-top:12px}.nwcd .nwl-card .nwcd-last{margin-bottom:14px}",
     ".nwcd-bed{margin:2px 12px 0;font-size:14px;line-height:1.4;color:#5B6470}.nwl-hpop .nwcd-bed{margin:2px 0 0}.nwcd-bed b{font-weight:500;color:#2C2C2C}.nwcd-bed+.nwl-tags{margin-top:10px}.nwcd-mt{font-size:12px;color:#5E6670}.nwcd-mw{font-size:12px;line-height:1.35;color:#444B53}",
     ".nwcd-sec{margin:48px 0 0;border-top:1px solid #E3E5E8;padding-top:32px}.nwcd-sec h2{margin:0 0 4px;font:700 22px/1.3 Roboto,system-ui,sans-serif;color:#2C2C2C}.nwcd-s{margin:0 0 18px;font-size:15px;line-height:1.5;color:#5B6470}",
+    ".nwcd-c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}.nwcd-box{border:1px solid #E3E5E8;border-radius:8px;overflow:hidden;background:#fff}",
+    ".nwcd-box table{width:100%;border-collapse:collapse;margin:0;font:400 15px/1.4 Roboto,system-ui,sans-serif;color:#2C2C2C}.nwcd-box th{font-weight:400;font-size:13px;color:#5B6470;text-align:left;padding:12px 16px}.nwcd-box td{padding:11px 16px;border-top:1px solid #E3E5E8;vertical-align:top}.nwcd-box td:first-child{font-weight:500}.nwcd-box .n{text-align:right}.nwcd-box td b{font-weight:500}.nwcd-box td a{color:#2C2C2C;text-decoration:none}.nwcd-box td a:hover{color:#FF444F}",
+    ".nwcd-box tr.off{display:none}.all .nwcd-box tr.off{display:table-row}.nwcd-cm{display:block;width:100%;border:0;border-top:1px solid #E3E5E8;background:#fff;padding:13px 16px;text-align:left;font:500 14px/1.4 Roboto,system-ui,sans-serif;color:#2C2C2C;cursor:pointer}.nwcd-cm:hover{color:#FF444F}",
+    ".nwcd-box details+details{border-top:1px solid #E3E5E8}.nwcd-box summary{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;font:500 15px/1.4 Roboto,system-ui,sans-serif;color:#2C2C2C;cursor:pointer;list-style:none}.nwcd-box summary::-webkit-details-marker{display:none}.nwcd-box summary::after{content:'+';color:#5B6470}.nwcd-box details[open] summary::after{content:'\\2212'}.nwcd-box summary:hover{color:#FF444F}.nwcd-box details p{margin:0;padding:0 16px 16px;font:400 15px/1.5 Roboto,system-ui,sans-serif;color:#5B6470}",
     ".nwcd-row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}",
     ".nwcd-btn{display:inline-block;margin:20px 0 0;padding:11px 18px;border:1px solid #E3E5E8;border-radius:8px;color:#2C2C2C;text-decoration:none;font:500 15px/1.3 Roboto,system-ui,sans-serif}.nwcd-btn:hover{border-color:#2C2C2C;color:#2C2C2C}",
     ".nwcd-rest{display:flex;flex-wrap:wrap;gap:10px 24px;margin:22px 0 0}.nwcd-rest a{color:#2C2C2C;font:500 14px/1.5 Roboto,system-ui,sans-serif;text-decoration:none}.nwcd-rest a:hover{color:#FF444F}",
@@ -653,7 +687,7 @@
     ".nwcd-pt{display:flex;align-items:center;align-self:flex-start;gap:10px;flex:none;width:190px;margin-left:-8px;padding:4px 8px;font:700 15px/1.4 Roboto,system-ui,sans-serif;color:#2C2C2C}.nwcd-pt .nwcd-fl{flex:none;width:20px;height:15px;margin:0}",
     ".nwcd input[type=search]::-webkit-search-cancel-button{display:none}",
     ".nwcd-lock,.nwcd-lock body{overflow:hidden}",
-    "@media(max-width:991px){.nwcd-w{max-width:none;margin:0 16px;padding:12px 0 14px}.nwcd-hero{margin-bottom:12px}.nwcd-bc{margin-bottom:6px}.nwcd-hero .nwcd-h1{font-size:20px}.nwcd-hero .nwcd-sub{font-size:14px}.nwl.nwcd{max-width:100vw}.nwcd-row4{display:flex;overflow-x:auto;gap:12px;margin-right:-16px;padding-right:16px;scrollbar-width:none}.nwcd-row4>*{flex:0 0 250px}.nwcd-ad img{aspect-ratio:4/5;height:auto}",
+    "@media(max-width:991px){.nwcd-c2{grid-template-columns:minmax(0,1fr);gap:16px}.nwcd-box th,.nwcd-box td,.nwcd-box .nwcd-cm,.nwcd-box summary,.nwcd-box details p{padding-left:12px;padding-right:12px}.nwcd-w{max-width:none;margin:0 16px;padding:12px 0 14px}.nwcd-hero{margin-bottom:12px}.nwcd-bc{margin-bottom:6px}.nwcd-hero .nwcd-h1{font-size:20px}.nwcd-hero .nwcd-sub{font-size:14px}.nwl.nwcd{max-width:100vw}.nwcd-row4{display:flex;overflow-x:auto;gap:12px;margin-right:-16px;padding-right:16px;scrollbar-width:none}.nwcd-row4>*{flex:0 0 250px}.nwcd-ad img{aspect-ratio:4/5;height:auto}",
     ".nwcd-pp{position:fixed;inset:0;top:0;border:0;border-radius:0;max-height:none;z-index:2147483000}.nwcd-pl{flex:1;padding:12px 16px 24px}.nwcd-pw{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 6px;padding:0 16px;scrollbar-width:none}.nwcd-pw::-webkit-scrollbar{display:none}.nwcd-pw .nwl-ach{flex:none}.nwcd-pc{display:block;padding:6px 0}.nwcd-pt{width:auto;padding:9px 8px;font-size:16px}.nwcd-ps{padding-left:22px;gap:0 4px}.nwcd-pb{padding:9px 8px;font-size:16px}}",
     "@media(min-width:600px) and (max-width:991px){.nwcd-hero .nwcd-h1{font-size:28px}}",
     "@media(max-width:767px){.nwcd-hero{margin-top:69px}.nwcd-bc .nwcd-far{display:none}.nwcd-sw button{white-space:nowrap}}"
