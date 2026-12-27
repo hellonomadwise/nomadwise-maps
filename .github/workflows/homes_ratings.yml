@@ -1,0 +1,17 @@
+name: Coliving ratings (one Google lookup per home)
+# Run by hand or by the coliving run. Jonathan's yes: 27 Dec 2026.
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: homes-ratings, cancel-in-progress: false }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u scripts/homes_ratings.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_SERVER_KEY || secrets.GOOGLE_PLACES_KEY }}
