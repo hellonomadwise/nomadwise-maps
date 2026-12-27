@@ -4,13 +4,18 @@ the daily limit). One search per home, ever: what Google said is kept in
 coliving_candidates.facts.google_look, and a home that has it is never
 asked again. It decides nothing and publishes nothing.
 
-Stops at MAX lookups in all, at 950 searches of this kind in the month
-(1,000 are free), at the daily limit, and at the first refusal."""
+Stops at MAX lookups in all, at PER_DAY a day (so the other jobs keep room
+under the daily limit), at 950 searches of this kind in the month (1,000 are
+free), at the daily limit, and at the first refusal. The names on one
+directory (his yes, 27 Dec 2026) are looked up from NOT_BEFORE, when the free
+allowance starts again; coliving_ratings_start() starts this each morning."""
 import datetime, json, os, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import google_meter
 google_meter.install('coliving ratings')
-MAX, MONTH_STOP, LINE = 130, 950, 'Text Search Enterprise'
+MAX, PER_DAY, MONTH_STOP, LINE = 540, 120, 950, 'Text Search Enterprise'
+NOT_BEFORE = '2027-01-01'
+TAGS = '{"Market list, 26 Dec 2026","Market list, one directory, 27 Dec 2026"}'
 U, K = os.environ['SUPABASE_URL'].rstrip('/'), os.environ['SUPABASE_SERVICE_ROLE_KEY']
 G = os.environ['GOOGLE_PLACES_KEY']
 MASK = ','.join('places.' + f for f in ('id', 'displayName', 'rating', 'userRatingCount', 'businessStatus',
@@ -27,11 +32,14 @@ def sb(path, method='GET', body=None):
 if google_meter._budget['limit'] is None:
     sys.exit('the daily limit could not be read, so Google is not asked')
 today = datetime.datetime.now(datetime.timezone.utc).date()
+if str(today) < NOT_BEFORE:
+    sys.exit(f'RES nothing is looked up before {NOT_BEFORE}')
 used = sum(r['calls'] for r in sb(f'api_usage?day=gte.{today.replace(day=1)}&sku=eq.{urllib.parse.quote(LINE)}&select=calls'))
-had = len(sb('coliving_candidates?facts->google_look=not.is.null&select=id'))
-room = min(MAX - had, MONTH_STOP - used)
-todo = sb('coliving_candidates?stage=eq.found&facts->google_look=is.null&seen_in=cs.'
-          + urllib.parse.quote('{"Market list, 26 Dec 2026"}') + '&order=sort&select=id,name,town,country,facts')
+looked = sb('coliving_candidates?facts->google_look=not.is.null&select=on:facts->google_look->>on')
+had, now = len(looked), sum(x['on'] == str(today) for x in looked)
+room = min(MAX - had, PER_DAY - now, MONTH_STOP - used)
+todo = sb('coliving_candidates?stage=eq.found&facts->google_look=is.null&seen_in=ov.'
+          + urllib.parse.quote(TAGS) + '&order=sort&select=id,name,town,country,facts')
 print('RES', 'waiting', len(todo), 'room', room, 'used this month', used)
 for c in todo[:max(room, 0)]:
     body = {'textQuery': ', '.join(x for x in (c['name'], c['town'], c['country']) if x), 'pageSize': 3, 'languageCode': 'en'}
