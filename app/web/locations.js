@@ -786,11 +786,11 @@
     stayTile();
     TILE.forEach(function (t) { if (t.parentNode) t.parentNode.removeChild(t); });
     var cards = grid.querySelectorAll('.nwl-card');
-    // About one partner tile for every six spaces: one up to 10 spaces,
-    // two up to 16, all three above that. Ubigi comes first where the page
-    // has it, then SafetyWing, then "Where to stay".
+    // One partner tile up to 5 spaces, two from 6 spaces (Jonathan, 27 Dec
+    // 2026, so "Where to stay" shows on more pages), all three above 16.
+    // Ubigi always comes first where the page has it.
     // None when nothing matches, so the "no spaces match" note stands alone.
-    var show = n > 16 ? 3 : n > 10 ? 2 : n > 0 ? 1 : 0;
+    var show = n > 16 ? 3 : n >= 6 ? 2 : n > 0 ? 1 : 0;
     // A page needs at least four spaces of its own to carry a partner tile
     // (Jonathan, 2 Dec 2026; the same rule is to apply to region and country pages).
     if (CARDS.length < 4) show = 0;
