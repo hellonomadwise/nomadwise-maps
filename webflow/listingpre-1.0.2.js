@@ -1,3 +1,6 @@
+/* Head script of the listing template (Webflow: NomadwiseListingPre). Phones: the page's own photos are
+   drawn as the three photo row from first paint, so nothing waits for prices.js. Cafes show their heading
+   too (its size never changes; a coworking space's gets smaller once its prices are in, so it waits). */
 (function(){try{
 if(!/^\/coworking\/[a-z0-9-]+\/?$/i.test(location.pathname)||window.top!==window.self||localStorage.getItem('nw_preview')==='0')return;
 var d=document.documentElement,h=document.head;
@@ -8,6 +11,8 @@ s.textContent='html.nwv2-pre .card_template_padding{opacity:0}'+
 '@media (max-width:767px){'+
 p+'.card_template_padding{opacity:1}'+
 p+'.card_template_padding>:not(.image-div-mobile){opacity:0;visibility:hidden;transition:none}'+
+p+'body:has(.cafe-coworking-wrapper .cafe-type:not(.w-condition-invisible)) .card_template_padding>:not(.image-div-mobile){opacity:1}'+
+p+'body:has(.cafe-coworking-wrapper .cafe-type:not(.w-condition-invisible)) .card_template_padding h1{visibility:visible}'+
 p+'body:not(.nwv2-hasph) .image-div-mobile{height:auto!important;min-height:0!important;aspect-ratio:auto!important}'+
 p+b+'.div-block-209{height:112px!important;margin:8px 12px 0!important;padding:0!important;width:auto!important;border-radius:8px;overflow:hidden}'+
 p+b+'.w-slider{height:112px!important;width:100%!important;background:none}'+
