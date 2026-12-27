@@ -2363,7 +2363,7 @@
         // Phones: the photos are the first thing on the page and need nothing
         // from the price list, so they show at once and the rest fades in under
         // them (Jonathan, 27 Dec 2026: "1 go"; see early() below).
-        '.card_template_padding>*{transition:opacity .15s ease}html.nwv2-pre.nwv2-early .card_template_padding{opacity:1}html.nwv2-pre.nwv2-early .card_template_padding>:not(.image-div-mobile){opacity:0;transition:none}';
+        '.card_template_padding>*{transition:opacity .15s ease}html.nwv2-pre.nwv2-early .card_template_padding{opacity:1}html.nwv2-pre.nwv2-early .card_template_padding>:not(.image-div-mobile){opacity:0;visibility:hidden;transition:none}';
       document.documentElement.classList.add('nwv2-w');
       (document.head || document.documentElement).appendChild(pst);
       document.documentElement.classList.add('nwv2-pre');

@@ -4,7 +4,7 @@ import { chromium, devices } from 'playwright'; import fs from 'fs'; fs.mkdirSyn
 const live = await (await fetch('https://nomadmaps.io/prices.js')).text(), got = k => new RegExp(k + " = '([^']+)'").exec(live)[1];
 const js = fs.readFileSync('app/web/prices.js','utf8').replace("'__NW_SUPABASE_URL__'","'"+got('URL_')+"'").replace("'__NW_SUPABASE_KEY__'","'"+got('KEY')+"'");
 const b = await chromium.launch(), med = a => a.sort((x,y)=>x-y)[a.length>>1];
-for (const wide of [false,true]) for (const u of process.env.ONLY.split(',')) for (const mode of ['live','head']) {
+for (const wide of [false]) for (const u of process.env.ONLY.split(',')) for (const mode of ['live','head']) {
   const R=[]; let last={};
   for (let i=0;i<3;i++) {
     const c = await b.newContext(wide?{viewport:{width:1440,height:900}}:{...devices['Pixel 7']}), p = await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,120)));

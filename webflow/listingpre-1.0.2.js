@@ -7,7 +7,7 @@ var s=document.createElement('style');
 s.textContent='html.nwv2-pre .card_template_padding{opacity:0}'+
 '@media (max-width:767px){'+
 p+'.card_template_padding{opacity:1}'+
-p+'.card_template_padding>:not(.image-div-mobile){opacity:0;transition:none}'+
+p+'.card_template_padding>:not(.image-div-mobile){opacity:0;visibility:hidden;transition:none}'+
 p+'body:not(.nwv2-hasph) .image-div-mobile{height:auto!important;min-height:0!important;aspect-ratio:auto!important}'+
 p+b+'.div-block-209{height:112px!important;margin:8px 12px 0!important;padding:0!important;width:auto!important;border-radius:8px;overflow:hidden}'+
 p+b+'.w-slider{height:112px!important;width:100%!important;background:none}'+
