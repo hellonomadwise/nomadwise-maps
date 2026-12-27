@@ -238,7 +238,7 @@
     if (list(true).filter(function (h) { return typeof h.a === 'number'; }).every(inside)) AREA_ = null;
     if (!was && !AREA_) return;
     if (AREA_ && !was) track('coliving_dir_map_area', { homes: list().length });
-    shownN = PAGE; SWIPED = false; draw(false, true); $('strip').scrollLeft = 0; pick(middle(), false);
+    shownN = PAGE; SWIPED = false; draw(false, true); $('strip').scrollLeft = 0; mark(middle(), false);
     var y = $('grid').getBoundingClientRect().top, t = root.querySelector('.nwl-flt').getBoundingClientRect().bottom;
     if (wide() && $('sheet').hidden && y < t - 40) window.scrollTo(0, window.pageYOffset + y - t - 8);
   }
@@ -253,7 +253,7 @@
     [].forEach.call(s.querySelectorAll('.nwl-mini'), function (c) { var r = c.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - m); if (x < d) { d = x; best = c; } });
     return best && best.getAttribute('data-h');
   }
-  function pick(slug, move) {
+  function mark(slug, move) {
     var M = maps.map2, h = M && slug && L_.filter(function (x) { return x.s === slug; })[0];
     if (!M || $('sheet').hidden) return;
     if (M.hot) { M.m.removeLayer(M.hot); M.hot = null; } HOT = slug;
@@ -297,7 +297,7 @@
       var pos = l.filter(function (h) { return typeof h.a === 'number' && typeof h.o === 'number'; });
       if (fit !== false && pos.length) mp.fitBounds(box(pos), { paddingTopLeft: [44, 44], paddingBottomRight: [44, id === 'map2' ? $('strip').offsetHeight + 24 : 44], maxZoom: 14, animate: false });
       M.g.clearLayers();
-      if (id === 'map2') { if (fit !== false) SWIPED = false; pick(middle(), false); }
+      if (id === 'map2') { if (fit !== false) SWIPED = false; mark(middle(), false); }
       if (BIG() && mp.getZoom() < 10) {
         // Far out: one circle per place, and places that would sit on
         // each other share one that opens up as you zoom in.
@@ -324,7 +324,7 @@
           track('coliving_dir_pin', { home: h.s }); if (id !== 'map2') return;
           var s = $('strip'), c = s.querySelector('[data-h="' + h.s + '"]');
           if (!c) { if (!mk.getPopup()) mk.bindPopup(says, opt).openPopup(); return; }
-          TAPPED = true; pick(h.s, false); s.scrollTo({ left: c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+          TAPPED = true; mark(h.s, false); s.scrollTo({ left: c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
         });
       });
     });
@@ -507,8 +507,8 @@
     $('sx').onclick = shut;
     var sp = $('strip'); ['touchstart', 'wheel', 'mousedown'].forEach(function (e) { sp.addEventListener(e, function () { SWIPED = true; TAPPED = false; }, { passive: true }); });
     sp.addEventListener('scroll', function () {
-      if (!TAPPED) { var m = middle(); if (m !== HOT) pick(m, false); }
-      clearTimeout(hotT); hotT = setTimeout(function () { TAPPED = false; pick(middle(), SWIPED); }, 140);
+      if (!TAPPED) { var m = middle(); if (m !== HOT) mark(m, false); }
+      clearTimeout(hotT); hotT = setTimeout(function () { TAPPED = false; mark(middle(), SWIPED); }, 140);
     }, { passive: true });
     var fl = root.querySelector('.nwl-flt'); window.addEventListener('scroll', function () { fl.classList.toggle('stuck', wide() && fl.getBoundingClientRect().top <= 61); }, { passive: true });
     var was = wide(), rt = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (wide() !== was) { was = wide(); draw(true); if (was) map('map'); } else top_(); }, 150); });
