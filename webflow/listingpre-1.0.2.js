@@ -18,8 +18,5 @@ p+b+'.w-slide img{display:block;width:100%!important;height:112px!important;aspe
 '}'+
 '@media (min-width:1200px) and (max-width:1919px){html.nwv2-w .navbar-2 .container-10{max-width:min(1320px,calc(100vw - 96px))!important;width:100%}}';
 h.appendChild(s);
-var show=function(){d.classList.remove('nwv2-pre')};
-setTimeout(show,window.innerWidth<768?6500:2500);
-var j=document.createElement('script');j.src='https://nomadmaps.io/prices.js';j.async=true;j.onerror=show;h.appendChild(j);
-var c=document.createElement('link');c.rel='preconnect';c.href='https://xclqfbuwrijpwtgbvrim.supabase.co';c.crossOrigin='';h.appendChild(c);
+setTimeout(function(){d.classList.remove('nwv2-pre')},window.innerWidth<768?6000:2500);
 }catch(e){}})();
