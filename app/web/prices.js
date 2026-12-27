@@ -2345,7 +2345,7 @@
   // same nwv2-pre class before first paint; preShow() below clears both.
   var PRE = null;
   function headStart() {
-    return document.readyState === 'loading' && window.innerWidth < 768 && document.documentElement.classList.contains('nwv2-pic');
+    return document.readyState === 'loading' && window.innerWidth < 768 && document.documentElement.classList.contains('nwv2-p0');
   }
   function preShow() {
     if (PRE === null) return;
