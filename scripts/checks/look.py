@@ -4,7 +4,11 @@ URLS holds the picture addresses, separated by spaces."""
 import base64, io, os, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
-us = os.environ['URLS'].split()[:60]
+us = os.environ['URLS'].split()
+# First word CORNER: only the bottom right corner of each picture, enlarged. A
+# small four-point star there means an AI picture, which we do not use.
+CORNER = us[0] == 'CORNER'
+us = us[CORNER:][:60]
 W, H, N = 300, 210, 6
 def get(u):
     try:
@@ -22,6 +26,8 @@ with ThreadPoolExecutor(8) as p:
         if isinstance(i, str):
             print('RES', k, i, us[k]); continue
         print('RES', k, i.size, us[k].split('/')[-1][:80])
+        if CORNER:
+            s = max(60, min(i.size) // 5); i = i.crop((i.width - s, i.height - s, i.width, i.height)).resize((H - 6, H - 6))
         i.thumbnail((W - 6, H - 6)); S.paste(i, (x, y))
         d.text((x + 4, y + 4), str(k), fill='red', stroke_width=3, stroke_fill='white', font_size=22)
 o = io.BytesIO(); S.save(o, 'JPEG', quality=70)
