@@ -397,8 +397,9 @@
         if (added) { countAreas(); render(); }
       });
     }
-    if (document.readyState === 'complete') setTimeout(go, 600);
-    else window.addEventListener('load', function () { setTimeout(go, 600); });
+    // After the map and the photos on screen have had their turn.
+    if (document.readyState === 'complete') setTimeout(go, 3000);
+    else window.addEventListener('load', function () { setTimeout(go, 3000); });
   }
 
   // The list block of an area page whose list is empty: the sibling of
@@ -2534,7 +2535,7 @@
       // Country pages draw from the spaces file and their cards carry
       // another class, so they need not wait.
       // An area with no space has nothing to wait for either.
-      if (COUNTRY || document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') || emptyBlock() || tries++ > 40) start();
+      if (COUNTRY || document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') || emptyBlock() || (REGION && document.querySelector('.global_padding_coworking > .container-14')) || tries++ > 40) start();
       else setTimeout(wait, 100);
     })();
   }
