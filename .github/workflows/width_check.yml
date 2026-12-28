@@ -12,9 +12,19 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: |
+          KEY=$(curl -s https://nomadmaps.io/prices.js | grep -oE "KEY = '[^']+'" | head -1 | cut -d"'" -f2)
+          cd app && flutter pub get >/dev/null
+          flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | grep -E 'error •' | sed 's/^/RES /' || true
+          flutter test 2>&1 | tail -3 | sed 's/^/RES /'
+          flutter build web --release --base-href / --dart-define=SUPABASE_URL=https://xclqfbuwrijpwtgbvrim.supabase.co --dart-define=SUPABASE_ANON_KEY=$KEY 2>&1 | tail -5 | sed 's/^/RES /'
+          (cd build/web && nohup python3 -m http.server 8765 >/dev/null 2>&1 &)
+          sleep 2
       - env:
           SCRIPT: ${{ inputs.script }}
           ONLY: ${{ inputs.only }}

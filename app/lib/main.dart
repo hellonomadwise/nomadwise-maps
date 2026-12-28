@@ -15,6 +15,8 @@ import 'screens/update_screen.dart';
 import 'screens/map_screen.dart';
 import 'services/site_pages.dart';
 import 'theme.dart';
+import 'widgets/billing_panel.dart';
+import 'widgets/home_owner.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -84,7 +86,15 @@ class NomadwiseMapsApp extends StatelessWidget {
     final enquire = _param('enquire');
     final tokenHash = _param('token_hash');
     final Widget home;
-    if (tokenHash != null) {
+    if (_has('shot')) {
+      final w = _param('shot') == 'plan';
+      home = Scaffold(
+          body: SafeArea(child: LayoutBuilder(builder: (c, b) => SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: w
+                  ? BillingPanel(venueId: 'x', venueName: 'Casa Test', country: 'Spain', home: true, onGoVerified: () {})
+                  : HomeOwner(venueId: 'x', requests: false, wide: b.maxWidth > 700, onRequests: () {}, onPlan: () {}))))); 
+    } else if (tokenHash != null) {
       // The button in a sign-in or confirm email (docs/EMAIL_STYLE.md):
       // signs in on a press, so a mail checker cannot use the link up.
       home = SignInLinkScreen(
