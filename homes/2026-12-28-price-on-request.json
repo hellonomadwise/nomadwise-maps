@@ -1,0 +1,725 @@
+[
+ {
+  "cand": "Pranik Living",
+  "name": "Pranik Coliving",
+  "city": "Medellín",
+  "area": "Laureles",
+  "slug": "colombia-medellin-pranik-coliving",
+  "website": "https://pranikliving.com/",
+  "google": {
+   "id": "ChIJpSLw2GwpRI4RClfpstQ5Cs8",
+   "lat": 6.2490614,
+   "lng": -75.6016139,
+   "status": "OPERATIONAL"
+  },
+  "address": "Cl. 42 #80B-52, Laureles, Medellín",
+  "source": "pranikliving.com",
+  "rooms_url": "https://pranikliving.com/book-a-room/",
+  "min_stay": null,
+  "stay_note": "Stay for a few nights, several weeks or a few months.",
+  "bedrooms": 35,
+  "bathrooms": 35,
+  "about": "A wellness coliving on a quiet residential street in Laureles, with 35 private rooms and studios. Every one has its own bathroom, a queen bed, air conditioning and a desk. The coworking space is open day and night, with phone booths and meeting rooms, and there is a big shared kitchen, lounges and a rooftop terrace. Yoga, meditation and community dinners are part of the week, and guests can book the sauna, cold plunge and hot tub.",
+  "included": [
+   "24/7 coworking",
+   "Phone booths and meeting rooms",
+   "Wi-Fi",
+   "Weekly cleaning",
+   "Yoga and community activities",
+   "Sauna, cold plunge and hot tub by reservation"
+  ],
+  "shared": [
+   "Social kitchen",
+   "Lounges",
+   "Coworking space",
+   "Yoga space",
+   "Rooftop terrace"
+  ],
+  "price_note": "Prices depend on your dates, with monthly discounts for longer stays, so ask for a price for your stay.",
+  "photos": [
+   "https://pranikliving.com/wp-content/uploads/2025/12/coworking-hero.webp",
+   "https://pranikliving.com/wp-content/uploads/2025/12/coworking2.webp",
+   "https://pranikliving.com/wp-content/uploads/2025/12/1.-Portada-.jpg",
+   "https://pranikliving.com/wp-content/uploads/2025/12/1.-portada-1.jpg",
+   "https://pranikliving.com/wp-content/uploads/2025/12/1.portada-.webp",
+   "https://pranikliving.com/wp-content/uploads/2025/12/foto-182.jpg",
+   "https://pranikliving.com/wp-content/uploads/2025/12/foto-73.jpg",
+   "https://pranikliving.com/wp-content/uploads/2025/12/coworking1.webp",
+   "https://pranikliving.com/wp-content/uploads/2025/12/coworking3.webp",
+   "https://pranikliving.com/wp-content/uploads/2025/12/foto-112.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "essential",
+    "name": "Essential room with a desk and an internal window",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-119.jpg",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-112.jpg",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-115.jpg"
+    ],
+    "cur": "USD",
+    "per": "month",
+    "size": 16,
+    "sleeps": 2
+   },
+   {
+    "ref": "presence",
+    "name": "Presence room with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-73.jpg",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-70.jpg",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-75.jpg"
+    ],
+    "cur": "USD",
+    "per": "month",
+    "size": 18,
+    "sleeps": 2
+   },
+   {
+    "ref": "expand",
+    "name": "Expand room with a desk and a private terrace",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://pranikliving.com/wp-content/uploads/2025/12/1.-Portada-.jpg",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-123.jpg",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-146.jpg"
+    ],
+    "cur": "USD",
+    "per": "month",
+    "size": 18,
+    "sleeps": 2
+   },
+   {
+    "ref": "flow",
+    "name": "Flow studio with a kitchen and balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://pranikliving.com/wp-content/uploads/2025/12/1.-portada-1.jpg",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-182.jpg",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-178.jpg"
+    ],
+    "cur": "USD",
+    "per": "month",
+    "size": 25,
+    "sleeps": 2
+   },
+   {
+    "ref": "soul",
+    "name": "Soul loft with a kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://pranikliving.com/wp-content/uploads/2025/12/1.portada-.webp",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-40.webp",
+     "https://pranikliving.com/wp-content/uploads/2025/12/foto-11.webp"
+    ],
+    "cur": "USD",
+    "per": "month",
+    "size": 35,
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "coworking": "24/7 coworking with phone booths",
+   "shared": "Social kitchen, lounges and rooftop",
+   "own_room": "Private rooms with their own bathroom",
+   "open": "Taking bookings"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.9 from 75 (shown on its site). Prices only by date.",
+  "by": "daily-28dec"
+ },
+ {
+  "cand": "Co.404 Medellin",
+  "name": "Co404 Medellín",
+  "city": "Medellín",
+  "area": "Laureles",
+  "slug": "colombia-medellin-co404",
+  "website": "https://co404.com/medellin/",
+  "google": {
+   "id": null,
+   "lat": 6.2494604,
+   "lng": -75.5964522,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle 43 #77-66, Laureles, Medellín",
+  "source": "co404.com",
+  "rooms_url": "https://co404.com/medellin/",
+  "min_stay": 4,
+  "stay_note": "Guests stay for 28 nights on average. Book directly on the Co404 website.",
+  "bedrooms": 20,
+  "bathrooms": null,
+  "about": "A social coliving and coworking house in Laureles, a leafy, walkable part of Medellín. It has 18 private rooms and two rooms with six beds, and up to 41 people live there at a time. The coworking space has 15 desks and seven call booths, and the open-air kitchen on the rooftop has a table for 30. There is something on every day, from salsa and yoga to a family dinner on Wednesdays.",
+  "included": [
+   "Coworking with 15 desks",
+   "Seven call booths",
+   "Wi-Fi",
+   "Weekly room cleaning",
+   "Daily cleaning of shared areas",
+   "Daily activities"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "30-person dining table",
+   "Rooftop",
+   "TV room",
+   "Coworking space",
+   "Call booths"
+  ],
+  "price_note": "Co404 shows one starting price for the whole house, so ask for the price of your room. It takes 35% off stays of a week and 50% off stays of 28 nights or more.",
+  "photos": [
+   "https://co404.com/assets/771369-4.-MEDELLIN-CO404-ROOFTOP-1-scaled-1-opt.webp",
+   "https://co404.com/assets/1355cc-co404-medellin-coworking-space.webp",
+   "https://co404.com/assets/9fac91-co404-medellin-private-room-double.webp",
+   "https://co404.com/assets/bcca86-DSC_2641-scaled-1.jpg",
+   "https://co404.com/assets/76b8fb-co404-medellin-kitchen-table.webp",
+   "https://co404.com/assets/e9d2d3-medellin-coworking-private-call-booths-scaled-2.jpg",
+   "https://co404.com/assets/745b76-co404-medellin-comon-area-scaled-2-opt.webp",
+   "https://co404.com/assets/f072ae-medellin-kitchen-facilities-co404-scaled-1.jpg",
+   "https://co404.com/assets/673468-co404-medellin-coworking-space-4-scaled-1-opt.webp",
+   "https://co404.com/assets/c9ab99-Co404-Medellin-Coworking-Hero-Image-scaled-2-opt.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room",
+    "bath": null,
+    "photos": [
+     "https://co404.com/assets/9fac91-co404-medellin-private-room-double.webp"
+    ],
+    "cur": "USD",
+    "per": "month"
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a room for six",
+    "bath": null,
+    "photos": [
+     "https://co404.com/assets/fd0bf8-co404-medellin-dorm-room-.jpg"
+    ],
+    "cur": "USD",
+    "per": "month",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "coworking": "Coworking with 15 desks and seven call booths",
+   "shared": "Shared kitchen, rooftop and TV room",
+   "own_room": "18 private rooms",
+   "open": "Taking bookings"
+  },
+  "note": "Read on its own website, 28 Dec 2026. 4.8 from 61+ reviews shown on its site. Position is its street address; no Google listing linked yet.",
+  "by": "daily-28dec"
+ },
+ {
+  "cand": "co.404 San Cristobal",
+  "name": "Co404 San Cristóbal",
+  "city": "San Cristóbal de las Casas",
+  "area": null,
+  "slug": "mexico-san-cristobal-de-las-casas-co404",
+  "website": "https://co404.com/san-cristobal/",
+  "google": {
+   "id": "ChIJMcmy0AxF7YURI5UF3NNeUU8",
+   "lat": 16.7439029,
+   "lng": -92.641808,
+   "status": "OPERATIONAL"
+  },
+  "address": "Argentina 19A, Barrio de Mexicanos, 29240 San Cristóbal de las Casas",
+  "source": "co404.com",
+  "rooms_url": "https://co404.com/san-cristobal/",
+  "min_stay": 4,
+  "stay_note": "Guests stay for 28 nights on average. Book directly on the Co404 website.",
+  "bedrooms": 12,
+  "bathrooms": null,
+  "about": "A coliving and coworking house in Barrio de Mexicanos, a 15 minute walk from the historic centre of San Cristóbal. It has ten private rooms and two rooms with four beds, for up to 26 people. The wooden, glass-fronted coworking space looks onto a garden with hammocks and a fire pit, and there is a roof terrace and a TV room. The team plans something every day, from hikes to cooking classes, with a family dinner on Wednesdays.",
+  "included": [
+   "Coworking with 12 desks",
+   "Four call booths",
+   "Wi-Fi",
+   "Weekly room cleaning",
+   "Daily cleaning of shared areas",
+   "Daily activities"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "10-person dining table",
+   "Garden with hammocks and fire pit",
+   "Roof terrace",
+   "TV room",
+   "Coworking space"
+  ],
+  "price_note": "Co404 shows one starting price for the whole house, so ask for the price of your room. It takes 50% off stays over 28 nights.",
+  "photos": [
+   "https://co404.com/assets/8e502f-San-Cristobal-Hero-Image-Garden-Terrace-scaled-4-opt.webp",
+   "https://co404.com/assets/e79abe-11-1-scaled-1-opt.webp",
+   "https://co404.com/assets/bd956b-DSC02086-1-scaled-1.jpg",
+   "https://co404.com/assets/2491d3-WhatsApp-Image-2021-05-06-at-16.12.15-1.jpeg",
+   "https://co404.com/assets/00e897-DSC02278-scaled-1.jpg",
+   "https://co404.com/assets/95baee-1.jpg",
+   "https://co404.com/assets/344e30-DSC00340.jpg",
+   "https://co404.com/assets/ca3ee6-DSC02202-scaled-1.jpg",
+   "https://co404.com/assets/bc18dc-WhatsApp-Image-2022-08-31-at-11.17.26-AM-2.jpg",
+   "https://co404.com/assets/02f9a2-DSC02207-scaled-1.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room",
+    "bath": null,
+    "photos": [
+     "https://co404.com/assets/02f9a2-DSC02207-scaled-1.jpg",
+     "https://co404.com/assets/bd956b-DSC02086-1-scaled-1.jpg",
+     "https://co404.com/assets/00e897-DSC02278-scaled-1.jpg"
+    ],
+    "cur": "MXN",
+    "per": "month"
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a room for four",
+    "bath": null,
+    "photos": [],
+    "cur": "MXN",
+    "per": "month",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "coworking": "Coworking with 12 desks and four call booths",
+   "shared": "Shared kitchen, garden, roof terrace and TV room",
+   "own_room": "Ten private rooms",
+   "open": "Taking bookings"
+  },
+  "note": "Read on its own website, 28 Dec 2026. 4.8 from 79+ reviews shown on its site (4.9 from 72 on Google earlier).",
+  "by": "daily-28dec"
+ },
+ {
+  "cand": "Dwell Azores",
+  "name": "Dwell Azores",
+  "city": "Azores",
+  "area": "Fenais da Luz",
+  "slug": "portugal-azores-dwell-azores",
+  "website": "https://dwellazores.com/",
+  "google": {
+   "id": "ChIJK-X1rljTXAsR-P2MPWgMybs",
+   "lat": 37.8281078,
+   "lng": -25.6395847,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua de Baixo 35, 9545-229 Fenais da Luz",
+  "source": "dwellazores.com",
+  "rooms_url": "https://dwellazores.com/faq",
+  "min_stay": 7,
+  "stay_note": "The shortest stay is usually 7 to 14 nights, depending on the season. From June to September it is a guesthouse as well as a coliving.",
+  "bedrooms": 5,
+  "bathrooms": null,
+  "about": "A small coliving on a cliff over the Atlantic in Fenais da Luz, 15 minutes' drive from Ponta Delgada airport on São Miguel. Ania and Charles, the owners, restored the old Azorean house themselves. It has five bedrooms and two semi-private lofts for up to 12 people, and a 52 m² coworking space with a wide sea view and two soundproof phone booths. The house meets on Mondays to plan the week, and there is usually a barbecue or dinner night.",
+  "included": [
+   "Coworking space",
+   "Two soundproof phone booths",
+   "Fibre internet",
+   "Desk and chair in every bedroom",
+   "House cleaned twice a week",
+   "Coffee"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking space",
+   "Lounge",
+   "Patio and terrace"
+  ],
+  "price_note": "The house shows prices once you choose dates, and takes 15% off stays of 28 nights or more.",
+  "photos": [
+   "https://dwellazores.com/wp-content/uploads/2024/11/IMG_2598-1-2-scaled.jpg",
+   "https://dwellazores.com/wp-content/uploads/2024/11/IMG_8911-scaled.jpg",
+   "https://dwellazores.com/wp-content/uploads/2024/06/IMG_3301_jpg-scaled.jpg",
+   "https://dwellazores.com/wp-content/uploads/2024/11/IMG_6834-scaled.jpg",
+   "https://dwellazores.com/wp-content/uploads/2024/11/IMG_3130-scaled.jpg",
+   "https://dwellazores.com/wp-content/uploads/2024/11/dwell-view.jpg",
+   "https://dwellazores.com/wp-content/uploads/2024/06/IMG_3384-scaled.jpg",
+   "https://dwellazores.com/wp-content/uploads/2024/11/IMG_8915-scaled.jpg",
+   "https://dwellazores.com/wp-content/uploads/2024/11/IMG_3540-scaled.jpg",
+   "https://dwellazores.com/wp-content/uploads/2024/06/b209c916-e432-4dbd-8462-caaaccb8b14e.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "private-bath",
+    "name": "Double room with a desk",
+    "bath": "Private bathroom",
+    "photos": [],
+    "cur": "EUR",
+    "per": "night",
+    "sleeps": 2
+   },
+   {
+    "ref": "private-bath-three",
+    "name": "Room with a queen bed, a single bed and a desk",
+    "bath": "Private bathroom",
+    "photos": [],
+    "cur": "EUR",
+    "per": "night",
+    "sleeps": 3
+   },
+   {
+    "ref": "shared-bath",
+    "name": "Double room with a desk",
+    "bath": "Shared bathroom",
+    "photos": [],
+    "cur": "EUR",
+    "per": "night",
+    "sleeps": 2
+   },
+   {
+    "ref": "shared-bath-three",
+    "name": "Room with a queen bed, a single bed and a desk",
+    "bath": "Shared bathroom",
+    "photos": [],
+    "cur": "EUR",
+    "per": "night",
+    "sleeps": 3
+   }
+  ],
+  "yes": {
+   "coworking": "52 m² coworking space with phone booths",
+   "shared": "Shared kitchen, lounge, patio and terrace",
+   "own_room": "Five private bedrooms",
+   "open": "Taking bookings"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 5.0 from 83 (as copied by Wanderlog). Prices only by date. Its photos do not say which room is which.",
+  "by": "daily-28dec"
+ },
+ {
+  "cand": "Onda Co-Living",
+  "name": "Onda Coliving",
+  "city": "Peniche",
+  "area": "Baleal",
+  "slug": "portugal-peniche-onda-coliving",
+  "website": "https://www.ondacoliving.com",
+  "google": {
+   "id": "ChIJUcXHVrFPHw0RH2zcEcCV03c",
+   "lat": 39.3717687,
+   "lng": -9.3346631,
+   "status": "OPERATIONAL"
+  },
+  "address": "Av. do Mar 121A-2, Casais do Baleal, 2520-051 Ferrel",
+  "source": "ondacoliving.com",
+  "rooms_url": "https://www.ondacoliving.com/rooms",
+  "min_stay": null,
+  "stay_note": null,
+  "bedrooms": 4,
+  "bathrooms": null,
+  "about": "A small surf coliving in Casais do Baleal, next to Peniche, less than 200 metres from the beach. It has four private rooms, each with a queen bed, a desk, air conditioning and a door that locks. The main room is a coworking space from 9am to 6pm and a living room after that, and a terrace wraps around the flat with views of the sunset. Vasco, the host, lends out surf and skate gear and cooks a family dinner every month.",
+  "included": [
+   "Wi-Fi at 800 to 1,000 Mbps",
+   "Desk in every room",
+   "Surf and skate gear, when available",
+   "Monthly family dinner"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living and coworking room",
+   "Wrap-around terrace",
+   "Pool",
+   "Workout equipment"
+  ],
+  "price_note": "An extra person in a room costs €10 a day.",
+  "photos": [
+   "https://static.wixstatic.com/media/99624b_b31e8ee08e604443a3dc64eda65020cb~mv2.jpg",
+   "https://static.wixstatic.com/media/99624b_d375f3e2cd63413abffbe9c24c56077c~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/99624b_200a1e7b59634416a3c9e2214296e1bd~mv2.jpg",
+   "https://static.wixstatic.com/media/99624b_70d97835192d4808bf6e8656cf5a5d83~mv2.jpeg",
+   "https://static.wixstatic.com/media/99624b_38987bec2b0e41c0b3fdb9767f5f81b2~mv2.jpg",
+   "https://static.wixstatic.com/media/99624b_09e15ceff3e44c6197bc4de07dc88075~mv2.jpg",
+   "https://static.wixstatic.com/media/99624b_6197919507e34ec19b7e8278e29ec237~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/99624b_94642d65fb144a38a073f609f123414d~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/99624b_1dd78126485d4110b4f1ecb270f668ca~mv2.jpg",
+   "https://static.wixstatic.com/media/99624b_adbd89601d9441478f5e47adf504021e~mv2.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "supertubos",
+    "name": "Ensuite Supertubos with a desk, the largest room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/99624b_38987bec2b0e41c0b3fdb9767f5f81b2~mv2.jpg",
+     "https://static.wixstatic.com/media/99624b_1dd78126485d4110b4f1ecb270f668ca~mv2.jpg",
+     "https://static.wixstatic.com/media/99624b_ffa97112cb5e4d1f9da04d67267d3b47~mv2.jpg"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   },
+   {
+    "ref": "cantinho",
+    "name": "Ensuite Cantinho with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/99624b_70d97835192d4808bf6e8656cf5a5d83~mv2.jpeg",
+     "https://static.wixstatic.com/media/99624b_f32b75ae45354d299c3279113804c85d~mv2.jpg"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   },
+   {
+    "ref": "almagreira",
+    "name": "Almagreira room with a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/99624b_d375f3e2cd63413abffbe9c24c56077c~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/99624b_1e6b7f67705a48aa980b01cc93f1af73~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   },
+   {
+    "ref": "lagide",
+    "name": "Lagide room with a desk, the most affordable",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/99624b_94642d65fb144a38a073f609f123414d~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/99624b_6197919507e34ec19b7e8278e29ec237~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   }
+  ],
+  "yes": {
+   "coworking": "Main room is a coworking space from 9am to 6pm",
+   "shared": "Shared kitchen, living room, terrace and pool",
+   "own_room": "Four private rooms with a lock"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 5.0 from 27 (as copied by a directory). No prices on its site.",
+  "by": "daily-28dec"
+ },
+ {
+  "cand": "Banana House",
+  "name": "Banana House",
+  "city": "Madeira",
+  "area": "Ponta do Sol",
+  "slug": "portugal-madeira-banana-house",
+  "website": "https://pontadosolcoliving.com/",
+  "google": {
+   "id": "ChIJq-0DufNXYAwRGmZQIcHhKXI",
+   "lat": 32.6808679,
+   "lng": -17.1034863,
+   "status": "OPERATIONAL"
+  },
+  "address": "9360-215 Ponta do Sol, Madeira",
+  "source": "pontadosolcoliving.com",
+  "rooms_url": "https://pontadosolcoliving.com/rooms/",
+  "min_stay": 30,
+  "stay_note": "Stays of one month or longer, all year round.",
+  "bedrooms": 7,
+  "bathrooms": null,
+  "about": "A seven-room coliving in the village of Ponta do Sol, five minutes from the beach, run by Casa Basilico. Every room has a desk and chair, and there are more desks with monitors in a bright work area with a sea view. The big kitchen opens onto the balcony, and cooking together in the evening is what the house is known for. Hikes and other activities are organised and always optional.",
+  "included": [
+   "Bills",
+   "Fibre Wi-Fi at 200+ Mbps",
+   "Cleaning of your room and shared areas",
+   "Linen and towels",
+   "Washing machine",
+   "Organised activities"
+  ],
+  "shared": [
+   "Large kitchen",
+   "Dining table",
+   "Work area with monitors",
+   "Two balconies"
+  ],
+  "price_note": "Bills and cleaning are in the price, which the house shows once you choose your month.",
+  "photos": [
+   "https://pontadosolcoliving.com/_astro/terrace.DSkWHFn__4GPe2.webp",
+   "https://pontadosolcoliving.com/_astro/dining.BtwOkefb_Z2vAj8C.webp",
+   "https://pontadosolcoliving.com/_astro/workspace-view.tMDveu4N_1cjsMR.webp",
+   "https://pontadosolcoliving.com/_astro/r5.C-05rrX7_1B3HKd.webp",
+   "https://pontadosolcoliving.com/_astro/workspace.X04HvEqn_ZDCFxf.webp",
+   "https://pontadosolcoliving.com/_astro/r3.vseJOXup_Z434Kk.webp",
+   "https://pontadosolcoliving.com/_astro/r7.BS13DJyR_Z1J3EcF.webp",
+   "https://pontadosolcoliving.com/_astro/kitchen.Qwdx19jK_2nsExw.webp",
+   "https://pontadosolcoliving.com/_astro/ocean-view.DL5wtkTz_ZJ5brW.webp",
+   "https://pontadosolcoliving.com/_astro/r6.DfrQ1i_W_ZxNcWy.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "rigatoni",
+    "name": "Rigatoni, with a balcony and ocean view",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://pontadosolcoliving.com/_astro/r3.vseJOXup_Z434Kk.webp",
+     "https://pontadosolcoliving.com/_astro/r3-a.D5MvpAr2_1hh79I.webp",
+     "https://pontadosolcoliving.com/_astro/r3-b.CTOSJv89_Z1E9ipR.webp"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   },
+   {
+    "ref": "linguine",
+    "name": "Linguine, double with an ocean view",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://pontadosolcoliving.com/_astro/r4.CFWZOekA_24afPo.webp",
+     "https://pontadosolcoliving.com/_astro/r4-a.BihZQFS__Z1qumy5.webp",
+     "https://pontadosolcoliving.com/_astro/r4-c.C3gZnWxU_Z14wBbk.webp"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   },
+   {
+    "ref": "bucatini",
+    "name": "Bucatini, top floor with an ocean view",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://pontadosolcoliving.com/_astro/r7.BS13DJyR_Z1J3EcF.webp",
+     "https://pontadosolcoliving.com/_astro/r7-c.B5vPQIpd_1VbmNB.webp",
+     "https://pontadosolcoliving.com/_astro/r7-b.C_fHUwcB_Z1hBKpM.webp"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   },
+   {
+    "ref": "orecchiette",
+    "name": "Orecchiette, double with a big desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://pontadosolcoliving.com/_astro/r6.DfrQ1i_W_ZxNcWy.webp",
+     "https://pontadosolcoliving.com/_astro/r6-c.CCxrLWbs_1JzVbf.webp",
+     "https://pontadosolcoliving.com/_astro/r6-d.Cne9Zemo_Z1YqKrN.webp"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   },
+   {
+    "ref": "fusilli",
+    "name": "Fusilli, double on the garden side",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://pontadosolcoliving.com/_astro/r5.C-05rrX7_1B3HKd.webp",
+     "https://pontadosolcoliving.com/_astro/r5-b.BgoyJWyg_1Kmr2T.webp",
+     "https://pontadosolcoliving.com/_astro/r5-a.tXc4v-Da_X6g1C.webp"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   },
+   {
+    "ref": "penne",
+    "name": "Penne, ground floor with a street view",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://pontadosolcoliving.com/_astro/r2.B48BGfUf_1y3hf5.webp",
+     "https://pontadosolcoliving.com/_astro/r2-a.CvLoMDis_29UtiA.webp",
+     "https://pontadosolcoliving.com/_astro/r2-b.DNO9uc2T_Z1FdH8U.webp"
+    ],
+    "cur": "EUR",
+    "per": "month"
+   }
+  ],
+  "yes": {
+   "coworking": "Work area with desks and monitors",
+   "shared": "Shared kitchen, dining table and balconies",
+   "own_room": "Seven private rooms",
+   "open": "Rooms open now, all year"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.3 to 4.6 from 13 (as copied by other sites). Room prices only in its booking steps.",
+  "by": "daily-28dec"
+ },
+ {
+  "cand": "Wonder House Coliving",
+  "name": "Wonder House Coliving",
+  "city": "Catalonia",
+  "area": "Sant Feliu de Buixalleu",
+  "slug": "spain-catalonia-wonder-house-coliving",
+  "website": "https://wonderhousecoliving.com",
+  "google": {
+   "id": "ChIJEUee0TovuxIRDGHXxLiB1hA",
+   "lat": 41.7740546,
+   "lng": 2.5679407,
+   "status": "OPERATIONAL"
+  },
+  "address": "Urbanització Río Park 14, 17451 Sant Feliu de Buixalleu, Girona",
+  "source": "wonderhousecoliving.com",
+  "rooms_url": "https://wonderhousecoliving.com/#rooms",
+  "min_stay": null,
+  "stay_note": "Stays run from a few weeks to a few months.",
+  "bedrooms": 10,
+  "bathrooms": null,
+  "about": "A restored 14th-century farmhouse in the Montseny Natural Park, about an hour from Barcelona and 40 minutes from Girona. It has ten rooms and usually 12 to 15 people, and the three founders live there. There is a coworking room open day and night, two kitchens, a cinema room, a games room, a gym and a workshop with a 3D printer and laser cutter. Outside there is a garden with a natural pool. Most evenings the house cooks and eats together.",
+  "included": [
+   "Bills",
+   "Fibre internet",
+   "24/7 coworking room"
+  ],
+  "shared": [
+   "Two kitchens",
+   "Living and dining room",
+   "Coworking room",
+   "Cinema and games rooms",
+   "Workshop",
+   "Gym",
+   "Garden with a natural pool",
+   "Laundry room"
+  ],
+  "price_note": null,
+  "photos": [
+   "https://wonderhousecoliving.com/imgs/gallery/Dinning%20Room%20upstairs.jpg",
+   "https://bookingenginecdn.hostaway.com/listing/155195-383949-I-EzUhXZyE6403z4HiMi07PxO-re4IJHcKeG0mBZxiY-680b92be745a2?width=1600&quality=85&format=webp&v=2",
+   "https://bookingenginecdn.hostaway.com/listing/155195-383946-HCZRJ6u6x9aik-y2YUQhTTuWFi5fHniPthoWPHycvGw-681335133fd51?width=1600&quality=85&format=webp&v=2",
+   "https://wonderhousecoliving.com/imgs/gallery/Dinning%20Room.jpg",
+   "https://bookingenginecdn.hostaway.com/listing/155195-383946-FwqyY--XSEUF3ee-UhCoTGKUXj22y9BnJ2Kc0Nva5WXw-680a4a9989c15?width=1600&quality=85&format=webp&v=2",
+   "https://bookingenginecdn.hostaway.com/listing/155195-384404-2ch4zbIbezvMV2dG2h--zfcpTTszESx7QmN--DXkSVJEg-682711399f63a?width=1600&quality=85&format=webp&v=2",
+   "https://bookingenginecdn.hostaway.com/listing/155195-383949-E5LyFP7L5QZUaD-nKSyKFzg1KGQF9WhV3VrfjAgL--CY-680b92a4dcd4f?width=1600&quality=85&format=webp&v=2",
+   "https://bookingenginecdn.hostaway.com/listing/155195-384404-MsmCVk8VyniNbqIQkBwcZqKmMA5RbSL6s0-Rt7zx-dw-6827111f1eacf?width=1600&quality=85&format=webp&v=2"
+  ],
+  "rooms": [
+   {
+    "ref": "shared-bath",
+    "name": "Private room with a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://bookingenginecdn.hostaway.com/listing/155195-383946-HCZRJ6u6x9aik-y2YUQhTTuWFi5fHniPthoWPHycvGw-681335133fd51?width=1600&quality=85&format=webp&v=2",
+     "https://bookingenginecdn.hostaway.com/listing/155195-383946-FwqyY--XSEUF3ee-UhCoTGKUXj22y9BnJ2Kc0Nva5WXw-680a4a9989c15?width=1600&quality=85&format=webp&v=2",
+     "https://bookingenginecdn.hostaway.com/listing/155195-383946-v09vC8laEfMePOEDCRCl9AR656XF-TsjNCrObw4H6B0-680a4a9d84ab3?width=1600&quality=85&format=webp&v=2"
+    ],
+    "cur": "EUR",
+    "per": "month",
+    "price": 990,
+    "sleeps": 2
+   },
+   {
+    "ref": "private-bath",
+    "name": "Private room with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://bookingenginecdn.hostaway.com/listing/155195-383949-I-EzUhXZyE6403z4HiMi07PxO-re4IJHcKeG0mBZxiY-680b92be745a2?width=1600&quality=85&format=webp&v=2",
+     "https://bookingenginecdn.hostaway.com/listing/155195-383949-E5LyFP7L5QZUaD-nKSyKFzg1KGQF9WhV3VrfjAgL--CY-680b92a4dcd4f?width=1600&quality=85&format=webp&v=2",
+     "https://bookingenginecdn.hostaway.com/listing/155195-383949-AKIywnGYiGtE8fqpcj8dC0VN7RLPb3shRIxXdQDQ0Rw-680b92c98c680?width=1600&quality=85&format=webp&v=2"
+    ],
+    "cur": "EUR",
+    "per": "month",
+    "price": 1100,
+    "sleeps": 2
+   },
+   {
+    "ref": "shared-room",
+    "name": "Bed in a shared room for four",
+    "bath": null,
+    "photos": [
+     "https://bookingenginecdn.hostaway.com/listing/155195-384404-2ch4zbIbezvMV2dG2h--zfcpTTszESx7QmN--DXkSVJEg-682711399f63a?width=1600&quality=85&format=webp&v=2",
+     "https://bookingenginecdn.hostaway.com/listing/155195-384404-dj9-rjpQIFwp9bf-Nh71cLT0N14k6W6AeUsFwFDay5Q-6827111466a81?width=1600&quality=85&format=webp&v=2",
+     "https://bookingenginecdn.hostaway.com/listing/155195-384404-MsmCVk8VyniNbqIQkBwcZqKmMA5RbSL6s0-Rt7zx-dw-6827111f1eacf?width=1600&quality=85&format=webp&v=2"
+    ],
+    "cur": "EUR",
+    "per": "month",
+    "price": 600,
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "coworking": "24/7 coworking room",
+   "shared": "Two kitchens, living room and garden",
+   "own_room": "Private rooms from EUR 990 a month",
+   "prices": "EUR 990 and 1,100 a month, shared room 600",
+   "open": "Taking bookings"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 5.0 from 33 (as copied by a directory, April 2026). The private room photos on its website are AI-restyled: only the plain ones on its own booking page are used.",
+  "by": "daily-28dec"
+ }
+]
