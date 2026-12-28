@@ -4650,7 +4650,7 @@
     s.onload = function () {
       try {
         window.__nwColiving(raw, { preview: !!COLKEY, slug: SLUG, esc: esc, track: track, money: money, S: S, V2: V2,
-          fillForm: fillForm, emailOk: EMAIL_OK, styles: v2Styles, facts: v2Facts, photos: v2Photos, steps: v2Steps,
+          fillForm: fillForm, emailOk: EMAIL_OK, api: URL_, key: KEY, styles: v2Styles, facts: v2Facts, photos: v2Photos, steps: v2Steps,
           nearby: v2Nearby, claim: v2Claim, mapSoon: v2MapSoon, wide: v2Wide, twin: v2Twin });
       } catch (e) {}
       preShow();
