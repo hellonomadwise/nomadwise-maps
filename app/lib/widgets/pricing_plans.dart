@@ -23,6 +23,9 @@ class PricingPlans extends StatelessWidget {
   final VoidCallback? onFree;
   final VoidCallback? onPremium;
 
+  /// A coliving home: its own lists, and the share on both plans.
+  final bool home;
+
   const PricingPlans({
     super.key,
     required this.pricing,
@@ -30,6 +33,7 @@ class PricingPlans extends StatelessWidget {
     required this.onFree,
     required this.onPremium,
     this.waiting = 'One moment',
+    this.home = false,
   });
 
   @override
@@ -98,6 +102,13 @@ class PricingPlans extends StatelessWidget {
         ]);
   }
 
+  Widget _share() => const Padding(
+        padding: EdgeInsets.only(top: 4),
+        child: Text(homeShareLine,
+            style: TextStyle(
+                fontSize: 14, fontWeight: FontWeight.w700, color: Brand.ink)),
+      );
+
   Widget _freeCard() => Container(
         padding: EdgeInsets.all(wide ? 22 : 28),
         decoration: BoxDecoration(
@@ -117,6 +128,7 @@ class PricingPlans extends StatelessWidget {
           // own, not a step down (Jonathan, 10 Nov 2026).
           const Text('Your page, yours to manage. No card needed.',
               style: TextStyle(fontSize: 14, color: Brand.inkSecondary)),
+          if (home) _share(),
           SizedBox(height: wide ? 14 : 18),
           OutlinedButton(
             onPressed: onFree,
@@ -133,7 +145,7 @@ class PricingPlans extends StatelessWidget {
               style: TextStyle(
                   fontSize: 13.5, fontWeight: FontWeight.w700, color: Brand.ink)),
           SizedBox(height: wide ? 10 : 12),
-          for (final t in planFreeGets)
+          for (final t in home ? homeFreeGets : planFreeGets)
             PlanFeatureRow(t, fontSize: wide ? 14 : 15),
         ]),
       );
@@ -217,6 +229,7 @@ class PricingPlans extends StatelessWidget {
                   alignment: Alignment.topLeft,
                   children: [...prev, if (cur != null) cur]),
               child: price),
+          if (home) _share(),
           SizedBox(height: wide ? 14 : 18),
           FilledButton(
             onPressed: onPremium,
@@ -232,7 +245,7 @@ class PricingPlans extends StatelessWidget {
               style: TextStyle(
                   fontSize: 13.5, fontWeight: FontWeight.w700, color: Brand.ink)),
           SizedBox(height: wide ? 10 : 12),
-          for (final t in planPremiumAdds)
+          for (final t in home ? homePremiumAdds : planPremiumAdds)
             PlanFeatureRow(t, extra: true, fontSize: wide ? 14 : 15),
         ]),
       ),

@@ -118,6 +118,8 @@ class _ColivingOwnersState extends State<ColivingOwners> {
           'photos' => 'Photos',
           'website' => 'Website',
           'offer' => 'Offer on the page',
+          'whatsapp' => 'WhatsApp number',
+          'instagram' => 'Instagram link',
           'stay' => 'Note about stays',
           final x => x,
         };

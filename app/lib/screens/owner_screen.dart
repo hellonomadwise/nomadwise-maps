@@ -2319,12 +2319,12 @@ class _OwnerScreenState extends State<OwnerScreen> {
       _Tab.locations => _locationsTab(wide),
       _Tab.listing ||
       _Tab.requests ||
-      _Tab.message ||
-      _Tab.membership when _isHome =>
+      _Tab.message when _isHome =>
         HomeOwner(
           venueId: '${v['id']}',
           requests: _tab == _Tab.requests,
           wide: wide,
+          onPlan: () => _goTab(_Tab.membership),
           onRequests: () => _goTab(_Tab.requests)),
       _Tab.listing || _Tab.requests => _listingTab(wide),
       _Tab.message => _messageTab(wide),
@@ -2335,6 +2335,7 @@ class _OwnerScreenState extends State<OwnerScreen> {
           preview: _isPreview,
           tierOverride: _isPreview ? (_verified ? 'verified' : 'free') : null,
           country: '${v['country'] ?? ''}',
+          home: _isHome,
           onMessage: () => _goTab(_Tab.chat),
           onGoVerified: () => _saveThenOpen(
               'https://nomadmaps.io/?claim=${Uri.encodeComponent('${v['webflow_slug'] ?? v['name']}')}')),
@@ -3426,14 +3427,13 @@ class _OwnerScreenState extends State<OwnerScreen> {
       if (_venues.length > 1)
         (_Tab.locations, Icons.grid_view_outlined, 'All locations'),
       (_Tab.listing, Icons.edit_note_outlined, 'My listing'),
-      // A home has requests in place of Premium: it pays an agreed
-      // percentage when a guest books (Jonathan, 22 and 24 Dec 2026).
+      // A home has requests in place of promotions; its offer is on My
+      // listing (Premium for homes: Jonathan, 28 Dec 2026).
       if (_isHome)
         (_Tab.requests, Icons.mail_outline, 'Requests')
-      else ...[
+      else
         (_Tab.message, Icons.campaign_outlined, 'Promotions and events'),
-        (_Tab.membership, Icons.workspace_premium_outlined, 'Plan & billing'),
-      ],
+      (_Tab.membership, Icons.workspace_premium_outlined, 'Plan & billing'),
       // CR-26: the badges for their own website. A placeholder until
       // the designs are agreed with Leonie (Jonathan, 24 Oct).
       (_Tab.badges, Icons.language, 'Website badges'),

@@ -162,12 +162,14 @@ class _ClaimScreenState extends State<ClaimScreen> {
   /// from the pricing or Get listed pages still sees both plans.
   bool get _fromHello => widget.from == 'email' || widget.from == 'whatsapp';
 
+  /// A coliving home: its own lists on the plans, and the share.
+  bool get _home => _picked?['type'] == 'coliving';
+
   /// The step after the space is known: the plans, or for a visitor
   /// from our hello straight to Your details on Free.
   void _afterSpace(String how, {bool push = true}) {
-    // A coliving home has no Premium: an agreed percentage when a guest
-    // books, talked about in the Owner account (Jonathan, 24 Dec 2026).
-    if (_fromHello || _picked?['type'] == 'coliving') {
+    // (A coliving home sees the plans too, since 28 Dec 2026.)
+    if (_fromHello) {
       _plan = 'free';
       _go(_Step.about, how: '${how}_free', push: push);
     } else {
@@ -1629,6 +1631,9 @@ class _ClaimScreenState extends State<ClaimScreen> {
                   _resumed
                       ? 'Nothing was charged. Your details are still here, so '
                           'pick a plan when you are ready.'
+                      : _home
+                      ? 'Free to list. You pay 5% only when a guest we send '
+                          'you books, on either plan.'
                       : 'Claiming your page is free. Premium is optional, '
                           'monthly or yearly, and you can cancel any time.',
                   textAlign: align,
@@ -1643,7 +1648,12 @@ class _ClaimScreenState extends State<ClaimScreen> {
                 waiting: waiting,
                 onFree: () => _choosePlan('free'),
                 onPremium: () => _choosePlan('verified'),
+                home: _home,
               ),
+              if (_home) ...[
+                const SizedBox(height: 24),
+                const HomeShareCard(),
+              ],
               // (the line under the plans, "You pay the price for the
               // country your space is in. Your details come next.", went:
               // Jonathan, 10 Nov 2026, "i dont think this bottom text

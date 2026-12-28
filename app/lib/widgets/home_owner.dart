@@ -12,9 +12,8 @@ import '../theme.dart';
 /// (migration 444; Jonathan, 24 Dec 2026, from the mock-up). A home has
 /// rooms, prices and dates, not passes and opening hours. Prices and
 /// dates go on the page at once; words, photos and new rooms are read by
-/// us first. Every request is shown in full. What opens with an
-/// agreement is greyed with a lock, and "Talk to us" is never far.
-/// No percentage is ever named here: each home agrees its own.
+/// us first. Every request is shown in full. What Premium adds is greyed
+/// with a lock that opens Plan & billing (Jonathan, 28 Dec 2026).
 class HomeOwner extends StatefulWidget {
   final String venueId;
 
@@ -25,12 +24,16 @@ class HomeOwner extends StatefulWidget {
   /// Opens the Requests tab.
   final VoidCallback onRequests;
 
+  /// Opens Plan & billing.
+  final VoidCallback onPlan;
+
   const HomeOwner(
       {super.key,
       required this.venueId,
       required this.requests,
       required this.wide,
-      required this.onRequests});
+      required this.onRequests,
+      required this.onPlan});
 
   @override
   State<HomeOwner> createState() => _HomeOwnerState();
@@ -146,6 +149,7 @@ class _HomeOwnerState extends State<HomeOwner> {
   List<Map<String, dynamic>> get _requests => _maps(_d?['requests']);
   String get _currency => _s(_home['currency']).isEmpty ? 'EUR' : _s(_home['currency']);
   bool get _partner => _home['partner'] == true;
+  bool get _premium => _home['premium'] == true;
 
   bool _waits(String part, [String? room]) => _maps(_d?['waiting'])
       .any((w) => w['part'] == part && (room == null || _s(w['room']) == room));
@@ -264,15 +268,15 @@ class _HomeOwnerState extends State<HomeOwner> {
       Text(
           n > 0
               ? 'We have sent you $n request${n == 1 ? '' : 's'} so far. '
-                  'Talk to us about working together.'
-              : 'Nomadwise helps remote workers find a room. Talk to us about '
-                  'bringing them to you.',
+                  'With Premium your home is shown first.'
+              : 'Premium shows your home first in your city, with a button to '
+                  'your website.',
           style: _muted),
     ]);
     final go = FilledButton(
-        onPressed: _talk,
+        onPressed: widget.onPlan,
         style: FilledButton.styleFrom(backgroundColor: Brand.red),
-        child: const Text('Talk to us'));
+        child: const Text('See Premium'));
     return _card(
         widget.wide
             ? Row(children: [Expanded(child: text), const SizedBox(width: 16), go])
@@ -289,9 +293,9 @@ class _HomeOwnerState extends State<HomeOwner> {
         padding: const EdgeInsets.only(bottom: 8),
         child: Semantics(
           button: true,
-          label: '$t, opens when we work together',
+          label: '$t, part of Premium',
           child: InkWell(
-            onTap: _talk,
+            onTap: widget.onPlan,
             borderRadius: BorderRadius.circular(8),
             child: Container(
               constraints: const BoxConstraints(minHeight: 44),
@@ -323,7 +327,8 @@ class _HomeOwnerState extends State<HomeOwner> {
       ),
       (
         'You pay only if they book',
-        'A percentage we agree with you first. No booking, nothing to pay.'
+        '5% of the rent for the stay they book first. No booking, nothing to '
+            'pay.'
       ),
     ];
     Widget one((String, String) s) =>
@@ -408,7 +413,7 @@ class _HomeOwnerState extends State<HomeOwner> {
         _part('Shared spaces', 'shared',
             () => _editList('Shared spaces', 'shared', h['shared']),
             _tags(h['shared'])),
-        if (_partner) ...[
+        if (_premium) ...[
           gap,
           _part(
               'Offer on your page',
@@ -429,22 +434,23 @@ class _HomeOwnerState extends State<HomeOwner> {
                 size: 17),
             pad: const EdgeInsets.all(18));
     final sides = <Widget>[
-      if (_partner)
-        _agreement()
-      else
+      if (_partner) _agreement(),
+      if (!_premium)
         _card(
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              _title('Opens when we work together', size: 17),
+              _title('Part of Premium', size: 17),
               const SizedBox(height: 12),
-              _locked('Partner badge on your page'),
-              _locked('An offer or event on your page'),
+              _locked('First in your city list'),
+              _locked('Visit website button'),
+              _locked('An offer on your page'),
+              _locked('WhatsApp and Instagram links'),
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton(
-                    onPressed: _talk,
+                    onPressed: widget.onPlan,
                     style: TextButton.styleFrom(
                         foregroundColor: _redDark, padding: EdgeInsets.zero),
-                    child: const Text('How it works')),
+                    child: const Text('Compare the plans')),
               ),
             ]),
             pad: const EdgeInsets.all(18)),
@@ -471,6 +477,27 @@ class _HomeOwnerState extends State<HomeOwner> {
           'website',
           () => _editText('Website', 'website', _s(h['website']), max: 200),
           _s(h['website']).replaceFirst(RegExp(r'^https?://(www\.)?'), '')),
+      if (_premium) ...[
+        side(
+            'WhatsApp',
+            'whatsapp',
+            () => _editText('WhatsApp', 'whatsapp', _s(h['whatsapp']),
+                hint: '+34 600 123 456',
+                intro: 'The number guests can write to, with its country '
+                    'code. Leave it empty to take the link off.',
+                max: 30),
+            _s(h['whatsapp'])),
+        side(
+            'Instagram',
+            'instagram',
+            () => _editText('Instagram', 'instagram', _s(h['instagram']),
+                hint: '@yourhome',
+                intro: 'Your Instagram name or link. Leave it empty to take '
+                    'the link off.',
+                max: 120),
+            _s(h['instagram']).replaceFirst(
+                RegExp(r'^https?://(www\.)?instagram\.com/'), '@')),
+      ],
     ];
     final column = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       for (var i = 0; i < sides.length; i++) ...[
@@ -479,7 +506,7 @@ class _HomeOwnerState extends State<HomeOwner> {
       ]
     ]);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (!_partner) ...[_talkCard(), const SizedBox(height: 16)],
+      if (!_premium) ...[_talkCard(), const SizedBox(height: 16)],
       LayoutBuilder(
           builder: (_, box) => box.maxWidth >= 860
               ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
