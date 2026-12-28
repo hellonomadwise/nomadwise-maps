@@ -6,7 +6,7 @@ const f=n=>fs.readFileSync(n,'utf8').replace(/'__NW_SUPABASE_URL__'/g,"'https://
 const ALL=(await (await fetch('https://nomadmaps.io/data/spaces.json')).json()).spaces;
 const NET = { fast:[20,2.5e6,1], home:[60,7e5,1.5], slow:[120,3e5,3] };
 const PICS=process.env.WIDTHS==='pics', NETS=['home'];
-for (const mode of (process.env.WIDTHS==='pics'?['new']:process.env.WIDTHS==='live'?['live']:['js','new'])) for (const net of NETS) for (const w of [1440,390]) for (const u of process.env.ONLY.split(',')) {
+for (const mode of (process.env.WIDTHS==='pics'?['new']:process.env.WIDTHS==='live'?['live','js']:['js','new'])) for (const net of NETS) for (const w of [1440,390]) for (const u of process.env.ONLY.split(',')) {
   const c = await b.newContext({viewport:{width:w,height:w<700?800:900}}), p = await c.newPage(); const s = await c.newCDPSession(p);
   await p.route(/posthog|google-analytics|googletagmanager|page_hit/, r=>r.abort());
   const errs=[]; p.on('pageerror',e=>{const t=String(e.stack||e); if(/nomadmaps/.test(t)) errs.push(t.slice(0,200))});
@@ -18,7 +18,7 @@ for (const mode of (process.env.WIDTHS==='pics'?['new']:process.env.WIDTHS==='li
       const v=(document.documentElement.className.includes('nwl-pre')?'held ':'')+(document.documentElement.className.includes('nwl-on')?'drawn ':'')+[...new Set(on)].slice(0,4).join(',');
       if(!LOG.length||LOG[LOG.length-1][1]!==v) LOG.push([Math.round(performance.now()),v]); } requestAnimationFrame(tick)}; requestAnimationFrame(tick); });
   if (PICS && net==='home' && mode==='new') { const n=u.split('/').pop(); let i=0, go=true; (async()=>{ while(go&&i<12){ try{ await p.screenshot({path:`shots/${w}-${n}-${String(i).padStart(2,'0')}.jpg`,type:'jpeg',quality:35,timeout:3000}); }catch{} i++; await new Promise(r=>setTimeout(r,250)); } })(); }
-  await p.goto('https://www.nomadwise.io'+u,{waitUntil:'domcontentloaded',timeout:40000}).catch(()=>{}); await p.waitForTimeout(7000);
+  await p.goto('https://www.nomadwise.io'+u,{waitUntil:'domcontentloaded',timeout:40000}).catch(()=>{}); await p.waitForTimeout(+(process.env.ONLY.includes('wait')?14000:7000));
   const L=await p.evaluate(()=>window.LOG), old=L.findIndex(x=>/OLD/.test(x[1])), nw=L.find(x=>/new/.test(x[1]));
   const st=await p.evaluate(()=>{const c=[...document.querySelectorAll('.nwl-card')];return {firstcard:window.Y,cards:c.length,first:c.slice(0,24).map(x=>(x.getAttribute('href')||'').split('/').pop()).join(',').length+':'+c.slice(0,3).map(x=>(x.getAttribute('href')||'').split('/').pop()).join(','),areas:[...document.querySelectorAll('.nwl-ach')].slice(0,8).map(x=>x.textContent.trim()).join('|'),count:(document.querySelector('.nwl-count')||{}).textContent,pins:document.querySelectorAll('.nwl-map .leaflet-marker-icon,.nwl-map path').length,note:((document.querySelector('.nwl-note:not([hidden])')||{}).textContent||'').slice(0,60),noph:document.querySelectorAll('.nwl-noph').length,crumbs:document.querySelectorAll('.nwbc').length,over:document.documentElement.scrollWidth-innerWidth}});
   console.log('RES',mode,net,w,u,'old',old<0?0:(L[old+1]||[99999])[0]-L[old][0],'new at',nw&&nw[0],JSON.stringify(st),errs.join('|'));
