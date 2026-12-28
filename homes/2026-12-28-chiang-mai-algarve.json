@@ -1,0 +1,211 @@
+[
+ {
+  "cand": "Socialer",
+  "name": "Socialer Coliving",
+  "city": "Chiang Mai",
+  "area": "Chang Phueak",
+  "slug": "thailand-chiang-mai-socialer-coliving",
+  "website": "https://socialerco.com/pages/long-stay-packages",
+  "google": {
+   "id": "ChIJAeuuFWo72jARlV6oYdjMCmc",
+   "lat": 18.8041184,
+   "lng": 98.9738941,
+   "status": "OPERATIONAL"
+  },
+  "address": "37/9 Taeparak Rd, Chang Phueak, Chiang Mai 50300",
+  "source": "socialerco.com",
+  "rooms_url": "https://socialerco.com/pages/coliving",
+  "min_stay": null,
+  "stay_note": "You can stay for a few nights, or make it your base for a month or more. Discounts start at 7 nights.",
+  "bedrooms": null,
+  "about": "A small coliving above its own coworking space, on a quiet street in Chang Phueak, 15 to 20 minutes from Nimman and the Old City. You can take a private room with a king-size bed or a bed in a room for six. Residents can use the coworking space day and night, with 650 Mbps Wi-Fi, free monitors and coffee. The shared kitchen has a fridge, microwave, toaster and boiler, so it suits simple meals. There are regular workshops and meet-ups. Adults only.",
+  "included": [
+   "Wi-Fi",
+   "Coworking space, day and night",
+   "Daily cleaning of the house",
+   "Fresh sheets every week",
+   "Towels",
+   "Coffee in the coworking space"
+  ],
+  "shared": [
+   "Kitchen for simple meals",
+   "Coworking space",
+   "Lounge with sofas and games",
+   "Bathrooms"
+  ],
+  "price_note": "Socialer shows its prices once you choose dates, so ask for a price for your stay. From 7 nights, private rooms are up to 25% off and beds in the shared room up to 30% off. There is a THB 500 cash deposit, returned when you leave.",
+  "photos": [
+   "https://socialerco.com/_astro/coworking-window-desks.CHRt8Yn__l800H.avif",
+   "https://socialerco.com/_astro/deluxe-room-with-balcony.DuKU1ExI_CUX0n.avif",
+   "https://socialerco.com/_astro/coliving-bedroom-with-balcony.BhJmXOjX_1VqHOf.avif",
+   "https://socialerco.com/_astro/painting-workshop-group-outside-socialer.CodAcFjK_15eFDq.avif",
+   "https://socialerco.com/_astro/coworking-lounge-sofa.BCT3DeF5_1aWKPt.avif",
+   "https://socialerco.com/_astro/comfort-room-king-bed.YEu0cGkj_Zf5ppn.avif",
+   "https://socialerco.com/_astro/coworkers-at-shared-desk.CWV8ZsD6_VpBJj.avif",
+   "https://socialerco.com/_astro/dorm-bunk-beds.B1h6SM5W_ZdBWUm.avif",
+   "https://socialerco.com/_astro/community-workshop-talk.BqzTisDd_Z1mG9LR.avif",
+   "https://socialerco.com/_astro/hot-desk-with-monitor.B2SBzJ7v_ZRfCIG.avif"
+  ],
+  "rooms": [
+   {
+    "ref": "deluxe",
+    "name": "Deluxe room with a king-size bed, desk and balcony",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://socialerco.com/_astro/deluxe-room-with-balcony.DuKU1ExI_CUX0n.avif",
+     "https://socialerco.com/_astro/deluxe-room-king-bed.Bvxl_pf0_Z1pnXQ3.avif",
+     "https://socialerco.com/_astro/coliving-bedroom-with-balcony.BhJmXOjX_1VqHOf.avif"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "THB",
+    "sleeps": 2
+   },
+   {
+    "ref": "standard",
+    "name": "Standard double room with a king-size bed",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://socialerco.com/_astro/comfort-room-king-bed.YEu0cGkj_Zf5ppn.avif"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "THB",
+    "sleeps": 2
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a mixed room for six",
+    "dorm": true,
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://socialerco.com/_astro/dorm-bunk-beds.B1h6SM5W_ZdBWUm.avif"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "THB"
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, and beds in a room for six",
+   "monthly": "A month or more, booked on its own booking page",
+   "open": "Taking bookings",
+   "bills": "Wi-Fi, coworking and cleaning included; THB 500 deposit stated",
+   "shared": "Shared kitchen and lounge",
+   "work": "Coworking space, and a desk in the Deluxe room",
+   "prices": "On request",
+   "reviews": "Google 4.6 from 86",
+   "reviews_top": "4.6 from 86",
+   "coliving": "Guests stay a month or two, work there and join events",
+   "coworking": "Coworking space on the ground floor",
+   "wifi": "650 Mbps",
+   "community": "Workshops and meet-ups"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.6 from 86. Its old website had gone; socialerco.com is the new one. Bathrooms are shared, also for private rooms. Basic kitchen.",
+  "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "Local Guesthouse",
+  "name": "Local Guesthouse",
+  "city": "Algarve",
+  "area": "Sagres",
+  "slug": "portugal-algarve-local-guesthouse-sagres",
+  "website": "https://localguesthouse.pt/",
+  "google": {
+   "id": "ChIJN_Nbh29MGw0RS5E-Y5JxObg",
+   "lat": 37.0136729,
+   "lng": -8.9378303,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua Roça do Veiga, 8650-387 Sagres",
+  "source": "localguesthouse.pt",
+  "rooms_url": "https://localguesthouse.pt/thehouse/",
+  "min_stay": null,
+  "stay_note": "Rooms are priced by the night, and longer stays are welcome.",
+  "bedrooms": 4,
+  "bathrooms": 4,
+  "about": "A coliving and coworking house with four bedrooms in Sagres, close to the beaches and surf spots. Two rooms have their own bathroom and the other two share two. Everyone shares a fully equipped kitchen, a living room with a work table for four to six people, and a sunny patio with a barbecue. The Wi-Fi is fast, with a 4G backup if the main line goes down. The rooms with a private bathroom also have a desk.",
+  "included": [
+   "Fast Wi-Fi with 4G backup",
+   "Coworking area",
+   "Towels"
+  ],
+  "shared": [
+   "Fully equipped kitchen",
+   "Living room with a coworking table",
+   "Patio with barbecue",
+   "Place to store surfboards"
+  ],
+  "price_note": "These are the lowest prices per night on its booking page in late December, and they cannot be refunded. Prices change with your dates.",
+  "photos": [
+   "https://localguesthouse.pt/wp-content/uploads/2026/07/9-scaled.jpg",
+   "https://localguesthouse.pt/wp-content/uploads/2026/07/1-scaled.jpg",
+   "https://localguesthouse.pt/wp-content/uploads/2023/04/cozinha3-1.jpg",
+   "https://localguesthouse.pt/wp-content/uploads/2026/07/19-scaled.jpg",
+   "https://localguesthouse.pt/wp-content/uploads/2026/04/0Z6A6076-HDR-scaled.jpg",
+   "https://localguesthouse.pt/wp-content/uploads/2026/07/4-scaled.jpg",
+   "https://localguesthouse.pt/wp-content/uploads/2026/07/16-scaled.jpg",
+   "https://localguesthouse.pt/wp-content/uploads/2026/04/0Z6A6078-HDR-scaled.jpg",
+   "https://localguesthouse.pt/wp-content/uploads/2026/07/5-scaled.jpg",
+   "https://localguesthouse.pt/wp-content/uploads/2026/07/10-scaled.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "private-bathroom",
+    "name": "Room with a private bathroom and desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/19-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/21-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/20-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/22-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/24-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/16-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/14-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/17-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/18-scaled.jpg"
+    ],
+    "price": 40,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2,
+    "url": "https://localguesthouse.book.rentl.io/"
+   },
+   {
+    "ref": "shared-bathroom",
+    "name": "Room with a balcony",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://localguesthouse.pt/wp-content/uploads/2026/04/0Z6A6076-HDR-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/04/0Z6A6078-HDR-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/07/25-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2023/04/varandaverde.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2026/04/0Z6A6089-HDR-scaled.jpg",
+     "https://localguesthouse.pt/wp-content/uploads/2023/04/banhobaixo.jpeg"
+    ],
+    "price": 35,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2,
+    "url": "https://localguesthouse.book.rentl.io/"
+   }
+  ],
+  "yes": {
+   "own_room": "Four private rooms",
+   "monthly": "Extended stays welcome, booked on its own booking page",
+   "open": "Taking bookings for January",
+   "bills": "Wi-Fi and coworking included",
+   "shared": "Shared kitchen, living room and patio",
+   "work": "Coworking table, and a desk in two rooms",
+   "prices": "From EUR 35 a night",
+   "reviews": "Google 4.7 from 39",
+   "reviews_top": "4.7 from 39",
+   "coliving": "Calls itself a coliving and coworking house; guests stay for weeks to work and surf",
+   "coworking": "Coworking area for 4 to 6",
+   "bathrooms": "Two private, two shared between two rooms",
+   "bathrooms_top": "Two private, two shared between two rooms"
+  },
+  "note": "Read on its own website and booking page, 28 Dec 2026. Google 4.7 from 39.",
+  "by": "jonathan-chat-28dec"
+ }
+]
