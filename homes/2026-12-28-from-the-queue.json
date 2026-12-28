@@ -1,0 +1,937 @@
+[
+ {
+  "cand": "Alt_ChiangMai",
+  "name": "Alt_ChiangMai",
+  "city": "Chiang Mai",
+  "area": "Old City",
+  "slug": "thailand-chiang-mai-alt-chiangmai-coliving",
+  "website": "https://www.altcoliving.com/alt-chiangmai/",
+  "address": "129, 1 Intrawarorot Rd, Tambon Si Phum, Mueang Chiang Mai District, Chiang Mai 50200",
+  "source": "altcoliving.com",
+  "rooms_url": "https://www.altcoliving.com/alt-chiangmai/",
+  "min_stay": 6,
+  "stay_note": "The shortest stay is 6 nights, and you can stay by the month.",
+  "bedrooms": 27,
+  "about": "A 27-room coliving and coworking home by the west gate of Chiang Mai's Old City. The coworking space is open to residents day and night, with ergonomic chairs and private booths for calls. Everyone shares a large kitchen and dining area, a lounge and a garden courtyard. A community facilitator runs a calendar of events such as yoga and ice baths.",
+  "included": [
+   "Wi-Fi",
+   "Weekly housekeeping",
+   "Coworking, except in Flexie rooms",
+   "Filtered water and coffee",
+   "Washers and dryers",
+   "Fitness equipment"
+  ],
+  "shared": [
+   "Large kitchen and dining area",
+   "Lounge",
+   "Coworking space with call booths",
+   "Garden courtyard"
+  ],
+  "price_note": "Alt does not show its prices until you choose dates, so ask for a price for your stay. Longer stays cost less: 20% off from 9 nights, 35% from 19 and 50% from 29. Flexie rooms do not include coworking.",
+  "photos": [
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-coworking-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-living-room.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-kitchen.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-garden.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-plus-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-coworking-2.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-single-2.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-2.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-flexie-plus-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-flexie-1.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "ensuite-plus",
+    "name": "Ensuite Plus, a queen room with a balcony and desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-plus-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-plus-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-plus-3.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-plus-4.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-plus-5.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-plus-bath.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 17,
+    "sleeps": 2
+   },
+   {
+    "ref": "ensuite",
+    "name": "Ensuite, a queen room with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-3.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-desk.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 17,
+    "sleeps": 2
+   },
+   {
+    "ref": "ensuite-single",
+    "name": "Ensuite Single, with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-single-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-single-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-single-3.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-single-4.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-ensuite-single-bath.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 10,
+    "sleeps": 1
+   },
+   {
+    "ref": "flexie-plus",
+    "name": "Flexie Plus, where the bed folds into a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-flexie-plus-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-flexie-plus-desk.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-flexie-plus-bath.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 8.7,
+    "sleeps": 1
+   },
+   {
+    "ref": "flexie",
+    "name": "Flexie, where the bed folds into a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-flexie-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-flexie-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-flexie-3.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-chiangmai-flexie-bath.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 8.7,
+    "sleeps": 1
+   }
+  ],
+  "yes": {
+   "prices": "Price on request, real photos of every room",
+   "size": "8.7 to 20 m²",
+   "bills": "Wi-Fi, housekeeping, washers and dryers included"
+  },
+  "note": "Read on its own website, 24 to 26 Dec 2026. Google 4.9 from 253. Photos saved by Jonathan from the home's own site, 28 Dec 2026, because the site blocks automatic reading: do not fetch it.",
+  "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "Madeira Remote",
+  "name": "Casa do Pico by Madeira Remote",
+  "city": "Madeira",
+  "area": "Funchal",
+  "slug": "portugal-madeira-casa-do-pico",
+  "website": "https://madeiraremote.com/",
+  "google": {
+   "id": "ChIJX0Y4jmphYAwRGj1v_BXqWr8",
+   "lat": 32.6517173,
+   "lng": -16.914183,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calçada do Pico 42, 9000-206 Funchal",
+  "source": "madeiraremote.com",
+  "rooms_url": "https://madeiraremote.com/casa-do-pico",
+  "min_stay": 5,
+  "stay_note": "The shortest stay is 5 nights.",
+  "bedrooms": 6,
+  "bathrooms": 5,
+  "about": "A renovated townhouse over two floors in Funchal, about 20 minutes on foot from the old town. It has six private rooms for up to 12 guests, run by the Madeira Friends community. Guests share two kitchens, two living rooms, a small rooftop and a courtyard with a jacuzzi. Every stay includes a hot desk at the Madeira Friends Hub, plus weekly events and island trips.",
+  "included": [
+   "All utilities",
+   "Fast Wi-Fi",
+   "Weekly cleaning",
+   "Hot desk at the Madeira Friends Hub",
+   "Community events",
+   "Washer and dryer"
+  ],
+  "shared": [
+   "Two kitchens",
+   "Two living rooms",
+   "Courtyard with a jacuzzi",
+   "Rooftop terrace",
+   "Laundry room"
+  ],
+  "price_note": "These are the lowest prices per night, and they change with the dates. Stays of two weeks cost 5% less, three weeks 10% and four weeks or more 15%.",
+  "photos": [
+   "https://madeiraremote.com/casa-do-pico-pictures/0-45.webp",
+   "https://madeiraremote.com/casa-do-pico-pictures/0-30.webp",
+   "https://madeiraremote.com/casa-do-pico-pictures/0-20.webp",
+   "https://madeiraremote.com/gallery-casa-do-pico/0-33-768.webp",
+   "https://madeiraremote.com/gallery-casa-do-pico/0-28-768.webp",
+   "https://madeiraremote.com/gallery-casa-do-pico/0-43-768.webp",
+   "https://madeiraremote.com/casa-do-pico-rooms/strelitzia/1.webp",
+   "https://madeiraremote.com/casa-do-pico-rooms/hortensia/2.webp",
+   "https://madeiraremote.com/gallery-casa-do-pico/0-46-768.webp",
+   "https://madeiraremote.com/gallery-casa-do-pico/0-48-768.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "strelitzia",
+    "name": "Strelitzia, a queen room with a big desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://madeiraremote.com/casa-do-pico-rooms/strelitzia/1.webp",
+     "https://madeiraremote.com/casa-do-pico-rooms/strelitzia/2.webp"
+    ],
+    "price": 89,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "hortensia",
+    "name": "Hortênsia, the largest room, with a big desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://madeiraremote.com/casa-do-pico-rooms/hortensia/1.webp",
+     "https://madeiraremote.com/casa-do-pico-rooms/hortensia/2.webp"
+    ],
+    "price": 85,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "protea",
+    "name": "Protea, a queen room with a small desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://madeiraremote.com/casa-do-pico-rooms/protea/1.webp",
+     "https://madeiraremote.com/casa-do-pico-rooms/protea/2.webp"
+    ],
+    "price": 80,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "buganvilia",
+    "name": "Buganvília, a queen room with a small desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://madeiraremote.com/casa-do-pico-rooms/buganvilla/1.webp",
+     "https://madeiraremote.com/casa-do-pico-rooms/buganvilla/2.webp"
+    ],
+    "price": 80,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "orquidea",
+    "name": "Orquídea, a double room without a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://madeiraremote.com/casa-do-pico-rooms/orquidea/1.webp",
+     "https://madeiraremote.com/casa-do-pico-rooms/orquidea/2.webp"
+    ],
+    "price": 70,
+    "per": "night",
+    "cur": "EUR"
+   },
+   {
+    "ref": "studio",
+    "name": "Studio with a kitchenette",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://madeiraremote.com/casa-do-pico-rooms/studio/1.webp",
+     "https://madeiraremote.com/casa-do-pico-rooms/studio/2.webp"
+    ],
+    "price": 100,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Six private rooms",
+   "monthly": "5 nights or more, booked on its own site",
+   "open": "Booking calendar open for January and February 2027",
+   "bills": "All utilities included",
+   "shared": "Two kitchens and two living rooms",
+   "work": "Desks and monitors, hot desk at the hub",
+   "prices": "EUR 70 to 100 a night",
+   "reviews": "Google 4.9 from 62",
+   "coliving": "Run by the Madeira Friends community",
+   "coworking": "Hot desk at the hub, 20 minutes on foot",
+   "community": "Community manager and weekly events"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.9 from 62.",
+  "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "Off The Hook",
+  "name": "Off the Hook",
+  "city": "Algarve",
+  "area": "Sagres",
+  "slug": "portugal-algarve-off-the-hook-coliving",
+  "website": "https://offthehooksagres.com/",
+  "google": {
+   "id": "ChIJCYG9u3BNGw0RerB9G3YvuEo",
+   "lat": 37.01074,
+   "lng": -8.9415286,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua das Cercas, 8650-365 Sagres",
+  "source": "offthehooksagres.com",
+  "rooms_url": "https://offthehooksagres.com/coworking-surfing-guesthouse-sagres-rooms-prices/",
+  "min_stay": null,
+  "stay_note": "Rooms are priced by the week.",
+  "bedrooms": 8,
+  "bathrooms": 8,
+  "about": "A villa with eight rooms in Sagres, 5 to 10 minutes on foot from the beaches and the town. The office is in its own building, with ergonomic desks, height-adjustable tables, a meeting room for eight and two small rooms for calls. House guests can use it all day. There is a shared kitchen, a lounge, a garden and a large rooftop terrace, and the hosts can arrange surfing and yoga.",
+  "included": [
+   "Wi-Fi",
+   "Office for house guests",
+   "Coffee and tea in the office",
+   "Bed linen and towels"
+  ],
+  "shared": [
+   "Kitchen and dining area",
+   "Lounge",
+   "Separate office building",
+   "Meeting room",
+   "Rooftop terrace",
+   "Garden"
+  ],
+  "price_note": "€245 is the lowest price per person for a week, and prices depend on the season. A twin room can be shared with another guest or booked for yourself, so say which you want when you ask. The washing machine and dryer cost extra.",
+  "photos": [
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/Gabrielrosa-244-1030x687.jpg",
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/Gabrielrosa-263-1030x773.jpg",
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/Gabrielrosa-326-1030x687.jpg",
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/Gabrielrosa-176-1030x687.jpg",
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/Gabrielrosa-128-1030x687.jpg",
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Corvina1-1030x687.jpg",
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Atum1-1030x687.jpg",
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/Double_Room_Sardinha1-1030x687.jpg",
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/Gabrielrosa-243-1030x773.jpg",
+   "https://offthehooksagres.com/wp-content/uploads/2023/04/The_office_building1-1030x773.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "twin",
+    "name": "Twin room with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Corvina1-1030x687.jpg",
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Corvina-1030x687.jpg",
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Atum1-1030x687.jpg",
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Atum-1030x687.jpg",
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Dourada1-1030x687.jpg",
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Robalo1-1030x687.jpg",
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Bacalhau-1030x687.jpg",
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Twin_Room_Bacalhau1-1030x687.jpg"
+    ],
+    "price": 245,
+    "per": "week",
+    "cur": "EUR",
+    "sleeps": 2,
+    "for": 1
+   },
+   {
+    "ref": "sardinha",
+    "name": "Sardinha, a double room with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Double_Room_Sardinha1-1030x687.jpg",
+     "https://offthehooksagres.com/wp-content/uploads/2023/04/Double_Room_Sardinha-1030x687.jpg"
+    ],
+    "price": null,
+    "per": "week",
+    "cur": "EUR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Rooms can be booked private or shared",
+   "monthly": "By the week or longer, booked on its own site",
+   "open": "Taking bookings",
+   "shared": "Shared kitchen, lounge and terrace",
+   "work": "Desk in every room and a separate office",
+   "prices": "From EUR 245 per person a week",
+   "reviews": "Google 4.8 from 85",
+   "coliving": "Coworking and coliving villa",
+   "coworking": "Separate office building",
+   "bathrooms": "Every room has its own",
+   "bathrooms_top": "Every room has its own",
+   "reviews_top": "4.8 from 85",
+   "bills": "Laundry is extra and stated",
+   "community": "Host on site"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.8 from 85. One recent review complains about sharing a twin room with a stranger: the page says to state private or shared.",
+  "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "aColmeia Casa Amber",
+  "name": "Casa Amber by aColmeia",
+  "city": "Goa",
+  "area": "Saligao",
+  "slug": "india-goa-casa-amber-acolmeia",
+  "website": "https://www.acolmeia.live/saligaon",
+  "google": {
+   "id": "ChIJp1F8ckLrvzsRoQnGsvaan1w",
+   "lat": 15.5506875,
+   "lng": 73.7868125,
+   "status": "OPERATIONAL"
+  },
+  "address": "Cotla Vaddo, Muddavaddi, Saligao, Goa 403511",
+  "source": "acolmeia.live",
+  "rooms_url": "https://www.acolmeia.live/saligaon",
+  "min_stay": null,
+  "stay_note": "Studios are priced for monthly stays.",
+  "about": "A coliving house of private studios on a quiet lane in Saligao, North Goa, near the Mae de Deus church and about 7 km from Candolim beach. Each studio has its own bathroom, air conditioning, a fridge and one or two work desks with ergonomic chairs. Residents share a full kitchen, a coworking space, a lounge, a yoga area and a pool, and a cook can prepare meals.",
+  "included": [
+   "Fast Wi-Fi with power backup",
+   "Coworking",
+   "Studio cleaning",
+   "Linen and towels",
+   "Kitchen and laundry use",
+   "Motorbike parking"
+  ],
+  "shared": [
+   "Kitchen and dining room",
+   "Coworking space",
+   "Lounge",
+   "Yoga area",
+   "Pool"
+  ],
+  "price_note": "These are the starting prices per day on a monthly stay, before GST. They change with the season. Car parking is extra.",
+  "photos": [
+   "https://static.wixstatic.com/media/f0a88a_fb07a121c4e14f50b3678a7cb4f5180f~mv2.jpeg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/f0a88a_f9365e63f01d49b7876fba2ee5911341~mv2.jpeg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/f0a88a_593531c8830d4ce999355b1a3bec888b~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/f0a88a_e47c3932652f4447b1516627a3ed04e3~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/f0a88a_68f5b5a49dd249b3b88e1c74455a9d21~mv2.jpeg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/f0a88a_c807006ad83b4d1f92556635fd6c0d25~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/f0a88a_4d04f2461a6b462ca9eb4ba0d5b76e1b~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/f0a88a_eceeed0025344fd18c9d256d6f22b47c~mv2.jpeg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/f0a88a_e11f73b6e5b6483b81455f6ed33911e4~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/f0a88a_f1c3ea751b934b31aa20d2501eae1c0d~mv2.jpeg/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "medium",
+    "name": "Medium studio, 330 sq ft, with two desks and a balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/f0a88a_fb07a121c4e14f50b3678a7cb4f5180f~mv2.jpeg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/f0a88a_68f5b5a49dd249b3b88e1c74455a9d21~mv2.jpeg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/f0a88a_eceeed0025344fd18c9d256d6f22b47c~mv2.jpeg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/f0a88a_f1c3ea751b934b31aa20d2501eae1c0d~mv2.jpeg/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+    ],
+    "price": 1500,
+    "per": "night",
+    "cur": "INR",
+    "sleeps": 2
+   },
+   {
+    "ref": "large",
+    "name": "Large studio, 400 sq ft, with two desks and a balcony",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 1500,
+    "per": "night",
+    "cur": "INR",
+    "sleeps": 2
+   },
+   {
+    "ref": "small",
+    "name": "Small studio, 220 sq ft, with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/f0a88a_c807006ad83b4d1f92556635fd6c0d25~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/f0a88a_cc43ffb73c5f40f497fefcce276da596~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/f0a88a_5b7fd86cf5c74ff2b94730888655c0c7~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+    ],
+    "price": 1100,
+    "per": "night",
+    "cur": "INR",
+    "sleeps": 1
+   }
+  ],
+  "yes": {
+   "own_room": "Private studios with electronic locks",
+   "monthly": "Priced for monthly stays",
+   "open": "Taking bookings",
+   "bills": "Wi-Fi, cleaning and laundry use included",
+   "shared": "Full kitchen, lounge and pool",
+   "work": "One or two desks in every studio",
+   "prices": "From INR 1,100 a day on a monthly stay",
+   "reviews": "Google 4.8 from 412",
+   "size": "20 m² or more",
+   "coliving": "Community for digital nomads",
+   "coworking": "Coworking space in the house",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own",
+   "reviews_top": "4.8 from 412",
+   "community": "Community programme"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.8 from 412.",
+  "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "U32 Sport Coliving Las Palmas",
+  "name": "Sport Coliving Las Palmas (U32)",
+  "city": "Gran Canaria",
+  "area": "Las Palmas",
+  "slug": "spain-gran-canaria-sport-coliving-las-palmas",
+  "website": "https://sportcoliving.com/en",
+  "google": {
+   "id": "ChIJY2mmqMOVQAwRP1jl7Uw33wk",
+   "lat": 28.1501416,
+   "lng": -15.4279364,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle Utiaca 32, 35009 Las Palmas de Gran Canaria",
+  "source": "sportcoliving.com",
+  "rooms_url": "https://sportcoliving.com/en/rooms",
+  "min_stay": null,
+  "stay_note": "You apply with a form on its website, and the host confirms your options.",
+  "bedrooms": 7,
+  "about": "A renovated house near Las Canteras beach for people who train and work. Its seven rooms each have a desk, a monitor, an office chair and a yoga mat, and every door locks. There is a silent coworking room, a shared kitchen and living room, one rooftop for sunbathing and another for training, with mats, weights and pull-up bars. Up to eight group activities a month include yoga, acroyoga, running and hikes. The same host has two more flats a few minutes away.",
+  "included": [
+   "Wi-Fi",
+   "Weekly cleaning of shared areas",
+   "Linen and towels",
+   "Coffee, tea and filtered water",
+   "Coworking",
+   "Sports equipment",
+   "Two laundry loads a week"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living room",
+   "Silent coworking room",
+   "Sunbathing rooftop",
+   "Sports rooftop"
+  ],
+  "price_note": "Across its three houses, rooms cost from €633 a month (five months in summer in one of the cheapest rooms) to €2,698 (Christmas, best room, two people). Ask for the price for your dates.",
+  "photos": [
+   "https://sportcoliving.com/images/silent-coworking-space-u32-headquarter-silent-area-coworking-space-busy-people-working-1600.webp",
+   "https://sportcoliving.com/images/living-room-u32-headquarter-1000.webp",
+   "https://sportcoliving.com/images/sunbathing-rooftop-terrace-u32-headquarter-blue-sky-parasol-sunbeds-working-corner-power-sockets-1000.webp",
+   "https://sportcoliving.com/images/ensuite-bathroom-calisthenics-cove-private-pull-up-bar-private-bathroom-bedroom-monitor-yoga-mat-office-chair-1600.webp",
+   "https://sportcoliving.com/images/kitchen-u32-headquarter-spices-knives-kettle-mixer-toaster-paper-towel-holder-1600.webp",
+   "https://sportcoliving.com/images/beach-base-bedroom-1000.webp",
+   "https://sportcoliving.com/images/acro-atrium-blue-sky-window-desk-workspace-1000.webp",
+   "https://sportcoliving.com/images/yoga-yard-bedroom-1000.webp",
+   "https://sportcoliving.com/images/pole-palace-bedroom-1000.webp",
+   "https://sportcoliving.com/images/swimmers-suite-bedroom-1000.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "acro-atrium",
+    "name": "Acro Atrium, a bright rooftop double",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://sportcoliving.com/images/acro-atrium-blue-sky-window-desk-workspace-1000.webp",
+     "https://sportcoliving.com/images/acro-atrium-bedroom-bathroom-wardrobe-1000.webp",
+     "https://sportcoliving.com/images/acro-atrium-bedroom-1000.webp",
+     "https://sportcoliving.com/images/acro-atrium-bathroom-1000.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 12,
+    "sleeps": 2
+   },
+   {
+    "ref": "calisthenics-cove",
+    "name": "Calisthenics Cove, a double with a pull-up bar",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://sportcoliving.com/images/ensuite-bathroom-calisthenics-cove-private-pull-up-bar-private-bathroom-bedroom-monitor-yoga-mat-office-chair-1600.webp",
+     "https://sportcoliving.com/images/calisthenics-cove-bedroom-1000.webp",
+     "https://sportcoliving.com/images/calisthenics-cove-desk-workspace-1000.webp",
+     "https://sportcoliving.com/images/ensuite-bathroom-calisthenics-cove-bathroom-1000.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 13,
+    "sleeps": 2
+   },
+   {
+    "ref": "swimmers-suite",
+    "name": "Swimmer's Suite, a double next to the kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://sportcoliving.com/images/swimmers-suite-bedroom-1000.webp",
+     "https://sportcoliving.com/images/ensuite-bathroom-swimmers-suite-desk-workspace-1000.webp",
+     "https://sportcoliving.com/images/ensuite-bathroom-swimmers-suite-bathroom-1000.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 13,
+    "sleeps": 2
+   },
+   {
+    "ref": "beach-base",
+    "name": "Beach Base, a double facing the patio",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://sportcoliving.com/images/beach-base-bedroom-1000.webp",
+     "https://sportcoliving.com/images/beach-base-desk-workspace-1000.webp",
+     "https://sportcoliving.com/images/beach-base-ambient-view-1000.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 11,
+    "sleeps": 2
+   },
+   {
+    "ref": "pole-palace",
+    "name": "Pole Palace, a double facing the patio",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://sportcoliving.com/images/pole-palace-bedroom-1000.webp",
+     "https://sportcoliving.com/images/pole-palace-desk-workspace-1000.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 11,
+    "sleeps": 2
+   },
+   {
+    "ref": "yoga-yard",
+    "name": "Yoga Yard, a double with yoga gear",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://sportcoliving.com/images/yoga-yard-bedroom-1000.webp",
+     "https://sportcoliving.com/images/yoga-yard-desk-workspace-1000.webp",
+     "https://sportcoliving.com/images/yoga-yard-desk-workspace-wardrobe-mirror-1000.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 12,
+    "sleeps": 2
+   },
+   {
+    "ref": "boulder-base",
+    "name": "Boulder Base, a small room with a loft bed",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://sportcoliving.com/images/boulder-base-desk-workspace-1000.webp",
+     "https://sportcoliving.com/images/boulder-base-bedroom-1000.webp",
+     "https://sportcoliving.com/images/boulder-base-ambient-view-1000.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 7,
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Seven private rooms, every door locks",
+   "monthly": "By the month, booked direct",
+   "open": "Availability shown for 2027",
+   "bills": "All in, extra washes EUR 1",
+   "shared": "Shared kitchen and living room",
+   "work": "Desk and monitor in every room",
+   "prices": "EUR 633 to 2,698 a month across its houses",
+   "reviews": "Google 5.0 from 14",
+   "size": "7 to 13 m²",
+   "coliving": "Coliving for active people",
+   "coworking": "Silent coworking room",
+   "wifi": "1,000 Mbit line, up to 100 Mbit each",
+   "community": "Host and up to eight activities a month"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 5.0 from 14. Only the seven rooms of the main house U32 are listed; P21 and J48 are other addresses.",
+  "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "Taoro Coliving",
+  "name": "Taoro Coliving",
+  "city": "Tenerife",
+  "area": "Santa Úrsula",
+  "slug": "spain-tenerife-taoro-coliving",
+  "website": "https://www.taorocoliving.com/",
+  "google": {
+   "id": "ChIJdRMQxJfVQQwRf2Fu4-cJ8V8",
+   "lat": 28.408756,
+   "lng": -16.5059066,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle Taoro 38, 38390 Santa Úrsula, Tenerife",
+  "source": "taorocoliving.com",
+  "rooms_url": "https://www.taorocoliving.com/rooms",
+  "min_stay": 7,
+  "stay_note": "The shortest stay is 7 days, and most people stay about a month.",
+  "bedrooms": null,
+  "about": "A villa above the Orotava valley in the north of Tenerife, with wide sea and sunset views. Between 7 and 13 people live here at a time. There are shared workspaces with extra monitors, a large kitchen, a pool, a sauna and several terraces. The host cooks a dinner every Monday and a brunch every Friday, and plans hikes, yoga and music. The house sits on a steep hill, so a car helps.",
+  "included": [
+   "All utilities",
+   "Fast Wi-Fi",
+   "Weekly cleaning",
+   "Monday dinner and Friday brunch",
+   "Sauna three times a week",
+   "Water, coffee and tea",
+   "Washing machine and dryer",
+   "Towels"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living and dining room",
+   "Workspaces",
+   "Pool",
+   "Sauna",
+   "Terraces"
+  ],
+  "price_note": "Taoro does not show its prices, so ask for a price for your dates. Stays of 28 days or more cost 20% less.",
+  "photos": [
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/b1e4a0b5-9f85-4b39-a32d-f21f90f763c9/Pool+3.JPG?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/3187486f-487b-4f8e-9323-2899f7b135c4/IMG_20210506_190335.jpg?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/7032c253-d7b8-4643-9273-44828cfcc40e/1665487149638.jpg?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/1626901499176-U7JI80ZQ4M978RCMZ9IE/sunset+4.JPG?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/22ccbb7f-5e5d-4449-93a2-cb728793fdf9/IMG_20210506_190323.jpg?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/a103f1e1-1b0a-4184-93f6-0c97b2a3cc94/F8FBE603-EA18-477F-AA6C-5E6071E7C679.jpg?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/e60c561a-17ae-462a-b07b-a1a1d4b9911e/1649866565309+%281%29.jpg?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/1646818860682-JCQ82IN33B4SNUO2PM73/Tucan+with+Desk.jpg?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/fe091eff-c188-4841-8e92-9f63c5d55f55/PHOTO-2024-02-07-18-15-43.jpg?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/65cc9bb9-8f6e-4e2e-bc26-1511dad442bf/Photo+full+house.JPG?format=1500w"
+  ],
+  "rooms": [
+   {
+    "ref": "sunset",
+    "name": "Sunset Room, a double with a jacuzzi, balcony and sea view",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/1626901499176-U7JI80ZQ4M978RCMZ9IE/sunset+4.JPG?format=1500w"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "tucan",
+    "name": "Tucan Room, a double with a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/1646818860682-JCQ82IN33B4SNUO2PM73/Tucan+with+Desk.jpg?format=1500w"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "pool",
+    "name": "Pool Room, a double with a desk and pool view",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/1626901584641-0DAWLRS58JLPR5QS68T9/Pool+Room+4.JPG?format=1500w"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "yuca",
+    "name": "Yuca Room, a double with a desk and garden view",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://images.squarespace-cdn.com/content/v1/609940551ecd2e008545abc3/1646818748417-D3K3M8NNLBTJG7PSWI7S/Yuca1.jpg?format=1500w"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "anaga",
+    "name": "Anaga Room, a double with a desk and garden view",
+    "bath": "Shared bathroom",
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "EUR"
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms",
+   "monthly": "7 days or more, 28 days get 20% off",
+   "open": "Taking bookings",
+   "bills": "All utilities included",
+   "shared": "Shared kitchen, living room and pool",
+   "work": "Desk in every room and shared workspaces",
+   "prices": "Price on request, real photos of the rooms",
+   "reviews": "Google 5.0 from 158",
+   "coliving": "Community of 7 to 13 people",
+   "coworking": "Shared workspaces with monitors",
+   "bathrooms": "At most two rooms to a bathroom",
+   "bathrooms_top": "At most two rooms to a bathroom",
+   "reviews_top": "5.0 from 158",
+   "community": "Two shared meals and activities every week"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 5.0 from 158. No prices on its site.",
+  "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "Vivenda Felicidade",
+  "name": "Vivenda Felicidade",
+  "city": "Sintra",
+  "area": "São João das Lampas",
+  "slug": "portugal-sintra-vivenda-felicidade",
+  "website": "https://www.vivendafelicidade.org/",
+  "google": {
+   "id": "ChIJ2wfiQCrZHg0RQFySpCXzAd4",
+   "lat": 38.8738813,
+   "lng": -9.4251636,
+   "status": "OPERATIONAL"
+  },
+  "address": "Largo Principal 7, 2705-554 São João das Lampas",
+  "source": "vivendafelicidade.org",
+  "rooms_url": "https://www.vivendafelicidade.org/coliving",
+  "min_stay": 7,
+  "stay_note": "Stays are from one week to six months. From November to February they start at two weeks.",
+  "bedrooms": 5,
+  "bathrooms": 4,
+  "about": "A Portuguese farmhouse with a large food garden in the Sintra natural park, 5 minutes from Magoito beach and 40 from Lisbon airport. It has five bedrooms and up to 14 residents in summer. Guests share a full kitchen, a living room with a projector, a coworking room and an attic for yoga. The hosts organise surfing, hikes and bonfire dinners. It is a quiet place, not a party house, and several cats live here.",
+  "included": [
+   "Water, electricity and gas",
+   "Fast Wi-Fi",
+   "Weekly cleaning",
+   "Towels and bed linen",
+   "Coworking room",
+   "Fruit and vegetables from the garden",
+   "Outdoor gym"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living room with a projector",
+   "Coworking room",
+   "Attic for yoga",
+   "Garden with fire pits",
+   "Outdoor kitchen"
+  ],
+  "price_note": "€1,000 is one month from November to February for one person. From March to October a month is €1,120 and a week is €400. A second person adds €60 a week, and the suite costs €45 a week more. A wash is €3.",
+  "photos": [
+   "https://static.wixstatic.com/media/dcfc49_b65e6f58e8084281a34d511d825ab522~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/dcfc49_b8c0e12eb97d4b209a9f639ce6611f5e~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/dcfc49_a7556c71bfa14223a8fed3793bb8b9d9~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/dcfc49_60aade7c0eaf45d68ef9f24a83f0d0f5~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/dcfc49_37db5d68665d4e6a9fb8aa861cdad4ae~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/dcfc49_9330cd305d52459d9d8b16455b787736~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/dcfc49_5e3e37996fc74ca5854286d6ec462b36~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/dcfc49_e736fe005363465895b9f1ad31ac468a~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/dcfc49_4bf0ea0824314611b15f059fc21ea22f~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+   "https://static.wixstatic.com/media/dcfc49_c716259458584b08a41052d60cc7b1e6~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "adraga",
+    "name": "Adraga, a queen room with a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/dcfc49_b65e6f58e8084281a34d511d825ab522~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/dcfc49_d0857f588a294b77a436498a5fc43f43~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/dcfc49_2958ccd2f57a492697949ace1c58923e~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+    ],
+    "price": 1000,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2,
+    "for": 1
+   },
+   {
+    "ref": "aguda",
+    "name": "Aguda, with an antique bed and a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/dcfc49_0606b12b8cf74288913ea3367d583003~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/dcfc49_e1afd8900efd4c0389aec7a9e0fbaa90~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+    ],
+    "price": 1000,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 1,
+    "for": 1
+   },
+   {
+    "ref": "magoito",
+    "name": "Magoito, a king or twin room with a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/dcfc49_9330cd305d52459d9d8b16455b787736~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/dcfc49_3be420b0b0d44c969373d3510e6dbcf6~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/dcfc49_f9d174f89e0f464b9808bdde6c749a32~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+    ],
+    "price": 1000,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2,
+    "for": 1
+   },
+   {
+    "ref": "praia-grande",
+    "name": "Praia Grande, a king or twin room with a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/dcfc49_4bf0ea0824314611b15f059fc21ea22f~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/dcfc49_ab10f235ae7247e0b41909a79f901d27~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+    ],
+    "price": 1000,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2,
+    "for": 1
+   },
+   {
+    "ref": "ericeira-suite",
+    "name": "Ericeira, a suite with a desk and closet",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/dcfc49_c717eef6a4da417081fc3a7f91cb2416~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/dcfc49_609731ceb088452f989157add2019189~mv2.jpg/v1/fit/w_1920,h_1440,q_85/photo.jpg",
+     "https://static.wixstatic.com/media/dcfc49_edb38bc54128449f8eca0b25c06e7d24~mv2.png/v1/fit/w_1920,h_1440,q_85/photo.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Five private bedrooms",
+   "monthly": "One week to six months, booked direct",
+   "open": "Prices for both seasons",
+   "bills": "Utilities included, laundry EUR 3 a wash",
+   "shared": "Full kitchen and living room",
+   "work": "Desk in every room and a coworking room",
+   "prices": "EUR 1,000 a month in winter, 1,120 in summer",
+   "reviews": "Google 4.9 from 58",
+   "coliving": "Coliving farm since 2020",
+   "coworking": "Coworking room in the house",
+   "bathrooms": "Four bathrooms for five rooms",
+   "bathrooms_top": "Four bathrooms for five rooms",
+   "wifi": "300 Mbps or more",
+   "reviews_top": "4.9 from 58",
+   "community": "Hosts live there, weekly dinners"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.9 from 58.",
+  "by": "jonathan-chat-28dec"
+ }
+]
