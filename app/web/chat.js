@@ -153,16 +153,22 @@
   } catch (e) {}
 })();
 
-/* The newsletter bar at the top of the home page (Kit form fe4012e290)
- * opened behind the site menu (.nwh, z-index 990): on a phone only its
- * button showed, with the words and the X hidden; on a computer nothing
- * showed. It now sits in front of the menu, so it can be read and closed.
- * (Leonie, 28 Dec 2026: "Bug :)"). Nothing changes in Kit. */
+/* The old newsletter bar at the top of the home page (Kit form fe4012e290,
+ * "Newsletter Footer Form") is archived in Kit, but its code is still in the
+ * home page's own custom code in Webflow. It is not shown (Jonathan, 28 Dec
+ * 2026: "yes go ahead"). The footer box and the pop-up are other forms and are
+ * not touched. Any other Kit bar sits in front of the site menu (.nwh, 990).
+ * This rule can go once the script tag is out of the home page. */
 (function () {
   try {
     var st = document.createElement('style');
-    st.textContent = '.formkit-sticky-bar{z-index:1000 !important}';
-    (document.head || document.documentElement).appendChild(st);
+    st.textContent = '.formkit-sticky-bar{z-index:1000 !important}' +
+      '.formkit-sticky-bar .formkit-form[data-uid="fe4012e290"]{display:none !important}';
+    // A rule of its own: a browser that does not know :has() drops only this one.
+    var st2 = document.createElement('style');
+    st2.textContent = '.formkit-sticky-bar:has(.formkit-form[data-uid="fe4012e290"]){display:none !important}';
+    var to = document.head || document.documentElement;
+    to.appendChild(st); to.appendChild(st2);
   } catch (e) {}
 })();
 
