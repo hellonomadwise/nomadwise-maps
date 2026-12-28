@@ -170,7 +170,7 @@ def words(v, h, rooms):
         out.append(f"<h2>About {e(v['name'])}</h2><p>{e(h['about'])}</p>"
                    + (f"<p>{e(h['stay_note'])}</p>" if h.get('stay_note') else ''))
     if h.get('min_stay_days') and not (h.get('about') and SAYS_STAY.search(h.get('stay_note') or '')):
-        out.append(f"<p>Minimum stay {h['min_stay_days']} days.</p>")
+        out.append(f"<p>Minimum stay {h['min_stay_days']} day{'' if h['min_stay_days'] == 1 else 's'}.</p>")
     ul('Shared spaces', h.get('shared'))
     ul('Included in the rent', h.get('included'))
     lines = []
