@@ -1,0 +1,605 @@
+[
+ {
+  "cand": "Blue Paradise Coliving",
+  "name": "Blue Paradise Coliving",
+  "city": "Santa Cruz de Tenerife",
+  "area": "Ifara",
+  "slug": "spain-santa-cruz-de-tenerife-blue-paradise-coliving",
+  "website": "https://blueparadisecoliving.com/en",
+  "google": {
+   "id": "ChIJZ3r-cgDNQQwRElH3ujCE5DE",
+   "lat": 28.4810231,
+   "lng": -16.2561132,
+   "status": "OPERATIONAL"
+  },
+  "address": "C. Rubens Marichal López 51, 38004 Santa Cruz de Tenerife",
+  "source": "blueparadisecoliving.com",
+  "rooms_url": "https://blueparadisecoliving.com/en/rooms",
+  "min_stay": null,
+  "stay_note": "The shortest stay is one month from November to March, two weeks in April, May and October, and one week from June to September.",
+  "bedrooms": 7,
+  "about": "A villa with a 600 m² garden in Ifara, on the hill above Santa Cruz, with views over the city and the sea. There are seven private rooms, each with its own bathroom, desk and ergonomic chair. Two coworking spaces have height-adjustable desks and large monitors, one of them facing the sea. Residents share a full kitchen, a living room, a pool, hammocks under the mango trees and a workout terrace, and there are regular dinners and trips.",
+  "included": [
+   "Wi-Fi",
+   "Two coworking spaces",
+   "Cleaning of the shared areas twice a week",
+   "Bed linen and towels",
+   "Parking"
+  ],
+  "shared": [
+   "Kitchen",
+   "Two coworking spaces",
+   "Living and dining room",
+   "Garden with hammocks",
+   "Pool",
+   "Workout terrace",
+   "Washing machine and dryer"
+  ],
+  "price_note": "Prices are for one person for a month from November to March. A month costs less from April to October. A second person in the room pays extra. From the second month there is €30 off.",
+  "photos": [
+   "https://blueparadisecoliving.com/images/gallery_page/garden_section/9.webp",
+   "https://blueparadisecoliving.com/images/gallery_page/coworking_sea_section/3.webp",
+   "https://blueparadisecoliving.com/images/gallery_page/garden_section/4.webp",
+   "https://blueparadisecoliving.com/images/gallery_page/kitchen_section/1.webp",
+   "https://blueparadisecoliving.com/images/gallery_page/coworking_sea_section/1.webp",
+   "https://blueparadisecoliving.com/images/gallery_page/rooms_section/1.webp",
+   "https://blueparadisecoliving.com/images/gallery_page/living_room_section/1.webp",
+   "https://blueparadisecoliving.com/images/gallery_page/garden_section/2.webp",
+   "https://blueparadisecoliving.com/images/rooms_page/papaya_section/1.webp",
+   "https://blueparadisecoliving.com/images/rooms_page/pitaya_section/1.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "beetroot",
+    "name": "Beetroot Room, large room on the lower floor",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://blueparadisecoliving.com/images/rooms_page/beetroot_section/1.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/beetroot_section/2.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/beetroot_section/5.webp"
+    ],
+    "price": 1140,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2,
+    "url": "https://blueparadisecoliving.com/en/rooms/beetroot"
+   },
+   {
+    "ref": "banana",
+    "name": "Banana Room, the only single room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://blueparadisecoliving.com/images/rooms_page/banana_section/1.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/banana_section/2.webp"
+    ],
+    "price": 1230,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 1,
+    "url": "https://blueparadisecoliving.com/en/rooms/banana"
+   },
+   {
+    "ref": "papaya",
+    "name": "Papaya Room, quiet, with the most storage",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://blueparadisecoliving.com/images/rooms_page/papaya_section/1.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/papaya_section/2.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/papaya_section/5.webp"
+    ],
+    "price": 1440,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2,
+    "url": "https://blueparadisecoliving.com/en/rooms/papaya"
+   },
+   {
+    "ref": "pitaya",
+    "name": "Pitaya Room, with the largest bathroom",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://blueparadisecoliving.com/images/rooms_page/pitaya_section/1.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/pitaya_section/2.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/pitaya_section/5.webp"
+    ],
+    "price": 1440,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2,
+    "url": "https://blueparadisecoliving.com/en/rooms/pitaya"
+   },
+   {
+    "ref": "pineapple",
+    "name": "Pineapple Room, with garden and sea views",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://blueparadisecoliving.com/images/rooms_page/pineapple_section/1.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/pineapple_section/bed.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/pineapple_section/desk-garden-window.webp"
+    ],
+    "price": 1440,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2,
+    "url": "https://blueparadisecoliving.com/en/rooms/pineapple"
+   },
+   {
+    "ref": "star-fruit",
+    "name": "Star Fruit Room, with sea and garden views",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://blueparadisecoliving.com/images/rooms_page/star_fruit_section/1.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/star_fruit_section/5.webp"
+    ],
+    "price": 1470,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2,
+    "url": "https://blueparadisecoliving.com/en/rooms/star-fruit"
+   },
+   {
+    "ref": "mango",
+    "name": "Mango Room, with a kitchenette and terrace access",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://blueparadisecoliving.com/images/rooms_page/mango_section/1.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/mango_section/2.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/mango_section/3.webp",
+     "https://blueparadisecoliving.com/images/rooms_page/mango_section/4.webp"
+    ],
+    "price": 1560,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2,
+    "url": "https://blueparadisecoliving.com/en/rooms/mango"
+   }
+  ],
+  "yes": {
+   "own_room": "Seven private rooms",
+   "monthly": "Monthly prices for every season",
+   "open": "Taking bookings",
+   "bills": "Wi-Fi and shared-area cleaning included",
+   "shared": "Kitchen, living room, garden, pool",
+   "work": "Desk in every room and two coworking spaces",
+   "prices": "Published for each room and season",
+   "reviews": "Google 4.6 from 38",
+   "reviews_top": "4.6 from 38",
+   "coliving": "Calls itself a coliving for remote workers",
+   "coworking": "Two coworking spaces",
+   "wifi": "Fibre",
+   "community": "Shared dinners, trips and events",
+   "bathrooms": "Own bathroom in every room",
+   "bathrooms_top": "Every room"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.6 from 38. Prices are the November to March month for one person.",
+  "by": "jonathan-chat-28dec-c"
+ },
+ {
+  "cand": "Cactus Coliving Adeje",
+  "name": "Cactus Coliving Adeje",
+  "city": "Adeje",
+  "area": "Tenerife",
+  "slug": "spain-adeje-cactus-coliving-adeje",
+  "website": "https://www.cactuscoliving.com/tenerife-adeje",
+  "google": {
+   "id": "ChIJjSsY0--RagwRltJabPxTujc",
+   "lat": 28.1214848,
+   "lng": -16.7235099,
+   "status": "OPERATIONAL"
+  },
+  "address": "C. el Rísco 17, 38670 Adeje, Tenerife",
+  "source": "cactuscoliving.com",
+  "rooms_url": "https://www.cactuscoliving.com/tenerife-adeje",
+  "min_stay": 60,
+  "stay_note": "The shortest stay is two months, so the people in the house get to know each other.",
+  "bedrooms": null,
+  "about": "A renovated Canarian house in the centre of Adeje, in the south of Tenerife, for people who want to stay a while. Most rooms are doubles with their own bathroom, and there is one single with a shared bathroom. Every bedroom has a desk and a monitor. The house has a kitchen, a living room and a patio with a barbecue. There is no coworking room in the house, but residents can use the ones at Cactus Coliving in Valle San Lorenzo, about 20 minutes by car, and join its dinners, hikes and yoga.",
+  "included": [
+   "300 Mbps Wi-Fi",
+   "Desk and monitor in the bedroom",
+   "Weekly cleaning of the shared areas",
+   "Bed linen and towels",
+   "Washing machine",
+   "Coworking at Cactus Coliving in Valle San Lorenzo"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living room",
+   "Patio with a barbecue",
+   "Washing machine"
+  ],
+  "price_note": "Private rooms start at €878 a month for stays of two months or more. The site gives one starting price for the house, so ask for the price of a double with its own bathroom.",
+  "photos": [
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/69176df4b7a7d1ffda9fcc9d_Cactus%20Coliving%20Tenerife-439.avif",
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942de2f390c6649a4b235fa_Cactus%20Coliving%20Tenerife-468.avif",
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942e0fda8de7dad9265b045_Cactus%20Coliving%20Tenerife-513.avif",
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/69176df37637d8200448cb85_Cactus%20Coliving%20Tenerife-462.avif",
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942de2f0daf0ee21e4fa35f_Cactus%20Coliving%20Tenerife-498.avif",
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942de2f10ed15ec735d8a78_Cactus%20Coliving%20Tenerife-444.avif",
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942e0fd1668c6d1d83feaa2_Cactus%20Coliving%20Tenerife-534.avif",
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942ef4b351af8c1ccbe6bf0_Cactus%20Coliving%20Tenerife-457.avif",
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942de2f783ff0940979be94_Cactus%20Coliving%20Tenerife-452.avif",
+   "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/69176df4835c1727d07e4a0f_Cactus%20Coliving%20Tenerife-495.avif"
+  ],
+  "rooms": [
+   {
+    "ref": "single",
+    "name": "Single room with a desk and monitor",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942dfc5c3e7aef331918ff2_Cactus%20Coliving%20Tenerife-519.avif",
+     "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942dfc5c36a9885449d2cb8_Cactus%20Coliving%20Tenerife-522.avif",
+     "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942dfc5188932fbd9d89d0f_Cactus%20Coliving%20Tenerife-490.avif"
+    ],
+    "price": 878,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 1
+   },
+   {
+    "ref": "double",
+    "name": "Double room with a desk and monitor",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942ec87950cad3025f3fed2_Cactus%20Coliving%20Tenerife-503.avif",
+     "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942ec87fd9048dffec4cd11_Cactus%20Coliving%20Tenerife-509.avif",
+     "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942e0fda8de7dad9265b045_Cactus%20Coliving%20Tenerife-513.avif",
+     "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942e0fd1668c6d1d83feaa2_Cactus%20Coliving%20Tenerife-534.avif",
+     "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942e0fd69a71b3dab5c3656_Cactus%20Coliving%20Tenerife-539.avif",
+     "https://cdn.prod.website-files.com/651c681b93d7343879ca306f/6942e0fd658b215519ddbcbe_Cactus%20Coliving%20Tenerife-537.avif"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Only private rooms",
+   "monthly": "Two months or more",
+   "open": "Taking bookings",
+   "bills": "Wi-Fi, cleaning and laundry included",
+   "shared": "Kitchen, living room and patio",
+   "work": "Desk and monitor in every bedroom",
+   "prices": "From EUR 878 a month, published",
+   "reviews": "Google 5.0 from 21",
+   "coliving": "Run by Cactus Coliving",
+   "coworking": "At Cactus Coliving Valle, 20 minutes by car",
+   "wifi": "300 Mbps",
+   "community": "Dinners, hikes and yoga with the Valle house"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 5.0 from 21. No coworking room in the house itself.",
+  "by": "jonathan-chat-28dec-c"
+ },
+ {
+  "cand": "Tulia Guesthouse",
+  "name": "Tulia Guesthouse",
+  "city": "Los Realejos",
+  "area": "Tenerife",
+  "slug": "spain-los-realejos-tulia-guesthouse",
+  "website": "https://www.tuliaguesthouse.com/",
+  "google": {
+   "id": "ChIJQVJ5KEqBagwROkd8vY5vDDw",
+   "lat": 28.3784315,
+   "lng": -16.5853096,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle El Medio Arriba 40, 38416 Los Realejos, Tenerife",
+  "source": "tuliaguesthouse.com",
+  "rooms_url": "https://www.tuliaguesthouse.com/the-apartments",
+  "min_stay": null,
+  "stay_note": "You can stay for a few days or a few weeks.",
+  "bedrooms": null,
+  "about": "A restored 17th-century Canarian house in Los Realejos, in the greener north of Tenerife. It has five apartments, each with its own kitchen or kitchenette, and two private bedrooms that share a kitchen and bathroom. Everyone shares the patio, garden, rooftop terrace, small indoor pool and a workspace that is open day and night. It is run by Salomé and Cesare, who lived and worked in several colivings before opening it, and it suits couples and families as well as people on their own.",
+  "included": [
+   "Wi-Fi and utilities",
+   "Workspace, day and night",
+   "Weekly cleaning and fresh linen",
+   "Tea and coffee"
+  ],
+  "shared": [
+   "Workspace",
+   "Patio",
+   "Garden",
+   "Rooftop terrace",
+   "Small indoor pool",
+   "Library"
+  ],
+  "price_note": "Prices depend on the dates and the room, so ask for a price for your stay. Wi-Fi, utilities and weekly cleaning are included.",
+  "photos": [
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/270cd64f-b8d9-4758-8f1e-d341c05adecd/Communal+Seating+Area.jpg",
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/9676d988-d1d5-41af-812d-cc2287abee11/Communal+Courtyard2.jpg",
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/aa10cd5e-23aa-4c69-8e64-5bb5aa615413/IMG20241231130443.jpg",
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/53dfecb1-e57e-4038-afec-8ea3a090cd4d/Copy+of+Apt3+Bed+%281%29.jpg",
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/69010e39-e71b-4958-bdf6-938c1573af9e/IMG20240111143620+%281%29+%281%29.jpg",
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/fdfc848a-d931-4847-a6f0-cadebe0b6c3b/IMG20240413125003.jpg",
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/4a5309e6-f92c-4126-8e13-e2f7a9e7df9e/IMG20231216113312.jpg",
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/33039c67-8353-4a98-a19d-47f7c308344e/IMG20231216105250.jpg",
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/90e1d25c-219a-4b2a-8a9f-e16f4a809c8a/IMG20240613113241.jpg",
+   "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/e3c358c1-a515-466a-ab50-3bc6de8ffc74/IMG20240613114858.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "bedroom",
+    "name": "Private bedroom, sharing a kitchen and bathroom with one other room",
+    "bath": "Shared bathroom",
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "onebed",
+    "name": "One-bedroom apartment with kitchenette",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/53dfecb1-e57e-4038-afec-8ea3a090cd4d/Copy+of+Apt3+Bed+%281%29.jpg",
+     "https://images.squarespace-cdn.com/content/v1/69033a0e51840210e57cd9f7/9ef3966c-8d2c-4432-a974-230a365f6483/Apt2+Kitchenette+view+%283%29.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 4
+   },
+   {
+    "ref": "duplex",
+    "name": "Two-bedroom duplex with kitchen",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 6
+   }
+  ],
+  "yes": {
+   "own_room": "Private bedrooms and apartments",
+   "monthly": "A few days to a few weeks; longer on request",
+   "open": "Taking bookings",
+   "bills": "Wi-Fi, utilities and weekly cleaning included",
+   "shared": "Patio, garden, rooftop, pool, library",
+   "work": "Workspace open day and night",
+   "prices": "On request",
+   "reviews": "Google 4.6 from 31",
+   "reviews_top": "4.6 from 31",
+   "coliving": "Community guesthouse for slow travellers and remote workers",
+   "coworking": "Shared workspace with screens",
+   "wifi": "Fast Wi-Fi",
+   "community": "Small house with shared areas, hosts on hand"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.6 from 31. The five apartments have their own kitchens; the two bedrooms share one.",
+  "by": "jonathan-chat-28dec-c"
+ },
+ {
+  "cand": "Kotori Takamatsu",
+  "name": "Kotori Coworking & Hostel Takamatsu",
+  "city": "Takamatsu",
+  "area": "Higashitamachi",
+  "slug": "japan-takamatsu-kotori-coworking-hostel",
+  "website": "https://www.kotori-japan.com/en/takamatsu/",
+  "google": {
+   "id": "ChIJe-GxWMbrUzUR5ODkFPe6PvI",
+   "lat": 34.3363849,
+   "lng": 134.0501441,
+   "status": "OPERATIONAL"
+  },
+  "address": "1-13 Higashitamachi, Takamatsu, Kagawa 760-0058",
+  "source": "kotori-japan.com",
+  "rooms_url": "https://www.kotori-japan.com/en/coliving/",
+  "min_stay": null,
+  "stay_note": "You can stay for a few nights, a week, a month or longer.",
+  "bedrooms": null,
+  "about": "A small hostel and coworking space in the centre of Takamatsu, seven minutes on foot from Kawaramachi station, with long-stay prices for remote workers. There are private single and twin rooms with a desk, and beds with curtains in a mixed room for six. Guests use the coworking space on the ground floor for free, with two meeting rooms for calls. There is a shared kitchen and living room, and a short meet-up every day at 5 pm. Walls are thin, and it is quiet time from 10 pm.",
+  "included": [
+   "Wi-Fi",
+   "Coworking space and meeting rooms",
+   "Washing machine and dryer",
+   "Bath towel"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living room",
+   "Coworking space",
+   "Two meeting rooms",
+   "Showers and toilets",
+   "Washing machines and dryers"
+  ],
+  "price_note": "Kotori gives its prices once you choose dates, so ask for a price for your stay. Longer stays booked on its own website cost less: 20% off from 5 nights, 25% from 14, 30% from 21 and 35% from 28 nights. The discount covers private rooms, not beds in the shared room.",
+  "photos": [
+   "https://www.kotori-japan.com/assets/img/takamatsu/common/coworking.webp",
+   "https://www.kotori-japan.com/assets/img/takamatsu/single/1.webp",
+   "https://www.kotori-japan.com/assets/img/takamatsu/common/kitchen.webp",
+   "https://www.kotori-japan.com/assets/img/takamatsu/common/living.webp",
+   "https://www.kotori-japan.com/assets/img/takamatsu/single/3.webp",
+   "https://www.kotori-japan.com/assets/img/takamatsu/twin/2.webp",
+   "https://www.kotori-japan.com/assets/img/takamatsu/slider/2.webp",
+   "https://www.kotori-japan.com/assets/img/takamatsu/common/meeting.webp",
+   "https://www.kotori-japan.com/assets/img/takamatsu/dormitory/2.webp",
+   "https://www.kotori-japan.com/assets/img/takamatsu/slider/1.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "single",
+    "name": "Single room with a semi-double bed and desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.kotori-japan.com/assets/img/takamatsu/single/1.webp",
+     "https://www.kotori-japan.com/assets/img/takamatsu/single/2.webp",
+     "https://www.kotori-japan.com/assets/img/takamatsu/single/3.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "JPY",
+    "size": 11,
+    "sleeps": 1
+   },
+   {
+    "ref": "twin",
+    "name": "Twin room with two semi-double beds and desks",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.kotori-japan.com/assets/img/takamatsu/twin/1.webp",
+     "https://www.kotori-japan.com/assets/img/takamatsu/twin/2.webp",
+     "https://www.kotori-japan.com/assets/img/takamatsu/twin/3.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "JPY",
+    "size": 15,
+    "sleeps": 2
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a mixed room for six",
+    "dorm": true,
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.kotori-japan.com/assets/img/takamatsu/dormitory/2.webp",
+     "https://www.kotori-japan.com/assets/img/takamatsu/dormitory/1.webp",
+     "https://www.kotori-japan.com/assets/img/takamatsu/dormitory/3.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "JPY"
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, and beds in a room for six",
+   "monthly": "Long-stay plan from 28 nights",
+   "open": "Taking bookings",
+   "shared": "Shared kitchen and living room",
+   "work": "Desk in private rooms and a coworking space",
+   "prices": "On request; discounts published",
+   "reviews": "Google 4.8 from 66",
+   "reviews_top": "4.8 from 66",
+   "coliving": "Has a coliving page for digital nomads",
+   "coworking": "Coworking space on the ground floor, free for guests",
+   "wifi": "Included",
+   "community": "Daily meet-up at 5 pm"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.8 from 66. All bathrooms are shared.",
+  "by": "jonathan-chat-28dec-c"
+ },
+ {
+  "cand": "The Kotohira",
+  "name": "Kotori Coworking & Hostel Kotohira",
+  "city": "Kotohira",
+  "area": "Kagawa",
+  "slug": "japan-kotohira-kotori-coworking-hostel",
+  "website": "https://www.kotori-japan.com/en/kotohira/",
+  "google": {
+   "id": "ChIJVylSAWzXUzURhqNu7_jso4I",
+   "lat": 34.1875903,
+   "lng": 133.8192813,
+   "status": "OPERATIONAL"
+  },
+  "address": "720-15 Kotohira, Nakatado District, Kagawa 766-0001",
+  "source": "kotori-japan.com",
+  "rooms_url": "https://www.kotori-japan.com/en/coliving/",
+  "min_stay": null,
+  "stay_note": "You can stay for a few nights, a week, a month or longer.",
+  "bedrooms": null,
+  "about": "A hostel and coworking space on the street that leads up to Kotohira shrine, six minutes on foot from the station, with long-stay prices for remote workers. There are small private rooms, and beds in shared rooms for five. The coworking space on the third floor is free for guests, with booths for calls and monitors to borrow. The ground floor has a shared kitchen, a living room and a lounge where guests, staff and locals meet, with a short meet-up every day at 5 pm. There is no lift, and it is quiet time from 10 pm.",
+  "included": [
+   "Wi-Fi",
+   "Coworking space",
+   "Washing machine and dryer",
+   "Bath towel"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living room",
+   "Lounge",
+   "Coworking space",
+   "Showers and toilets",
+   "Washing machines and dryers"
+  ],
+  "price_note": "Kotori gives its prices once you choose dates, so ask for a price for your stay. Longer stays booked on its own website cost less: 20% off from 5 nights, 25% from 14, 30% from 21 and 35% from 28 nights. The discount covers private rooms and beds in the semi-private shared room.",
+  "photos": [
+   "https://www.kotori-japan.com/assets/img/kotohira/slider/2.webp",
+   "https://www.kotori-japan.com/assets/img/kotohira/twin2/2.webp",
+   "https://www.kotori-japan.com/assets/img/kotohira/common/meeting.webp",
+   "https://www.kotori-japan.com/assets/img/kotohira/common/free.webp",
+   "https://www.kotori-japan.com/assets/img/kotohira/single/2.webp",
+   "https://www.kotori-japan.com/assets/img/kotohira/common/kitchen.webp",
+   "https://www.kotori-japan.com/assets/img/kotohira/common/living.webp",
+   "https://www.kotori-japan.com/assets/img/kotohira/slider/1.webp",
+   "https://www.kotori-japan.com/assets/img/kotohira/dormitory/2.webp",
+   "https://www.kotori-japan.com/assets/img/home/feature_1.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "single",
+    "name": "Single room with a semi-double bed",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.kotori-japan.com/assets/img/kotohira/single/2.webp",
+     "https://www.kotori-japan.com/assets/img/kotohira/single/1.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "JPY",
+    "size": 7,
+    "sleeps": 1
+   },
+   {
+    "ref": "twin",
+    "name": "Twin room with two semi-double beds",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.kotori-japan.com/assets/img/kotohira/twin2/2.webp",
+     "https://www.kotori-japan.com/assets/img/kotohira/twin2/1.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "JPY",
+    "size": 11,
+    "sleeps": 2
+   },
+   {
+    "ref": "bunk",
+    "name": "Twin room with bunk beds",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.kotori-japan.com/assets/img/kotohira/twin/1.webp",
+     "https://www.kotori-japan.com/assets/img/kotohira/twin/2.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "JPY",
+    "size": 10,
+    "sleeps": 2
+   },
+   {
+    "ref": "semi",
+    "name": "Bed in a semi-private shared room for five",
+    "dorm": true,
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.kotori-japan.com/assets/img/kotohira/dormitory/2.webp",
+     "https://www.kotori-japan.com/assets/img/kotohira/dormitory/1.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "JPY"
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, and beds in shared rooms",
+   "monthly": "Long-stay plan from 28 nights",
+   "open": "Taking bookings",
+   "shared": "Shared kitchen, living room and lounge",
+   "work": "Coworking space with booths",
+   "prices": "On request; discounts published",
+   "reviews": "Google 4.9 from 122",
+   "reviews_top": "4.9 from 122",
+   "coliving": "Has a coliving page for digital nomads",
+   "coworking": "Coworking space on the third floor, free for guests",
+   "wifi": "Included",
+   "community": "Daily meet-up at 5 pm"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.9 from 122. All bathrooms are shared.",
+  "by": "jonathan-chat-28dec-c"
+ }
+]
