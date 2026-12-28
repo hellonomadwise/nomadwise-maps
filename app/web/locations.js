@@ -346,6 +346,50 @@
     });
   }
 
+  // Region pages: the cards in the page, in its own order, then the rest of
+  // the region from spaces.json. Null when the file does not know the region.
+  var JSON_TRIED = false, MORE = false;
+  function regionCards(rows) {
+    var by = {}, mine = rows.filter(function (r) { return r && r.s && r.g === LOC && (by[r.s] = r); });
+    if (!mine.length) return null;
+    var seen = {}, cards = readCards(document, 0, seen);
+    cards.forEach(function (c) { if (by[c.slug] && by[c.slug].ln) c.area = by[c.slug].ln; });
+    var rest = mine.filter(function (r) { return !seen[r.s]; });
+    rest.sort(function (a, b) {
+      return ((b.r || 0) * Math.log(1 + (b.v || 0))) - ((a.r || 0) * Math.log(1 + (a.v || 0))) || (a.n < b.n ? -1 : 1);
+    });
+    MORE = rest.length > 0;
+    return cards.concat(rest.map(function (r, i) {
+      var feat = {};
+      (r.k || '').split('').forEach(function (c) { if (LETTER[c]) feat[LETTER[c]] = 1; });
+      if (r.q === 1) feat['pass required'] = 1;
+      feat[r.t === 'f' ? 'cafe' : 'coworking space'] = 1;
+      return { slug: r.s, name: r.n, cafe: r.t === 'f', feat: feat, idx: 1000 + i, area: r.ln || '',
+        img: '', srcset: '', wifi: r.w || 0, rating: r.r || 0, reviews: r.v || 0, premium: r.m === 1 };
+    }));
+  }
+  // Their photos, and any space the file does not have yet, come from the
+  // region's further list pages once the page itself has loaded.
+  function readMore() {
+    if (!MORE) return;
+    MORE = false;
+    function go() {
+      readAll(function (all) {
+        var added = 0;
+        all.forEach(function (c) {
+          var o = BY[c.slug];
+          if (!o) { BY[c.slug] = c; CARDS.push(c); added++; return; }
+          if (o.img || !c.img) return;
+          o.img = c.img; o.srcset = c.srcset; PHOTO[c.slug] = c.img;
+          [].forEach.call(root.querySelectorAll('.nwl-noph[data-ph="' + c.slug + '"]'), getPhoto);
+        });
+        if (added) { countAreas(); render(); }
+      });
+    }
+    if (document.readyState === 'complete') setTimeout(go, 600);
+    else window.addEventListener('load', function () { setTimeout(go, 600); });
+  }
+
   // The list block of an area page whose list is empty: the sibling of
   // the chips row that holds Webflow's "no items" box. Null otherwise.
   function emptyBlock() {
@@ -2401,6 +2445,18 @@
       return;
     }
     if (REGION && !PRE) {
+      // The spaces file holds every space of the region, so the page is
+      // drawn from the cards already here and that one file. Before (to 28
+      // Dec 2026) every further list page was read first, eight pages of
+      // 0.8 MB for Bali, and the old layout showed meanwhile.
+      if (!JSON_TRIED && document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]')) {
+        JSON_TRIED = true;
+        spacesJson().then(function (j) {
+          PRE = regionCards((j && j.spaces) || []);
+          start();
+        }).catch(function () { PRE = null; start(); });
+        return;
+      }
       // A city with no space listed: places to go instead.
       if (!document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') && document.querySelector('.global_padding_coworking > .container-14')) { emptyPlace(); return; }
       try { readAll(function (cards) { PRE = cards; start(); }); }
@@ -2419,10 +2475,12 @@
       return;
     }
     try {
+      if (window.__nwCrumbRun) window.__nwCrumbRun();
       var drawn = build();
       show();
       if (!drawn) return;
       loadData();
+      readMore();
       track('location_preview_view', { spaces: CARDS.length, areas: AREAS.length, phone: !wide(), empty_area: !!NEAR });
     } catch (e) {
       off();
@@ -2441,6 +2499,10 @@
       else setTimeout(wait, 100);
     })();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
-  else ready();
+  // As soon as the footer is in, everything above it is: no need to wait for
+  // the scripts at the foot of the page, which take a second or more.
+  (function parsed() {
+    if (document.readyState !== 'loading' || document.querySelector('.footer1_component')) ready();
+    else setTimeout(parsed, 40);
+  })();
 })();
