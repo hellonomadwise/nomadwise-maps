@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 const b = await chromium.launch(), J = [];
 for (const s of process.env.ONLY.split(',')) for (const w of [390, 1440]) {
   const p = await b.newPage({ viewport: { width: w, height: w < 500 ? 844 : 900 } });
+  await p.route(/posthog|ahrefs|google-analytics|googletagmanager/, r => r.abort());
   const r = await p.goto('https://www.nomadwise.io/coliving/' + s, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(5000);
   const top = (await p.screenshot({ type: 'jpeg', quality: 55 })).toString('base64');
   for (let i = 0; i < 9; i++) { await p.mouse.wheel(0, 900); await p.waitForTimeout(350); }
