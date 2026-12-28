@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../services/supabase_service.dart';
@@ -28,6 +29,10 @@ class BillingPanel extends StatefulWidget {
 
   /// The space's country, for what Verified would cost (migration 115).
   final String? country;
+
+  /// A coliving home (migration 464): its own lists, and the share it
+  /// pays on both plans.
+  final bool home;
   const BillingPanel({
     super.key,
     required this.venueId,
@@ -37,6 +42,7 @@ class BillingPanel extends StatefulWidget {
     this.preview = false,
     this.tierOverride,
     this.country,
+    this.home = false,
   });
   @override
   State<BillingPanel> createState() => _BillingPanelState();
@@ -51,7 +57,21 @@ class _BillingPanelState extends State<BillingPanel> {
 
   // The same lists as the claim page (Leonie's wording, 23 Oct).
   // The paid plan is Premium; its badge is still Verified by Nomadwise.
-  static const _benefits = [
+  List<String> get _benefits => widget.home ? homePremiumAdds : _spaceBenefits;
+  List<String> get _freeGets => widget.home ? homeFreeGets : _spaceFreeGets;
+
+  // A home: its own agreement when it has one, and half price for a
+  // second or later Premium home.
+  Map<String, dynamic> _homeInfo = const {};
+  bool get _agreed => _homeInfo['partner'] == true;
+  bool get _half => _homeInfo['extra_half'] == true;
+  String get _share => !widget.home
+      ? ''
+      : _agreed
+          ? '+ the percentage in our agreement'
+          : homeShareLine;
+
+  static const _spaceBenefits = [
     'Verified by Nomadwise badge, on your page and for your own website and Instagram',
     "Top positioning on your region's page",
     'Promote your events and offers on your page',
@@ -59,7 +79,7 @@ class _BillingPanelState extends State<BillingPanel> {
     'Your Instagram and WhatsApp on your page',
     'Remove ads from your page',
   ];
-  static const _freeGets = [
+  static const _spaceFreeGets = [
     'Your page on Nomadwise, with your own photos and description',
     'Your Owner account, to keep your hours, prices and contact details '
         'up to date',
@@ -72,6 +92,15 @@ class _BillingPanelState extends State<BillingPanel> {
   void initState() {
     super.initState();
     _load();
+    if (widget.home) {
+      Supabase.instance.client.rpc('owner_home',
+          params: {'p_venue': widget.venueId}).then((r) {
+        final h = r is Map ? r['home'] : null;
+        if (mounted && h is Map) {
+          setState(() => _homeInfo = Map<String, dynamic>.from(h));
+        }
+      }, onError: (_) {});
+    }
     _supabase.pricingFor(widget.country).then((p) {
       if (mounted && p != null) setState(() => _pricing = PricingChoice(p));
     });
@@ -458,6 +487,7 @@ class _BillingPanelState extends State<BillingPanel> {
               price: '€0',
               per: '',
               lines: _freeGets,
+              share: _share,
               current: !verified || ending,
               currentLabel: ending ? 'From $periodEnd' : 'Current plan',
               action: verified && !ending && connected
@@ -479,15 +509,19 @@ class _BillingPanelState extends State<BillingPanel> {
               name: 'Premium',
               price: sub == null
                   ? (_pricing?.monthly != null
-                      ? formatMoney(_pricing!.monthly!, _pricing!.currency)
+                      ? formatMoney(
+                          _half ? _pricing!.monthly! / 2 : _pricing!.monthly!,
+                          _pricing!.currency)
                       : '€96')
                   : _money(sub['amount'] as num?, '${sub['currency']}'),
               per: sub == null
                   ? (_pricing?.yearly != null
-                      ? 'a month, or ${formatMoney(_pricing!.yearly!, _pricing!.currency)} a year'
+                      ? 'a month, or ${formatMoney(_half ? _pricing!.yearly! / 2 : _pricing!.yearly!, _pricing!.currency)} a year'
+                          '${_half ? ', half price' : ''}'
                       : 'a year')
                   : 'a ${sub['interval'] ?? 'year'}',
               lines: _benefits,
+              share: _share,
               plus: true,
               current: verified,
               currentLabel: ending ? 'Until $periodEnd' : 'Current plan',
@@ -518,6 +552,20 @@ class _BillingPanelState extends State<BillingPanel> {
           }),
         ]),
       ),
+
+      // ---- what a home pays on a booking ----
+      if (widget.home)
+        _agreed
+            ? _card(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _title('Our agreement'),
+                      Text('${_homeInfo['partner_words'] ?? ''}',
+                          style: const TextStyle(fontSize: 14, height: 1.5)),
+                    ]))
+            : const Padding(
+                padding: EdgeInsets.only(bottom: 14), child: HomeShareCard()),
 
       if (verified && connected) ...[
         // ---- payment method and billing details ----
@@ -645,6 +693,7 @@ class _BillingPanelState extends State<BillingPanel> {
     required bool current,
     required String currentLabel,
     bool plus = false,
+    String share = '',
     Widget? action,
   }) =>
       Container(
@@ -669,9 +718,19 @@ class _BillingPanelState extends State<BillingPanel> {
                 style: const TextStyle(
                     fontWeight: FontWeight.w800, fontSize: 24, height: 1)),
             const SizedBox(width: 6),
-            Text(per,
-                style: const TextStyle(fontSize: 13, color: Brand.inkSecondary)),
+            Flexible(
+                child: Text(per,
+                    style: const TextStyle(
+                        fontSize: 13, color: Brand.inkSecondary))),
           ]),
+          if (share.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(share,
+                style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: Brand.ink)),
+          ],
           const SizedBox(height: 12),
           if (plus)
             const Padding(

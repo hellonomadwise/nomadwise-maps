@@ -396,7 +396,12 @@ class PlanFeatureRow extends StatelessWidget {
   static IconData iconFor(String text) {
     final t = text.toLowerCase();
     if (t.contains('badge')) return Icons.verified_outlined;
-    if (t.contains('above') || t.contains('top position')) {
+    if (t.contains('website button')) return Icons.open_in_new_rounded;
+    if (t.contains('map pin')) return Icons.place_outlined;
+    if (t.contains('no ads')) return Icons.block_outlined;
+    if (t.contains('above') ||
+        t.contains('top position') ||
+        t.contains('featured first')) {
       return Icons.trending_up_rounded;
     }
     if (t.contains('enquir')) return Icons.mail_outline_rounded;

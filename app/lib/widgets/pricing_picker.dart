@@ -25,6 +25,73 @@ const planPremiumAdds = [
   'Remove ads from your page',
 ];
 
+/// The same two lists for a coliving home (Jonathan, 28 Dec 2026, from
+/// the agreed mock-up). Both plans pay a percentage when a guest books.
+const homeFreeGets = [
+  'A full page with your rooms, photos and prices',
+  'Shown in your city list and on the map',
+  'Requests passed straight to you, never held',
+  'Your Owner account to update rooms, prices and dates',
+  'Your website as a small link in the details',
+];
+const homePremiumAdds = [
+  'Featured first in your area and city lists',
+  'Highlighted card and map pin',
+  'Visit website button on your page',
+  'Verified by Nomadwise badge',
+  'An offer on your page, like a winter discount',
+  'WhatsApp and Instagram links',
+  'No ads and no other homes on your page',
+];
+const homeShareLine = '+ 5% of the rent on bookings we bring';
+const homeShareRules = [
+  '5% of the monthly rent, over the stay the guest first books.',
+  'Only new guests who book within 60 days of their first request on '
+      'Nomadwise. We match them by the reference on the request or by our '
+      'link to your website.',
+  'Deposits, fees and extras are not counted.',
+  'No booking, nothing to pay.',
+];
+
+/// "How the 5% works", under the plans.
+class HomeShareCard extends StatelessWidget {
+  const HomeShareCard({super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+            color: Brand.surface,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Brand.border)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('How the 5% works',
+              style: TextStyle(
+                  fontWeight: FontWeight.w800, fontSize: 16, color: Brand.ink)),
+          const SizedBox(height: 10),
+          for (final t in homeShareRules)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Icon(Icons.check_rounded, size: 18, color: Brand.success),
+                const SizedBox(width: 10),
+                Expanded(
+                    child: Text(t,
+                        style: const TextStyle(
+                            fontSize: 14, height: 1.45, color: Brand.ink))),
+              ]),
+            ),
+          const SizedBox(height: 4),
+          const Text(
+              'Several homes? Each extra home is half price on Premium. '
+              'Already have an agreement with us? It stays as it is.',
+              style: TextStyle(
+                  fontSize: 14, height: 1.45, color: Brand.inkSecondary)),
+        ]),
+      );
+}
+
 /// Money the way each currency writes it: "€10", "£8.50", "$17",
 /// "A$25". Whole amounts drop the decimals.
 String formatMoney(num minor, String currency) {
