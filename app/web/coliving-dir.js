@@ -71,12 +71,13 @@
   // A room filter looks at each room, a home filter at the home. The
   // private bathroom one waits until most rooms say which bathroom they have.
   var CH = [
+    // A week to see how it is, before a month (Leonie, 28 Dec 2026).
+    { k: 'week', n: 'Try It for a Week', i: I.clock, home: function (h) { return h.wk || (h.md && h.md <= 7); } },
     { k: 'bath', n: 'Private Bathroom', i: TUB, room: function (r) { return r.b === 1; }, on: function () { var a = 0, b = 0; L_.forEach(function (h) { h.r.forEach(function (r) { a++; if (r.b != null) b++; }); }); return a && b / a >= 0.6; } },
     { k: 'out', n: 'Balcony or Terrace', i: SUN, home: function (h) { return h.x; } },
     { k: 'big', n: 'Over 15 m\u00b2', i: I.grow, room: function (r) { return +r.m > 15; } },
     { k: 'small', n: 'Up to 5 Bedrooms', i: HOUSE, home: function (h) { return h.b && h.b <= 5; } },
     { k: 'work', n: 'Coworking on Site', i: I.desk, home: function (h) { return h.w; } },
-    { k: 'short', n: 'Stays Under a Month', i: I.clock, home: function (h) { return h.md && h.md < 28; } },
     // A bed in a shared room (Jonathan, 26 Dec 2026). Its price has its own line and never is the main one.
     { k: 'dorm', n: 'Shared Rooms', i: BUNK, home: function (h) { return !!h.sh; } }];
   function live(c) { var n = L_.filter(function (h) { return c.home ? c.home(h) : h.r.some(c.room); }).length; return n && n < L_.length && (!c.on || c.on()); }
