@@ -18,7 +18,7 @@ for p in os.environ['PAGES'].split()[:12]:
     t = re.sub(r'(\| )+', '| ', t)
     for i in range(0, min(len(t), 14000), 1500):
         print('RES TEXT', t[i:i + 1500])
-    for m in re.finditer(r'<h[1-5][^>]*>(.*?)</h[1-5]>|((?:https?:)?//[^\s"\'()<>\\]+?\.(?:jpe?g|png|webp))', h, re.S | re.I):
+    for m in re.finditer(r'<h[1-5][^>]*>(.*?)</h[1-5]>|((?:https?:)?//[^\s"\'()<>\\]+?\.(?:jpe?g|png|webp)|(?<=["\', (])/?[\w%.-]+(?:/[\w%.-]+)+\.(?:jpe?g|png|webp|avif))', h, re.S | re.I):
         if m[1] is not None:
             head = re.sub(r'<[^>]+>|\s+', ' ', m[1]).strip()[:60]; continue
         u = urllib.parse.urljoin(p, m[2])
