@@ -4,13 +4,13 @@ import { chromium, devices } from 'playwright'; import fs from 'fs'; fs.mkdirSyn
 const live = await (await fetch('https://nomadmaps.io/prices.js')).text(), got = k => new RegExp(k + " = '([^']+)'").exec(live)[1];
 const js = fs.readFileSync('app/web/prices.js','utf8').replace("'__NW_SUPABASE_URL__'","'"+got('URL_')+"'").replace("'__NW_SUPABASE_KEY__'","'"+got('KEY')+"'");
 const b = await chromium.launch(), med = a => a.sort((x,y)=>x-y)[a.length>>1];
-for (const wide of [false,true]) for (const u of process.env.ONLY.split(',')) for (const mode of (process.env.MODES||'head').split(',')) {
+for (const wide of [false,true]) for (const u of process.env.ONLY.split(',')) for (const mode of (process.env.MODES||'live').split(',')) {
   const R=[]; let last={};
   for (let i=0;i<3;i++) {
     const c = await b.newContext(wide?{viewport:{width:1440,height:900}}:{...devices['Pixel 7']}), p = await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,120)));
     await p.route(/posthog|google-analytics|googletagmanager|analytics\.ahrefs|page_hit/, r=>r.abort());
     // both are served from here, so the only difference is the file itself
-    await p.route(/nomadmaps\.io\/prices\.js/, r=>r.fulfill({contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:mode==='live'?live:js}));
+    await p.route(/nomadmaps\.io\/prices\.js/, r=>r.fulfill({contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:mode!=='head'?live:js}));
     // 'head': the small script in the page's head also asks for prices.js at once
     if (mode==='head') await p.route(/nomadwiselistingpre/, async r=>{await r.fulfill({contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:fs.readFileSync('webflow/listingpre-1.0.2.js','utf8')})});
     const t = await c.newCDPSession(p); await t.send('Network.enable'); await t.send('Network.emulateNetworkConditions',{offline:false,latency:100,downloadThroughput:600000,uploadThroughput:200000}); await t.send('Emulation.setCPUThrottlingRate',{rate:3});
