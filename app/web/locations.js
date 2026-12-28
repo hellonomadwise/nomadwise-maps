@@ -208,6 +208,17 @@
     if (!SPJ) SPJ = fetch(BASE + 'data/spaces.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     return SPJ;
   }
+  // This page's own spaces only (data/places/region-bali.json): a small
+  // file, so the page is drawn once, complete and in its final order.
+  // Null when there is none, or when it takes over 2.5 seconds.
+  var SEED = null, SEED_TRIED = false;
+  function placeJson() {
+    var f = fetch(BASE + 'data/places/' + pm[1].toLowerCase() + '-' + LOC + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && Array.isArray(j.spaces) && j.spaces.length ? j.spaces : null; })
+      .catch(function () { return null; });
+    return Promise.race([f, new Promise(function (y) { setTimeout(function () { y(null); }, 2500); })]);
+  }
   try { if (sessionStorage.getItem('nwl_pin') === 'cap') S.pin = 'cap'; } catch (e) {}
   // Opening hours go by today's day of the week (monday is 0).
   var DAY = (new Date().getDay() + 6) % 7, HRS = {};
@@ -2432,12 +2443,28 @@
     batch(+m[2]);
   }
   function start() {
+    if (!SEED_TRIED) {
+      SEED_TRIED = true;
+      placeJson().then(function (rows) {
+        SEED = rows;
+        if (rows) {
+          DATA = {}; ROWS = [];
+          rows.forEach(function (r) {
+            if (!r || !r.s || DATA[r.s]) return;
+            DATA[r.s] = r;
+            if (typeof r.a === 'number' && typeof r.o === 'number') ROWS.push(r);
+          });
+        }
+        start();
+      });
+      return;
+    }
     if (COUNTRY && !PRE) {
       // Country name for "Back to ..." and the empty-list line: from the
       // heading ("... in Indonesia"), else from the address.
       var h1 = document.querySelector('h1'), hm = h1 && /\bin\s+([^,:|]+)\s*$/i.exec(clean(h1.textContent));
       placeName = hm ? hm[1] : LOC.charAt(0).toUpperCase() + LOC.slice(1).replace(/-/g, ' ');
-      spacesJson().then(function (j) {
+      (SEED ? Promise.resolve({ spaces: SEED }) : spacesJson()).then(function (j) {
         PRE = countryCards((j && j.spaces) || []);
         if (!PRE.length) { show(); return; }
         start();
@@ -2445,13 +2472,13 @@
       return;
     }
     if (REGION && !PRE) {
-      // The spaces file holds every space of the region, so the page is
-      // drawn from the cards already here and that one file. Before (to 28
+      // A file from the build holds every space of the region, so the page is
+      // drawn from the cards already here and its own small file. Before (to 28
       // Dec 2026) every further list page was read first, eight pages of
       // 0.8 MB for Bali, and the old layout showed meanwhile.
       if (!JSON_TRIED && document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]')) {
         JSON_TRIED = true;
-        spacesJson().then(function (j) {
+        (SEED ? Promise.resolve({ spaces: SEED }) : spacesJson()).then(function (j) {
           PRE = regionCards((j && j.spaces) || []);
           start();
         }).catch(function () { PRE = null; start(); });

@@ -204,6 +204,24 @@ def coliving_homes(url, key):
         return []
 
 
+def export_places(folder, rows):
+    """The same rows once more, one small file per area, region and
+    country page (data/places/region-bali.json), so a page can be drawn
+    without waiting for the file that holds every space (28 Dec 2026).
+    A page without its file reads spaces.json instead."""
+    places = {}
+    for row in rows:
+        for kind, field in (('locations', 'l'), ('region', 'g'), ('country', 'y')):
+            slug = str(row.get(field) or '').lower() if isinstance(row, dict) else ''
+            if re.fullmatch(r'[a-z0-9-]{1,120}', slug):
+                places.setdefault(f'{kind}-{slug}', []).append(row)
+    os.makedirs(folder, exist_ok=True)
+    for name, mine in places.items():
+        with open(os.path.join(folder, name + '.json'), 'w', encoding='utf-8') as f:
+            json.dump({'spaces': mine}, f, separators=(',', ':'), ensure_ascii=False)
+    print(f'place files: {len(places)}')
+
+
 def export_spaces(web_dir, url, key):
     """The spaces behind the location pages on nomadwise.io
     (web/locations.js, migration 377): where each one is, its rating,
@@ -238,6 +256,7 @@ def export_spaces(web_dir, url, key):
         with open(out, 'w', encoding='utf-8') as f:
             f.write(text)
         print(f'spaces file: {len(rows)} spaces, {len(text.encode("utf-8"))} bytes -> {out}')
+        export_places(os.path.join(web_dir, 'data', 'places'), rows)
     except (urllib.error.URLError, RuntimeError, ValueError, OSError) as e:
         print(f'spaces file not written: {e} (location pages show no prices or map)')
 
