@@ -2023,7 +2023,10 @@
     }
 
     // The heading lines up with the wider page on a computer.
-    var nav = document.querySelector('.navbar-2,.w-nav');
+    // The menu is .nwh since 17 Dec 2026. The old bar around it is still
+    // in the page with no height, so measuring that one slid the filters
+    // up behind the menu (Leonie, 28 Dec 2026).
+    var nav = document.querySelector('.nwh') || document.querySelector('.navbar-2,.w-nav');
     if (nav && /fixed|sticky/.test(getComputedStyle(nav).position)) root.style.setProperty('--nwl-top', (nav.offsetHeight + 16) + 'px');
     stickFilters(nav && /fixed|sticky/.test(getComputedStyle(nav).position) ? nav : null);
 
@@ -2049,7 +2052,7 @@
     if (!flt) return;
     var navH = 0, raf = 0;
     function size() {
-      navH = nav ? nav.offsetHeight : 0;
+      navH = nav ? Math.floor(nav.getBoundingClientRect().height) : 0;
       root.style.setProperty('--nwl-nav', navH + 'px');
       if (wide()) root.style.setProperty('--nwl-top', (navH + flt.offsetHeight + 12) + 'px');
       else if (nav) root.style.setProperty('--nwl-top', (navH + 16) + 'px');

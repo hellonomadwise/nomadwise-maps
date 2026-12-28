@@ -4480,7 +4480,8 @@
       track('topbar_request', { slug: SLUG });
       if (go) go.click(); else if (V2.go) V2.go('top');
     });
-    var nav = document.querySelector('.w-nav');
+    // .nwh is the menu since 17 Dec 2026; the old bar around it has no height.
+    var nav = document.querySelector('.nwh') || document.querySelector('.w-nav');
     new IntersectionObserver(function (es) {
       var e = es[es.length - 1];
       var on = !e.isIntersecting && e.boundingClientRect.top < 0;
