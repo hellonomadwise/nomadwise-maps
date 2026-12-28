@@ -933,5 +933,128 @@
   },
   "note": "Read on its own website, 28 Dec 2026. Google 4.9 from 58.",
   "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "Alt_PingRiver",
+  "name": "Alt_PingRiver",
+  "city": "Chiang Mai",
+  "area": "Wat Ket",
+  "slug": "thailand-chiang-mai-alt-pingriver-coliving",
+  "website": "https://www.altcoliving.com/alt-pingriver/",
+  "address": "3 Soi 1, Chiang Mai-Lamphun Rd, Wat Ket, Chiang Mai 50000",
+  "source": "altcoliving.com",
+  "rooms_url": "https://www.altcoliving.com/alt-pingriver/",
+  "min_stay": 6,
+  "stay_note": "The shortest stay is 6 nights, and you can stay by the month.",
+  "bedrooms": 27,
+  "about": "A coliving and coworking home by the Ping River in Wat Ket, set around a garden with an old two-storey house. It is the sister home of Alt_ChiangMai. The coworking space is in its own glass-fronted building, with private booths and quiet areas. Residents share a kitchen, a long dining table and a lounge, and a community facilitator runs yoga and social events.",
+  "included": [
+   "Coworking, except in Flexie rooms",
+   "Air purifier",
+   "Community events",
+   "No security deposit"
+  ],
+  "shared": [
+   "Kitchen and dining area",
+   "Lounge",
+   "Coworking space with call booths",
+   "Garden"
+  ],
+  "price_note": "Alt does not show its prices until you choose dates, so ask for a price for your stay. Longer stays cost less: 20% off from 9 nights, 35% from 19 and 50% from 29. Flexie rooms do not include coworking.",
+  "photos": [
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-coworking.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-garden.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-dining.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-lounge.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-outside.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-king-2.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-standard-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-flexie-xl-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-single-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-flexie-1.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "king-twin",
+    "name": "Ensuite King or Twin, with a long desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-king-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-king-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-king-desk.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-king-bath.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 25,
+    "sleeps": 2
+   },
+   {
+    "ref": "standard",
+    "name": "Ensuite Standard, a queen room with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-standard-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-standard-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-standard-desk.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 15,
+    "sleeps": 2
+   },
+   {
+    "ref": "single",
+    "name": "Ensuite Single, with a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-single-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-single-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-single-bath.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 12,
+    "sleeps": 1
+   },
+   {
+    "ref": "flexie-xl",
+    "name": "Flexie XL, with a fold-up queen bed and a long desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-flexie-xl-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-flexie-xl-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-flexie-xl-3.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-flexie-xl-desk.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 25,
+    "sleeps": 2
+   },
+   {
+    "ref": "flexie",
+    "name": "Flexie, where the bed folds into a desk",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-flexie-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/alt-pingriver-flexie-2.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 8.7,
+    "sleeps": 1
+   }
+  ],
+  "yes": {
+   "prices": "Price on request, real photos of every room"
+  },
+  "note": "Read on its own website, 24 to 26 Dec 2026. Google 4.8 from 115. Photos saved by Jonathan from the home's own site, 28 Dec 2026, because the site blocks automatic reading: do not fetch it.",
+  "by": "jonathan-chat-28dec"
  }
 ]
