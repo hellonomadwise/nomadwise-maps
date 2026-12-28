@@ -12,6 +12,20 @@
 // uses them breaks; if anything here fails they simply stay visible.
 // Adds BreadcrumbList data for Google.
 (function () {
+  // The head scripts of the location, region and country templates load this
+  // file at once; the site script at the foot of the page asks again.
+  if (window.__nwCrumb) return;
+  window.__nwCrumb = true;
+  // The page stays held until the new design is drawn (Jonathan, 28 Dec
+  // 2026: "it initially goes to the webflow old layout, and then flicks to
+  // the new design"). The head script's own timer let go after 3 seconds,
+  // drawn or not. Nine seconds is only for when something fails.
+  function hold() {
+    var d = document.documentElement;
+    if (!d.classList.contains('nwl-pre')) return;
+    clearTimeout(window.__nwlPre);
+    window.__nwlPre = setTimeout(function () { d.classList.remove('nwl-pre'); }, 9000);
+  }
   // Area, region and country pages sit inside a Webflow form ("Email
   // Form") that holds the filters and the old search box. Enter in that
   // box sent the whole form to hello@ as an email, eleven times so far
@@ -61,6 +75,7 @@
         try { clearTimeout(window.__nwlPre); document.documentElement.classList.remove('nwl-pre'); } catch (e3) {}
       };
       if (nwlGo) {
+        hold();
         window.__nwlLive = NWL_LIVE;
         var me = document.currentScript;
         var from = me && me.src && /crumb\.js/.test(me.src) ? me.src.replace(/crumb\.js.*$/, '') : 'https://nomadmaps.io/';
@@ -92,6 +107,7 @@
         try { clearTimeout(window.__nwlPre); document.documentElement.classList.remove('nwl-pre'); } catch (e6) {}
       };
       if (nwrGo) {
+        hold();
         window.__nwrLive = NWR_LIVE;
         var me2 = document.currentScript;
         var from2 = me2 && me2.src && /crumb\.js/.test(me2.src) ? me2.src.replace(/crumb\.js.*$/, '') : 'https://nomadmaps.io/';
@@ -123,6 +139,7 @@
         try { clearTimeout(window.__nwlPre); document.documentElement.classList.remove('nwl-pre'); } catch (e8) {}
       };
       if (nwcGo) {
+        hold();
         window.__nwcLive = NWC_LIVE;
         var me3 = document.currentScript;
         var from3 = me3 && me3.src && /crumb\.js/.test(me3.src) ? me3.src.replace(/crumb\.js.*$/, '') : 'https://nomadmaps.io/';
@@ -459,6 +476,11 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
+  var ran = false;
+  function once() { if (!ran) { ran = true; run(); } }
+  // locations.js calls this just before it draws, so the old breadcrumb is
+  // never on screen either.
+  window.__nwCrumbRun = once;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', once);
+  else once();
 })();

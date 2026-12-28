@@ -208,6 +208,17 @@
     if (!SPJ) SPJ = fetch(BASE + 'data/spaces.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     return SPJ;
   }
+  // This page's own spaces only (data/places/region-bali.json): a small
+  // file, so the page is drawn once, complete and in its final order.
+  // Null when there is none, or when it takes over 2.5 seconds.
+  var SEED = null, SEED_TRIED = false;
+  function placeJson() {
+    var f = fetch(BASE + 'data/places/' + pm[1].toLowerCase() + '-' + LOC + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && Array.isArray(j.spaces) && j.spaces.length ? j.spaces : null; })
+      .catch(function () { return null; });
+    return Promise.race([f, new Promise(function (y) { setTimeout(function () { y(null); }, 2500); })]);
+  }
   try { if (sessionStorage.getItem('nwl_pin') === 'cap') S.pin = 'cap'; } catch (e) {}
   // Opening hours go by today's day of the week (monday is 0).
   var DAY = (new Date().getDay() + 6) % 7, HRS = {};
@@ -346,6 +357,51 @@
     });
   }
 
+  // Region pages: the cards in the page, in its own order, then the rest of
+  // the region from spaces.json. Null when the file does not know the region.
+  var JSON_TRIED = false, MORE = false;
+  function regionCards(rows) {
+    var by = {}, mine = rows.filter(function (r) { return r && r.s && r.g === LOC && (by[r.s] = r); });
+    if (!mine.length) return null;
+    var seen = {}, cards = readCards(document, 0, seen);
+    cards.forEach(function (c) { if (by[c.slug] && by[c.slug].ln) c.area = by[c.slug].ln; });
+    var rest = mine.filter(function (r) { return !seen[r.s]; });
+    rest.sort(function (a, b) {
+      return ((b.r || 0) * Math.log(1 + (b.v || 0))) - ((a.r || 0) * Math.log(1 + (a.v || 0))) || (a.n < b.n ? -1 : 1);
+    });
+    MORE = rest.length > 0;
+    return cards.concat(rest.map(function (r, i) {
+      var feat = {};
+      (r.k || '').split('').forEach(function (c) { if (LETTER[c]) feat[LETTER[c]] = 1; });
+      if (r.q === 1) feat['pass required'] = 1;
+      feat[r.t === 'f' ? 'cafe' : 'coworking space'] = 1;
+      return { slug: r.s, name: r.n, cafe: r.t === 'f', feat: feat, idx: 1000 + i, area: r.ln || '',
+        img: '', srcset: '', wifi: r.w || 0, rating: r.r || 0, reviews: r.v || 0, premium: r.m === 1 };
+    }));
+  }
+  // Their photos, and any space the file does not have yet, come from the
+  // region's further list pages once the page itself has loaded.
+  function readMore() {
+    if (!MORE) return;
+    MORE = false;
+    function go() {
+      readAll(function (all) {
+        var added = 0;
+        all.forEach(function (c) {
+          var o = BY[c.slug];
+          if (!o) { BY[c.slug] = c; CARDS.push(c); added++; return; }
+          if (o.img || !c.img) return;
+          o.img = c.img; o.srcset = c.srcset; PHOTO[c.slug] = c.img;
+          [].forEach.call(root.querySelectorAll('.nwl-noph[data-ph="' + c.slug + '"]'), getPhoto);
+        });
+        if (added) { countAreas(); render(); }
+      });
+    }
+    // After the map and the photos on screen have had their turn.
+    if (document.readyState === 'complete') setTimeout(go, 3000);
+    else window.addEventListener('load', function () { setTimeout(go, 3000); });
+  }
+
   // The list block of an area page whose list is empty: the sibling of
   // the chips row that holds Webflow's "no items" box. Null otherwise.
   function emptyBlock() {
@@ -405,6 +461,15 @@
         DATA[r.s] = r;
         if (typeof r.a === 'number' && typeof r.o === 'number') ROWS.push(r);
       });
+      apply(rows);
+      if (hasPins()) { root.classList.remove('nwl-nomap'); fabSync(); wantMap(); prevWant(); }
+      loadHomes(j);
+    }).catch(function () {});
+  }
+  // What the rows add to the drawn page: held cards, prices, hours and
+  // the filters that need them. With the page's own small file this runs
+  // before the page is shown, so nothing moves afterwards.
+  function apply(rows) {
       HRS = {};
       var had = CARDS.length;
       HELD.forEach(function (c) {
@@ -424,9 +489,6 @@
       var at = root.querySelector('.nwl-at');
       if (at) at.hidden = !rows.some(function (r) { return r.h; });
       render();
-      if (hasPins()) { root.classList.remove('nwl-nomap'); fabSync(); wantMap(); prevWant(); }
-      loadHomes(j);
-    }).catch(function () {});
   }
   function hasPins() { return CARDS.some(function (c) { return pos(c); }); }
   function pos(c) { var r = DATA && DATA[c.slug]; return r && typeof r.a === 'number' && typeof r.o === 'number' ? [r.a, r.o] : null; }
@@ -2388,12 +2450,28 @@
     batch(+m[2]);
   }
   function start() {
+    if (!SEED_TRIED) {
+      SEED_TRIED = true;
+      placeJson().then(function (rows) {
+        SEED = rows;
+        if (rows) {
+          DATA = {}; ROWS = [];
+          rows.forEach(function (r) {
+            if (!r || !r.s || DATA[r.s]) return;
+            DATA[r.s] = r;
+            if (typeof r.a === 'number' && typeof r.o === 'number') ROWS.push(r);
+          });
+        }
+        start();
+      });
+      return;
+    }
     if (COUNTRY && !PRE) {
       // Country name for "Back to ..." and the empty-list line: from the
       // heading ("... in Indonesia"), else from the address.
       var h1 = document.querySelector('h1'), hm = h1 && /\bin\s+([^,:|]+)\s*$/i.exec(clean(h1.textContent));
       placeName = hm ? hm[1] : LOC.charAt(0).toUpperCase() + LOC.slice(1).replace(/-/g, ' ');
-      spacesJson().then(function (j) {
+      (SEED ? Promise.resolve({ spaces: SEED }) : spacesJson()).then(function (j) {
         PRE = countryCards((j && j.spaces) || []);
         if (!PRE.length) { show(); return; }
         start();
@@ -2401,6 +2479,18 @@
       return;
     }
     if (REGION && !PRE) {
+      // A file from the build holds every space of the region, so the page is
+      // drawn from the cards already here and its own small file. Before (to 28
+      // Dec 2026) every further list page was read first, eight pages of
+      // 0.8 MB for Bali, and the old layout showed meanwhile.
+      if (!JSON_TRIED && document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]')) {
+        JSON_TRIED = true;
+        (SEED ? Promise.resolve({ spaces: SEED }) : spacesJson()).then(function (j) {
+          PRE = regionCards((j && j.spaces) || []);
+          start();
+        }).catch(function () { PRE = null; start(); });
+        return;
+      }
       // A city with no space listed: places to go instead.
       if (!document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') && document.querySelector('.global_padding_coworking > .container-14')) { emptyPlace(); return; }
       try { readAll(function (cards) { PRE = cards; start(); }); }
@@ -2419,10 +2509,18 @@
       return;
     }
     try {
+      if (window.__nwCrumbRun) window.__nwCrumbRun();
       var drawn = build();
+      if (drawn && SEED) {
+        apply(SEED);
+        // The map keeps its place from the start, so the cards do not go
+        // from four in a row to two.
+        if (hasPins()) { root.classList.remove('nwl-nomap'); fabSync(); wantMap(); prevWant(); }
+      }
       show();
       if (!drawn) return;
       loadData();
+      readMore();
       track('location_preview_view', { spaces: CARDS.length, areas: AREAS.length, phone: !wide(), empty_area: !!NEAR });
     } catch (e) {
       off();
@@ -2437,10 +2535,14 @@
       // Country pages draw from the spaces file and their cards carry
       // another class, so they need not wait.
       // An area with no space has nothing to wait for either.
-      if (COUNTRY || document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') || emptyBlock() || tries++ > 40) start();
+      if (COUNTRY || document.querySelector('.w-dyn-item a.card-wrapper[href*="/coworking/"]') || emptyBlock() || (REGION && document.querySelector('.global_padding_coworking > .container-14')) || tries++ > 40) start();
       else setTimeout(wait, 100);
     })();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
-  else ready();
+  // As soon as the footer is in, everything above it is: no need to wait for
+  // the scripts at the foot of the page, which take a second or more.
+  (function parsed() {
+    if (document.readyState !== 'loading' || document.querySelector('.footer1_component')) ready();
+    else setTimeout(parsed, 40);
+  })();
 })();
