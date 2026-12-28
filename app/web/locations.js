@@ -460,6 +460,15 @@
         DATA[r.s] = r;
         if (typeof r.a === 'number' && typeof r.o === 'number') ROWS.push(r);
       });
+      apply(rows);
+      if (hasPins()) { root.classList.remove('nwl-nomap'); fabSync(); wantMap(); prevWant(); }
+      loadHomes(j);
+    }).catch(function () {});
+  }
+  // What the rows add to the drawn page: held cards, prices, hours and
+  // the filters that need them. With the page's own small file this runs
+  // before the page is shown, so nothing moves afterwards.
+  function apply(rows) {
       HRS = {};
       var had = CARDS.length;
       HELD.forEach(function (c) {
@@ -479,9 +488,6 @@
       var at = root.querySelector('.nwl-at');
       if (at) at.hidden = !rows.some(function (r) { return r.h; });
       render();
-      if (hasPins()) { root.classList.remove('nwl-nomap'); fabSync(); wantMap(); prevWant(); }
-      loadHomes(j);
-    }).catch(function () {});
   }
   function hasPins() { return CARDS.some(function (c) { return pos(c); }); }
   function pos(c) { var r = DATA && DATA[c.slug]; return r && typeof r.a === 'number' && typeof r.o === 'number' ? [r.a, r.o] : null; }
@@ -2504,6 +2510,7 @@
     try {
       if (window.__nwCrumbRun) window.__nwCrumbRun();
       var drawn = build();
+      if (drawn && SEED) apply(SEED);
       show();
       if (!drawn) return;
       loadData();
