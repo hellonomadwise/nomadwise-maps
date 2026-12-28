@@ -1,0 +1,425 @@
+[
+ {
+  "cand": "Petit Velan Coliving",
+  "name": "Coliving Petit Vélan",
+  "city": "Bourg-Saint-Pierre",
+  "area": "Valais",
+  "slug": "switzerland-bourg-saint-pierre-coliving-petit-velan",
+  "website": "https://coliving-petitvelan.ch/petit-velan",
+  "google": {
+   "id": "ChIJgwQWhoIyiUcReguUi-aunO8",
+   "lat": 45.950186,
+   "lng": 7.2078849,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rue du Bourg 26, 1946 Bourg-Saint-Pierre",
+  "source": "coliving-petitvelan.ch",
+  "rooms_url": "https://coliving-petitvelan.ch/petit-velan",
+  "min_stay": 7,
+  "stay_note": "The shortest stay is one week. You can come alone, or book as a group from 10 people.",
+  "bedrooms": 7,
+  "about": "A wooden mountain house in Bourg-Saint-Pierre, a small village in the Valais Alps, with seven rooms and up to 25 people. You can take a private double room or a bed in a shared room. The house has a coworking space with fast Wi-Fi, a shared kitchen, a lounge with a bar, a dining room, a terrace and a small sauna. Guests cook and eat together and go hiking from the village.",
+  "included": [
+   "Wi-Fi",
+   "Coworking space"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking space",
+   "Lounge with a bar",
+   "Dining room",
+   "Terrace",
+   "Small sauna"
+  ],
+  "price_note": "Prices are for the whole room, for one or two people, for 30 nights. A week in a private double is CHF 546. A bed in a shared room starts at about CHF 200 a week. Tourist tax is extra.",
+  "photos": [
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/flickr/72177720323754526/86989ab6767e8966.jpg",
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/flickr/72177720323754526/ea50a391f7fc7281.jpg",
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/2102e34b2e0db95f.jpg",
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/3231b33b3dffd002.jpg",
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/flickr/72177720323754526/a8a9ebc7b1c58bcc.jpg",
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/event-images/venues/421745c1-aca1-4a79-b176-eb6acba3076a/1760453356646-fmv9sd.jpg",
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/435371a48ae7ffbc.jpg",
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/f86b46983ee6daef.jpg",
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/a4af99bb9aefc98b.jpg",
+   "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/flickr/72177720323754526/60548c8ecd20e025.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "montblanc",
+    "name": "Double Mont Blanc with its own shower",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/f86b46983ee6daef.jpg",
+     "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/4fed20632e44744a.jpg",
+     "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/flickr/72177720323754526/ea50a391f7fc7281.jpg"
+    ],
+    "price": 2340,
+    "per": "month",
+    "cur": "CHF",
+    "size": 12,
+    "sleeps": 2
+   },
+   {
+    "ref": "combin",
+    "name": "Double Grand Combin with its own shower",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 2340,
+    "per": "month",
+    "cur": "CHF",
+    "sleeps": 2
+   },
+   {
+    "ref": "napoleon",
+    "name": "Double Napoleon",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/435371a48ae7ffbc.jpg",
+     "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/538102cb8181f313.jpg"
+    ],
+    "price": 2340,
+    "per": "month",
+    "cur": "CHF",
+    "size": 18,
+    "sleeps": 2
+   },
+   {
+    "ref": "shared",
+    "name": "Bed in a shared room",
+    "dorm": true,
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/919fa8b17e73c720.jpg",
+     "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/6a8c60c4c9d7a2d0.jpg",
+     "https://agabxkqmhuzkvorxopkw.supabase.co/storage/v1/object/public/media-library/web-import/petit-velan/cce65c7e185dd0e8.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "CHF"
+   }
+  ],
+  "yes": {
+   "own_room": "Private doubles, and beds in shared rooms",
+   "monthly": "30-night prices on its own site",
+   "open": "Taking bookings",
+   "bills": "Tourist tax extra, stated",
+   "shared": "Kitchen, lounge, bar, dining room",
+   "work": "Coworking space",
+   "prices": "Published for each room",
+   "reviews": "Google 4.6 from 49",
+   "reviews_top": "4.6 from 49",
+   "coliving": "Calls itself a coliving; shared dinners and hikes",
+   "coworking": "Coworking space in the house",
+   "wifi": "Fast Wi-Fi",
+   "community": "Shared dinners and hikes"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.6 from 49. Prices are per room, not per person.",
+  "by": "jonathan-chat-28dec-b"
+ },
+ {
+  "cand": "Coconut Office",
+  "name": "Coconut Office",
+  "city": "Jacó",
+  "area": "Playa Hermosa",
+  "slug": "costa-rica-jaco-coconut-office",
+  "website": "https://coconutoffice.com/",
+  "google": {
+   "id": "ChIJ5cov74-_oY8Ra1Kz4tC143c",
+   "lat": 9.577768,
+   "lng": -84.5968683,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle Hermosa, Playa Hermosa, Garabito",
+  "source": "coconutoffice.com",
+  "rooms_url": "https://coconutoffice.com/apartments.php",
+  "min_stay": null,
+  "stay_note": "You can stay for a short while, or make it your base for a month or more.",
+  "bedrooms": null,
+  "about": "Apartments around a pool in Playa Hermosa, a surf beach just south of Jacó, with their own coworking space. Each apartment has its own kitchen, bathroom, living room and terrace, so there is no shared kitchen. The coworking space has desks, office chairs and wide green views, fibre internet with a second provider as back-up, and a generator. There is also a yoga deck and an outdoor gym. Adults only.",
+  "included": [
+   "Wi-Fi",
+   "Coworking space",
+   "Towels",
+   "Pool",
+   "Outdoor gym"
+  ],
+  "shared": [
+   "Coworking space",
+   "Pool",
+   "Yoga deck",
+   "Outdoor gym",
+   "Garden"
+  ],
+  "price_note": "The site shows one-bedroom apartments from $42 and two-bedroom apartments from $76, without saying what period that covers. Ask for a price for your stay.",
+  "photos": [
+   "https://www.coconutoffice.com/images/foto/Pool02.jpg",
+   "https://www.coconutoffice.com/images/foto/SurfOffice06.jpg",
+   "https://www.coconutoffice.com/images/foto/lacurva/LaCurvaOverview01.jpg",
+   "https://www.coconutoffice.com/images/foto/lacurva/LaCurvaBedroom01.jpg",
+   "https://www.coconutoffice.com/images/foto/elalmendro/ElAlmendroTerrace01.jpg",
+   "https://www.coconutoffice.com/images/foto/Yogadeck02.jpg",
+   "https://www.coconutoffice.com/images/foto/SurfOffice05.jpg",
+   "https://www.coconutoffice.com/images/foto/tulin/TulinLiving01.jpg",
+   "https://www.coconutoffice.com/images/foto/rocaloca/RocaLocaBedroom01.jpg",
+   "https://www.coconutoffice.com/images/foto/tulin/TulinBedroom01.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "almendro",
+    "name": "El Almendro, one-bedroom apartment with kitchen and terrace",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.coconutoffice.com/images/foto/elalmendro/ElAlmendroOverview01.jpg",
+     "https://www.coconutoffice.com/images/foto/elalmendro/ElAlmendroBedroom01.jpg",
+     "https://www.coconutoffice.com/images/foto/elalmendro/ElAlmendroKitchen01.jpg",
+     "https://www.coconutoffice.com/images/foto/elalmendro/ElAlmendroTerrace01.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "USD",
+    "size": 35,
+    "sleeps": 2
+   },
+   {
+    "ref": "curva",
+    "name": "La Curva, one-bedroom apartment with kitchen and terrace",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.coconutoffice.com/images/foto/lacurva/LaCurvaOverview01.jpg",
+     "https://www.coconutoffice.com/images/foto/lacurva/LaCurvaBedroom01.jpg",
+     "https://www.coconutoffice.com/images/foto/lacurva/LaCurvaKitchen01.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "USD",
+    "size": 35,
+    "sleeps": 2
+   },
+   {
+    "ref": "rocaloca",
+    "name": "Roca Loca, two-bedroom apartment with kitchen and balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.coconutoffice.com/images/foto/rocaloca/RocaLocaOverview01.jpg",
+     "https://www.coconutoffice.com/images/foto/rocaloca/RocaLocaBedroom01.jpg",
+     "https://www.coconutoffice.com/images/foto/rocaloca/RocaLocaLiving01.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "USD",
+    "size": 74,
+    "sleeps": 4
+   },
+   {
+    "ref": "tulin",
+    "name": "Tulin, two-bedroom apartment with kitchen and balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.coconutoffice.com/images/foto/tulin/TulinLiving01.jpg",
+     "https://www.coconutoffice.com/images/foto/tulin/TulinBedroom01.jpg",
+     "https://www.coconutoffice.com/images/foto/tulin/TulinView01.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "USD",
+    "size": 74,
+    "sleeps": 4
+   }
+  ],
+  "yes": {
+   "own_room": "Four private apartments",
+   "monthly": "Guests stay for a month and more",
+   "open": "Taking bookings",
+   "shared": "Coworking space, pool and yoga deck; own kitchen in each apartment",
+   "work": "Coworking space with office chairs",
+   "prices": "From-prices shown without a period, so on request",
+   "reviews": "Google 5.0 from 16",
+   "coliving": "Calls itself coworking and coliving",
+   "coworking": "Own coworking space",
+   "wifi": "Fibre with a second provider",
+   "community": "Small house; hosts and guests eat and surf together",
+   "bathrooms": "Own bathroom in every apartment",
+   "bathrooms_top": "Every apartment"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 5.0 from 16. No shared kitchen: each apartment has its own.",
+  "by": "jonathan-chat-28dec-b"
+ },
+ {
+  "cand": "Amigo House",
+  "name": "AMIGO HOUSE",
+  "city": "Zushi",
+  "area": "Shinjuku",
+  "slug": "japan-zushi-amigo-house",
+  "website": "https://amigo-house.com/en/colive/",
+  "google": {
+   "id": "ChIJwzv84z9HGGARwbzmiiZcnUY",
+   "lat": 35.2955665,
+   "lng": 139.5710696,
+   "status": "OPERATIONAL"
+  },
+  "address": "3-2-40 Shinjuku, Zushi, Kanagawa 249-0007",
+  "source": "amigo-house.com",
+  "rooms_url": "https://amigo-house.com/en/colive/",
+  "min_stay": null,
+  "stay_note": "Coliving rooms are let by the month, with two months of notice to leave. For a few nights, the same house has guest rooms.",
+  "bedrooms": 4,
+  "about": "A renovated wooden house in Zushi, a seaside town in Kanagawa, a short walk from the station and the beach. The coliving side has four private rooms of about 10 square metres. Residents share a kitchen, dining room and living room, and can use the coworking space day and night. The house also has guest rooms for short stays, an open kitchen with a long counter, a farm project, and regular meals and workshops, so you meet travellers and locals.",
+  "included": [
+   "Wi-Fi",
+   "Workspace, day and night",
+   "Weekly cleaning",
+   "Filtered drinking water",
+   "Bicycle",
+   "Washing machine and dryer"
+  ],
+  "shared": [
+   "Kitchen",
+   "Dining room",
+   "Living room",
+   "Coworking space",
+   "Bathrooms",
+   "Washing machine and dryer"
+  ],
+  "price_note": "The price is the Digital Nomad Package for one private room for a month, with tax included. It can change with the season. The room photos on the site were taken before furniture went in; rooms come with a single or twin bed.",
+  "photos": [
+   "https://amigo-house.com/wp/wp-content/themes/amigohouse2024/images/work_pic_6.jpg",
+   "https://amigo-house.com/wp/wp-content/themes/amigohouse2024/images/stay_cowork.jpg",
+   "https://amigo-house.com/wp/wp-content/themes/amigohouse2024/images/index_colive_pic_1.jpg",
+   "https://amigo-house.com/wp/wp-content/themes/amigohouse2024/images/work_pic_5.jpg",
+   "https://amigo-house.com/wp/wp-content/themes/amigohouse2024/images/stay_lounge.jpg",
+   "https://amigo-house.com/wp/wp-content/uploads/2023/06/2306_sharehouse-3-1024x575.jpg",
+   "https://amigo-house.com/wp/wp-content/themes/amigohouse2024/images/colive_pic_3.jpg",
+   "https://amigo-house.com/wp/wp-content/themes/amigohouse2024/images/work_pic_2.jpg",
+   "https://amigo-house.com/wp/wp-content/uploads/2023/06/2306_sharehouse-7-1024x575.jpg",
+   "https://amigo-house.com/wp/wp-content/uploads/2023/06/IMG_0318-768x1024.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "nomad",
+    "name": "Private room with a single or twin bed",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://amigo-house.com/wp/wp-content/uploads/2023/06/2306_sharehouse-7-1024x575.jpg",
+     "https://amigo-house.com/wp/wp-content/uploads/2023/06/2306_sharehouseroom-1-1024x575.jpg",
+     "https://amigo-house.com/wp/wp-content/uploads/2023/06/2306_sharehouse-5-1024x575.jpg"
+    ],
+    "price": 143000,
+    "per": "month",
+    "cur": "JPY",
+    "size": 10
+   }
+  ],
+  "yes": {
+   "own_room": "Four private rooms",
+   "monthly": "Monthly package",
+   "open": "Taking bookings",
+   "bills": "Wi-Fi, cleaning and tax included",
+   "shared": "Kitchen, dining and living room",
+   "work": "24-hour workspace",
+   "prices": "JPY 143,000 a month, published",
+   "reviews": "Google 4.6 from 60",
+   "reviews_top": "4.6 from 60",
+   "coliving": "Coliving page with a Digital Nomad Package",
+   "coworking": "Coworking space with day passes",
+   "wifi": "Included",
+   "community": "Shared meals, workshops, farm"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.6 from 60. Room photos show rooms before furniture.",
+  "by": "jonathan-chat-28dec-b"
+ },
+ {
+  "cand": "Nomad's Ville (Mirante de Pipa)",
+  "name": "Nomad's Ville at Mirante de Pipa",
+  "city": "Praia da Pipa",
+  "area": "Tibau do Sul",
+  "slug": "brazil-praia-da-pipa-nomads-ville",
+  "website": "https://mirantedepipa.com.br/en/casas-e-chales-en/",
+  "google": {
+   "id": "ChIJ89Qe7OaPsgcROn2CUHvqqu8",
+   "lat": -6.2294864,
+   "lng": -35.0462105,
+   "status": "OPERATIONAL"
+  },
+  "address": "Praia da Pipa, Tibau do Sul, Rio Grande do Norte",
+  "source": "mirantedepipa.com.br",
+  "rooms_url": "https://mirantedepipa.com.br/en/casas-e-chales-en/",
+  "min_stay": null,
+  "stay_note": "You can stay for a few nights, or rent by the month for up to three months. There is no check-in or check-out on Sundays.",
+  "bedrooms": null,
+  "about": "Chalets among the trees on a hill above Praia da Pipa, with a coworking room, a shared kitchen and a sunset bar on the same grounds. The chalets for two have a kitchenette, a queen-size bed, a work table and a hammock. The family chalets have two bedrooms and their own kitchen. The bar has live music, so it is lively in the evening. It suits couples, families and friends who want their own place with people around.",
+  "included": [
+   "Wi-Fi",
+   "Coworking space",
+   "Parking"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking space",
+   "Sunset bar with live music"
+  ],
+  "price_note": "Prices depend on the dates and the chalet, so ask for a price for your stay. Monthly stays are possible for up to three months.",
+  "photos": [
+   "https://mirantedepipa.com.br/wp-content/uploads/2023/09/IMG_9576-scaled.webp",
+   "https://mirantedepipa.com.br/wp-content/uploads/IMG_1761-2-1536x2048.jpg",
+   "https://mirantedepipa.com.br/wp-content/uploads/2025/04/DSC02645-1-scaled.jpg",
+   "https://mirantedepipa.com.br/wp-content/uploads/2023/07/Copia-de-IMG_0369-scaled.webp",
+   "https://mirantedepipa.com.br/wp-content/uploads/2023/10/1696073476994-1536x1152.webp",
+   "https://mirantedepipa.com.br/wp-content/uploads/2022/11/beija-flor.jpeg",
+   "https://mirantedepipa.com.br/wp-content/uploads/2023/07/Copia-de-image_50398465-scaled.webp",
+   "https://mirantedepipa.com.br/wp-content/uploads/2023/09/1692201829300-2-scaled.webp",
+   "https://mirantedepipa.com.br/wp-content/uploads/2023/07/IMG_1264-scaled.webp",
+   "https://mirantedepipa.com.br/wp-content/uploads/2023/07/Copia-de-IMG_0382-scaled.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "cajueiro",
+    "name": "Cajueiro chalet for two, with kitchenette and work table",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://mirantedepipa.com.br/wp-content/uploads/2025/04/DSC02639-1-scaled.jpg",
+     "https://mirantedepipa.com.br/wp-content/uploads/2025/04/DSC02645-1-scaled.jpg",
+     "https://mirantedepipa.com.br/wp-content/uploads/2025/04/DSC02637-1-scaled.jpg",
+     "https://mirantedepipa.com.br/wp-content/uploads/2025/04/DSC02664-1-scaled.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "BRL",
+    "size": 47,
+    "sleeps": 2
+   },
+   {
+    "ref": "estrelas",
+    "name": "Family chalet with two bedrooms and its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://mirantedepipa.com.br/wp-content/uploads/2022/11/estrelas.jpg",
+     "https://mirantedepipa.com.br/wp-content/uploads/2023/07/Copia-de-IMG_0382-scaled.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "BRL",
+    "size": 50,
+    "sleeps": 5
+   }
+  ],
+  "yes": {
+   "own_room": "Private chalets",
+   "monthly": "Monthly rental up to three months",
+   "open": "Taking bookings",
+   "shared": "Shared kitchen, coworking room and bar",
+   "work": "Coworking room, and a work table in the chalets for two",
+   "prices": "On request",
+   "reviews": "Google 4.7 from 747",
+   "reviews_top": "4.7 from 747",
+   "coliving": "Nomad's Ville, its offer for remote workers",
+   "coworking": "Coworking room on the grounds",
+   "wifi": "Included",
+   "community": "Sunset bar with live music",
+   "bathrooms": "Own bathroom in every chalet",
+   "bathrooms_top": "Every chalet"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.7 from 747 (the whole place, with its bar). Houses left out: they do not include coworking.",
+  "by": "jonathan-chat-28dec-b"
+ }
+]
