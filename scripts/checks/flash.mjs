@@ -5,7 +5,7 @@ const J=await (await fetch('https://nomadmaps.io/prices.js')).text(), key=/KEY =
 const f=n=>fs.readFileSync(n,'utf8').replace(/'__NW_SUPABASE_URL__'/g,"'https://xclqfbuwrijpwtgbvrim.supabase.co'").replace(/'__NW_SUPABASE_KEY__'/g,"'"+key+"'");
 const ALL=(await (await fetch('https://nomadmaps.io/data/spaces.json')).json()).spaces;
 const NET = { fast:[20,2.5e6,1], home:[60,7e5,1.5], slow:[120,3e5,3] };
-const PICS=process.env.WIDTHS==='pics', NETS=['home'];
+const PICS=process.env.WIDTHS==='pics', NETS=process.env.ONLY.includes('slow')?['slow']:['home'];
 for (const mode of (process.env.WIDTHS==='pics'?['new']:process.env.WIDTHS==='live'?['live','js']:['js','new'])) for (const net of NETS) for (const w of [1440,390]) for (const u of process.env.ONLY.split(',')) {
   const c = await b.newContext({viewport:{width:w,height:w<700?800:900}}), p = await c.newPage(); const s = await c.newCDPSession(p);
   await p.route(/posthog|google-analytics|googletagmanager|page_hit/, r=>r.abort());
