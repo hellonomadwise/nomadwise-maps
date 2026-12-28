@@ -479,6 +479,15 @@
         c.feat[c.cafe ? 'cafe' : 'coworking space'] = 1;
         BY[c.slug] = c; CARDS.push(c);
       });
+      // An older script on the page takes the last two cards out of the
+      // list when it gets there first (seen 28 Dec 2026): put back from
+      // the file, with their photos read from their own pages.
+      if (!REGION && !COUNTRY && !GROUP && !NEAR && had) rows.forEach(function (r, i) {
+        if (!r || !r.s || r.l !== LOC || BY[r.s]) return;
+        var c = outCard(r); delete OUT[r.s];
+        c.out = false; c.idx = 1000 + i; c.area = r.ln || '';
+        BY[c.slug] = c; CARDS.push(c);
+      });
       if (CARDS.length !== had) countAreas();
       ASLUG = {};
       CARDS.forEach(function (c) {
