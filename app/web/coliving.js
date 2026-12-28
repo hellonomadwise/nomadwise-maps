@@ -45,6 +45,7 @@ window.__nwColiving = function (raw, A) {
 
   // Nomadwise Premium (Jonathan, 28 Dec 2026): badges, a website button, an
   // offer and direct links, with no partner banners and no other places.
+  var SHOW = /[?&]show=sent(&|$)/.test(location.search || '');
   var PM = !!c.premium, OF = c.offer && c.offer.title ? c.offer : null;
   A.styles();
   var st = D.createElement('style');
@@ -78,6 +79,12 @@ window.__nwColiving = function (raw, A) {
     '.nwc-of{margin:0;padding:12px 14px;border-radius:8px;background:#EEF4F5;font-size:14px;line-height:1.5;color:#2C2C2C}.nwc-of small{display:block;font-size:12.5px;color:#5B636E}.nwc-of b{display:block}' +
     '.nwc-key a.nwc-web{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;margin:0;border:2px solid #054a58;border-radius:8px;background:#fff;color:#054a58;font:500 16px/1.2 Roboto,sans-serif;text-decoration:none}.nwc-key a.nwc-web:hover{background:#EEF4F5}' +
     '.nwc-so{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin:-6px 0}.nwc-so a{padding:10px 0;font-size:14.5px;font-weight:500;color:#2C2C2C;text-decoration:none}.nwc-so a:hover{color:#FF444F}.nwc-key .nwc-dn{margin:0;font-size:12.5px;line-height:1.5;color:#5B636E}' +
+    '.nwc-al{margin:18px 0 0;padding:18px 0 0;border-top:1px solid #E3E5E8}.nwc-al h3{margin:0 0 12px;font:700 17px/1.35 Roboto,sans-serif}.nwc-als{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nwc-als.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.nwc-als.n1{grid-template-columns:minmax(0,340px)}' +
+    '.nwc-alc{position:relative;display:block;margin:0;padding:0;border:1px solid #C9CED4;border-radius:8px;overflow:hidden;background:#fff;text-align:left;font:400 13.5px/1.45 Roboto,sans-serif;color:#5B636E;cursor:pointer}.nwc-alc:hover{border-color:#9AA1A9}.nwc-alc[aria-checked=true]{border-color:#FF444F;box-shadow:inset 0 0 0 1px #FF444F}.nwc-alc:disabled{cursor:default}' +
+    '.nwc-alp{display:block;height:130px;background:#EEF0F2 center/cover no-repeat}.nwc-alt{display:block;padding:10px 12px 12px}.nwc-alt b{display:block;font-size:15px;line-height:1.3;color:#2C2C2C}.nwc-alt span{display:block}.nwc-alt .pr{margin-top:4px;font-size:15px;font-weight:700;color:#2C2C2C}.nwc-alt .st{margin-top:4px;font-weight:500;color:#2C2C2C}.nwc-alt .st.bad{color:#C62832}' +
+    '.nwc-alb{position:absolute;top:10px;left:10px;width:26px;height:26px;border:1.5px solid #9AA1A9;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff}.nwc-alb svg{width:17px;height:17px;opacity:0}.nwc-alc[aria-checked=true] .nwc-alb{background:#FF444F;border-color:#FF444F}.nwc-alc[aria-checked=true] .nwc-alb svg{opacity:1}' +
+    '.nwc-alf{display:flex;align-items:center;gap:8px;margin:16px 0 0}.nwc-d .nwc-alf .nwv2-go{flex:1 1 auto;width:auto}.nwc-aln{min-height:48px;padding:8px 16px;border:0;border-radius:8px;background:none;color:#2C2C2C;font:500 15px/1.2 Roboto,sans-serif;cursor:pointer}.nwc-aln:hover{color:#FF444F}' +
+    '@media (max-width:599px){.nwc-als,.nwc-als.n1,.nwc-als.n2{grid-template-columns:1fr}.nwc-alc{display:flex;align-items:stretch}.nwc-alp{flex:0 0 112px;align-self:stretch;height:auto;min-height:112px}.nwc-alt{min-width:0;flex:1 1 auto}.nwc-alf{position:sticky;bottom:-20px;margin:16px -16px -20px;padding:12px 16px;background:#fff;border-top:1px solid #E3E5E8}}' +
     '.nwc-own [data-cl=photos]>img,.nwc-own [data-cl=site]{display:none!important}';
   D.head.appendChild(st);
   D.body.classList.add('nwc-page', 'nwv2'); if (OWN) D.body.classList.add('nwc-own');
@@ -239,6 +246,7 @@ window.__nwColiving = function (raw, A) {
     o.addEventListener('mousedown', function (e) { if (e.target === o) shut(); }); q('.nwc-c', o).addEventListener('click', shut);
     var say = function (t, x) { err.textContent = t; err.hidden = !t; if (x) x.focus(); };
     var done = function (t, p) { busy = false; q('h2', o).textContent = t; q('.nwc-d>p', o).textContent = p; f.remove(); q('.nwc-c', o).focus(); };
+    if (SHOW) { SHOW = false; S.name = 'Test'; S.email = 'you@example.com'; done('Request sent', 'This is a preview. Nothing is sent from this screen.'); also(o, shut, null, new Date(Date.now() + 45 * 864e5).toISOString().slice(0, 10), '1 to 3 months', '', true); return; }
     f.addEventListener('submit', function (e) {
       e.preventDefault(); if (busy) return; say('');
       S.name = el.n.value.trim(); S.email = el.e.value.trim(); S.news = false;
@@ -250,6 +258,7 @@ window.__nwColiving = function (raw, A) {
       var r = R[el.r.value], form = D.getElementById('wf-form-Research-Form'), box = form && form.closest('.w-form'), sorry = 'Sorry, that did not send. Please email spaces@nomadwise.io.';
       if (!box) return say(sorry);
       var lf = OWN && form.querySelector('[name="Listing"]'); if (lf) lf.value = name;
+      asked(A.slug); var want = { r: r, d: el.d.value, l: el.l.value, m: el.m.value.trim() };
       A.fillForm(form, window, ['Asking about: ' + (r ? r.name + (r.price == null ? '' : ' (' + cash(r) + pm(r) + ')') : 'Any room'), 'Starting: ' + day(el.d.value), 'Staying: ' + el.l.value].concat(el.m.value.trim() ? ['', el.m.value.trim()] : [], ['', '(Sent from the room list on the page.)']).join('\n'));
       var ef = OWN && form.querySelector('input[type="email"]'); if (ef) ef.value = S.email;
       if (form.checkValidity && !form.checkValidity()) return say('Please check your name and email address.', el.e);
@@ -258,10 +267,86 @@ window.__nwColiving = function (raw, A) {
       busy = true; q('.nwv2-go', f).textContent = 'Sending';
       try { form.requestSubmit(form.querySelector('[type="submit"]') || undefined); } catch (x) { busy = false; return say(sorry); }
       (function wait() {
-        if (on(ok)) { A.track('coliving_request_sent', { slug: A.slug, room: r ? r.name : 'any', stay: el.l.value }); return done('Request sent', 'Thank you. We pass it on to ' + name + ', and they reply to you at ' + S.email + '. You will have a confirmation from us by email in a few minutes, and we check later that they have replied.'); }
+        if (on(ok)) { A.track('coliving_request_sent', { slug: A.slug, room: r ? r.name : 'any', stay: el.l.value }); return done('Request sent', 'Thank you. We pass it on to ' + name + ', and they reply to you at ' + S.email + '. You will have a confirmation from us by email in a few minutes, and we check later that they have replied.'), also(o, shut, want.r, want.d, want.l, want.m, false); }
         if (on(bad) || Date.now() - t0 > 60000) { busy = false; q('.nwv2-go', f).textContent = 'Send request'; return say(sorry); }
         setTimeout(wait, 300);
       })();
     });
   }
+
+  // ------- "Want to also send your request to these homes?" (28 Dec 2026)
+  // Up to three homes in the same place, close in price, with a room free on
+  // the guest's date (coliving_similar, migration 465). Nothing is ticked to
+  // start with. Each one goes through that home's own page, so it is filed,
+  // passed on and given its own reference like any other request, and no home
+  // is told that others were asked. A Premium home's page offers none.
+  function asked(s) {
+    var l = []; try { l = JSON.parse(sessionStorage.getItem('nwc_asked') || '[]'); } catch (e) {}
+    if (s && l.indexOf(s) < 0) { l.push(s); try { sessionStorage.setItem('nwc_asked', JSON.stringify(l)); } catch (e) {} }
+    return l;
+  }
+  function also(o, shut, r, start, stayFor, words, demo) {
+    if (PM || !A.api) return;
+    var room = r || (priced.length ? priced[0] : null), dorm = r ? !!r.dorm : !OWNR.length;
+    var max = { 'Less than a month': 31, '1 to 3 months': 92, '3 to 6 months': 183 }[stayFor] || null;
+    fetch(A.api + '/rest/v1/rpc/coliving_similar', { method: 'POST', headers: { apikey: A.key, Authorization: 'Bearer ' + A.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_slug: A.slug, p_start: start || null, p_max_days: max, p_price: room && room.price != null ? room.price : null, p_currency: room ? room.currency : null, p_per: room ? room.per : null, p_dorm: dorm }) })
+      .then(function (x) { return x.ok ? x.json() : []; }).then(function (l) {
+        var been = asked(), L = (Array.isArray(l) ? l : []).filter(function (h) { return h && h.s && h.n && been.indexOf(h.s) < 0; }).slice(0, 3);
+        if (!L.length || !D.body.contains(o)) return;
+        var on = {}, st = {}, did = 0, busy = false, box = D.createElement('div'); box.className = 'nwc-al'; q('.nwc-d', o).appendChild(box);
+        var text = ['Asking about: ' + (dorm ? 'A bed in a shared room' : r ? 'A private room' : 'Any room'), 'Starting: ' + day(start), 'Staying: ' + stayFor].concat(words ? ['', words] : [], ['', '(Sent from the room list on the page.)']).join('\n');
+        var draw = function (key) {
+          var n = L.filter(function (h) { return on[h.s]; }).length;
+          box.innerHTML = '<h3 id="nwc-alh" role="status">' + (did && !busy ? 'Sent to ' + did + ' more ' + (did === 1 ? 'home' : 'homes') + '. Each one replies to you by email.' : 'Want to also send your request to these homes?') + '</h3><div class="nwc-als n' + L.length + '" role="group" aria-labelledby="nwc-alh">' + L.map(function (h) {
+            var s = st[h.s], R1 = { price: h.p, currency: h.c, per: h.u };
+            return '<button type="button" class="nwc-alc" role="checkbox" data-s="' + esc(h.s) + '" aria-checked="' + !!(on[h.s] || s === 'sent') + '"' + (s || busy ? ' disabled' : '') + '><span class="nwc-alp"' + (h.ph ? ' style="background-image:url(&quot;' + esc(h.ph) + '&quot;)"' : '') + '></span><span class="nwc-alb" aria-hidden="true">' + IC.ok + '</span><span class="nwc-alt"><b>' + esc(h.n) + '</b>' +
+              '<span>' + esc([h.l && h.l !== c.city ? h.l : c.city, h.b ? h.b + ' bedrooms' : ''].filter(Boolean).join(', ')) + '</span>' + (h.r ? '<span>\u2605 ' + esc(String(h.r)) + (h.v ? ' (' + esc(String(h.v)) + ')' : '') + ' on Google</span>' : '') +
+              (h.f ? '<span>Free on your date</span>' : '') + '<span class="pr">' + (h.p == null ? 'Price on request' : (dorm ? 'Bed at ' : 'Room at ') + esc(cash(R1)) + pm(R1)) + '</span>' +
+              (s ? '<span class="st' + (s === 'fail' ? ' bad' : '') + '">' + (s === 'sent' ? 'Sent' : s === 'fail' ? 'Not sent. Open their page to ask them.' : 'Sending') + '</span>' : '') + '</span></button>';
+          }).join('') + '</div><div class="nwc-alf">' + (busy ? '<button type="button" class="nwv2-go" disabled>Sending</button>' : n ? '<button type="button" class="nwv2-go" data-go="1">Send to ' + n + (n === 1 ? ' home' : ' homes') + '</button><button type="button" class="nwc-aln">No thanks</button>' : '<button type="button" class="nwv2-go" data-done="1">Done</button>') + '</div>';
+          var k = key && q(key, box); if (k) k.focus();
+        };
+        box.addEventListener('click', function (e) {
+          var b = e.target.closest('button'), s = b && b.getAttribute('data-s'); if (!b || busy) return;
+          if (s) { on[s] = !on[s]; A.track('coliving_also_tick', { slug: A.slug, to: s, on: !!on[s] }); return draw('[data-s="' + s + '"]'); }
+          if (!b.hasAttribute('data-go')) return shut();
+          var todo = L.filter(function (h) { return on[h.s]; }), i = 0; busy = true;
+          if (!demo) A.track('coliving_also_pressed', { slug: A.slug, homes: todo.length });
+          (function next() {
+            if (i >= todo.length) { busy = false; return draw('[data-done]'); }
+            var h = todo[i++]; on[h.s] = false; st[h.s] = 'sending'; draw();
+            var end = function (ok) { st[h.s] = ok ? 'sent' : 'fail'; if (ok) { did++; if (!demo) asked(h.s); } if (!demo) A.track('coliving_also_sent', { slug: A.slug, to: h.s, ok: ok }); next(); };
+            if (demo) setTimeout(function () { end(true); }, 700); else sendOne(h, text, end);
+          })();
+        });
+        draw(); if (!demo) A.track('coliving_also_shown', { slug: A.slug, homes: L.length });
+      }).catch(function () {});
+  }
+  // One home: its own page, out of sight, its form filled and sent by
+  // Webflow's own handler. Never tried twice, so nothing is sent twice.
+  function sendOne(h, text, cb) {
+    var fr = D.createElement('iframe'), over = false, t0 = Date.now();
+    fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1; fr.title = '';
+    fr.style.cssText = 'position:absolute;left:-10000px;top:0;width:400px;height:600px;border:0;opacity:0;pointer-events:none';
+    fr.src = '/coliving/' + h.s; D.body.appendChild(fr);
+    // The page inside asks for the request to be filed a moment after sending.
+    var end = function (ok) { if (over) return; over = true; setTimeout(function () { try { fr.remove(); } catch (e) {} }, ok ? 5000 : 0); cb(ok); };
+    (function ready() {
+      var form = null, W = null;
+      try { var d = fr.contentDocument; W = fr.contentWindow; if (d && d.readyState === 'complete' && W && (W.Webflow || W.jQuery)) form = d.getElementById('wf-form-Research-Form'); } catch (e) { return end(false); }
+      if (!form) return Date.now() - t0 < 25000 ? setTimeout(ready, 300) : end(false);
+      var bx = form.closest('.w-form'), ok = bx && bx.querySelector('.w-form-done'), bad = bx && bx.querySelector('.w-form-fail'), lf = form.querySelector('[name="Listing"]');
+      if (!ok || !lf) return end(false);
+      try {
+        lf.value = h.n; A.fillForm(form, W, text); var ef = form.querySelector('input[type="email"]'); if (ef) ef.value = S.email;
+        if (form.checkValidity && !form.checkValidity()) return end(false);
+        form.requestSubmit(form.querySelector('[type="submit"]') || undefined);
+      } catch (e) { return end(false); }
+      var t1 = Date.now(), shown = function (x) { try { return x && W.getComputedStyle(x).display !== 'none'; } catch (e) { return false; } };
+      (function wait() { if (shown(ok)) return end(true); if (shown(bad) || Date.now() - t1 > 45000) return end(false); setTimeout(wait, 300); })();
+    })();
+  }
+  // ?show=sent opens the Request sent screen without sending anything.
+  if (SHOW) open('', null);
 };
