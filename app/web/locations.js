@@ -2510,7 +2510,12 @@
     try {
       if (window.__nwCrumbRun) window.__nwCrumbRun();
       var drawn = build();
-      if (drawn && SEED) apply(SEED);
+      if (drawn && SEED) {
+        apply(SEED);
+        // The map keeps its place from the start, so the cards do not go
+        // from four in a row to two.
+        if (hasPins()) { root.classList.remove('nwl-nomap'); fabSync(); wantMap(); prevWant(); }
+      }
       show();
       if (!drawn) return;
       loadData();
