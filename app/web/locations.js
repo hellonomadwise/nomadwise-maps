@@ -925,6 +925,8 @@
     if (COUNTRY) return;
     function set(l) {
       HOMES = (Array.isArray(l) ? l : []).filter(function (h) { return h && h.n && (REGION ? h.g : h.l) === LOC; });
+      // Premium homes first (Jonathan, 28 Dec 2026).
+      HOMES = HOMES.filter(function (h) { return h.pm; }).concat(HOMES.filter(function (h) { return !h.pm; }));
       if (HOMES.length) render(true);
     }
     if (HPREV) rpc('coliving_list', { p_preview: true }).then(set);
@@ -989,7 +991,7 @@
       homeKey = k;
       homeBox.setAttribute('aria-label', 'Coliving');
       homeBox.innerHTML = '<h2>Coliving' + (where ? ' in ' + esc(where) : '') + '</h2><p>Rent a room by the month, with places to work nearby.</p><div class="nwl-hrow">' +
-        l.map(function (h, i) { return '<a class="nwl-home' + (i > 3 && l.length > 5 ? ' nwl-hx' : '') + '" href="' + esc(homeHref(h)) + '" data-h="' + esc(h.k) + '" data-n="' + i + '"><div class="nwl-hph">' + homePic(h) + '</div>' + homeText(h) + '</a>'; }).join('') + '</div>' +
+        l.map(function (h, i) { return '<a class="nwl-home' + (i > 3 && l.length > 5 ? ' nwl-hx' : '') + (h.pm ? ' pm' : '') + '" href="' + esc(homeHref(h)) + '" data-h="' + esc(h.k) + '" data-n="' + i + '"><div class="nwl-hph">' + homePic(h) + (h.pm ? '<span class="nwl-hpt">Premium</span>' : '') + '</div>' + homeText(h) + '</a>'; }).join('') + '</div>' +
         (l[0].pg ? '<a class="nwl-hall" href="' + esc(l[0].pg) + '">See all coliving homes and prices</a>' // the place's own page (migration 437)
           : l.length > 5 ? '<button type="button" class="nwl-hall">Show all ' + l.length + ' coliving homes</button>' : '');
       homeBox.classList.remove('all');
@@ -1006,7 +1008,7 @@
       if (typeof h.a !== 'number' || typeof h.o !== 'number') return;
       var z = small ? 20 : 28;
       var m = L.marker([h.a, h.o], {
-        icon: L.divIcon({ className: 'nwl-hpin' + (small ? ' sm' : ''), html: ico(BED), iconSize: [z, z], iconAnchor: [z / 2, z / 2] }),
+        icon: L.divIcon({ className: 'nwl-hpin' + (small ? ' sm' : '') + (h.pm ? ' pm' : ''), html: ico(BED), iconSize: [z, z], iconAnchor: [z / 2, z / 2] }),
         title: small ? '' : h.n, interactive: !small, keyboard: false, zIndexOffset: 850
       });
       if (!small) m.on('click', function () {
@@ -1468,6 +1470,7 @@
     '.nwl-hf{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;line-height:1.35;color:#444B53}.nwl-hf .nwl-i{color:#FF444F}',
     '.nwl-hp{margin:4px 0 0;font-size:13px;line-height:1.4;color:#5B6470}.nwl-hp b{font-size:17px;font-weight:700;color:#2C2C2C}',
     '.nwl-hpin{display:flex!important;align-items:center;justify-content:center;background:#fff;border:2px solid #FF444F;border-radius:8px;color:#FF444F;box-shadow:0 1px 4px rgba(0,0,0,.35)}.nwl-hpin:hover{background:#FFF1F2}',
+    '.nwl-hpin.pm{background:#054a58;border-color:#fff;color:#fff}.nwl-hpin.pm:hover{background:#054a58}.nwl-home.pm{border-color:#054a58!important;box-shadow:inset 0 0 0 1px #054a58}.nwl-hph{position:relative}.nwl-hpt{position:absolute;left:8px;top:8px;padding:6px 9px;border-radius:8px;background:#054a58;color:#fff;font:500 12px/1 Roboto,system-ui,sans-serif}',
     '.nwl-hpin.sm .nwl-i{width:12px;height:12px}',
     '.nwl-hpop{display:block;width:264px;padding:10px 10px 12px;color:#2C2C2C!important;text-decoration:none;font-family:Roboto,system-ui,sans-serif}.nwl-hpop .nwl-hph{aspect-ratio:16/9}',
     '.nwl-hkey .nwl-i{color:#FF444F;width:14px;height:14px}',

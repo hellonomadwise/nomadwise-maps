@@ -35,13 +35,17 @@ window.__nwColiving = function (raw, A) {
       host.appendChild(m);
     });
     var cl = q('.claim-line-sidebar a'); if (cl) cl.href = 'https://nomadmaps.io/?claim=' + encodeURIComponent(A.slug) + '&from=' + encodeURIComponent(location.pathname);
-    var web = q('[data-cl=site]'), wh = web ? web.getAttribute('href') || '' : '';
+    // Every website link carries our tracking (c.site, migration 464).
+    var web = q('[data-cl=site]'), wh = c.site || (web ? web.getAttribute('href') || '' : '');
     if (side && /^https?:/i.test(wh)) {
       var pw = D.createElement('div'); pw.className = 'place_wrapper';
       pw.innerHTML = '<div class="modal-link-circles-container-5th"><a href="' + esc(wh) + '" rel="nofollow noopener"></a></div>'; side.appendChild(pw);
     }
   }
 
+  // Nomadwise Premium (Jonathan, 28 Dec 2026): badges, a website button, an
+  // offer and direct links, with no partner banners and no other places.
+  var PM = !!c.premium, OF = c.offer && c.offer.title ? c.offer : null;
   A.styles();
   var st = D.createElement('style');
   st.textContent = '.nwc{font-family:Roboto,sans-serif;color:#2C2C2C;margin:0 0 28px}.nwc h2{margin:0 0 12px;font:700 20px/1.3 Roboto,sans-serif}.nwc p{margin:0 0 10px;font-size:15px;line-height:1.6;color:#444B53}' +
@@ -70,6 +74,10 @@ window.__nwColiving = function (raw, A) {
     '.nwc-bar{display:none}@media (min-width:768px){#rooms.nwc{padding-top:28px}}@media (max-width:767px){.nwc h2{font-size:17px}.nwc ul.nwc-in{grid-template-columns:1fr}.nwc-t{border:0;border-radius:0;overflow:visible}.nwc-t .nwc-hd{display:none}.nwc-r{display:block;margin:0 0 12px;padding:16px;border:1px solid #E3E5E8 !important;border-radius:8px}.nwc-r>div{padding:0;border:0 !important}.nwc-all .nwc-x{display:block}.nwc-x{display:none}' +
     '.nwc-pr{margin:12px 0 0;padding:12px 14px 4px !important;border-radius:8px 8px 0 0;background:#F7F8FA}.nwc-pr b{display:inline;font-size:22px}.nwc-gh{margin:0 0 12px;padding:0;border:0;background:none;font-size:16px}.nwc-r+.nwc-gh{margin-top:24px}.nwc-who{display:inline}.nwc-who:before{content:", "}.nwc-bt{padding:8px 14px 14px !important;border-radius:0 0 8px 8px;background:#F7F8FA}.nwc-f{grid-template-columns:1fr}.nwc-d{padding:20px 16px}' +
     '.nwc-bar{position:fixed;left:0;right:0;bottom:0;z-index:1001;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E3E5E8;font:400 13px/1.35 Roboto,sans-serif;color:#5B636E}.nwc-bar b{display:block;font-size:16px;color:#2C2C2C}.nwc-bar .nwv2-go{white-space:nowrap}body.nwc-page{padding-bottom:76px;--nw-chat-lift:66px}}' +
+    '.nwc-kind .nwc-pm{background:#054a58;color:#fff}.nwc-kind .nwc-vf{padding:6px 11px;border:1px solid #054a58;background:#fff;color:#054a58}.nwc-kind .nwc-vf svg{color:#054a58}' +
+    '.nwc-of{margin:0;padding:12px 14px;border-radius:8px;background:#EEF4F5;font-size:14px;line-height:1.5;color:#2C2C2C}.nwc-of small{display:block;font-size:12.5px;color:#5B636E}.nwc-of b{display:block}' +
+    '.nwc-key a.nwc-web{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;margin:0;border:2px solid #054a58;border-radius:8px;background:#fff;color:#054a58;font:500 16px/1.2 Roboto,sans-serif;text-decoration:none}.nwc-key a.nwc-web:hover{background:#EEF4F5}' +
+    '.nwc-so{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin:-6px 0}.nwc-so a{padding:10px 0;font-size:14.5px;font-weight:500;color:#2C2C2C;text-decoration:none}.nwc-so a:hover{color:#FF444F}.nwc-key .nwc-dn{margin:0;font-size:12.5px;line-height:1.5;color:#5B636E}' +
     '.nwc-own [data-cl=photos]>img,.nwc-own [data-cl=site]{display:none!important}';
   D.head.appendChild(st);
   D.body.classList.add('nwc-page', 'nwv2'); if (OWN) D.body.classList.add('nwc-own');
@@ -93,7 +101,7 @@ window.__nwColiving = function (raw, A) {
   var fx = q('.nwv2-facts');
   if (fx) {
     var kd = D.createElement('div'); kd.className = 'nwc-kind';
-    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>' + (c.partner ? '<span>' + IC.ok + 'Nomadwise partner</span>' : '') + (!DORM.length ? 'Your own room in a shared home' : OWNR.length ? 'Your own room, or a bed in a shared room' : 'A bed in a shared room');
+    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>' + (PM ? '<span class="nwc-pm">Premium</span><span class="nwc-vf">' + IC.ok + 'Verified by Nomadwise</span>' : '') + (c.partner ? '<span>' + IC.ok + 'Nomadwise partner</span>' : '') + (!DORM.length ? 'Your own room in a shared home' : OWNR.length ? 'Your own room, or a bed in a shared room' : 'A bed in a shared room');
     fx.insertBefore(kd, fx.firstChild);
   }
   A.photos(name);
@@ -107,12 +115,17 @@ window.__nwColiving = function (raw, A) {
   // A home that caps utilities or adds one-off fees says so in its own words, in place of "bills included".
   var note = c.price_note || '', bills = note || !priced.length ? '' : ', bills included';
   var li = function (k, t) { return t ? '<li>' + IC[k] + '<span>' + esc(t) + '</span></li>' : ''; };
+  var out = function (k, u, t, cls) { return /^https:\/\/|^http:\/\//i.test(u || '') ? '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(u) + '" data-out="' + k + '" target="_blank" rel="nofollow noopener">' + t + '</a>' : ''; };
   var pick = D.createElement('section');
   pick.className = 'nwv2-pick nwc-key'; pick.id = 'nwv2-pick'; pick.setAttribute('aria-label', 'Ask about a room');
   pick.innerHTML = '<div class="nwv2-pr"><b>' + esc(from) + '</b>' + fromPm + bills + '</div>' + (bed ? '<p class="nwc-bed">Bed in a shared room from <b>' + esc(cash(bed)) + '</b>' + pm(bed) + '</p>' : '') + (note ? '<p class="nwc-n nwc-pn">' + esc(note) + '</p>' : '') + '<ul>' + li('clock', stay) +
     li('cal', next ? (next.free_from <= iso ? 'A room is available now' : 'Next room free ' + day(next.free_from)) : '') + li('bed', c.bedrooms ? c.bedrooms + ' bedrooms in the home' : '') +
-    '</ul><button type="button" class="nwv2-go">Ask about a room</button>';
+    '</ul>' + (PM && OF ? '<div class="nwc-of"><small>Offer from ' + esc(name) + '</small><b>' + esc(OF.title) + '</b>' + (OF.text ? esc(OF.text) : '') + '</div>' : '') +
+    '<button type="button" class="nwv2-go">Ask about a room</button>' + (PM ? out('site', c.site, 'Visit website', 'nwc-web') +
+      (c.whatsapp || c.instagram ? '<div class="nwc-so">' + out('whatsapp', c.whatsapp ? 'https://wa.me/' + c.whatsapp : '', 'WhatsApp') + out('instagram', c.instagram, 'Instagram') + '</div>' : '') +
+      (c.site ? '<p class="nwc-dn">Book directly with ' + esc(name) + '. Mention your Nomadwise reference when you do.</p>' : '') : '');
   host.insertBefore(pick, host.firstChild);
+  pick.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-out]'); if (a) A.track('coliving_premium_tap', { slug: A.slug, to: a.getAttribute('data-out') }); });
 
   // Wix keeps the full photo; ask it for the size we show.
   var pic = function (u, w, h) { return /static\.wixstatic\.com\/media\/[^\/]+$/.test(u) ? u + '/v1/fill/w_' + w + ',h_' + h + ',q_85/room.jpg' : u; };
@@ -128,7 +141,7 @@ window.__nwColiving = function (raw, A) {
       '</ul></div></div><div class="nwc-pr"><b>' + esc(cash(r)) + '</b> <small>' + pm(r).trim() + (who(r) ? '<span class="nwc-who">' + who(r) + '</span>' : '') + '</small></div><div class="nwc-bt"><button type="button" class="nwc-b" data-i="' + i + '" aria-label="Ask about ' + esc(r.name) + '">Ask</button></div></div>';
   }).join('');
   sec.innerHTML = (c.shared.length ? '<section class="nwc"><h2>Shared spaces</h2><div class="nwc-tags">' + c.shared.map(function (t) { return '<span>' + IC.ok + esc(t) + '</span>'; }).join('') + '</div></section>' : '') +
-    (c.offer && c.offer.title ? '<section class="nwc"><h2>' + esc(c.offer.title) + '</h2>' + (c.offer.text ? '<p>' + esc(c.offer.text) + '</p>' : '') + '</section>' : '') +
+    (OF && !PM ? '<section class="nwc"><h2>' + esc(OF.title) + '</h2>' + (OF.text ? '<p>' + esc(OF.text) + '</p>' : '') + '</section>' : '') +
     (c.about ? '<section class="nwc"><h2>About ' + esc(name) + '</h2><p>' + esc(c.about) + '</p>' + (c.stay_note ? '<p>' + esc(c.stay_note) + '</p>' : '') + '</section>' : '') +
     (c.included.length ? '<section class="nwc"><h2>Included in the rent</h2><ul class="nwc-in">' + c.included.map(function (t) { return li('ok', t); }).join('') + '</ul></section>' : '') +
     '<section class="nwc"><h2>Rooms and prices</h2><div class="nwc-t"><div class="nwc-r nwc-hd"><div>Room</div><div>Price</div><div></div></div>' + rows + '</div>' +
@@ -144,10 +157,10 @@ window.__nwColiving = function (raw, A) {
   bar.innerHTML = '<div><b>' + esc(from) + '</b>' + fromPm.trim() + bills + '</div><button type="button" class="nwv2-go">Ask about a room</button>';
   D.body.appendChild(bar); q('button', bar).addEventListener('click', function () { open('', this); });
 
-  [function () { A.steps(name); }, A.nearby, A.claim, A.mapSoon, A.wide, function () { if (A.twin) A.twin('work', c.work); }].forEach(function (f) { try { f(); } catch (e) {} });
+  [function () { A.steps(name); }, PM ? function () {} : A.nearby, A.claim, A.mapSoon, A.wide, function () { if (A.twin) A.twin('work', c.work); }].forEach(function (f) { try { f(); } catch (e) {} });
   // The partner banners: the same ones, in the same order, as the nearest
   // cafe or coworking page in the same country, read from that page.
-  if (OWN && side && c.near) fetch('/coworking/' + c.near).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+  if (OWN && side && c.near && !PM) fetch('/coworking/' + c.near).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
     var b = t && new DOMParser().parseFromString(t, 'text/html').querySelector('.listings-5th-col .w-dyn-list[data-advert-slot]:not(.is-hidden)');
     if (!b) return;
     b = D.importNode(b, true);
@@ -162,7 +175,7 @@ window.__nwColiving = function (raw, A) {
     side.appendChild(b);
   }).catch(function () {});
   setTimeout(function () { D.body.classList.add('nwv2-chat'); }, 30000);
-  A.track('coliving_view', { slug: A.slug, preview: A.preview, rooms: R.length });
+  A.track('coliving_view', { slug: A.slug, preview: A.preview, rooms: R.length, premium: PM });
 
   // One room's photos, large, with its facts and the button beside them.
   function gallery(i, btn) {

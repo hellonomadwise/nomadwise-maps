@@ -140,7 +140,8 @@
     }
     // A home without a price sits below the homes that show one (Jonathan, 24 Dec 2026).
     if (s !== 'az') l = l.filter(low).concat(l.filter(function (h) { return !low(h); }));
-    return l;
+    // Premium homes first, in the order chosen (Jonathan, 28 Dec 2026).
+    return l.filter(function (h) { return h.pm; }).concat(l.filter(function (h) { return !h.pm; }));
   }
 
   // ---------------------------------------------------------------- cards
@@ -155,9 +156,9 @@
   function lines(h) { return (h.b ? '<div class="nwl-hf">' + ico(BED) + h.b + (h.b === 1 ? ' bedroom' : ' bedrooms') + '</div>' : '') + '<div class="nwl-hf">' + ico(CAL) + when(h) + '</div>'; }
   function card(h, i) {
     var n = rooms(h).length;
-    return '<a class="nwl-card" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-n="' + i + '"><div class="nwl-ph">' + pic(h) + '</div><div class="nwl-type">' + kind(h) + '</div><h3 class="nwl-name">' + esc(h.n) + '</h3>' +
+    return '<a class="nwl-card' + (h.pm ? ' nwcd-pm' : '') + '" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-n="' + i + '"><div class="nwl-ph">' + pic(h) + (h.pm ? '<span class="nwcd-pmt">Premium</span>' : '') + '</div><div class="nwl-type">' + kind(h) + '</div><h3 class="nwl-name">' + esc(h.n) + '</h3>' +
       (filtering() ? '<div class="nwcd-fit">' + n + (n === 1 ? ' room fits' : ' rooms fit') + '</div>' : '') + lines(h) +
-      (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + '<div class="nwl-tags">' + tags(h) + '</div></a>';
+      (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + (h.pm && h.of ? '<div class="nwcd-of">' + esc(h.of) + '</div>' : '') + '<div class="nwl-tags">' + tags(h) + '</div></a>';
   }
   function chips() {
     return CH.filter(live).map(function (c) { var on = !!S.chips[c.k]; return '<button type="button" class="nwl-chip' + (on ? ' on' : '') + '" data-k="' + c.k + '" aria-pressed="' + on + '">' + ico(on ? I.check : c.i) + c.n + '</button>'; }).join('');
@@ -316,10 +317,11 @@
         return;
       }
       var taken = [];
-      pos.slice().sort(function (a, b) { return (lowM(a) || 9e9) - (lowM(b) || 9e9); }).forEach(function (h) {
+      root.classList.toggle('nwcd-pmm', pos.some(function (h) { return h.pm; })); // a Premium pin stands out: the others go white
+      pos.slice().sort(function (a, b) { return (b.pm || 0) - (a.pm || 0) || (lowM(a) || 9e9) - (lowM(b) || 9e9); }).forEach(function (h) {
         var p = mp.latLngToLayerPoint([h.a, h.o]), b = low(h), t = b ? cash(b.p, b.c) + (b.u ? per(b.u) : '') : '', w = b && b.u ? 96 : 56;
         var lab = b && !taken.some(function (q) { return Math.abs(q.x - p.x) < w && Math.abs(q.y - p.y) < 27; }); if (lab) taken.push(p);
-        var mk = L.marker([h.a, h.o], { keyboard: false, title: h.n, zIndexOffset: lab ? 500 : 0, icon: lab ? L.divIcon({ className: 'nwl-pin nwl-lab', html: '<b>' + esc(t) + '</b>', iconSize: [0, 0] }) : L.divIcon({ className: 'nwl-hpin sm', html: ico(BED), iconSize: [20, 20], iconAnchor: [10, 10] }) }).addTo(M.g), says = '<a class="nwl-hpop" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-from="map"><div class="nwl-hph">' + pic(h) + '</div><div class="nwl-type">' + kind(h) + '</div><div class="nwl-hn">' + esc(h.n) + '</div>' + lines(h) + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + '</a>', opt = { closeButton: false, className: 'nwl-pop', maxWidth: 320, minWidth: 100, offset: [0, -8], autoPanPadding: [16, 60] };
+        var mk = L.marker([h.a, h.o], { keyboard: false, title: h.n, zIndexOffset: h.pm ? 900 : lab ? 500 : 0, icon: lab ? L.divIcon({ className: 'nwl-pin nwl-lab' + (h.pm ? ' pm' : ''), html: '<b>' + esc(t) + '</b>', iconSize: [0, 0] }) : L.divIcon({ className: 'nwl-hpin sm' + (h.pm ? ' pm' : ''), html: ico(BED), iconSize: [20, 20], iconAnchor: [10, 10] }) }).addTo(M.g), says = '<a class="nwl-hpop" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-from="map"><div class="nwl-hph">' + pic(h) + '</div><div class="nwl-type">' + kind(h) + '</div><div class="nwl-hn">' + esc(h.n) + '</div>' + lines(h) + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + '</a>', opt = { closeButton: false, className: 'nwl-pop', maxWidth: 320, minWidth: 100, offset: [0, -8], autoPanPadding: [16, 60] };
         if (id !== 'map2') mk.bindPopup(says, opt);
         mk.on('click', function () {
           track('coliving_dir_pin', { home: h.s }); if (id !== 'map2') return;
@@ -719,6 +721,8 @@
     ".nwcd-own{margin:36px 0 0;background:#F7F8FA;border:1px solid #E3E5E8;border-radius:8px;padding:20px;font-size:15px;line-height:1.5;color:#5B6470}.nwcd-own b{display:block;color:#2C2C2C;font-weight:500;font-size:17px;margin-bottom:2px}.nwcd-own a{color:#2C2C2C;font-weight:500;text-decoration:none}.nwcd-own a:hover{color:#FF444F}",
     ".nwcd-ft{margin:16px 0 0;font-size:13px;line-height:1.5;color:#5B6470}",
     ".nwcd-ad{position:relative;display:block;border-radius:8px;overflow:hidden;background:#0B0B0B;align-self:stretch}.nwcd-ad img{display:block;width:100%;height:100%;object-fit:cover}.nwcd-ad span{position:absolute;right:12px;top:12px;font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;background:rgba(11,11,11,.6);color:#fff}",
+    ".nwcd .nwl-card.nwcd-pm{border-color:#054a58;box-shadow:inset 0 0 0 1px #054a58}.nwcd-pmt{position:absolute;left:8px;top:8px;padding:6px 9px;border-radius:8px;background:#054a58;color:#fff;font:500 12px/1 Roboto,system-ui,sans-serif}.nwcd-of{margin:6px 12px 0;font-size:14px;line-height:1.4;font-weight:500;color:#054a58}",
+    ".nwcd-pmm .nwl-lab:not(.pm):not(.nwcd-sel) b{background:#fff;color:#2C2C2C;border-color:#C9CED4}.nwcd .nwl-lab.pm b{background:#054a58;color:#fff}.nwcd .nwl-hpin.pm{background:#054a58;border-color:#fff;color:#fff}",
     ".nwcd .nwl-lab b{cursor:pointer}.nwl-hpop .nwl-type{margin-top:0}",
     ".nwcd-all{border-color:#2C2C2C!important}.nwcd-all .nwl-i{width:14px;height:14px}",
     ".nwcd-pp{position:absolute;z-index:70;left:0;right:0;top:52px;background:#fff;border:1px solid #E3E5E8;border-radius:8px;box-shadow:0 12px 36px rgba(31,35,40,.2);display:flex;flex-direction:column;max-height:min(600px,calc(100vh - 180px))}",
