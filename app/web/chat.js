@@ -153,6 +153,19 @@
   } catch (e) {}
 })();
 
+/* The newsletter bar at the top of the home page (Kit form fe4012e290)
+ * opened behind the site menu (.nwh, z-index 990): on a phone only its
+ * button showed, with the words and the X hidden; on a computer nothing
+ * showed. It now sits in front of the menu, so it can be read and closed.
+ * (Leonie, 28 Dec 2026: "Bug :)"). Nothing changes in Kit. */
+(function () {
+  try {
+    var st = document.createElement('style');
+    st.textContent = '.formkit-sticky-bar{z-index:1000 !important}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+})();
+
 /* Newsletter pop-up wording on the coworking directory pages (Jonathan,
  * 23 Dec 2026: "the wording that appears isnt really relevant as its
  * mentioning esims"). The Kit pop-up (form 929650d89c) on location, region
