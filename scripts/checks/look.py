@@ -8,8 +8,10 @@ us = os.environ['URLS'].split()
 # First word CORNER: only the bottom right corner of each picture, enlarged. A
 # small four-point star there means an AI picture, which we do not use.
 CORNER = us[0] == 'CORNER'
-us = us[CORNER:][:60]
-W, H, N = 300, 210, 6
+# First word BIG: up to six pictures, three times as large, to look at closely.
+BIG = us[0] == 'BIG'
+us = us[CORNER or BIG:][:6 if BIG else 60]
+W, H, N = (900, 630, 2) if BIG else (300, 210, 6)
 def get(u):
     try:
         q = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Nomadwise photo check)'})
