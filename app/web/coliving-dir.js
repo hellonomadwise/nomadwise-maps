@@ -71,12 +71,13 @@
   // A room filter looks at each room, a home filter at the home. The
   // private bathroom one waits until most rooms say which bathroom they have.
   var CH = [
+    // A week to see how it is, before a month (Leonie, 28 Dec 2026).
+    { k: 'week', n: 'Try It for a Week', i: I.clock, home: function (h) { return h.wk || (h.md && h.md <= 7); } },
     { k: 'bath', n: 'Private Bathroom', i: TUB, room: function (r) { return r.b === 1; }, on: function () { var a = 0, b = 0; L_.forEach(function (h) { h.r.forEach(function (r) { a++; if (r.b != null) b++; }); }); return a && b / a >= 0.6; } },
     { k: 'out', n: 'Balcony or Terrace', i: SUN, home: function (h) { return h.x; } },
     { k: 'big', n: 'Over 15 m\u00b2', i: I.grow, room: function (r) { return +r.m > 15; } },
     { k: 'small', n: 'Up to 5 Bedrooms', i: HOUSE, home: function (h) { return h.b && h.b <= 5; } },
     { k: 'work', n: 'Coworking on Site', i: I.desk, home: function (h) { return h.w; } },
-    { k: 'short', n: 'Stays Under a Month', i: I.clock, home: function (h) { return h.md && h.md < 28; } },
     // A bed in a shared room (Jonathan, 26 Dec 2026). Its price has its own line and never is the main one.
     { k: 'dorm', n: 'Shared Rooms', i: BUNK, home: function (h) { return !!h.sh; } }];
   function live(c) { var n = L_.filter(function (h) { return c.home ? c.home(h) : h.r.some(c.room); }).length; return n && n < L_.length && (!c.on || c.on()); }
@@ -158,7 +159,7 @@
     var n = rooms(h).length;
     return '<a class="nwl-card' + (h.pm ? ' nwcd-pm' : '') + '" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-n="' + i + '"><div class="nwl-ph">' + pic(h) + (h.pm ? '<span class="nwcd-pmt">Premium</span>' : '') + '</div><div class="nwl-type">' + kind(h) + '</div><h3 class="nwl-name">' + esc(h.n) + '</h3>' +
       (filtering() ? '<div class="nwcd-fit">' + n + (n === 1 ? ' room fits' : ' rooms fit') + '</div>' : '') + lines(h) +
-      (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + (h.pm && h.of ? '<div class="nwcd-of">' + esc(h.of) + '</div>' : '') + '<div class="nwl-tags">' + tags(h) + '</div></a>';
+      (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + (h.pm && h.of ? '<div class="nwcd-of">' + esc(h.of) + '</div>' : '') + '<div class="nwl-tags">' + (h.wk || (h.md && h.md <= 7) ? '<span class="nwcd-wk">' + ico(I.clock) + 'Try it for a week</span>' : '') + tags(h) + '</div></a>';
   }
   function chips() {
     return CH.filter(live).map(function (c) { var on = !!S.chips[c.k]; return '<button type="button" class="nwl-chip' + (on ? ' on' : '') + '" data-k="' + c.k + '" aria-pressed="' + on + '">' + ico(on ? I.check : c.i) + c.n + '</button>'; }).join('');
@@ -723,6 +724,7 @@
     ".nwcd-ad{position:relative;display:block;border-radius:8px;overflow:hidden;background:#0B0B0B;align-self:stretch}.nwcd-ad img{display:block;width:100%;height:100%;object-fit:cover}.nwcd-ad span{position:absolute;right:12px;top:12px;font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;background:rgba(11,11,11,.6);color:#fff}",
     ".nwcd .nwl-card.nwcd-pm{border-color:#054a58;box-shadow:inset 0 0 0 1px #054a58}.nwcd-pmt{position:absolute;left:8px;top:8px;padding:6px 9px;border-radius:8px;background:#054a58;color:#fff;font:500 12px/1 Roboto,system-ui,sans-serif}.nwcd-of{margin:6px 12px 0;font-size:14px;line-height:1.4;font-weight:500;color:#054a58}",
     ".nwcd-pmm .nwl-lab:not(.pm):not(.nwcd-sel) b{background:#fff;color:#2C2C2C;border-color:#C9CED4}.nwcd .nwl-lab.pm b{background:#054a58;color:#fff}.nwcd .nwl-hpin.pm{background:#054a58;border-color:#fff;color:#fff}",
+    ".nwcd .nwl-tags .nwcd-wk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:#FFF1F2;color:#2C2C2C;font:500 13px/1.2 Roboto,system-ui,sans-serif}.nwcd-wk .nwl-i{width:14px;height:14px;color:#FF444F}",
     ".nwcd .nwl-lab b{cursor:pointer}.nwl-hpop .nwl-type{margin-top:0}",
     ".nwcd-all{border-color:#2C2C2C!important}.nwcd-all .nwl-i{width:14px;height:14px}",
     ".nwcd-pp{position:absolute;z-index:70;left:0;right:0;top:52px;background:#fff;border:1px solid #E3E5E8;border-radius:8px;box-shadow:0 12px 36px rgba(31,35,40,.2);display:flex;flex-direction:column;max-height:min(600px,calc(100vh - 180px))}",
