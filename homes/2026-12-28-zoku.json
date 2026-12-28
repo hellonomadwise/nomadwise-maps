@@ -1,0 +1,352 @@
+[
+ {
+  "cand": "Zoku Paris",
+  "name": "Zoku Paris",
+  "city": "Paris",
+  "area": null,
+  "slug": "france-paris-zoku-paris",
+  "website": "https://livezoku.com/paris/extended-stay/",
+  "google": {
+   "id": "ChIJzQEczHJv5kcR-Jlb8UYOTQg",
+   "lat": 48.8958936,
+   "lng": 2.3113257,
+   "status": "OPERATIONAL"
+  },
+  "address": "48 Avenue de la Porte de Clichy, 75017 Paris",
+  "source": "livezoku.com",
+  "rooms_url": "https://livezoku.com/paris/extended-stay/",
+  "min_stay": 1,
+  "stay_note": "You can stay for a day, a month or a year. Extras for long stays start at 5 nights, with more from 14.",
+  "bedrooms": null,
+  "about": "A building in the 17th arrondissement of Paris with 109 private lofts for people who live and work in the city for a while. Each loft has its own full kitchen, a large table and a bathroom, so there is no shared kitchen. What everyone shares includes a living room, a restaurant and bar, a coworking space and a large rooftop terrace. A community manager helps you settle in, and residents meet at a hosted community dinner.",
+  "included": [
+   "Weekly housekeeping",
+   "Use of the social spaces and rooftop"
+  ],
+  "shared": [
+   "Living room and bar",
+   "Coworking space",
+   "Rooftop terrace",
+   "Gym",
+   "Launderette",
+   "Pantry with cookware to borrow"
+  ],
+  "price_note": "Zoku shows its prices once you choose dates, so ask for a price for your stay.",
+  "photos": [
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0077.jpg",
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0059.jpg",
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0051.jpg",
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0022.jpg",
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0031.jpg",
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0052.jpg",
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0046.jpg",
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0063.jpg",
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0086.jpg",
+   "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0109.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "loft",
+    "name": "Loft with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0022.jpg",
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0026.jpg",
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0027.jpg",
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2025/06/Zoku-Paris-0018.jpg",
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0021.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 26,
+    "sleeps": 2
+   },
+   {
+    "ref": "loft-xl",
+    "name": "Loft XL with its own kitchen, 26 to 29 m²",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0031.jpg",
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0035-green-sofa.jpg",
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0032.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": null,
+    "sleeps": 2
+   },
+   {
+    "ref": "loft-xxl",
+    "name": "Loft XXL with its own kitchen and an extra bedroom",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0046.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 46,
+    "sleeps": 4
+   },
+   {
+    "ref": "apartment",
+    "name": "One-bedroom apartment with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/paris/wp-content/uploads/sites/4/2023/04/Zoku-Paris-0109.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 46,
+    "sleeps": 4
+   }
+  ],
+  "yes": {
+   "own_room": "Private lofts with their own bathroom",
+   "monthly": "Takes stays of a month or longer",
+   "open": "Taking bookings",
+   "shared": "Shared rooftop living room, terrace and restaurant; every loft has its own kitchen",
+   "work": "Work table in every loft and a coworking space",
+   "prices": "On request",
+   "reviews": "Google 4.6 from 940",
+   "reviews_top": "4.6 from 940",
+   "coliving": "Long stays with community dinners, events and a residents group",
+   "coworking": "Coworking space on site",
+   "bathrooms": "Every loft has its own",
+   "bathrooms_top": "Every loft has its own",
+   "bills": "Weekly housekeeping included",
+   "community": "Community manager and community dinners"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.6 from 940. Calls itself an apartment hotel. Jonathan chose to list it, same as Zoku Amsterdam.",
+  "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "Zoku Copenhagen",
+  "name": "Zoku Copenhagen",
+  "city": "Copenhagen",
+  "area": null,
+  "slug": "denmark-copenhagen-zoku-copenhagen",
+  "website": "https://livezoku.com/copenhagen/extended-stay/",
+  "google": {
+   "id": "ChIJH2xe5Q1TUkYRl5uxzX_pp58",
+   "lat": 55.6566515,
+   "lng": 12.591755,
+   "status": "OPERATIONAL"
+  },
+  "address": "Amagerfælledvej 108, 2300 Copenhagen",
+  "source": "livezoku.com",
+  "rooms_url": "https://livezoku.com/copenhagen/extended-stay/",
+  "min_stay": 1,
+  "stay_note": "You can stay from one night to several months. Extras for long stays start at 5 nights, with more from 14.",
+  "bedrooms": null,
+  "about": "A building in Ørestad, Copenhagen, with 160 private lofts for people who live and work in the city for a while. The lofts have their own full kitchen, a table for four and a bathroom, so there is no shared kitchen. What everyone shares includes a living room, a bar and restaurant, a coworking space, a rooftop terrace and a greenhouse. A community manager helps you settle in, and residents meet at a hosted community dinner. Pets are welcome.",
+  "included": [
+   "Weekly housekeeping",
+   "Use of the social spaces and rooftop"
+  ],
+  "shared": [
+   "Living room and bar",
+   "Coworking space",
+   "Rooftop terrace and greenhouse",
+   "Launderette",
+   "Pantry with cookware to borrow"
+  ],
+  "price_note": "Zoku shows its prices once you choose dates, so ask for a price for your stay. Longer stays have a lower nightly rate.",
+  "photos": [
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2023/03/Zoku-CPH-036b.jpg",
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2023/03/Zoku-CPH-042-copy-2.jpg",
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2026/04/Zoku-CPH-088-copy.jpg",
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2023/03/zoku_cph_CHAV0390.jpg",
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2023/03/zoku_cph_2_CHAV3375.jpg",
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2026/04/Zoku-CPH-110.jpg",
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2026/04/MicrosoftTeams-image-49.jpg",
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2023/03/Zoku-CPH-031b-1.jpg",
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2026/04/Zoku-CPH-079.jpg",
+   "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2023/03/IMG_9782.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "loft",
+    "name": "Loft with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2026/04/Zoku-CPH-088-copy.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 24,
+    "sleeps": 2
+   },
+   {
+    "ref": "loft-xl",
+    "name": "Loft XL with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2026/04/Zoku-CPH-110.jpg",
+     "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2023/03/Zoku-CPH-069.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 28,
+    "sleeps": 2
+   },
+   {
+    "ref": "loft-xxl",
+    "name": "Loft XXL with its own kitchen and an extra bedroom",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/copenhagen/wp-content/uploads/sites/2/2026/04/Zoku-CPH-079.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 40,
+    "sleeps": 4
+   }
+  ],
+  "yes": {
+   "own_room": "Private lofts with their own bathroom",
+   "monthly": "Takes stays of a month or longer",
+   "open": "Taking bookings",
+   "shared": "Shared rooftop living room, terrace and restaurant; every loft has its own kitchen",
+   "work": "Work table in every loft and a coworking space",
+   "prices": "On request",
+   "reviews": "Google 4.7 from 1,628",
+   "reviews_top": "4.7 from 1,628",
+   "coliving": "Long stays with community dinners, events and a residents group",
+   "coworking": "Coworking space on site",
+   "bathrooms": "Every loft has its own",
+   "bathrooms_top": "Every loft has its own",
+   "bills": "Weekly housekeeping included",
+   "community": "Community manager and community dinners"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.7 from 1,628. Calls itself an apartment hotel. Jonathan chose to list it, same as Zoku Amsterdam.",
+  "by": "jonathan-chat-28dec"
+ },
+ {
+  "cand": "Zoku Vienna",
+  "name": "Zoku Vienna",
+  "city": "Vienna",
+  "area": null,
+  "slug": "austria-vienna-zoku-vienna",
+  "website": "https://livezoku.com/vienna/extended-stay/",
+  "google": {
+   "id": "ChIJxVPN_hkHbUcRsFkytwur4Dc",
+   "lat": 48.2163823,
+   "lng": 16.4028125,
+   "status": "OPERATIONAL"
+  },
+  "address": "Perspektivstraße 6, 1020 Vienna",
+  "source": "livezoku.com",
+  "rooms_url": "https://livezoku.com/vienna/extended-stay/",
+  "min_stay": null,
+  "stay_note": "You can stay from a few nights to several months. Extras for long stays start at 5 nights, with more from 14.",
+  "bedrooms": null,
+  "about": "A building beside the Prater in Vienna with 131 private lofts for people who live and work in the city for a while. Each loft has its own full kitchen, a table for four and a bathroom, so there is no shared kitchen. What everyone shares includes a living room, a bar and restaurant, a coworking space and a rooftop terrace. A community manager helps you settle in, and residents meet at a weekly community dinner. Pets are welcome.",
+  "included": [
+   "Weekly housekeeping",
+   "Use of the social spaces and rooftop"
+  ],
+  "shared": [
+   "Living room and bar",
+   "Coworking space",
+   "Rooftop terrace",
+   "Gym",
+   "Launderette",
+   "Pantry with cookware to borrow"
+  ],
+  "price_note": "Zoku shows its prices once you choose dates, so ask for a price for your stay. Longer stays have a lower nightly rate.",
+  "photos": [
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-015-copy.jpg",
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2024/03/ZOKU-Wien-019-1.jpg",
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/Zoku-Vienna-4338.jpg",
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-020-copy.jpg",
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-007-copy.jpg",
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2024/03/W__0176-1.jpg",
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/IMG_2588-2.jpg",
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-078-copy.jpg",
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-076-copy.jpg",
+   "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-024-copy.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "loft",
+    "name": "Loft with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-078-copy.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 24,
+    "sleeps": 2
+   },
+   {
+    "ref": "loft-xl",
+    "name": "Loft XL with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-020-copy.jpg",
+     "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-023-copy.jpg",
+     "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-024-copy.jpg",
+     "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-021-copy.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 28,
+    "sleeps": 2
+   },
+   {
+    "ref": "balcony-loft",
+    "name": "Balcony Loft with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-007-copy.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 24,
+    "sleeps": 2
+   },
+   {
+    "ref": "rollercoaster-loft",
+    "name": "Rollercoaster Loft, with a view of the Prater rides",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://livezoku.com/vienna/wp-content/uploads/sites/3/2023/03/ZOKU-Wien-076-copy.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 24,
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private lofts with their own bathroom",
+   "monthly": "Takes stays of a month or longer",
+   "open": "Taking bookings",
+   "shared": "Shared rooftop living room, terrace and restaurant; every loft has its own kitchen",
+   "work": "Work table in every loft and a coworking space",
+   "prices": "On request",
+   "reviews": "Google 4.6 from 1,932",
+   "reviews_top": "4.6 from 1,932",
+   "coliving": "Long stays with community dinners, events and a residents group",
+   "coworking": "Coworking space on site",
+   "bathrooms": "Every loft has its own",
+   "bathrooms_top": "Every loft has its own",
+   "bills": "Weekly housekeeping included",
+   "community": "Community manager and community dinners"
+  },
+  "note": "Read on its own website, 28 Dec 2026. Google 4.6 from 1,932. Calls itself an apartment hotel. Jonathan chose to list it, same as Zoku Amsterdam.",
+  "by": "jonathan-chat-28dec"
+ }
+]
