@@ -638,7 +638,26 @@ else:
 SITEMAP_URL = 'https://www.nomadwise.io/sitemap.xml'
 import re  # noqa: E402
 
-if not PUSH_ONLY:
+
+def sitemap_waiting():
+    """Whether any live page is still listed as missing from the sitemap."""
+    try:
+        return any(sb(q + '&sitemap_added_at=is.null&select=id&limit=1') for q in (
+            'venues?website_status=eq.released&webflow_slug=not.is.null',
+            'coliving_places?webflow_live_at=not.is.null',
+            'webflow_regions?slug=not.is.null&sitemap_tracked=is.true',
+            'webflow_locations?slug=not.is.null&sitemap_tracked=is.true',
+            'webflow_countries?slug=not.is.null&sitemap_tracked=is.true'))
+    except Exception as e:  # noqa: BLE001
+        print(f'sitemap waiting: {e}')
+        return False
+
+
+# The nightly run checks both ways. The ten-minute run only clears pages
+# that are now in the sitemap (Jonathan, 29 Dec 2026): putting one back
+# waits for the night, so a page marked as added before the site is
+# published does not return to the list at once.
+if not PUSH_ONLY or (not PUBLISH_ONLY and sitemap_waiting()):
     try:
         with urllib.request.urlopen(urllib.request.Request(
                 SITEMAP_URL, headers={'User-Agent': 'nomadmaps-sync'}),
@@ -660,7 +679,7 @@ if not PUSH_ONLY:
                     and not v.get('sitemap_added_at')]
             unmark = [v['id'] for v in released
                       if v['webflow_slug'] not in in_map
-                      and v.get('sitemap_added_at')]
+                      and v.get('sitemap_added_at') and not PUSH_ONLY]
             for i in range(0, len(mark), 100):
                 ids = ','.join(mark[i:i + 100])
                 sb(f'venues?id=in.({ids})', method='PATCH',
@@ -670,7 +689,7 @@ if not PUSH_ONLY:
                 sb(f'venues?id=in.({ids})', method='PATCH',
                    body={'sitemap_added_at': None}, prefer='return=minimal')
             # The coliving places' own pages (migration 438), the same way.
-            for want, value in ((True, now), (False, None)):
+            for want, value in ((True, now),) if PUSH_ONLY else ((True, now), (False, None)):
                 rows = sb_all('coliving_places?webflow_live_at=not.is.null&select=id,slug,sitemap_added_at')
                 ids = [p['id'] for p in rows if (p['slug'] in in_map) is want
                        and bool(p.get('sitemap_added_at')) is not want]
@@ -699,7 +718,8 @@ if not PUSH_ONLY:
             mark = [r['id'] for r in rows
                     if r['slug'] in found and not r.get('sitemap_added_at')]
             unmark = [r['id'] for r in rows
-                      if r['slug'] not in found and r.get('sitemap_added_at')]
+                      if r['slug'] not in found and r.get('sitemap_added_at')
+                      and not PUSH_ONLY]
             # These ids are Webflow strings, so they are quoted.
             for i in range(0, len(mark), 100):
                 ids = ','.join(f'"{x}"' for x in mark[i:i + 100])
@@ -712,7 +732,11 @@ if not PUSH_ONLY:
             report[f'sitemap_{path}_marked'] = len(mark)
             report[f'sitemap_{path}_unmarked'] = len(unmark)
     except Exception as e:  # noqa: BLE001
-        report['errors'].append(f'sitemap check: {e}')
+        # A sitemap that does not open must not stop the ten-minute push.
+        if PUSH_ONLY:
+            print(f'sitemap check: {e}')
+        else:
+            report['errors'].append(f'sitemap check: {e}')
 
 
 # ---------------------------------------------------------------- push
