@@ -1,0 +1,467 @@
+[
+ {
+  "cand": "Villa Lugina",
+  "name": "Villa Lugina",
+  "city": "Elbasan",
+  "area": "Fushë Buall",
+  "slug": "albania-elbasan-villa-lugina",
+  "website": "https://villalugina.com/",
+  "google": {
+   "id": "ChIJRdKofgBdUBMRJMdoBld__Q4",
+   "lat": 41.1105346,
+   "lng": 20.169874,
+   "status": "OPERATIONAL"
+  },
+  "address": "Fushë Buall, Elbasan",
+  "source": "villalugina.com",
+  "rooms_url": "https://villalugina.com/",
+  "min_stay": 1,
+  "stay_note": "You can stay from a night. Coliving stays are two weeks or a month: the next one runs from 7 March to 4 April 2027.",
+  "bedrooms": null,
+  "about": "A small guesthouse in a quiet mountain valley 40 minutes from Elbasan, run by its hosts Andrina and Ziv. The next coliving month is in March 2027, for four people at most. You sleep in a room with its own bathroom, and there is a cabin and a camper in the garden in the warmer months. Everyone shares a pavilion with desks and a fire, a big veranda and an outdoor kitchen. Meals are vegetarian and mostly cooked for you.",
+  "included": [
+   "Breakfast and lunch",
+   "Dinner five evenings a week",
+   "Wi-Fi",
+   "Desk in the pavilion",
+   "Weekly cleaning",
+   "Pick-up in Elbasan"
+  ],
+  "shared": [
+   "Pavilion with desks",
+   "Veranda",
+   "Outdoor kitchen",
+   "Call room",
+   "Garden"
+  ],
+  "price_note": "Room prices are for one person for the whole coliving month, with the meals and extras listed here. Two weeks cost less, and so does sharing a room. For a shorter stay, a room is €54 a night with breakfast.",
+  "photos": [
+   "https://villalugina.com/img/r_room_desk.jpg",
+   "https://villalugina.com/img/t_cowork_view.jpg",
+   "https://villalugina.com/img/hero-desktop-roze-dak.jpg",
+   "https://villalugina.com/img/r_room.jpg",
+   "https://villalugina.com/img/r_room_view.jpg",
+   "https://villalugina.com/img/k_house.jpg",
+   "https://villalugina.com/img/c3_group.jpg",
+   "https://villalugina.com/img/g_daybed.jpg",
+   "https://villalugina.com/img/ws_711fe619.jpg",
+   "https://villalugina.com/img/r_hut.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "valley",
+    "name": "Valley View room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://villalugina.com/img/r_room_desk.jpg",
+     "https://villalugina.com/img/r_room_view.jpg"
+    ],
+    "price": 1150,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "forest",
+    "name": "Forest View room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://villalugina.com/img/r_room.jpg"
+    ],
+    "price": 1150,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "shared",
+    "name": "Bed in a room for two",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 850,
+    "per": "month",
+    "cur": "EUR",
+    "dorm": true
+   },
+   {
+    "ref": "cabin",
+    "name": "Cosy cabin in the garden",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://villalugina.com/img/r_hut.jpg",
+     "https://villalugina.com/img/g_hutnight.jpg"
+    ],
+    "price": 35,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "camper",
+    "name": "Camper in the garden",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://villalugina.com/img/r_camper.jpg",
+     "https://villalugina.com/img/g_camper.jpg"
+    ],
+    "price": 33,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, or share a room for two",
+   "monthly": "Two weeks or a month",
+   "open": "Taking bookings",
+   "reviews": "Google 5.0 from 21",
+   "shared": "Pavilion, veranda and outdoor kitchen",
+   "work": "Pavilion with a long desk, office chairs and a call room",
+   "prices": "From EUR 850 a month, published",
+   "coliving": "Runs coliving months",
+   "coworking": "Pavilion with desks",
+   "wifi": "About 180 Mbps",
+   "community": "Dinners at one long table",
+   "bathrooms": "Both rooms have their own",
+   "bathrooms_top": "Both rooms have their own",
+   "reviews_top": "5.0 from 21"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 5.0 from 21. Read again after 4 April 2027 for the next coliving dates.",
+  "by": "jonathan-chat-29dec-e"
+ },
+ {
+  "cand": "The Rose Apple (Rose Apple Collective)",
+  "name": "Commune Live",
+  "city": "Siem Reap",
+  "area": null,
+  "slug": "cambodia-siem-reap-commune-live",
+  "website": "https://communekh.com/live",
+  "google": {
+   "id": "ChIJ7VVu-TUXEDERmjnip_a4EWQ",
+   "lat": 13.3568665,
+   "lng": 103.8480146,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rose Apple Square, Rose Apple Road, Siem Reap",
+  "source": "communekh.com",
+  "rooms_url": "https://communekh.com/live",
+  "min_stay": 30,
+  "stay_note": "Stays start at one month. The price is lower for 3, 6 or 12 months.",
+  "bedrooms": null,
+  "about": "A coliving building at Rose Apple Square in Siem Reap, a 10-minute walk from Pub Street. You have a private room with its own bathroom, a balcony, a desk and a small kitchenette. Everyone shares a large kitchen, a living room, balconies and a pool, and the coworking space is downstairs. There are shared dinners, movie nights and trips around Siem Reap.",
+  "included": [
+   "Water and electricity",
+   "Wi-Fi",
+   "Weekly housekeeping",
+   "Hot desk in the coworking space",
+   "Swimming pool"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living room",
+   "Coworking space",
+   "Swimming pool",
+   "Balconies",
+   "Laundry room",
+   "Gym at a lower price"
+  ],
+  "price_note": "The price is for one person for a one-month stay, with bills included. Two people pay 25% more.",
+  "photos": [
+   "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4bee3dc63a953ceaecfa3_live-room.jpg",
+   "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4bee3556a9c9f8a06abff_live-shared-kitchen-p-1600.jpg",
+   "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4bee2ceeee55351b205e6_live-living-room-p-1600.jpg",
+   "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4bedff69974a9ef10a621_live-kitchen-2.jpg",
+   "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4c065dc63a953ceaf6634_work-lounge-p-1600.jpg",
+   "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4bdd6dc63a953ceae85fe_cafe-mural.jpg",
+   "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4bee2ceeee55351b205fb_live-pool-night-web.jpg",
+   "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4c065dc63a953ceaf6649_live-balcony-1.jpg",
+   "https://cdn.prod.website-files.com/6ad86f3cdb454f7a154b4a48/6ad86fa731ae2d098d801ca9_6ad86f71d67b52c5e895993f_cmm-welcome-offer-living-room.jpeg",
+   "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4bedf556a9c9f8a06aabc_live-gallery-room.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "room",
+    "name": "Private room with a kitchenette",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4bee3dc63a953ceaecfa3_live-room.jpg",
+     "https://cdn.prod.website-files.com/6ab4b9486b831172ed5b4c18/6ab4bedf556a9c9f8a06aabc_live-gallery-room.jpg"
+    ],
+    "price": 600,
+    "per": "month",
+    "cur": "USD",
+    "size": 29
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms with a balcony",
+   "monthly": "From one month",
+   "open": "Taking bookings",
+   "reviews": "Google 4.9 from 34",
+   "bills": "All bills included",
+   "shared": "Kitchen, living room, balconies and pool",
+   "work": "Coworking space downstairs, hot desk included",
+   "prices": "From USD 600 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space downstairs",
+   "wifi": "Wi-Fi included",
+   "community": "Shared dinners, movie nights and trips",
+   "bathrooms": "Every room has its own",
+   "bathrooms_top": "Every room has its own",
+   "reviews_top": "4.9 from 34"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.9 from 34.",
+  "by": "jonathan-chat-29dec-e"
+ },
+ {
+  "cand": "Mango",
+  "name": "Mango Coliving Uvita",
+  "city": "Uvita",
+  "area": null,
+  "slug": "costa-rica-uvita-mango-coliving",
+  "website": "https://uvitacoliving.com/",
+  "google": {
+   "id": "ChIJQcbtT5JXoY8RGYucr7xyGu4",
+   "lat": 9.170206,
+   "lng": -83.7384492,
+   "status": "OPERATIONAL"
+  },
+  "address": "200 m south of Taller de Chinchilla, Uvita",
+  "source": "uvitacoliving.com",
+  "rooms_url": "https://uvitacoliving.com/",
+  "min_stay": null,
+  "stay_note": "You can stay by the day, week or month.",
+  "bedrooms": null,
+  "about": "A coliving for up to 14 people in the centre of Uvita, on the south Pacific coast of Costa Rica, five minutes on foot from the bus stop. There are three private rooms, a small apartment and a room with six beds. Everyone shares a kitchen, an air-conditioned coworking space, a pool and a yoga deck.",
+  "included": [
+   "Wi-Fi with battery backup",
+   "Coworking space",
+   "Yoga classes",
+   "Coffee",
+   "Parking"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking space",
+   "Swimming pool",
+   "Yoga deck",
+   "Garden"
+  ],
+  "price_note": "These are its starting prices for a night. It also takes guests by the week and the month, so ask for a price for your dates.",
+  "photos": [
+   "https://uvitacoliving.com/wp-content/uploads/2026/01/habitacionprivada2.jpeg",
+   "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Coworking-4-scaled.jpg",
+   "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Pool-4-scaled.jpg",
+   "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Coworking-2-scaled.jpg",
+   "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-hab-2-1-scaled.jpg",
+   "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-room-4-scaled.jpg",
+   "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Hab-4-6-scaled.jpg",
+   "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Outside-2-scaled.jpg",
+   "https://uvitacoliving.com/wp-content/uploads/2026/02/Dorms-2.jpg",
+   "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-hab-2-terrace-scaled.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "ensuite",
+    "name": "Double room with a private bathroom",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://uvitacoliving.com/wp-content/uploads/2026/01/habitacionprivada2.jpeg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/01/habitacionprivada3.jpeg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/01/habitacionprivada4.jpeg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/01/habitacionprivada5.jpeg"
+    ],
+    "price": 90,
+    "per": "night",
+    "cur": "USD",
+    "sleeps": 2
+   },
+   {
+    "ref": "shared-bath",
+    "name": "Double room with a shared bathroom",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Hab-2-2-scaled.jpg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-hab-2-terrace-scaled.jpg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-hab-2-1-scaled.jpg"
+    ],
+    "price": 70,
+    "per": "night",
+    "cur": "USD",
+    "sleeps": 2
+   },
+   {
+    "ref": "apartment",
+    "name": "Apartment with a kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Hab-4-6-scaled.jpg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Hab-4-8-scaled.jpg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Hab-4-1-scaled.jpg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Mango-Hab-4-Bano-2-scaled.jpg"
+    ],
+    "price": 110,
+    "per": "night",
+    "cur": "USD",
+    "sleeps": 2
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a room for six",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Dorms-4-1-scaled.jpg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Dorms-18.jpg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Dorms-10.jpg",
+     "https://uvitacoliving.com/wp-content/uploads/2026/02/Dorms-Bathroom-3.jpg"
+    ],
+    "price": 30,
+    "per": "night",
+    "cur": "USD",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, and a room with six beds",
+   "monthly": "By the day, week or month",
+   "open": "Taking bookings",
+   "reviews": "Google 5.0 from 18",
+   "shared": "Kitchen, pool, garden and yoga deck",
+   "work": "Coworking space with office chairs",
+   "prices": "From USD 30 a night, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Air-conditioned coworking space",
+   "wifi": "Fast Wi-Fi with battery backup",
+   "community": "Yoga classes and themed camps",
+   "reviews_top": "5.0 from 18"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 5.0 from 18. Its site gives starting prices without the word night; read as a night.",
+  "by": "jonathan-chat-29dec-e"
+ },
+ {
+  "cand": "HIVE",
+  "name": "HIVE JVC",
+  "city": "Dubai",
+  "area": "Jumeirah Village Circle",
+  "slug": "united-arab-emirates-dubai-hive-jvc",
+  "website": "https://cometohive.com/location/hive-jumeirah-village-circle/",
+  "google": {
+   "id": "ChIJG1ICPlptXz4RH3a1dvLz0Ws",
+   "lat": 25.052306,
+   "lng": 55.2059821,
+   "status": "OPERATIONAL"
+  },
+  "address": "District 14, Jumeirah Village Circle, Dubai",
+  "source": "cometohive.com",
+  "rooms_url": "https://cometohive.com/location/hive-jumeirah-village-circle/",
+  "min_stay": 90,
+  "stay_note": "The shortest stay is three months. After that you can leave with 30 days of notice.",
+  "bedrooms": null,
+  "about": "A community living building with 120 apartments in Jumeirah Village Circle, Dubai. You have a furnished apartment with its own kitchen and bathroom. What everyone shares includes a large kitchen, a coworking lounge, a rooftop pool, a gym, an open-air cinema, a workshop and a courtyard with a barbecue. Residents have events through the month, and pets are welcome.",
+  "included": [
+   "Water, electricity and gas",
+   "Wi-Fi",
+   "Furniture",
+   "Maintenance",
+   "Coworking lounge",
+   "Gym and pool",
+   "One parking space"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking lounge",
+   "Rooftop pool",
+   "Gym",
+   "Open-air cinema",
+   "Workshop",
+   "Courtyard with a barbecue"
+  ],
+  "price_note": "These are its starting prices for a month, with bills included. There is a refundable deposit of AED 2,000 to 5,000. Bedding, towels and kitchenware are not provided.",
+  "photos": [
+   "https://cometohive.com/wp-content/uploads/2024/10/1R9A4630-2-scaled.jpg",
+   "https://cometohive.com/wp-content/uploads/2024/10/HIVE-JVC-Banner-Photo.jpeg",
+   "https://cometohive.com/wp-content/uploads/2024/10/1R9A4585-2-scaled.jpg",
+   "https://cometohive.com/wp-content/uploads/2026/12/hive-jvc-courtyard-1024x683.jpg.webp",
+   "https://cometohive.com/wp-content/uploads/2024/10/1R9A5094-HDR-scaled.jpg",
+   "https://cometohive.com/wp-content/uploads/2024/10/flexible-work-lounge-dimensioni-grandi-1-768x432.jpeg",
+   "https://cometohive.com/wp-content/uploads/2024/10/fitness-studio-dimensioni-grandi-768x432.jpeg",
+   "https://cometohive.com/wp-content/uploads/2024/10/open-air-cinema-dimensioni-grandi-768x432.jpeg",
+   "https://cometohive.com/wp-content/uploads/2024/10/1R9A5069-2-scaled.jpg",
+   "https://cometohive.com/wp-content/uploads/2024/10/1R9A5154-HDR-2-scaled.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A4630-2-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A4585-2-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A4600-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A4615-scaled.jpg"
+    ],
+    "price": 7000,
+    "per": "month",
+    "cur": "AED"
+   },
+   {
+    "ref": "one-bed",
+    "name": "One bedroom apartment",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A5069-2-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A5094-HDR-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A5145-HDR-2-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A5154-HDR-2-scaled.jpg"
+    ],
+    "price": 8500,
+    "per": "month",
+    "cur": "AED"
+   },
+   {
+    "ref": "two-bed",
+    "name": "Two bedroom apartment",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A4252-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A4331-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A4310-scaled.jpg"
+    ],
+    "price": 12000,
+    "per": "month",
+    "cur": "AED"
+   },
+   {
+    "ref": "four-bed",
+    "name": "Four bedroom apartment",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A3019-copy-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A3125-HDR-copy-scaled.jpg",
+     "https://cometohive.com/wp-content/uploads/2024/10/1R9A3104-copy-scaled.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "AED"
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished apartments",
+   "monthly": "Monthly payments, from three months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.3 from 58",
+   "bills": "All bills included",
+   "shared": "Kitchen, coworking lounge, pool, gym and cinema",
+   "work": "Coworking lounge on site",
+   "prices": "From AED 7,000 a month, published",
+   "coliving": "Built around community living",
+   "coworking": "Coworking lounge on site",
+   "wifi": "Wi-Fi included",
+   "community": "Events for residents through the month",
+   "bathrooms": "Every apartment has its own",
+   "bathrooms_top": "Every apartment has its own"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.3 from 58.",
+  "by": "jonathan-chat-29dec-e"
+ }
+]
