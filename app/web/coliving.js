@@ -114,9 +114,9 @@ window.__nwColiving = function (raw, A) {
     var OWNP = { apartment: ['spain-madrid-be-casa-valdebebas', 'spain-madrid-be-casa-rivas', 'costa-rica-jaco-coconut-office', 'france-avignon-cowool-avignon', 'france-grenoble-cowool-grenoble', 'france-toulouse-cowool-toulouse', 'thailand-phuket-homa-phuket-town'],
       studio: ['costa-rica-samara-locoworking'],
       loft: ['mexico-guadalajara-mutuo-vive', 'netherlands-amsterdam-zoku-amsterdam', 'denmark-copenhagen-zoku-copenhagen', 'france-paris-zoku-paris', 'austria-vienna-zoku-vienna-coliving'] };
-    var SL = location.pathname.replace(/\/+$/, '').split('/').pop(), OWN = Object.keys(OWNP).filter(function (k) { return OWNP[k].indexOf(SL) >= 0; })[0];
+    var SL = location.pathname.replace(/\/+$/, '').split('/').pop(), FLAT = Object.keys(OWNP).filter(function (k) { return OWNP[k].indexOf(SL) >= 0; })[0];
     var kd = D.createElement('div'); kd.className = 'nwc-kind';
-    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>' + (PM ? '<span class="nwc-pm">Premium</span><span class="nwc-vf">' + IC.ok + 'Verified by Nomadwise</span>' : '') + (c.partner ? '<span>' + IC.ok + 'Nomadwise partner</span>' : '') + (!DORM.length ? (OWN ? 'Your own ' + OWN + ', with shared spaces' : 'Your own room in a shared home') : OWNR.length ? 'Your own room, or a bed in a shared room' : 'A bed in a shared room');
+    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>' + (PM ? '<span class="nwc-pm">Premium</span><span class="nwc-vf">' + IC.ok + 'Verified by Nomadwise</span>' : '') + (c.partner ? '<span>' + IC.ok + 'Nomadwise partner</span>' : '') + (!DORM.length ? (FLAT ? 'Your own ' + FLAT + ', with shared spaces' : 'Your own room in a shared home') : OWNR.length ? 'Your own room, or a bed in a shared room' : 'A bed in a shared room');
     fx.insertBefore(kd, fx.firstChild);
   }
   A.photos(name);
