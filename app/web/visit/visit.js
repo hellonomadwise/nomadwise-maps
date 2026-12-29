@@ -5,6 +5,7 @@
   var out = document.getElementById('out');
   var key = new URLSearchParams(location.search).get('v') || '';
   var ALL = '<a class="all" href="/?admin=centre&amp;show=visitors">See all visitors</a>';
+  var KIND = { person: 'A real visitor', robot: 'Probably a robot', unsure: 'Cannot tell yet', us: 'One of us' };
   var tries = 0, busy = false, last = '';
   var I = {
     'in': '<path d="M4 12h12M11 6l6 6-6 6"/>', out: '<path d="M15 4h4v16h-4M4 12h10M10 8l4 4-4 4"/>',
@@ -38,7 +39,9 @@
     var S = D.steps || [], none = !S.length;
     out.innerHTML = '<div class="card"><h1>' + (none ? 'Just arrived' : esc(D.who)) + '</h1><p class="mut">' + day(D.started) + ', ' + esc(D.time) + ' UK time.' +
       (none ? '' : ' ' + esc(D.source) + '.') + (D.before ? ' Has been here ' + (D.before === 1 ? 'once' : D.before + ' times') + ' before.' : '') + '</p>' +
+      (KIND[D.kind] ? '<span class="kind ' + D.kind + '">' + (D.kind === 'unsure' && !D.here ? 'Cannot tell' : KIND[D.kind]) + '</span>' : '') +
       (D.here ? '<span class="now">Here now. This page fills in as they go.</span>' : '') +
+      (D.why && D.kind !== 'us' ? '<p class="mut why">' + esc(D.why) + '</p>' : '') +
       (none ? '' : '<p class="sum">' + esc(D.summary) + '</p><div class="st"><div><b>' + short(D.secs) + '</b>on the site</div><div><b>' + D.pages + '</b>' + (D.pages === 1 ? 'page' : 'pages') +
         '</div><div><b>' + D.requests + '</b>' + (D.requests === 1 ? 'request' : 'requests') + '</div></div>') + '</div>' +
       (none ? '' : '<h2>What they did</h2><div class="card"><ol>' + S.map(function (s) {
@@ -46,7 +49,7 @@
           (I[s.i] || I.dot) + '</svg></span><span class="x">' + esc(s.x) + (s.n ? ' <b>' + esc(s.n) + '</b>' : '') + (s.s ? '<small>' + esc(s.s) + '</small>' : '') + '</span></li>';
       }).join('') + '</ol></div>') + ALL +
       (D.ours ? '<div class="card" style="margin-top:12px"><p class="mut">Marked as one of us. No more alerts from this browser, and it is left out of the list and the email.</p><button type="button" data-ours="0">Undo</button></div>'
-        : '<button type="button" data-ours="1">This was one of us</button>');
+        : '<button type="button" data-ours="1">This was me or Leonie</button>');
   }
   function load() {
     if (busy) return;

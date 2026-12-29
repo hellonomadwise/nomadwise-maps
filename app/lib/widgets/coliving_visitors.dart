@@ -23,13 +23,28 @@ class ColivingVisitors extends StatefulWidget {
 class _ColivingVisitorsState extends State<ColivingVisitors> {
   List<Map<String, dynamic>>? _all;
   String? _error;
-  String _show = 'all';
+  String _show = 'person';
 
+  // Real visitors first; robots and our own browsers each under their own
+  // heading (Jonathan, 29 Dec 2026: "distinguish between real visitors and
+  // bots and me").
   static const _filters = [
-    ('all', 'Everyone'),
+    ('person', 'Real visitors'),
     ('closely', 'Looked closely'),
     ('asked', 'Asked'),
+    ('robot', 'Robots or unsure'),
+    ('us', 'Us'),
   ];
+
+  static bool _in(Map<String, dynamic> v, String show) {
+    final kind = '${v['kind'] ?? 'person'}';
+    return switch (show) {
+      'robot' => kind == 'robot' || kind == 'unsure',
+      'us' => kind == 'us',
+      'person' => kind == 'person',
+      _ => kind == 'person' && v[show] == true,
+    };
+  }
 
   @override
   void initState() {
@@ -49,7 +64,8 @@ class _ColivingVisitorsState extends State<ColivingVisitors> {
         _error = null;
       });
       final today = _day(DateTime.now());
-      widget.onCount?.call(r.where((v) => v['day'] == today).length);
+      widget.onCount?.call(
+          r.where((v) => v['day'] == today && _in(v, 'person')).length);
     } catch (e) {
       if (mounted) setState(() => _error = '$e');
     }
@@ -133,8 +149,10 @@ class _ColivingVisitorsState extends State<ColivingVisitors> {
                           ? '$source. Has been here before.'
                           : '$source.',
                       style: small),
-                  if (v['doubt'] == true)
-                    const Text('Very short, so it may not be a person.',
+                  if (v['kind'] != 'person' && v['why'] != null)
+                    Text(
+                        '${v['kind'] == 'robot' ? 'Probably a robot. ' : ''}'
+                        '${v['why']}',
                         style: small),
                   if (tag != null)
                     Container(
@@ -180,7 +198,7 @@ class _ColivingVisitorsState extends State<ColivingVisitors> {
     }
     final list = [
       for (final v in all)
-        if (_show == 'all' || v[_show] == true) v,
+        if (_in(v, _show)) v,
     ];
     final days = <String>[];
     for (final v in list) {
@@ -196,7 +214,7 @@ class _ColivingVisitorsState extends State<ColivingVisitors> {
             Wrap(spacing: 6, runSpacing: 6, children: [
               for (final f in _filters)
                 ChoiceChip(
-                  label: Text(f.$2),
+                  label: Text('${f.$2} ${all.where((v) => _in(v, f.$1)).length}'),
                   selected: _show == f.$1,
                   onSelected: (_) => setState(() => _show = f.$1),
                 ),
@@ -204,9 +222,10 @@ class _ColivingVisitorsState extends State<ColivingVisitors> {
             const Padding(
               padding: EdgeInsets.fromLTRB(4, 10, 4, 0),
               child: Text(
-                  'Everyone who used the coliving pages in the last 14 days, '
-                  'without us and without known bots. Tap one to see what '
-                  'they did. Times are UK time.',
+                  'The coliving pages in the last 14 days. A real visitor '
+                  'moved the mouse, tapped or scrolled; robots never do. '
+                  'Known robot networks and our own marked browsers are not '
+                  'recorded at all. Tap one to see what they did. UK time.',
                   style: TextStyle(
                       fontSize: 12.5,
                       height: 1.4,

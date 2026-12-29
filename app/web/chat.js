@@ -37,6 +37,27 @@
     var s = document.createElement('script'); s.src = 'https://nomadmaps.io/ask.js'; s.async = true; document.head.appendChild(s);
   } catch (e) {}
 })();
+/* People or robots on the coliving pages (Jonathan, 29 Dec 2026): the first
+ * time somebody moves the mouse, taps, turns the wheel or presses a key, one
+ * coliving_human goes to PostHog. Robots that only load the page never send
+ * it. The phone alert, the Visitors list and the daily email go by it.
+ */
+(function () {
+  try {
+    if (window.top !== window.self || navigator.webdriver || !/^\/coliving(\/[a-z0-9-]+)?\/?$/i.test(location.pathname)) return;
+    var E = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'], moves = 0, t0 = Date.now(), O = { capture: true, passive: true };
+    function on(e) {
+      if (!e.isTrusted || (e.type === 'pointermove' && ++moves < 3)) return;
+      E.forEach(function (k) { window.removeEventListener(k, on, O); });
+      var tries = 0, p = { how: e.type, after: Math.round((Date.now() - t0) / 1000) };
+      (function send() {
+        if (window.posthog && window.posthog.capture && window.posthog.__loaded !== false) return window.posthog.capture('coliving_human', p);
+        if (++tries < 40) setTimeout(send, 500);
+      })();
+    }
+    E.forEach(function (k) { window.addEventListener(k, on, O); });
+  } catch (e) {}
+})();
 /* Photos to flick through on the cards of the lists (cardpics.js, Jonathan,
  * 29 Dec 2026; live on his "go ahead" the same day). PICS_LIVE false is the
  * off switch: then only a tab opened with ?pics=1 has them. ?pics=0 leaves
