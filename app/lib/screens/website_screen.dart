@@ -4039,13 +4039,14 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     );
   }
 
-  /// Pages > Coliving > Market, in one tap from the phone's More.
-  void _openMarket() {
+  /// Pages > Coliving > Market or Visitors, in one tap from the phone's
+  /// More.
+  void _openColiving(String stage) {
     setState(() {
       _oneByOne = false;
       _bulk = '';
       _kind = 'coliving';
-      _groupKey = _colKey('market');
+      _groupKey = _colKey(stage);
     });
     if (_tabScroll.hasClients) _tabScroll.jumpTo(0);
     _showTool(null);
@@ -4115,7 +4116,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               row('market', Icons.leaderboard_outlined, 'Coliving market',
                   sub: 'Where we stand, and your decisions',
                   count: _colCounts['market'] ?? 0,
-                  go: _openMarket),
+                  go: () => _openColiving('market')),
+              row('visitors', Icons.visibility_outlined, 'Coliving visitors',
+                  sub: 'Who came, and what they did',
+                  go: () => _openColiving('visitors')),
               const Divider(height: 16, indent: 16, endIndent: 16, color: Brand.hairline),
               const Align(
                 alignment: Alignment.centerLeft,
@@ -5036,6 +5040,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     try {
       final q = Uri.base.queryParameters;
       final show = (q['show'] ?? '').trim();
+      if (show == 'visitors') {
+        _groupKey = _colKey('visitors');
+        return;
+      }
       const lists = {'paid', 'enquiries', 'owner'};
       if (!lists.contains(show)) return;
       _groupKey = show;
@@ -5064,7 +5072,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         ['fresh', 'preparing', 'region', 'ready', 'drafts', 'sitemap', 'released',
           'candidates', 'col_found', 'col_checked', 'col_ready',
           'col_approved', 'col_live', 'col_owners', 'col_turned_down',
-          'col_sitemap', 'col_market']),
+          'col_sitemap', 'col_market', 'col_visitors']),
     ('cleanup', 'Clean-up', ['closed', 'hidden', 'nolocation']),
   ];
 
@@ -7645,7 +7653,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     // the steps the page side has work in when they are the other
     // side's too).
     // Sitemap first here too, like the other side (Jonathan, 29 Dec 2026).
-    const colOrder = ['col_sitemap', 'col_market', 'col_found', 'col_checked', 'col_ready', 'col_approved',
+    const colOrder = ['col_sitemap', 'col_visitors', 'col_market', 'col_found', 'col_checked', 'col_ready', 'col_approved',
       'fresh', 'preparing', 'region', 'ready', 'drafts', 'col_live',
       'col_owners', 'col_turned_down'];
     final shown = kind == 'coliving' && section == 'pages'

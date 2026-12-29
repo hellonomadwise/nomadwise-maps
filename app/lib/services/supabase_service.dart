@@ -1579,6 +1579,17 @@ class SupabaseService {
   Future<void> colivingSet(String id, Map<String, dynamic> change) =>
       _db.rpc('admin_coliving_set', params: {'p_id': id, 'p': change});
 
+  /// Who used the coliving pages lately, and what they did, the newest
+  /// first (migration 470).
+  Future<List<Map<String, dynamic>>> colivingVisits({int days = 14}) async {
+    final r = await _db
+        .rpc('admin_coliving_visits', params: {'p_days': days});
+    return [
+      for (final v in (r is List ? r : const []))
+        if (v is Map) Map<String, dynamic>.from(v),
+    ];
+  }
+
   /// Adds a coliving home by hand (migration 432): it lands in Found.
   /// Returns its id; refused when the name or website is already listed.
   Future<String> colivingAdd(

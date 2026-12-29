@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../services/supabase_service.dart';
 import '../theme.dart';
 import 'coliving_owners.dart';
+import 'coliving_visitors.dart';
 import 'market_view.dart';
 import '../services/site_pages.dart';
 
@@ -55,6 +56,9 @@ const _stages = [
   ('approved', 'Approved'),
   ('live', 'Live'),
   ('turned_down', 'Turned down'),
+  // Who used the coliving pages, and what they did
+  // (coliving_visitors.dart, migration 470)
+  ('visitors', 'Visitors'),
   // What owners changed, and the requests for rooms (coliving_owners.dart)
   ('owners', 'Owners & requests'),
   // Every other coliving site beside ours, and decisions as options
@@ -152,7 +156,8 @@ class _ColivingTabState extends State<ColivingTab> {
       });
       widget.onCounts?.call({
         for (final s in _stages)
-          if (s.$1 != 'owners' && s.$1 != 'market') s.$1: _in(s.$1).length
+          if (!const {'owners', 'market', 'visitors'}.contains(s.$1))
+            s.$1: _in(s.$1).length
       });
       // Answers take a minute or two: look again while any is out.
       _timer?.cancel();
@@ -220,6 +225,11 @@ class _ColivingTabState extends State<ColivingTab> {
     }
     final outer = widget.stage;
     final stage = outer ?? _stage;
+    if (stage == 'visitors') {
+      return ColivingVisitors(
+          supabase: widget.supabase,
+          onCount: (n) => widget.onCounts?.call({'visitors': n}));
+    }
     if (stage == 'market') {
       return MarketView(
           supabase: widget.supabase,
