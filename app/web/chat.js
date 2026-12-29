@@ -37,6 +37,19 @@
     var s = document.createElement('script'); s.src = 'https://nomadmaps.io/ask.js'; s.async = true; document.head.appendChild(s);
   } catch (e) {}
 })();
+/* Photos to flick through on the cards of the lists (cardpics.js, Jonathan,
+ * 29 Dec 2026). PICS_LIVE false: only in a browser tab opened with ?pics=1.
+ * true: for everyone. ?pics=0 leaves them out of that tab either way.
+ */
+(function () {
+  try {
+    var PICS_LIVE = false, q = /[?&]pics=([01])(?:&|$)/.exec(location.search), f = null;
+    if (window.top !== window.self || !/^\/(coliving|locations|region|country)(\/[a-z0-9-]+)?\/?$/i.test(location.pathname)) return;
+    try { if (q) sessionStorage.setItem('nw_pics', q[1]); f = sessionStorage.getItem('nw_pics'); } catch (e) { f = q ? q[1] : null; }
+    if (f === '0' || (f !== '1' && !PICS_LIVE)) return;
+    var s = document.createElement('script'); s.src = 'https://nomadmaps.io/cardpics.js'; s.async = true; document.head.appendChild(s);
+  } catch (e) {}
+})();
 /* /coliving used to send people to the home page, for good (a 301), and a
  * browser keeps that: whoever had been there before 24 Dec 2026 still landed
  * on the home page (Jonathan, 25 Dec 2026). Looks only in the browser's own

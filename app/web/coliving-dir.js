@@ -157,7 +157,7 @@
   function lines(h) { return (h.b ? '<div class="nwl-hf">' + ico(BED) + h.b + (h.b === 1 ? ' bedroom' : ' bedrooms') + '</div>' : '') + '<div class="nwl-hf">' + ico(CAL) + when(h) + '</div>'; }
   function card(h, i) {
     var n = rooms(h).length;
-    return '<a class="nwl-card' + (h.pm ? ' nwcd-pm' : '') + '" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-n="' + i + '"><div class="nwl-ph">' + pic(h) + (h.pm ? '<span class="nwcd-pmt">Premium</span>' : '') + '</div><div class="nwl-type">' + kind(h) + '</div><h3 class="nwl-name">' + esc(h.n) + '</h3>' +
+    return '<a class="nwl-card' + (h.pm ? ' nwcd-pm' : '') + '" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-n="' + i + '"' + (h.np > 1 ? ' data-np="' + h.np + '"' : '') + '><div class="nwl-ph">' + pic(h) + (h.pm ? '<span class="nwcd-pmt">Premium</span>' : '') + '</div><div class="nwl-type">' + kind(h) + '</div><h3 class="nwl-name">' + esc(h.n) + '</h3>' +
       (filtering() ? '<div class="nwcd-fit">' + n + (n === 1 ? ' room fits' : ' rooms fit') + '</div>' : '') + lines(h) +
       (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + (h.pm && h.of ? '<div class="nwcd-of">' + esc(h.of) + '</div>' : '') + '<div class="nwl-tags">' + tags(h) + '</div></a>';
   }

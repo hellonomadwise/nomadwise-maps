@@ -784,7 +784,8 @@
   }
   function cardHtml(c, i) {
     var pl = priceLine(c);
-    return '<a class="nwl-card" href="/coworking/' + esc(c.slug) + '" data-s="' + esc(c.slug) + '" data-n="' + i + '">' +
+    var np = DATA && DATA[c.slug] && DATA[c.slug].np; // its photos, for cardpics.js
+    return '<a class="nwl-card" href="/coworking/' + esc(c.slug) + '" data-s="' + esc(c.slug) + '" data-n="' + i + '"' + (np > 1 ? ' data-np="' + np + '"' : '') + '>' +
       '<div class="nwl-ph">' + photoTag(c, i < 6) + (c.premium ? '<span class="nwl-feat">Featured</span>' : '') + '</div>' +
       '<div class="nwl-type">' + kindLine(c) + '</div>' +
       '<h3 class="nwl-name">' + esc(c.name) + '</h3>' +
