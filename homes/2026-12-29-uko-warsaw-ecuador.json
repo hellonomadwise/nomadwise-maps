@@ -1,0 +1,1470 @@
+[
+ {
+  "cand": "UKO Annandale",
+  "name": "UKO Annandale",
+  "city": "Sydney",
+  "area": "Stanmore",
+  "slug": "australia-sydney-uko-annandale",
+  "website": "https://www.uko.com.au/uko-annandale",
+  "google": {
+   "id": "ChIJ9Wu0U1WxEmsRlb6BzINpIF4",
+   "lat": -33.8879767,
+   "lng": 151.1704085,
+   "status": "OPERATIONAL"
+  },
+  "address": "52-54 Parramatta Road, Stanmore NSW 2048",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-annandale",
+  "min_stay": null,
+  "stay_note": "UKO offers flexible, short contracts. It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "about": "A co-living building on Parramatta Road, between Annandale and Stanmore in Sydney. You have a furnished studio with its own kitchen, washing machine and bathroom. Everyone shares a kitchen with a big dining table, a lounge, a games room, a coworking space and an outdoor terrace.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Kitchen and dining area",
+   "Lounge",
+   "Outdoor terrace",
+   "Coworking space",
+   "Games room",
+   "Bike storage"
+  ],
+  "price_note": "Prices are the starting price for a week in Australian dollars, with bills and Wi-Fi included. There is also a registration fee of $150.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko%20annandale%20urban%20plus%20(21).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-annandale-communal-areas-03272023_110008.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/communal%20areas%20(27).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko%20annandale%20urban%20plus%20(17).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko%20annandale%20lux%20(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-annandale-communal-areas-kitchen.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko%20annandale%20urban%20(12).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko%20annandale%20urban%20plus%20(16).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko%20annandale%20urban%20plus%20(20).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko%20annandale%20lux%20plus%20(13).jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "deluxe",
+    "name": "Studio deluxe",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 720,
+    "per": "week",
+    "cur": "AUD",
+    "size": 21
+   },
+   {
+    "ref": "plus",
+    "name": "Studio plus",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 755,
+    "per": "week",
+    "cur": "AUD",
+    "size": 24
+   },
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 27
+   },
+   {
+    "ref": "executive",
+    "name": "Executive studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 26
+   },
+   {
+    "ref": "courtyard",
+    "name": "Studio with a courtyard",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 25
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "Flexible, short contracts",
+   "open": "Taking bookings",
+   "reviews": "Google 5.0 from 11",
+   "bills": "All bills included",
+   "shared": "Kitchen and dining area, Lounge, Outdoor terrace",
+   "work": "Coworking space on site",
+   "prices": "From AUD 720 a week, published",
+   "coliving": "Calls itself co-living",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Regular events with a community manager",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own",
+   "reviews_top": "5.0 from 11"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 5.0 from 11.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "UKO Annandale Village",
+  "name": "UKO Annandale Village",
+  "city": "Sydney",
+  "area": "Stanmore",
+  "slug": "australia-sydney-uko-annandale-village",
+  "website": "https://www.uko.com.au/uko-annandale-village",
+  "google": {
+   "id": "ChIJW8pJlm-xEmsRR6nuawP2sjM",
+   "lat": -33.8881099,
+   "lng": 151.1687661,
+   "status": "OPERATIONAL"
+  },
+  "address": "112-116 Parramatta Road, Stanmore NSW 2048",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-annandale-village",
+  "min_stay": null,
+  "stay_note": "UKO offers flexible, short contracts. It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "about": "A co-living building on Parramatta Road, between Annandale and Stanmore in Sydney. You have a furnished studio with its own kitchen and bathroom. Everyone shares a kitchen and dining room, a rooftop with a barbecue and city views, and a courtyard garden. It does not list a coworking space.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Kitchen and dining room",
+   "Rooftop with a barbecue",
+   "Courtyard garden",
+   "Laundry"
+  ],
+  "price_note": "Prices are the starting price for a week in Australian dollars, with bills and Wi-Fi included. There is also a registration fee of $150.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20balcony%20(7).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/communal%20areas%20(30).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/communal%20area.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20plus%20(21).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%202%20(2).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20(18).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/communal%20areas%20(31).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/communal%20area%202(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20courtyard%20(4).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20(16).jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%202%20(2).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20(18).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20(16).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%202%20(1).jpg"
+    ],
+    "price": 725,
+    "per": "week",
+    "cur": "AUD",
+    "size": 26
+   },
+   {
+    "ref": "balcony",
+    "name": "Studio with a balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20balcony%20(7).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20balcony%20(8).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20balcony%20(5).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20balcony%20(4).jpg"
+    ],
+    "price": 755,
+    "per": "week",
+    "cur": "AUD",
+    "size": 22
+   },
+   {
+    "ref": "plus",
+    "name": "Studio plus",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20plus%20(21).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20plus%20(20).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20plus(14).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20plus%20(22).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20plus%20(23).jpg"
+    ],
+    "price": 780,
+    "per": "week",
+    "cur": "AUD",
+    "size": 31
+   },
+   {
+    "ref": "courtyard",
+    "name": "Studio with a courtyard",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20courtyard%20(5).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20courtyard%20(6).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio%20courtyard%20(4).jpg"
+    ],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 26
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "Flexible, short contracts",
+   "open": "Taking bookings",
+   "reviews": "Google 4.6 from 10",
+   "bills": "All bills included",
+   "shared": "Kitchen and dining room, Rooftop with a barbecue, Courtyard garden",
+   "prices": "From AUD 725 a week, published",
+   "coliving": "Calls itself co-living",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Regular events with a community manager",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own",
+   "reviews_top": "4.6 from 10"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.6 from 10.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "UKO Ashfield Village",
+  "name": "UKO Ashfield Village",
+  "city": "Sydney",
+  "area": "Ashfield",
+  "slug": "australia-sydney-uko-ashfield-village",
+  "website": "https://www.uko.com.au/uko-ashfield-village",
+  "google": {
+   "id": "ChIJ8yL7DkK7EmsRt0AR9t_9b3k",
+   "lat": -33.8895548,
+   "lng": 151.1270055,
+   "status": "OPERATIONAL"
+  },
+  "address": "193 Liverpool Road, Ashfield NSW 2131",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-ashfield-village",
+  "min_stay": null,
+  "stay_note": "UKO offers flexible, short contracts. It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "about": "A co-living building close to Ashfield station in Sydney's Inner West. You have a furnished studio with its own kitchen and bathroom. Everyone shares two kitchens with dining tables, lounges, a courtyard deck with a barbecue, a laundry and bike storage. It does not list a coworking space.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Kitchens and dining area",
+   "Lounges",
+   "Courtyard deck with a barbecue",
+   "Laundry",
+   "Bike storage"
+  ],
+  "price_note": "Prices are the starting price for a week in Australian dollars, with bills and Wi-Fi included. There is also a registration fee of $150.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/av%20the%20den%20balcony%204.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-ashfieldvillage-ashfieldvillage-common-area.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/community%20space%202.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/av%20abode%20balcony%202(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/community%20space%203.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/av%20courtyard%201(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/av%20courtyard%207(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/av%20abode%20balcony%203(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/av%20the%20den%20balcony%202.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/laundry%202.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 680,
+    "per": "week",
+    "cur": "AUD",
+    "size": 23
+   },
+   {
+    "ref": "courtyard",
+    "name": "Studio with a courtyard",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/av%20courtyard%207(1).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/av%20courtyard%201(1).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/av%20courtyard%204(1).jpg"
+    ],
+    "price": 710,
+    "per": "week",
+    "cur": "AUD",
+    "size": 19
+   },
+   {
+    "ref": "plus",
+    "name": "Studio plus",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 19
+   },
+   {
+    "ref": "deluxe",
+    "name": "Studio deluxe",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 25
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "Flexible, short contracts",
+   "open": "Taking bookings",
+   "reviews": "Google 4.4 from 21",
+   "bills": "All bills included",
+   "shared": "Kitchens and dining area, Lounges, Courtyard deck with a barbecue",
+   "prices": "From AUD 680 a week, published",
+   "coliving": "Calls itself co-living",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Regular events with a community manager",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.4 from 21.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "UKO Balmain",
+  "name": "UKO Balmain",
+  "city": "Sydney",
+  "area": "Balmain",
+  "slug": "australia-sydney-uko-balmain",
+  "website": "https://www.uko.com.au/uko-balmain",
+  "google": {
+   "id": "ChIJ9ylZoR6vEmsRFUHBzRMFhCo",
+   "lat": -33.856813,
+   "lng": 151.186887,
+   "status": "OPERATIONAL"
+  },
+  "address": "1 Caroline Street, Balmain NSW 2041",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-balmain",
+  "min_stay": null,
+  "stay_note": "UKO offers flexible, short contracts. It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "about": "A co-living building in Balmain, Sydney, five minutes on foot from the ferry. You have a furnished studio with its own kitchen and bathroom, and some look over the harbour. Everyone shares a kitchen with a dining table, a lounge, a courtyard, a coworking space and a games room.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Kitchen and dining area",
+   "Lounge",
+   "Courtyard",
+   "Coworking space",
+   "Games room"
+  ],
+  "price_note": "Prices are the starting price for a week in Australian dollars, with bills and Wi-Fi included. There is also a registration fee of $150.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/balmain-4.png",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dsc09284-hdr-scaled.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/20221007-uko-balmain-room-thumb-2.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/20221007-uko-balmain-room-thumb-11.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/balmain-dsc09313-scaled.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/20221007-uko-balmain-room-thumb-1.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/20221010-uko-balmain-hero1.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/20221007-uko-balmain-room-thumb-13.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dsc09028-hdr-scaled.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dsc09275-hdr-scaled.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 650,
+    "per": "week",
+    "cur": "AUD",
+    "size": 19
+   },
+   {
+    "ref": "corner",
+    "name": "Corner studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 720,
+    "per": "week",
+    "cur": "AUD",
+    "size": 23
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "Flexible, short contracts",
+   "open": "Taking bookings",
+   "reviews": "Google 4.6 from 20",
+   "bills": "All bills included",
+   "shared": "Kitchen and dining area, Lounge, Courtyard",
+   "work": "Coworking space on site",
+   "prices": "From AUD 650 a week, published",
+   "coliving": "Calls itself co-living",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Regular events with a community manager",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own",
+   "reviews_top": "4.6 from 20"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.6 from 20.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "UKO Newtown",
+  "name": "UKO Newtown",
+  "city": "Sydney",
+  "area": "Newtown",
+  "slug": "australia-sydney-uko-newtown",
+  "website": "https://www.uko.com.au/uko-newtown",
+  "google": {
+   "id": "ChIJMeom9SSxEmsRXc5yfF8Eooo",
+   "lat": -33.8962897,
+   "lng": 151.1814359,
+   "status": "OPERATIONAL"
+  },
+  "address": "36-38 Wilson Street, Newtown NSW 2042",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-newtown",
+  "min_stay": null,
+  "stay_note": "UKO offers flexible, short contracts. It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "about": "A co-living building a short walk from King Street in Newtown, Sydney. You have a furnished studio with its own kitchenette and bathroom. Everyone shares a large kitchen, a dining area, a lounge, a coworking space, a games room and an outdoor barbecue area.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Kitchen and dining area",
+   "Lounge",
+   "Barbecue area",
+   "Coworking space",
+   "Games room"
+  ],
+  "price_note": "Prices are the starting price for a week in Australian dollars, with bills and Wi-Fi included. There is also a registration fee of $150.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5829-1.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/community%20space%201(2).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5899_ps.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/community%20space%205(4).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/community%20space%203(4).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5716-1.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5907_ps.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5887_ps-1.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5791-1.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5796.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "flex",
+    "name": "Studio flex",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 650,
+    "per": "week",
+    "cur": "AUD",
+    "size": 22
+   },
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 665,
+    "per": "week",
+    "cur": "AUD",
+    "size": 21
+   },
+   {
+    "ref": "courtyard",
+    "name": "Studio with a courtyard",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5899_ps.jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5887_ps-1.jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5907_ps.jpg"
+    ],
+    "price": 730,
+    "per": "week",
+    "cur": "AUD",
+    "size": 22
+   },
+   {
+    "ref": "plus",
+    "name": "Studio plus",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 29
+   },
+   {
+    "ref": "balcony",
+    "name": "Studio with a balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5829-1.jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_newtown_dscf5817-1.jpg"
+    ],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 22
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "Flexible, short contracts",
+   "open": "Taking bookings",
+   "reviews": "Google 4.3 from 22",
+   "bills": "All bills included",
+   "shared": "Kitchen and dining area, Lounge, Barbecue area",
+   "work": "Coworking space on site",
+   "prices": "From AUD 650 a week, published",
+   "coliving": "Calls itself co-living",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Regular events with a community manager",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.3 from 22.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "UKO Potts Point",
+  "name": "UKO Potts Point",
+  "city": "Sydney",
+  "area": "Potts Point",
+  "slug": "australia-sydney-uko-potts-point",
+  "website": "https://www.uko.com.au/uko-potts-point",
+  "google": {
+   "id": "ChIJbx8mbImvEmsRiCEykLGFyaA",
+   "lat": -33.8732503,
+   "lng": 151.223206,
+   "status": "OPERATIONAL"
+  },
+  "address": "15 Springfield Avenue, Potts Point NSW 2011",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-potts-point",
+  "min_stay": 14,
+  "stay_note": "Leases start from two weeks. The price is lower if you stay longer.",
+  "bedrooms": null,
+  "about": "A renovated co-living building in Potts Point, Sydney, a short walk from Kings Cross station. You have a furnished studio with its own kitchen and bathroom. Everyone shares a kitchen and dining room, a lounge, a coworking space with meeting rooms, and a rooftop with a barbecue and views of the Opera House and Harbour Bridge.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Kitchen and dining room",
+   "Lounge",
+   "Rooftop with a barbecue",
+   "Coworking space",
+   "Meeting rooms",
+   "Laundry"
+  ],
+  "price_note": "Prices are the starting price for a week in Australian dollars, with bills and Wi-Fi included. There is also a registration fee of $150.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1351(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko%20potts%20point%20top%20carousel%20(1)%20pg.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1239(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1213%20v2(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a5143(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1299(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1261(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1248(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1484%20v2(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1421(1).jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 690,
+    "per": "week",
+    "cur": "AUD",
+    "size": 18
+   },
+   {
+    "ref": "luxe",
+    "name": "Studio luxe",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 690,
+    "per": "week",
+    "cur": "AUD",
+    "size": 21
+   },
+   {
+    "ref": "executive",
+    "name": "Executive studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 775,
+    "per": "week",
+    "cur": "AUD",
+    "size": 26
+   },
+   {
+    "ref": "executive-courtyard",
+    "name": "Executive studio with a courtyard",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1484%20v2(1).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1490(1).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/2e0a1494%20v2(1).jpg"
+    ],
+    "price": 791,
+    "per": "week",
+    "cur": "AUD",
+    "size": 25
+   },
+   {
+    "ref": "luxe-balcony",
+    "name": "Studio luxe with a balcony",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 830,
+    "per": "week",
+    "cur": "AUD",
+    "size": 20
+   },
+   {
+    "ref": "suite",
+    "name": "One bedroom suite",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 49
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "From two weeks",
+   "open": "Taking bookings",
+   "reviews": "Google 4.2 from 15",
+   "bills": "All bills included",
+   "shared": "Kitchen and dining room, Lounge, Rooftop with a barbecue",
+   "work": "Coworking space on site",
+   "prices": "From AUD 690 a week, published",
+   "coliving": "Calls itself co-living",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Regular events with a community manager",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.2 from 15.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "UKO Stanmore",
+  "name": "UKO Stanmore",
+  "city": "Sydney",
+  "area": "Stanmore",
+  "slug": "australia-sydney-uko-stanmore",
+  "website": "https://www.uko.com.au/uko-stanmore",
+  "google": {
+   "id": "ChIJM3_nSzqxEmsRc9fYnljRuFI",
+   "lat": -33.8877809,
+   "lng": 151.1709328,
+   "status": "OPERATIONAL"
+  },
+  "address": "30-34 Parramatta Road, Stanmore NSW 2048",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-stanmore",
+  "min_stay": null,
+  "stay_note": "UKO offers flexible, short contracts. It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "about": "A co-living building in Stanmore, in Sydney's Inner West. You have a furnished studio with its own kitchenette and bathroom. Everyone shares a kitchen with a long dining table, a lounge, a large courtyard with a barbecue, a coworking space and a games room. Some of the studios have air conditioning.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Kitchen and dining area",
+   "Courtyard with a barbecue",
+   "Lounge",
+   "Coworking space",
+   "Games room"
+  ],
+  "price_note": "Prices are the starting price for a week in Australian dollars, with bills and Wi-Fi included. There is also a registration fee of $150.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-013.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-stanmore-2021-community-kitchen.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-stanmore-courtryard-1.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-stanmore-040.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-stanmore-064.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/flex%209.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/plus%204.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-stanmore-111.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-stanmore-034.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-stanmore-stanmore.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 620,
+    "per": "week",
+    "cur": "AUD",
+    "size": 23
+   },
+   {
+    "ref": "flex",
+    "name": "Studio flex",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/flex%209.jpg"
+    ],
+    "price": 625,
+    "per": "week",
+    "cur": "AUD",
+    "size": 30
+   },
+   {
+    "ref": "plus",
+    "name": "Studio plus",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/plus%204.jpg"
+    ],
+    "price": 650,
+    "per": "week",
+    "cur": "AUD",
+    "size": 27
+   },
+   {
+    "ref": "loft",
+    "name": "Studio with a loft bed",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-stanmore-064.jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-087.jpg"
+    ],
+    "price": 755,
+    "per": "week",
+    "cur": "AUD",
+    "size": 34
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "Flexible, short contracts",
+   "open": "Taking bookings",
+   "reviews": "Google 4.5 from 33",
+   "bills": "All bills included",
+   "shared": "Kitchen and dining area, Courtyard with a barbecue, Lounge",
+   "work": "Coworking space on site",
+   "prices": "From AUD 620 a week, published",
+   "coliving": "Calls itself co-living",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Regular events with a community manager",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own",
+   "reviews_top": "4.5 from 33"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.5 from 33.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "UKO West Ryde",
+  "name": "UKO West Ryde",
+  "city": "Sydney",
+  "area": "West Ryde",
+  "slug": "australia-sydney-uko-west-ryde",
+  "website": "https://www.uko.com.au/uko-west-ryde",
+  "google": {
+   "id": "ChIJDclayeSlEmsRXyfwqXa39VY",
+   "lat": -33.8077583,
+   "lng": 151.0909463,
+   "status": "OPERATIONAL"
+  },
+  "address": "17-21 Ryedale Road, West Ryde NSW 2114",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-west-ryde",
+  "min_stay": null,
+  "stay_note": "UKO offers flexible, short contracts. It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "about": "A co-living building two minutes on foot from West Ryde station, 16 km from the centre of Sydney. You have a furnished studio with its own kitchen and bathroom, and most have a balcony. Everyone shares a kitchen with a dining area, a lounge, a coworking space, a games area, a rooftop terrace and a barbecue area.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Kitchen and dining area",
+   "Lounge",
+   "Terrace with a barbecue",
+   "Coworking space",
+   "Games area",
+   "Laundry"
+  ],
+  "price_note": "Prices are the starting price for a week in Australian dollars, with bills and Wi-Fi included. There is also a registration fee of $150.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-balcony-plus-1.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-west-ryde-communal-areas-11112024_105609.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-west-ryde-communal-areas-11112024_105709.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-balcony-plus-2.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-west-ryde-communal-areas-living-room%201.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-balcony-3.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-west-ryde-communal-areas-11112024_105626.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko-west-ryde-communal-areas-lobby.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-balcony-plus-3.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-terrace-4.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "balcony",
+    "name": "Studio with a balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-balcony-3.jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-balcony-2.jpg"
+    ],
+    "price": 650,
+    "per": "week",
+    "cur": "AUD",
+    "size": 17
+   },
+   {
+    "ref": "plus-balcony",
+    "name": "Studio plus with a balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-balcony-plus-1.jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-balcony-plus-3.jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/uko_westryde_w-urban-balcony-plus-2.jpg"
+    ],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 25
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "Flexible, short contracts",
+   "open": "Taking bookings",
+   "reviews": "Google 4.9 from 24",
+   "bills": "All bills included",
+   "shared": "Kitchen and dining area, Lounge, Terrace with a barbecue",
+   "work": "Coworking space on site",
+   "prices": "From AUD 650 a week, published",
+   "coliving": "Calls itself co-living",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Regular events with a community manager",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own",
+   "reviews_top": "4.9 from 24"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.9 from 24.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "UKO Mascot",
+  "name": "UKO Mascot",
+  "city": "Sydney",
+  "area": "Mascot",
+  "slug": "australia-sydney-uko-mascot",
+  "website": "https://www.uko.com.au/uko-mascot",
+  "google": {
+   "id": "ChIJ64Cy0WaxEmsRdPYNOyfAVqY",
+   "lat": -33.929324,
+   "lng": 151.1857065,
+   "status": "OPERATIONAL"
+  },
+  "address": "5-11 Ewan Street, Mascot NSW 2020",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-mascot",
+  "min_stay": null,
+  "stay_note": "UKO offers flexible, short contracts. It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "about": "A co-living building in Mascot, Sydney, minutes from the domestic airport terminal and a short ride from the city centre. You have a furnished studio or a one-bedroom apartment with its own kitchen and bathroom. Everyone shares a rooftop lounge with a kitchen and dining areas, a large balcony, a coworking space and a private dining and meeting room.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Rooftop lounge with a kitchen",
+   "Dining areas",
+   "Balcony",
+   "Coworking space",
+   "Dining and meeting room",
+   "Laundry"
+  ],
+  "price_note": "No prices are published for this building at the moment, so ask. Bills and Wi-Fi are included, and there is a registration fee of $150.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio2(4).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/rooftop%206.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/rooftop%205.jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/1bed(5).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio(25).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/1bed3(4).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/1bed4(4).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio3(5).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/1bed2(4).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/1bed5(4).jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio2(4).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/studio(25).jpg"
+    ],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 21
+   },
+   {
+    "ref": "plus",
+    "name": "Studio plus",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 28
+   },
+   {
+    "ref": "one-bed",
+    "name": "One bedroom apartment",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/1bed(5).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/1bed3(4).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/1bed4(4).jpg"
+    ],
+    "price": null,
+    "per": "week",
+    "cur": "AUD",
+    "size": 38
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "Flexible, short contracts",
+   "open": "Taking bookings",
+   "reviews": "Google 4.6 from 10",
+   "bills": "All bills included",
+   "shared": "Rooftop lounge with a kitchen, Dining areas, Balcony",
+   "work": "Coworking space on site",
+   "coliving": "Calls itself co-living",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Regular events with a community manager",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own",
+   "reviews_top": "4.6 from 10"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.6 from 10.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "Vonder Upriver",
+  "name": "Vonder UpRiver",
+  "city": "Warsaw",
+  "area": "Powiśle",
+  "slug": "poland-warsaw-vonder-upriver",
+  "website": "https://vondereurope.com/locations/pol/warsaw/upriver",
+  "google": {
+   "id": "ChIJY5YN64nNHkcRENS1eBI_4r8",
+   "lat": 52.2337876,
+   "lng": 21.0358729,
+   "status": "OPERATIONAL"
+  },
+  "address": "Solec 24, 00-403 Warsaw",
+  "source": "vondereurope.com",
+  "rooms_url": "https://vondereurope.com/locations/pol/warsaw/upriver",
+  "min_stay": 30,
+  "stay_note": "You can book online for stays of over a month. Ask for a shorter stay.",
+  "bedrooms": null,
+  "about": "A coliving building by the Vistula in Powiśle, Warsaw, with a front desk open day and night. You have a furnished apartment with its own kitchen and bathroom. Everyone shares a kitchen, lounges, a coworking space with conference rooms, a cinema room, a gym and a yoga studio.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning of the shared areas"
+  ],
+  "shared": [
+   "Kitchen",
+   "Lounges",
+   "Coworking space",
+   "Conference rooms",
+   "Cinema room",
+   "Gym and yoga studio"
+  ],
+  "price_note": "These are monthly prices for apartments free at the moment, with all bills and Wi-Fi included. Apartment cleaning costs extra.",
+  "photos": [
+   "https://vonder-cdn.cbxnova.com/media/poland-138c9f7bdd54e302-800x533.webp",
+   "https://vonder-cdn.cbxnova.com/media/upriver-residents-lounge.webp",
+   "https://vonder-cdn.cbxnova.com/media/upriver-lounge-long-table.webp",
+   "https://vonder-cdn.cbxnova.com/media/upriver-lounge-seating.webp",
+   "https://vonder-cdn.cbxnova.com/media/upriver-shared-kitchen.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-48aec44d03cf52c8-800x533.webp",
+   "https://vonder-cdn.cbxnova.com/media/upriver-meeting-room.webp",
+   "https://vonder-cdn.cbxnova.com/media/upriver-gym-weights.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-aaf9ebaf5e62a0ec-800x534.webp",
+   "https://vonder-cdn.cbxnova.com/media/vonder-upriver-property-exterior-curved-facade-400x267.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "studio-28",
+    "name": "Small studio",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-9d0d037b5081ef26-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-3a117f15dc298129-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-5bc8d323c533bd51-800x534.webp"
+    ],
+    "price": 4977,
+    "per": "month",
+    "cur": "PLN",
+    "size": 28
+   },
+   {
+    "ref": "studio-39",
+    "name": "Large studio, 39 m²",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-19c5cd14b82fb66a-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-aaf9ebaf5e62a0ec-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-d056a9b6611ff9db-800x533.webp"
+    ],
+    "price": 6279,
+    "per": "month",
+    "cur": "PLN",
+    "size": 39
+   },
+   {
+    "ref": "studio-42",
+    "name": "Large studio, 42 m²",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-494fa6b01464dfb5-800x533.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-389609f79898f927-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-893faef84827c0c7-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-624ba9a1aee18195.webp"
+    ],
+    "price": 7043,
+    "per": "month",
+    "cur": "PLN",
+    "size": 42
+   },
+   {
+    "ref": "one-59",
+    "name": "One bedroom apartment, 59 m²",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-e233c02bbe5fa831.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-27470f0a37dbc914-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-b5596239b87cdaeb.webp"
+    ],
+    "price": 9144,
+    "per": "month",
+    "cur": "PLN",
+    "size": 59
+   },
+   {
+    "ref": "one-65",
+    "name": "One bedroom apartment, 65 m²",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-48aec44d03cf52c8-800x533.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-fdd990ae6f10c697-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-67775e7473a84b02.webp"
+    ],
+    "price": 10112,
+    "per": "month",
+    "cur": "PLN",
+    "size": 65
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished apartments",
+   "monthly": "Monthly, and shorter stays on request",
+   "open": "Taking bookings",
+   "reviews": "Google 4.5 from 253",
+   "bills": "All bills included",
+   "shared": "Kitchen, lounges, cinema room, gym and yoga studio",
+   "work": "Coworking space on site",
+   "prices": "From PLN 4,977 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space on site",
+   "wifi": "Wi-Fi included",
+   "community": "Yoga classes and events for residents",
+   "bathrooms": "Every apartment has its own",
+   "bathrooms_top": "Every apartment has its own",
+   "reviews_top": "4.5 from 253"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.5 from 253.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "Vonder Uptown",
+  "name": "Vonder UpTown",
+  "city": "Warsaw",
+  "area": "Muranów",
+  "slug": "poland-warsaw-vonder-uptown",
+  "website": "https://vondereurope.com/locations/pol/warsaw/uptown",
+  "google": {
+   "id": "ChIJsZSAhWfNHkcRTJOrXcBxyRw",
+   "lat": 52.2527658,
+   "lng": 20.9915531,
+   "status": "OPERATIONAL"
+  },
+  "address": "Stanisława Dubois 9, 00-182 Warsaw",
+  "source": "vondereurope.com",
+  "rooms_url": "https://vondereurope.com/locations/pol/warsaw/uptown",
+  "min_stay": 30,
+  "stay_note": "You can book online for stays of over a month. Ask for a shorter stay.",
+  "bedrooms": null,
+  "about": "A coliving building in Muranów, close to the centre of Warsaw, with a supermarket downstairs. You have a furnished apartment with its own kitchen and bathroom, so the kitchen is your own, not shared. Everyone shares a residents' lounge, a coworking space and a gym.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning of the shared areas"
+  ],
+  "shared": [
+   "Residents' lounge",
+   "Coworking space",
+   "Gym"
+  ],
+  "price_note": "These are monthly prices for apartments free at the moment, with all bills and Wi-Fi included. Apartment cleaning costs extra.",
+  "photos": [
+   "https://vonder-cdn.cbxnova.com/media/poland-3b7781b9ea8f5333.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-5e921569bd52ea0d.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-17c878aae78cfe1f.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-de10a8563e74b3fe.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-6781204faa1c0280.webp",
+   "https://vonder-cdn.cbxnova.com/media/IMG_8388-400x267.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-1de6729d288bc413-800x533.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-dad602bf6ea28971-800x533.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-07faf5707d9c49e4-800x533.webp",
+   "https://vonder-cdn.cbxnova.com/media/poland-84cbf0684d38d8f2.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-dad602bf6ea28971-800x533.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-acc9f1a6e21ef251-800x533.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-3897cf5854162b88.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-68cd467cd6688201.webp"
+    ],
+    "price": 4579,
+    "per": "month",
+    "cur": "PLN",
+    "size": 31
+   },
+   {
+    "ref": "one-32",
+    "name": "One bedroom apartment, 32 m²",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-842e42e5647b6659-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-7e2ee302238ff041-800x533.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-5fe2dfcf37ce3d06.webp"
+    ],
+    "price": 5289,
+    "per": "month",
+    "cur": "PLN",
+    "size": 32
+   },
+   {
+    "ref": "one-38",
+    "name": "One bedroom apartment, 38 m²",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-07faf5707d9c49e4-800x533.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-15df1ce272b5cabb-800x533.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-eaf161702aa684a0.webp"
+    ],
+    "price": 5720,
+    "per": "month",
+    "cur": "PLN",
+    "size": 38
+   },
+   {
+    "ref": "one-40",
+    "name": "One bedroom apartment, 40 m²",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-1de6729d288bc413-800x533.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-53bd5c17e21cff18-800x533.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-7822524184ec3d34.webp"
+    ],
+    "price": 6411,
+    "per": "month",
+    "cur": "PLN",
+    "size": 40
+   },
+   {
+    "ref": "two-74",
+    "name": "Two bedroom apartment",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://vonder-cdn.cbxnova.com/media/poland-06e28ec551ce53f9.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-d9e58028e7e37d22-800x534.webp",
+     "https://vonder-cdn.cbxnova.com/media/poland-220cf4e8aff37901.webp"
+    ],
+    "price": 10487,
+    "per": "month",
+    "cur": "PLN",
+    "size": 74
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished apartments",
+   "monthly": "Monthly, and shorter stays on request",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 97",
+   "bills": "All bills included",
+   "shared": "Residents' lounge and gym; every apartment has its own kitchen",
+   "work": "Coworking space on site",
+   "prices": "From PLN 4,579 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space on site",
+   "wifi": "Wi-Fi included",
+   "community": "Yoga classes and events for residents",
+   "bathrooms": "Every apartment has its own",
+   "bathrooms_top": "Every apartment has its own",
+   "reviews_top": "4.7 from 97"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.7 from 97.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "Light House",
+  "name": "Lighthouse HUB Coliving",
+  "city": "Klaipėda",
+  "area": null,
+  "slug": "lithuania-klaipeda-lighthouse-hub",
+  "website": "https://lighthouse.lt/en/workation-klaipeda/",
+  "google": {
+   "id": "ChIJL8-fJFPZ5EYRWB1VKGjnFN4",
+   "lat": 55.7248853,
+   "lng": 21.1593039,
+   "status": "OPERATIONAL"
+  },
+  "address": "Liepų g. 83, Klaipėda",
+  "source": "lighthouse.lt",
+  "rooms_url": "https://lighthouse.lt/en/workation-klaipeda/",
+  "min_stay": null,
+  "stay_note": "It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "about": "A coliving floor inside a coworking hub in Klaipėda, on the Lithuanian coast, for up to 14 people. You sleep in a loft-style room or in your own closed sleeping capsule in a shared room. Everyone shares a kitchen and a big lounge, and the hub has quiet desks, call booths, meeting rooms and a meditation space. Teams can book the whole coliving area.",
+  "included": [],
+  "shared": [
+   "Kitchen",
+   "Lounge",
+   "Coworking space",
+   "Call booths",
+   "Meeting rooms",
+   "Meditation space"
+  ],
+  "price_note": "No prices are published, so ask for a price for your dates.",
+  "photos": [
+   "https://lighthouse.lt/wp-content/uploads/2026/04/lighthouse_coliving_donatas_vaiciulis-003-1-1024x683.jpg",
+   "https://lighthouse.lt/wp-content/uploads/2026/04/lighthouse_kambarys_004-1-1024x683.jpg",
+   "https://lighthouse.lt/wp-content/uploads/2026/04/lighthouse-innovation-lounge-1024x682.jpg",
+   "https://lighthouse.lt/wp-content/uploads/2026/04/miego-kapsules-workation2-1024x729.jpg",
+   "https://lighthouse.lt/wp-content/uploads/2026/04/lighthouse-coworking-darbo-vietos-1024x683.jpg",
+   "https://lighthouse.lt/wp-content/uploads/2026/04/Coliving_svetaine-1024x691.jpg",
+   "https://lighthouse.lt/wp-content/uploads/2026/04/lighthouse_coliving_donatas_vaiciulis-034-1024x683.jpg",
+   "https://lighthouse.lt/wp-content/uploads/2026/04/lighthouse_kambarys_001-2-1024x683.jpg",
+   "https://lighthouse.lt/wp-content/uploads/2026/04/Lounge-Copy-2-1024x634.jpg",
+   "https://lighthouse.lt/wp-content/uploads/2026/04/lighthouse-susitikimu-erdves-1024x683.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "loft",
+    "name": "Loft-style room",
+    "bath": null,
+    "photos": [
+     "https://lighthouse.lt/wp-content/uploads/2026/04/lighthouse_kambarys_004-1-1024x683.jpg",
+     "https://lighthouse.lt/wp-content/uploads/2026/04/lighthouse_kambarys_001-2-1024x683.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "capsule",
+    "name": "Sleeping capsule in a shared room",
+    "bath": null,
+    "photos": [
+     "https://lighthouse.lt/wp-content/uploads/2026/04/miego-kapsules-workation2-1024x729.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "own_room": "Loft-style rooms, and sleeping capsules",
+   "open": "Taking bookings",
+   "reviews": "Google 4.5 from 37",
+   "shared": "Kitchen and lounge",
+   "work": "Coworking hub in the same building",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking hub in the same building",
+   "community": "Events, workshops and trips by the sea",
+   "reviews_top": "4.5 from 37"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.5 from 37.",
+  "by": "jonathan-chat-29dec-d"
+ },
+ {
+  "cand": "Punta La Barca",
+  "name": "Punta La Barca",
+  "city": "Manta",
+  "area": "Santa Marianita",
+  "slug": "ecuador-manta-punta-la-barca",
+  "website": "https://puntalabarca.com/",
+  "google": {
+   "id": "ChIJafiKGeFYKZARu12Bjj7wnN4",
+   "lat": -0.9911866,
+   "lng": -80.8504574,
+   "status": "OPERATIONAL"
+  },
+  "address": "Santa Marianita, Manta",
+  "source": "puntalabarca.com",
+  "rooms_url": "https://puntalabarca.com/",
+  "min_stay": 1,
+  "stay_note": "You can stay from a day. A month or longer costs less and is what they suggest.",
+  "bedrooms": null,
+  "about": "A beach coliving in the fishing village of Santa Marianita, 20 minutes from Manta, run by a Belgian and Ecuadorian family. There are six simple private rooms with a desk, and two small houses with their own kitchens. Between 5 and 15 people live here at a time, families included. Everyone shares a kitchen, meals and open-air offices with sea views, and there is a kids' care programme in the week.",
+  "included": [
+   "Daily breakfast",
+   "Shared dinner, Monday to Thursday",
+   "Coworking",
+   "Wi-Fi with solar backup",
+   "Cleaning",
+   "Pick-up in Manta on stays of a month"
+  ],
+  "shared": [
+   "Kitchen",
+   "Open-air offices",
+   "Video call booth",
+   "Dining table",
+   "Beach on the doorstep"
+  ],
+  "price_note": "The room price is for one person for a month. A couple pays $894, and stays of two months or more cost less. A house adds $290 or $450 a month to the room price. Bring your own towel.",
+  "photos": [
+   "https://puntalabarca.com/wp-content/uploads/2023/11/01062018-OK-PuntalaBarca-Media-Our-Home-Room_04_1-min.jpg",
+   "https://puntalabarca.com/wp-content/uploads/2023/11/IMG_9529-min.jpg",
+   "https://puntalabarca.com/wp-content/uploads/2024/03/Copia-de-Refresh-lifes-perspective.png",
+   "https://puntalabarca.com/wp-content/uploads/elementor/thumbs/Imagen-de-WhatsApp-2023-11-21-a-las-06.58.18_2266ef18-jpg-qkp3dupcgikdrdvnttf210lzmcpph529h8sm8hk22w.webp",
+   "https://puntalabarca.com/wp-content/uploads/2023/11/08112019-OK-PuntalaBarca-Media-Our-Home-0eab023a-0468-4be3-9e70-2f1d974b5370-min.jpg",
+   "https://puntalabarca.com/wp-content/uploads/2023/11/04022019-OK-PuntalaBarca-Media-Our-Home-IMGP1810-min-1024x678.jpg",
+   "https://puntalabarca.com/wp-content/uploads/2023/11/14092019-OK-PuntalaBarca-Media-OurHome-14-min.jpg",
+   "https://puntalabarca.com/wp-content/uploads/2023/11/26012021-OK-PuntalaBarca-Media-NEW-WORK-received_10155939710156690-min.jpg",
+   "https://puntalabarca.com/wp-content/uploads/2023/11/26012021-OK-PuntalaBarca-Media-New-Nature-Foto-de-Inge-min.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "room",
+    "name": "Private room",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://puntalabarca.com/wp-content/uploads/2023/11/01062018-OK-PuntalaBarca-Media-Our-Home-Room_04_1-min.jpg"
+    ],
+    "price": 694,
+    "per": "month",
+    "cur": "USD",
+    "sleeps": 2
+   },
+   {
+    "ref": "casita",
+    "name": "Small house",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "USD"
+   },
+   {
+    "ref": "casota",
+    "name": "Large house",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "USD"
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, and two houses",
+   "monthly": "By the day or by the month",
+   "open": "Taking bookings",
+   "reviews": "Google 4.5 from 90",
+   "shared": "Kitchen, dining table and terraces",
+   "work": "Open-air offices, and a desk in every room",
+   "prices": "From USD 694 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Open-air offices with a call booth",
+   "wifi": "Fast Wi-Fi with solar backup",
+   "community": "Shared dinners on weekdays",
+   "reviews_top": "4.5 from 90"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.5 from 90.",
+  "by": "jonathan-chat-29dec-d"
+ }
+]
