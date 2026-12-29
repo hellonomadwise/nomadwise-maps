@@ -16445,6 +16445,19 @@ class _NewRegionPageState extends State<_NewRegionPage> {
                                   : _found!.address,
                               style: const TextStyle(
                                   fontWeight: FontWeight.w600)),
+                          // "Pyrenees" for France landed in Spain
+                          // (Jonathan, 29 Dec 2026): a place Google gives
+                          // no country for can lie across a border.
+                          if (!_isCountry &&
+                              !_found!.address.contains(',') &&
+                              _found!.address != '${_country?['name']}')
+                            TextSpan(
+                                text: '. Google names no country for it, so '
+                                    'it may reach over a border: check that '
+                                    'the pin is in ${_country?['name'] ?? 'the right country'}',
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: Brand.accent)),
                           if (_coordsTouched)
                             const TextSpan(
                                 text: ' (coordinates edited by hand, tap '
