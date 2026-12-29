@@ -80,7 +80,8 @@ def parse(page):
     """{'price', 'size', 'free'} from a room page, or None if any is missing."""
     t = words(page)
     price = re.search(r'Before you book\|([\d.,]+)\|', t)
-    size = re.search(r'Ref\.[^·]{0,40}·\s*([\d.,]+)\s*m²', t)
+    # 'Ref. Pons1 · 15 m²' until 27 Dec 2026, 'Ref. | Pons1 | 15 m²' since.
+    size = re.search(r'Ref\.[^²]{0,40}?[·|]\s*([\d.,]+)\s*m²', t)
     free = re.search(r'Available from\|(\d{1,2}) ([A-Za-z]{3,9}) (\d{4})', t)
     now = re.search(r'Available now', t)
     if not (price and size and (free or now)):
@@ -290,6 +291,11 @@ def main():
         since = (now - datetime.timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%SZ')
         days = sb(f'coliving_refreshes?ran_at=gte.{since}&result->>kind=eq.day&order=ran_at')
         print(sb('rpc/coliving_refresh_note', 'POST', {'p': week_note(days, len(every))}))
+    # Pages opened but not understood: their site has changed, so go red. A
+    # green run hid this on 28 Dec 2026 (27 of 28 rooms unread).
+    lost = sum(1 for r in rooms if r['id'] in seen and seen[r['id']] is None)
+    if lost > 3 and lost * 2 > len(seen):
+        sys.exit(f'{lost} of {len(seen)} rooms could not be read: has haaus.eu changed?')
 
 
 if __name__ == '__main__':
