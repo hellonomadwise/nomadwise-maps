@@ -1,0 +1,864 @@
+[
+ {
+  "cand": "Annama",
+  "name": "Annama Coliving",
+  "city": "Brescia",
+  "area": null,
+  "slug": "italy-brescia-annama-coliving",
+  "website": "https://www.annama.it/soggiorni-lunghi",
+  "google": {
+   "id": "ChIJzwIVy4Z3gUcRcRA0e0Rw2cI",
+   "lat": 45.5528488,
+   "lng": 10.2301997,
+   "status": "OPERATIONAL"
+  },
+  "address": "Via San Rocchino 90, 25123 Brescia",
+  "source": "annama.it",
+  "rooms_url": "https://www.annama.it/soggiorni-lunghi",
+  "min_stay": null,
+  "stay_note": "You can book short or long stays. The long stay prices are for three months or more.",
+  "bedrooms": null,
+  "about": "A restored historic villa in Brescia, near the hospitals and a metro stop. You have a private room or studio with its own bathroom and a desk, and share a large kitchen, a living room with a vaulted brick ceiling, two coworking areas, two terraces and a garden. The founder, Anna Zani, runs the house, and there are events at home and in the city.",
+  "included": [
+   "Wi-Fi",
+   "Bed linen",
+   "Air conditioning and heating"
+  ],
+  "shared": [
+   "Large kitchen",
+   "Living room",
+   "Two coworking areas",
+   "Two terraces",
+   "Garden",
+   "Laundry"
+  ],
+  "price_note": "Monthly prices are for stays of three months or more. A shorter stay costs more. The laundry takes coins and covered parking is extra.",
+  "photos": [
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/annama-coliving-camera-doppia-tetto-travi-04f5feed-1920w.jpg",
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/cucina-1920w.JPEG",
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/TV+Room+-1920w.jpg",
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/Coworking+Lounge-1920w.jpg",
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/annama01-1920w.jpg",
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/ANNAMA-camera-singola-home-1920w.jpg",
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/annama-coliving-camera-doppia-letto-71c4e1ae-1920w.jpg",
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/ANNAMA-camera-singola-superior-home-1920w.jpg",
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/ANNAMA-camera-quadrupla-home-1920w.jpg",
+   "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/annama-coliving-vista-aerea-1920w.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "single",
+    "name": "Single room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/ANNAMA-camera-singola-home-1920w.jpg"
+    ],
+    "price": 850,
+    "per": "month",
+    "cur": "EUR",
+    "size": 13,
+    "sleeps": 1
+   },
+   {
+    "ref": "superior",
+    "name": "Superior single room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/ANNAMA-camera-singola-superior-home-1920w.jpg"
+    ],
+    "price": 950,
+    "per": "month",
+    "cur": "EUR",
+    "size": 14,
+    "sleeps": 1
+   },
+   {
+    "ref": "studio",
+    "name": "Studio with a kitchenette, price for two",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/annama-coliving-camera-doppia-letto-71c4e1ae-1920w.jpg",
+     "https://irp.cdn-website.com/24a72112/dms3rep/multi/opt/annama-coliving-camera-doppia-tetto-travi-04f5feed-1920w.jpg"
+    ],
+    "price": 1350,
+    "per": "month",
+    "cur": "EUR",
+    "size": 22,
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms and studios",
+   "monthly": "Long stays from three months, short stays too",
+   "open": "Taking bookings",
+   "reviews": "Google 4.8 from 39",
+   "shared": "Kitchen, living room, terraces and garden",
+   "work": "Desk in every room and two coworking areas",
+   "prices": "From EUR 850 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Two coworking areas in the house",
+   "wifi": "Wi-Fi in rooms and outdoors",
+   "community": "Events at home and in the city",
+   "bathrooms": "Every room has its own",
+   "bathrooms_top": "Every room has its own",
+   "reviews_top": "4.8 from 39"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.8 from 39.",
+  "by": "jonathan-chat-29dec-b"
+ },
+ {
+  "cand": "Ca'Co",
+  "name": "Ca'Co",
+  "city": "Emilia-Romagna",
+  "area": "Pennabilli",
+  "slug": "italy-emilia-romagna-ca-co",
+  "website": "https://www.cacocoliving.com/coliving-coworking-rurale-caco-servizi-tariffe/",
+  "google": {
+   "id": "ChIJs365QgGGLBMRTxpQo4ihv2w",
+   "lat": 43.8112949,
+   "lng": 12.2503595,
+   "status": "OPERATIONAL"
+  },
+  "address": "Strada per Ca' Bicci 16/2, 47864 Pennabilli",
+  "source": "cacocoliving.com",
+  "rooms_url": "https://www.cacocoliving.com/coliving-coworking-rurale-caco-servizi-tariffe/",
+  "min_stay": 7,
+  "stay_note": "You can stay for a week, two weeks, or a month or more. Rooms in the shared apartment are by the month.",
+  "bedrooms": null,
+  "about": "A rural coliving in a stone farmhouse near Pennabilli, in the Apennines where Emilia-Romagna meets Tuscany and Marche. You can take a room with its own bathroom, a room in a shared apartment, or a whole apartment. Everyone shares a kitchen, common rooms, a coworking space with fibre internet and a 5,000 m² garden with a covered outdoor table. The house also hosts events and supports people starting social projects.",
+  "included": [
+   "All bills",
+   "Fibre Wi-Fi",
+   "Coworking space",
+   "Bed linen",
+   "Washing machine",
+   "Cleaning every 30 days"
+  ],
+  "shared": [
+   "Kitchen",
+   "Common rooms",
+   "Coworking space",
+   "Garden",
+   "Covered terrace"
+  ],
+  "price_note": "These are its 2026 prices, with all bills and coworking included. Ask for the price for a stay in 2027.",
+  "photos": [
+   "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-singola-doppia-3-768x512.webp",
+   "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-coworging-5-768x576.webp",
+   "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-spazio-coliving-2-768x576.webp",
+   "https://www.cacocoliving.com/wp-content/uploads/2025/08/appartamento-coliving-giada-768x512.webp",
+   "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-cosa-e-giardino-persone-2.webp-300x225.webp",
+   "https://www.cacocoliving.com/wp-content/uploads/2025/07/coliving_Spazi-comuni_gazebo-768x512.webp",
+   "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-stanza-singola-doppia-2-768x512.webp",
+   "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-stanza-singola-doppia-1-768x512.webp",
+   "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-cosa-e-giardino-persone-1-768x576.webp",
+   "https://www.cacocoliving.com/wp-content/uploads/2025/06/caco-spazio-coliving-1-768x576.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "double",
+    "name": "Double room with its own bathroom",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-stanza-singola-doppia-1-768x512.webp",
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-singola-doppia-3-768x512.webp",
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-stanza-singola-doppia-2-768x512.webp"
+    ],
+    "price": 720,
+    "per": "month",
+    "cur": "EUR",
+    "size": 20,
+    "sleeps": 2
+   },
+   {
+    "ref": "shared-double",
+    "name": "Double room in a shared apartment",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-camera-singola-300x225.webp",
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-appartamento-sala-3-300x225.webp",
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-appartamento-sala-1-300x225.webp"
+    ],
+    "price": 600,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "shared-small",
+    "name": "Room with a bunk bed for one, in a shared apartment",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-camera-doppia-1-300x225.webp"
+    ],
+    "price": 450,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 1
+   },
+   {
+    "ref": "gelso",
+    "name": "Gelso apartment, with the shared kitchen",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 700,
+    "per": "month",
+    "cur": "EUR",
+    "size": 47,
+    "sleeps": 2
+   },
+   {
+    "ref": "melograno",
+    "name": "Melograno apartment with two bedrooms",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-camera-singola-300x225.webp",
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-appartamento-sala-3-300x225.webp",
+     "https://www.cacocoliving.com/wp-content/uploads/2025/06/ca-co-appartamento-sala-1-300x225.webp"
+    ],
+    "price": 890,
+    "per": "month",
+    "cur": "EUR",
+    "size": 47,
+    "sleeps": 4
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms and apartments",
+   "monthly": "A month or more, or one or two weeks",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 19",
+   "bills": "All bills included",
+   "shared": "Kitchen, common rooms and garden",
+   "work": "Coworking space with fibre internet",
+   "prices": "From EUR 450 a month, published",
+   "coliving": "Calls itself a rural coliving",
+   "coworking": "Coworking space on site",
+   "wifi": "Fibre, 1 Gbps",
+   "community": "Events and a programme for social projects",
+   "bathrooms": "The three main rooms have their own",
+   "reviews_top": "4.7 from 19"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.7 from 19. Prices are marked as valid until December 2026.",
+  "by": "jonathan-chat-29dec-b"
+ },
+ {
+  "cand": "Suiters Malaga",
+  "name": "Suiters Málaga",
+  "city": "Malaga",
+  "area": "Centro",
+  "slug": "spain-malaga-suiters-malaga",
+  "website": "https://wearesuiters.com/coliving-malaga/",
+  "google": {
+   "id": "ChIJueExaub3cg0RhcD4iYWPU4A",
+   "lat": 36.7227181,
+   "lng": -4.4213558,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle Lazcano 8, 29008 Málaga",
+  "source": "wearesuiters.com",
+  "rooms_url": "https://wearesuiters.com/coliving-malaga/",
+  "min_stay": 30,
+  "stay_note": "You can stay from one to eleven months.",
+  "bedrooms": null,
+  "about": "A coliving building in the centre of Málaga, a few minutes from the old town. You can take a private bedroom with its own bathroom in a two-bedroom apartment, or a studio with its own kitchen and balcony. Everyone shares a large kitchen, a lounge, a coworking space, a gym, a laundry room and a rooftop with views over the old town. The team organises activities for residents.",
+  "included": [
+   "Power and water",
+   "Private Wi-Fi",
+   "Regular cleaning",
+   "Bed linen and towels",
+   "Coworking space",
+   "Gym"
+  ],
+  "shared": [
+   "Large kitchen",
+   "Lounge",
+   "Coworking space",
+   "Gym",
+   "Rooftop",
+   "Laundry"
+  ],
+  "price_note": "Prices are the starting price for a month, with bills, Wi-Fi and cleaning included.",
+  "photos": [
+   "https://wearesuiters.com/wp-content/uploads/2025/04/Premium-Malaga.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/04/Coliving-Area-Malaga.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/04/Rooftop-Malaga.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/04/Cooking-Club-Malaga.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/04/Sky-Malaga.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/04/Comfort-Malaga-1.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/04/Apto-2-dorm-Malaga.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/04/Urban-Malaga.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/04/Gym-Malaga.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/04/ChIJueExaub3cg0RhcD4iYWPU4A.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "comfort",
+    "name": "Comfort suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Comfort-Malaga-1.jpg"
+    ],
+    "price": 950,
+    "per": "month",
+    "cur": "EUR",
+    "size": 15,
+    "sleeps": 1
+   },
+   {
+    "ref": "comfort-plus",
+    "name": "Comfort+ suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Comfort-Malaga.jpg"
+    ],
+    "price": 1050,
+    "per": "month",
+    "cur": "EUR",
+    "size": 17,
+    "sleeps": 2
+   },
+   {
+    "ref": "urban",
+    "name": "Urban suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Urban-Malaga.jpg"
+    ],
+    "price": 1150,
+    "per": "month",
+    "cur": "EUR",
+    "size": 18,
+    "sleeps": 2
+   },
+   {
+    "ref": "premium",
+    "name": "Premium suite with a balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Premium-Malaga.jpg"
+    ],
+    "price": 1250,
+    "per": "month",
+    "cur": "EUR",
+    "size": 19,
+    "sleeps": 2
+   },
+   {
+    "ref": "sky",
+    "name": "Sky studio with its own kitchen and balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Sky-Malaga.jpg",
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Sky-Malaga-1.jpg",
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Sky-Malaga-2.jpg",
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Sky-Malaga-8.jpg"
+    ],
+    "price": 1650,
+    "per": "month",
+    "cur": "EUR",
+    "size": 38,
+    "sleeps": 2
+   },
+   {
+    "ref": "two-bed",
+    "name": "Two-bedroom apartment",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Comfort-Malaga-3.jpg",
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Comfort-Malaga-4.jpg",
+     "https://wearesuiters.com/wp-content/uploads/2025/04/Comfort-Malaga-6.jpg"
+    ],
+    "price": 1900,
+    "per": "month",
+    "cur": "EUR",
+    "size": 52
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished suites",
+   "monthly": "One to eleven months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 39",
+   "bills": "Power, water and Wi-Fi included",
+   "shared": "Kitchen, coliving lounge and rooftop",
+   "work": "Coworking space on site",
+   "prices": "From EUR 950 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space on site",
+   "wifi": "Private Wi-Fi",
+   "community": "Activities for residents",
+   "bathrooms": "Every suite has its own",
+   "bathrooms_top": "Every suite has its own",
+   "reviews_top": "4.7 from 39"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.7 from 39. A review says rooms facing the bars can be loud at night.",
+  "by": "jonathan-chat-29dec-b"
+ },
+ {
+  "cand": "Suiters Madrid",
+  "name": "Suiters Madrid",
+  "city": "Madrid",
+  "area": "Retiro",
+  "slug": "spain-madrid-suiters-madrid",
+  "website": "https://wearesuiters.com/coliving-madrid/",
+  "google": {
+   "id": "ChIJkzEM9RInQg0Rj2AKsfdeDbg",
+   "lat": 40.4040222,
+   "lng": -3.6798585,
+   "status": "OPERATIONAL"
+  },
+  "address": "Avenida de la Ciudad de Barcelona 33, 28007 Madrid",
+  "source": "wearesuiters.com",
+  "rooms_url": "https://wearesuiters.com/coliving-madrid/",
+  "min_stay": 30,
+  "stay_note": "You can stay from one to eleven months.",
+  "bedrooms": null,
+  "about": "A coliving building between Atocha station and Retiro Park in Madrid. You have a furnished suite with its own bathroom, or a private room in a shared apartment. Everyone shares a large kitchen, a lounge, a coworking space, a gym, a games room, a cinema room, a laundry room and bike storage. The team organises activities for residents.",
+  "included": [
+   "Power and water",
+   "Private Wi-Fi",
+   "Regular cleaning",
+   "Bed linen and towels",
+   "Coworking space",
+   "Gym"
+  ],
+  "shared": [
+   "Large kitchen",
+   "Lounge",
+   "Coworking space",
+   "Gym",
+   "Games room",
+   "Cinema room",
+   "Laundry",
+   "Bike storage"
+  ],
+  "price_note": "Prices are the starting price for a month, with bills, Wi-Fi and cleaning included.",
+  "photos": [
+   "https://wearesuiters.com/wp-content/uploads/2025/06/Comfort-2-1536x1024.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-0392-1-scaled-e1750159188704.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-0215-1-1-scaled.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-0564-1-scaled.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/07/suiters-madrid-retiro-8595-1-1536x1051.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-8626-1536x1024.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-5-1536x1024.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-8980-scaled.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-8569-scaled.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-35-1-scaled.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "shared",
+    "name": "Private room in a shared apartment",
+    "bath": "Shared bathroom",
+    "photos": [],
+    "price": 850,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "comfort",
+    "name": "Comfort suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/06/Comfort-2-1536x1024.jpg",
+     "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-8980-scaled.jpg",
+     "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-8569-scaled.jpg"
+    ],
+    "price": 1180,
+    "per": "month",
+    "cur": "EUR",
+    "size": 19
+   },
+   {
+    "ref": "urban",
+    "name": "Urban suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/07/suiters-madrid-retiro-8595-1-1536x1051.jpg"
+    ],
+    "price": 1300,
+    "per": "month",
+    "cur": "EUR",
+    "size": 24
+   },
+   {
+    "ref": "premium",
+    "name": "Premium suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-5-1536x1024.jpg"
+    ],
+    "price": 1400,
+    "per": "month",
+    "cur": "EUR",
+    "size": 30
+   },
+   {
+    "ref": "sky",
+    "name": "Sky suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2025/06/suiters-madrid-retiro-8626-1536x1024.jpg"
+    ],
+    "price": 1500,
+    "per": "month",
+    "cur": "EUR",
+    "size": 40
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished suites",
+   "monthly": "One to eleven months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.3 from 46",
+   "bills": "Power, water and Wi-Fi included",
+   "shared": "Kitchen, lounge, games room and cinema room",
+   "work": "Coworking space on site",
+   "prices": "From EUR 850 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space on site",
+   "wifi": "Private Wi-Fi",
+   "community": "Activities for residents",
+   "bathrooms": "Every suite has its own, except in the shared apartment"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.3 from 46.",
+  "by": "jonathan-chat-29dec-b"
+ },
+ {
+  "cand": "Suiters",
+  "name": "Suiters Alicante",
+  "city": "Alicante",
+  "area": null,
+  "slug": "spain-alicante-suiters-alicante",
+  "website": "https://wearesuiters.com/coliving-alicante/",
+  "google": {
+   "id": "ChIJq6KFp-03Yg0RI_soOowKwzU",
+   "lat": 38.3477477,
+   "lng": -0.4855554,
+   "status": "OPERATIONAL"
+  },
+  "address": "Avenida Alfonso El Sabio 7, 03002 Alicante",
+  "source": "wearesuiters.com",
+  "rooms_url": "https://wearesuiters.com/coliving-alicante/",
+  "min_stay": 30,
+  "stay_note": "You can stay from one to eleven months.",
+  "bedrooms": null,
+  "about": "A coliving building by the central market in Alicante, less than ten minutes from the beach. You have a furnished suite with its own kitchen and bathroom. Everyone shares a lounge with a second, larger kitchen, a coworking space, a gym with views, a rooftop and a laundry room. The team organises activities for residents.",
+  "included": [
+   "Power and water",
+   "Private Wi-Fi",
+   "Regular cleaning",
+   "Bed linen and towels",
+   "Coworking space",
+   "Gym"
+  ],
+  "shared": [
+   "Lounge and large kitchen",
+   "Coworking space",
+   "Gym",
+   "Rooftop",
+   "Laundry",
+   "Storage"
+  ],
+  "price_note": "Prices are the starting price for a month, with bills, Wi-Fi and cleaning included.",
+  "photos": [
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Urban.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/04/Frame-16-1-1.webp",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Suiters-Alicante-20.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Suiters-Alicante-17-1.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Suiters-Alicante-13-3.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Confort.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Vista.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Diseno-sin-titulo-6-1-1.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Sky.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Suiters-Alicante-21.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "comfort",
+    "name": "Comfort suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Confort.png"
+    ],
+    "price": 899,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "comfort-plus",
+    "name": "Comfort+ suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Diseno-sin-titulo-5-1.png"
+    ],
+    "price": 980,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "urban",
+    "name": "Urban suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Urban.png"
+    ],
+    "price": 1030,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "vista",
+    "name": "Vista suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Vista.png"
+    ],
+    "price": 1050,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "premium",
+    "name": "Premium suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Diseno-sin-titulo-6-1-1.png"
+    ],
+    "price": 1150,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "sky",
+    "name": "Sky suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Sky.png"
+    ],
+    "price": 1200,
+    "per": "month",
+    "cur": "EUR"
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished suites",
+   "monthly": "One to eleven months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.6 from 136",
+   "bills": "Power, water and Wi-Fi included",
+   "shared": "Kitchen, lounge and rooftop",
+   "work": "Coworking space on site",
+   "prices": "From EUR 899 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space on site",
+   "wifi": "Private Wi-Fi",
+   "community": "Activities for residents",
+   "bathrooms": "Every suite has its own",
+   "bathrooms_top": "Every suite has its own",
+   "reviews_top": "4.6 from 136"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.6 from 136.",
+  "by": "jonathan-chat-29dec-b"
+ },
+ {
+  "cand": "Be Casa Valdebebas",
+  "name": "Be Casa Valdebebas",
+  "city": "Madrid",
+  "area": "Valdebebas",
+  "slug": "spain-madrid-be-casa-valdebebas",
+  "website": "https://www.becasaapartments.com/en/flex-living-madrid/valdebebas/",
+  "google": {
+   "id": "ChIJ934nlUEvQg0RI4hbLzZavPw",
+   "lat": 40.4970865,
+   "lng": -3.608977,
+   "status": "OPERATIONAL"
+  },
+  "address": "Avenida de Manuel Fraga Iribarne 141, 28055 Madrid",
+  "source": "becasaapartments.com",
+  "rooms_url": "https://www.becasaapartments.com/en/flex-living-madrid/valdebebas/",
+  "min_stay": 1,
+  "stay_note": "You can stay for a few days or for many months.",
+  "bedrooms": null,
+  "about": "A large building of furnished apartments in Valdebebas, a modern area in the north of Madrid near the airport. Each apartment has its own kitchen and bathroom, so there is no shared kitchen. What everyone shares includes a coworking area, a social club, a gym, an outdoor pool, rooftops with barbecues, a padel court and a café. There are classes, hikes, sports events and themed meals for residents.",
+  "included": [
+   "Power, water and gas",
+   "Wi-Fi",
+   "Regular cleaning",
+   "Bed linen and towels",
+   "Coworking area",
+   "Gym and pool",
+   "Reception, day and night"
+  ],
+  "shared": [
+   "Coworking area",
+   "Social club",
+   "Gym",
+   "Pool",
+   "Rooftop with barbecues",
+   "Padel court",
+   "Café",
+   "Laundry"
+  ],
+  "price_note": "The monthly price is the lowest one, for stays of ten months or more. A shorter stay costs more. The studio also has a daily price, from €71.",
+  "photos": [
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/BE-CASA-VALDEBEBAS-1-768x512.jpg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/BE-CASA-VALDEBEBAS-en-tamano-grande.jpeg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/BE-CASA-VALDEBEBAS-13-en-tamano-grande.jpeg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/Piscina-y-solarium-Valdebebas-e1778849130229.jpg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/ESTUDIO-BE-CASA-VALDEBEBAS-5-768x512.jpg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/BE-CASA-VALDEBEBAS-7-en-tamano-grande-1.jpeg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/BE-CASA-VALDEBEBAS-en-tamano-grande-1.jpeg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/Azoteas-y-barbacoas-Valdebebas-scaled.jpg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/ESTUDIO-BE-CASA-VALDEBEBAS-7-scaled-e1778618496528.jpg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/BE-CASA-VALDEBEBAS-2-en-tamano-grande-1.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.becasaapartments.com/wp-content/uploads/2026/05/BE-CASA-VALDEBEBAS-1-768x512.jpg",
+     "https://www.becasaapartments.com/wp-content/uploads/2026/05/ESTUDIO-BE-CASA-VALDEBEBAS-5-768x512.jpg",
+     "https://www.becasaapartments.com/wp-content/uploads/2026/05/ESTUDIO-BE-CASA-VALDEBEBAS-4-768x512.jpg",
+     "https://www.becasaapartments.com/wp-content/uploads/2026/05/ESTUDIO-BE-CASA-VALDEBEBAS-7-scaled-e1778618496528.jpg"
+    ],
+    "price": 1089,
+    "per": "month",
+    "cur": "EUR",
+    "size": 23,
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished apartments",
+   "monthly": "From a few days to many months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.8 from 3,430",
+   "bills": "Power, water, gas and Wi-Fi included",
+   "shared": "Social club, rooftop and pool; every apartment has its own kitchen",
+   "work": "Coworking area on site",
+   "prices": "From EUR 1,089 a month, published",
+   "coworking": "Coworking area on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Classes, hikes and events every month",
+   "bathrooms": "Every apartment has its own",
+   "bathrooms_top": "Every apartment has its own",
+   "reviews_top": "4.8 from 3,430"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.8 from 3,430. 520 apartments. Calls itself flex living, not coliving; listed under the kitchen rule of 26 Dec 2026.",
+  "by": "jonathan-chat-29dec-b"
+ },
+ {
+  "cand": "Be Casa Rivas",
+  "name": "Be Casa Rivas",
+  "city": "Madrid",
+  "area": "Rivas-Vaciamadrid",
+  "slug": "spain-madrid-be-casa-rivas",
+  "website": "https://www.becasaapartments.com/en/flex-living-madrid/rivas/",
+  "google": {
+   "id": "ChIJmWjcwwA7Qg0RSijARSyFD0k",
+   "lat": 40.3405519,
+   "lng": -3.5308735,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle Beatriz Galindo 12, 28521 Rivas-Vaciamadrid",
+  "source": "becasaapartments.com",
+  "rooms_url": "https://www.becasaapartments.com/en/flex-living-madrid/rivas/",
+  "min_stay": 1,
+  "stay_note": "You can stay for a few days or for many months.",
+  "bedrooms": null,
+  "about": "A large building of furnished apartments in Rivas-Vaciamadrid, a town just outside Madrid with metro and bus links. Each apartment has its own kitchen and bathroom, so there is no shared kitchen. What everyone shares includes a coworking area, a social club, a gym, an outdoor pool, a rooftop with barbecues and gardens. There are classes, hikes, sports events and themed meals for residents.",
+  "included": [
+   "Power, water and gas",
+   "Wi-Fi",
+   "Regular cleaning",
+   "Bed linen and towels",
+   "Coworking area",
+   "Gym and pool",
+   "Reception, day and night"
+  ],
+  "shared": [
+   "Coworking area",
+   "Social club",
+   "Gym",
+   "Pool",
+   "Rooftop with barbecues",
+   "Gardens",
+   "Laundry"
+  ],
+  "price_note": "Monthly prices are the lowest ones, for the longest stays. A shorter stay costs more.",
+  "photos": [
+   "https://www.becasaapartments.com/wp-content/uploads/2026/04/BE-CASA-RIVAS-24-en-tamano-grande-768x512.jpeg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/04/rivas_comunes_coworking-scaled-1.webp",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/04/rivas_comunes_social-club-scaled-1.webp",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/1R9A7974-en-tamano-grande.jpeg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/04/BE-CASA-RIVAS-18-en-tamano-grande-768x512.jpeg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/04/Rivas-Comunes-Rooftop_01.webp",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/04/BE-CASA-RIVAS-61-en-tamano-grande.jpeg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/Rivas-zonas-verdes.webp",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/04/BE-CASA-RIVAS-26-en-tamano-grande.jpeg",
+   "https://www.becasaapartments.com/wp-content/uploads/2026/05/1R9A7035-en-tamano-grande.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.becasaapartments.com/wp-content/uploads/2026/04/BE-CASA-RIVAS-24-en-tamano-grande-768x512.jpeg",
+     "https://www.becasaapartments.com/wp-content/uploads/2026/04/BE-CASA-RIVAS-18-en-tamano-grande-768x512.jpeg",
+     "https://www.becasaapartments.com/wp-content/uploads/2026/04/BE-CASA-RIVAS-26-en-tamano-grande.jpeg",
+     "https://www.becasaapartments.com/wp-content/uploads/2026/04/BE-CASA-RIVAS-20-en-tamano-grande.jpeg"
+    ],
+    "price": 1001,
+    "per": "month",
+    "cur": "EUR",
+    "size": 25,
+    "sleeps": 2
+   },
+   {
+    "ref": "superior",
+    "name": "Superior studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 1034,
+    "per": "month",
+    "cur": "EUR",
+    "size": 25,
+    "sleeps": 2
+   },
+   {
+    "ref": "terrace",
+    "name": "Superior studio with a terrace",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 1131,
+    "per": "month",
+    "cur": "EUR",
+    "size": 25,
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished apartments",
+   "monthly": "From a few days to many months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.5 from 1,256",
+   "bills": "Power, water, gas and Wi-Fi included",
+   "shared": "Social club, rooftop and pool; every apartment has its own kitchen",
+   "work": "Coworking area on site",
+   "prices": "From EUR 1,001 a month, published",
+   "coworking": "Coworking area on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Classes, hikes and events every month",
+   "bathrooms": "Every apartment has its own",
+   "bathrooms_top": "Every apartment has its own",
+   "reviews_top": "4.5 from 1,256"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.5 from 1,256. Calls itself flex living, not coliving; listed under the kitchen rule of 26 Dec 2026.",
+  "by": "jonathan-chat-29dec-b"
+ }
+]
