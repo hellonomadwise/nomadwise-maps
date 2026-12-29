@@ -8,6 +8,7 @@ const g = (e, k) => (e.match(new RegExp(`<${k}>\\s*([^<]*?)\\s*</${k}>`)) || [])
 const L = E.map(e => g(e, 'loc'));
 console.log('RES status', r.status, 'open', (t.match(/<url>/g) || []).length, 'close', (t.match(/<\/url>/g) || []).length, 'loc', (t.match(/<loc>/g) || []).length, (t.match(/<\/loc>/g) || []).length, 'urlset', /<urlset[^>]*>/.test(t), /<\/urlset>\s*$/.test(t), 'entries', L.length, 'coliving', L.filter(x => x?.includes('/coliving')).length);
 const left = t.replace(/<url>[\s\S]*?<\/url>/g, '').replace(/\s+/g, ' ').trim(); console.log('RES outside entries', left.slice(0, 400));
+console.log('RES indented entries', E.filter(e => /\n[ \t]+</.test(e)).length);
 const seen = {}; L.forEach(x => seen[x] = (seen[x] || 0) + 1);
 console.log('RES twice', Object.entries(seen).filter(x => x[1] > 1).map(x => x[0] + ' x' + x[1]).join(' ') || 'none');
 E.forEach((e, i) => { const u = g(e, 'loc'), d = g(e, 'lastmod'), p = g(e, 'priority'); if (!u || !/^https:\/\/www\.nomadwise\.io(\/[^\s]*)?$/.test(u) || (d && isNaN(Date.parse(d))) || (d && Date.parse(d) > Date.now()) || (/coliving/.test(u) && (!d || !p))) console.log('RES ODD', i, u, d, p); });
