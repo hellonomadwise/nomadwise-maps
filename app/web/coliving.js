@@ -111,8 +111,8 @@ window.__nwColiving = function (raw, A) {
   var fx = q('.nwv2-facts');
   if (fx) {
     // Buildings of whole apartments, studios or lofts, not rooms in a house (Jonathan, 29 Dec 2026). Add a page's address ending here.
-    var OWNP = { apartment: ['spain-madrid-be-casa-valdebebas', 'spain-madrid-be-casa-rivas', 'costa-rica-jaco-coconut-office', 'france-avignon-cowool-avignon', 'france-grenoble-cowool-grenoble', 'france-toulouse-cowool-toulouse', 'thailand-phuket-homa-phuket-town'],
-      studio: ['costa-rica-samara-locoworking'],
+    var OWNP = { apartment: ['spain-madrid-be-casa-valdebebas', 'spain-madrid-be-casa-rivas', 'costa-rica-jaco-coconut-office', 'france-avignon-cowool-avignon', 'france-grenoble-cowool-grenoble', 'france-toulouse-cowool-toulouse', 'thailand-phuket-homa-phuket-town', 'colombia-medellin-kiin-living', 'colombia-bogota-plura-san-felipe', 'colombia-bogota-plura-nogal', 'colombia-bogota-plura-calle-81a', 'colombia-bogota-plura-santa-barbara'],
+      studio: ['costa-rica-samara-locoworking', 'australia-sydney-uko-ultimo', 'australia-sydney-uko-kensington', 'australia-sydney-uko-surry-hills', 'australia-sydney-uko-surry-hills-village', 'australia-sydney-uko-paddington-village', 'australia-sydney-uko-glebe', 'australia-sydney-uko-alexandria', 'australia-melbourne-uko-melbourne-central'],
       loft: ['mexico-guadalajara-mutuo-vive', 'netherlands-amsterdam-zoku-amsterdam', 'denmark-copenhagen-zoku-copenhagen', 'france-paris-zoku-paris', 'austria-vienna-zoku-vienna-coliving'] };
     var SL = location.pathname.replace(/\/+$/, '').split('/').pop(), FLAT = Object.keys(OWNP).filter(function (k) { return OWNP[k].indexOf(SL) >= 0; })[0];
     var kd = D.createElement('div'); kd.className = 'nwc-kind';
