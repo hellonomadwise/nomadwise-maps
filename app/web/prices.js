@@ -445,10 +445,12 @@
       '.nwp-tab[aria-selected="true"]{background:#fff;box-shadow:inset 0 -3px 0 var(--nwp-red)}',
       '.nwp-tab b{display:block;font-size:14.5px;line-height:1.3}',
       '.nwp-tab span{display:block;font-size:12.5px;color:var(--nwp-muted);line-height:1.3}',
-      '.nwp-tabs-fit{overflow:hidden}',
+      // A long price ("from €24.20 (VAT included)/day") wraps. Kept on one
+      // line it made the whole page wider than a phone (29 Dec 2026).
+      '.nwp-tabs-fit{overflow:hidden;contain:inline-size}',
       '.nwp-tabs-fit .nwp-tab{flex:1 1 0;min-width:0;padding:8px 6px;text-align:center}',
       '.nwp-tabs-fit .nwp-tab b{font-size:13.5px}',
-      '.nwp-tabs-fit .nwp-tab span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.nwp-tabs-fit .nwp-tab span{font-size:12px}',
       '.nwp-tabs:not(.nwp-tabs-fit){-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}',
       '.nwp-tp{animation:nwp-in .25s ' + EASE + ' both}',
       '.nwp-timg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#E6E9ED}',
