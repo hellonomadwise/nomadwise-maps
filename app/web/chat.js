@@ -38,12 +38,13 @@
   } catch (e) {}
 })();
 /* Photos to flick through on the cards of the lists (cardpics.js, Jonathan,
- * 29 Dec 2026). PICS_LIVE false: only in a browser tab opened with ?pics=1.
- * true: for everyone. ?pics=0 leaves them out of that tab either way.
+ * 29 Dec 2026; live on his "go ahead" the same day). PICS_LIVE false is the
+ * off switch: then only a tab opened with ?pics=1 has them. ?pics=0 leaves
+ * them out of that tab either way.
  */
 (function () {
   try {
-    var PICS_LIVE = false, q = /[?&]pics=([01])(?:&|$)/.exec(location.search), f = null;
+    var PICS_LIVE = true, q = /[?&]pics=([01])(?:&|$)/.exec(location.search), f = null;
     if (window.top !== window.self || !/^\/(coliving|locations|region|country)(\/[a-z0-9-]+)?\/?$/i.test(location.pathname)) return;
     try { if (q) sessionStorage.setItem('nw_pics', q[1]); f = sessionStorage.getItem('nw_pics'); } catch (e) { f = q ? q[1] : null; }
     if (f === '0' || (f !== '1' && !PICS_LIVE)) return;
