@@ -1,0 +1,1274 @@
+[
+ {
+  "cand": "Cowool Avignon",
+  "name": "Cowool Avignon",
+  "city": "Avignon",
+  "area": null,
+  "slug": "france-avignon-cowool-avignon",
+  "website": "https://www.cowool.co/en/residences/avignon",
+  "google": {
+   "id": "ChIJFQirXTLttRIRjj1zREtYz1c",
+   "lat": 43.9331458,
+   "lng": 4.8324671,
+   "status": "OPERATIONAL"
+  },
+  "address": "25 Avenue Mazarin, 84000 Avignon",
+  "source": "cowool.co",
+  "rooms_url": "https://www.cowool.co/en/residences/avignon",
+  "min_stay": 1,
+  "stay_note": "You can stay from one night to several months, and extend if you need to.",
+  "bedrooms": null,
+  "about": "A residence with 98 furnished studios and flats in Avignon, a few minutes from the TGV station. Each flat has its own kitchen and bathroom, so there is no shared kitchen. What everyone shares includes an open-plan coworking space, lounge areas, a cinema room, a games room, a fitness area, a terrace and a vegetable garden. A team is on site and runs events and activities for residents.",
+  "included": [
+   "Utilities",
+   "High-speed Wi-Fi",
+   "Coworking on site",
+   "Bed linen",
+   "Events and activities",
+   "Night security"
+  ],
+  "shared": [
+   "Coworking space",
+   "Lounge areas",
+   "Cinema room",
+   "Games room",
+   "Fitness area",
+   "Terrace",
+   "Vegetable garden",
+   "Laundry"
+  ],
+  "price_note": "Cowool shows its prices once you choose dates, so ask for a price for your stay.",
+  "photos": [
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6ae2ddbfaa68f14ab309d2a3_6ae1999a9933c26f269507b2_chambre-avignon.avif",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b16890b5d8c02231e791b5d_6b1688d440bb61f94b556c73_avignon-cowool-entree-coliving.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb160c0e06002c7484e0_6af6956b56bbffe0b6e5f688_6aec42f2c91e8e96a937443a_cowool-avignon-COWORKING%252520DOUBLE%252520TABLE.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb160c0e06002c7484f2_6af6956b56bbffe0b6e5f68f_6aec2989d2fe35f19e9251de_accueil-coworking-avignon.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb160c0e06002c7484ef_6af6956a56bbffe0b6e5f678_6aec2989c01c31f7c8bfb8e6_terasse-avignon.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb160c0e06002c7484d3_6af6956a56bbffe0b6e5f671_6aec298963c930c9375092f6_salle-de-cine-avignon.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb160c0e06002c7484e3_6af6956b56bbffe0b6e5f685_6aec42f2bda32388939dec84_jardin-cowool-avignon.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6af6b49399feefbd52e6a5e9_6af06ba9afd1b8985f2228bd_cowool-avignon-studio-30m-2-canape.avif",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb160c0e06002c7484fb_6af6956b56bbffe0b6e5f693_6aec29893f94ca3f387e4ce2_grande-table-salle-de-reunion-cowool-avignon.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb160c0e06002c748506_6af6956b56bbffe0b6e5f67f_6aec42f34f663f945fee7d12_POTAGER.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6ae2ddbfaa68f14ab309d2a3_6ae1999a9933c26f269507b2_chambre-avignon.avif",
+     "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6af6b49399feefbd52e6a5e9_6af06ba9afd1b8985f2228bd_cowool-avignon-studio-30m-2-canape.avif"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 30,
+    "sleeps": 2
+   },
+   {
+    "ref": "t3",
+    "name": "Two-bedroom flat",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 5
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished flats with their own bathroom",
+   "monthly": "Stays of one or several months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 396",
+   "bills": "Utilities and Wi-Fi included",
+   "shared": "Lounge areas, cinema room, games room and terrace; every flat has its own kitchen",
+   "work": "Coworking space on site",
+   "prices": "On request",
+   "coliving": "Calls itself a coliving residence",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Events and activities run by the team",
+   "bathrooms": "Every flat has its own",
+   "bathrooms_top": "Every flat has its own",
+   "reviews_top": "4.7 from 396"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.7 from 396.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "Cowool Toulouse",
+  "name": "Cowool Toulouse",
+  "city": "Toulouse",
+  "area": "Oncopole",
+  "slug": "france-toulouse-cowool-toulouse",
+  "website": "https://www.cowool.co/en/residences/toulouse",
+  "google": {
+   "id": "ChIJseKmwfG7rhIR6npVFKg408Y",
+   "lat": 43.5569281,
+   "lng": 1.4298415,
+   "status": "OPERATIONAL"
+  },
+  "address": "6 Avenue Hubert Curien, 31100 Toulouse",
+  "source": "cowool.co",
+  "rooms_url": "https://www.cowool.co/en/residences/toulouse",
+  "min_stay": 1,
+  "stay_note": "You can stay from one night to several months, and extend if you need to.",
+  "bedrooms": null,
+  "about": "A residence with furnished studios and one-bedroom flats in the Oncopole area of Toulouse, about 15 minutes by car from the city centre. Each flat has its own kitchenette and bathroom, so there is no shared kitchen. What everyone shares includes coworking spaces, a lounge, a cinema room, a games room, a pétanque court and a large garden. The team runs activities for residents and coworkers every week.",
+  "included": [
+   "Utilities",
+   "High-speed Wi-Fi",
+   "Coworking on site",
+   "Bed linen",
+   "Events and activities",
+   "Night security"
+  ],
+  "shared": [
+   "Coworking space",
+   "Lounge",
+   "Dining area",
+   "Cinema room",
+   "Games room",
+   "Pétanque court",
+   "Garden",
+   "Laundry"
+  ],
+  "price_note": "Cowool shows its prices once you choose dates, so ask for a price for your stay.",
+  "photos": [
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7ca0_6af69492de577fb44c58c002_6ae6b73646e0d0adce28fe17_logement-cowool-toulouse.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1577a429baf12e7d2c_6af69492de577fb44c58bfee_6ae6b736fa9aa90720f922dd_open-space-cowool-toulouse.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1477a429baf12e7ccd_6af69492de577fb44c58bffe_6ae6b736d883432b31e78297_entree-cowool-toulouse.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1477a429baf12e7d01_6af69492de577fb44c58c016_6ae6b73646e0d0adce28fe14_espace-restauration-cowool-toulouse.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1477a429baf12e7cfa_6af69492de577fb44c58c006_6ae6b73646e0d0adce28fdf8_salle-de-gaming-cowool-toulouse.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1477a429baf12e7cbc_6af69492de577fb44c58bff1_6ae6b736fa9aa90720f922d4_Jardin_TLSE_DSC09892.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1477a429baf12e7cd4_6af69492de577fb44c58bfe0_6ae6b7361ec8070a64020473_open-space-coworking-cowool-toulouse.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6ae6b51411f1a87357dcdbd0_appartement-cowool-toulouse.avif",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1477a429baf12e7cda_6af69492de577fb44c58c010_6ae6b736468fdc7379c2adc8_boulodrome-cowool-toulouse.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1477a429baf12e7cab_6af69492de577fb44c58bfbf_6ae6b7363d74b3f343e50825_bureau-cowool-toulouse.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio with its own kitchenette",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7ca0_6af69492de577fb44c58c002_6ae6b73646e0d0adce28fe17_logement-cowool-toulouse.jpeg",
+     "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6ae6b51411f1a87357dcdbd0_appartement-cowool-toulouse.avif"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 21,
+    "sleeps": 2
+   },
+   {
+    "ref": "t2",
+    "name": "One-bedroom flat",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 30,
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished flats with their own bathroom",
+   "monthly": "Stays of one or several months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.6 from 321",
+   "bills": "Utilities and Wi-Fi included",
+   "shared": "Lounge, cinema room, games room and garden; every flat has its own kitchen",
+   "work": "Coworking space on site",
+   "prices": "On request",
+   "coliving": "Calls itself a coliving residence",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Events and activities run by the team",
+   "bathrooms": "Every flat has its own",
+   "bathrooms_top": "Every flat has its own",
+   "reviews_top": "4.6 from 321"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.6 from 321.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "Cowool Grenoble",
+  "name": "Cowool Grenoble",
+  "city": "Grenoble",
+  "area": null,
+  "slug": "france-grenoble-cowool-grenoble",
+  "website": "https://www.cowool.co/en/residences/grenoble",
+  "google": {
+   "id": "ChIJ85G9_Pj1ikcRghsy8gafr08",
+   "lat": 45.1586755,
+   "lng": 5.7340958,
+   "status": "OPERATIONAL"
+  },
+  "address": "1 Avenue d'Innsbruck, 38100 Grenoble",
+  "source": "cowool.co",
+  "rooms_url": "https://www.cowool.co/en/residences/grenoble",
+  "min_stay": 1,
+  "stay_note": "You can stay from one night to several months, and extend if you need to.",
+  "bedrooms": null,
+  "about": "A renovated residence in the south of Grenoble with open mountain views, 50 metres from the tram and bus stops. The studios and flats have their own kitchenette and bathroom, so there is no shared kitchen. What everyone shares includes a coworking space, a lounge with a fireplace, a cinema room, a games room, a fitness area, a terrace and a sauna. A team is on site and runs events for residents.",
+  "included": [
+   "Utilities",
+   "High-speed Wi-Fi",
+   "Coworking on site",
+   "Bed linen",
+   "Events and activities",
+   "Night security",
+   "Sauna"
+  ],
+  "shared": [
+   "Coworking space",
+   "Lounge with a fireplace",
+   "Cinema room",
+   "Games room",
+   "Fitness area",
+   "Sauna",
+   "Terrace",
+   "Laundry"
+  ],
+  "price_note": "Cowool shows its prices once you choose dates, so ask for a price for your stay.",
+  "photos": [
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c93_6af694d96eb7004d500ea4d2_6ae4670e9cc885b7bee8651d_bureau-chambre-grenoble-cowool.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c5d_6af694d86eb7004d500ea454_6ae4670ee2515581d2fb2d67_chemine-grenoble-cowool.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c67_6af694d86eb7004d500ea491_6ae4670eb7a5edc5b117ce5f_coworking-grenoble-cowool.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c61_6af694d76eb7004d500ea445_6ae4670e9cc885b7bee86523_salon-cheminee-grenoble-cowool.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c53_6af694d86eb7004d500ea473_6ae4670e9212a0209abffae7_logement-grenoble-cowool.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1477a429baf12e7cb2_6af694d86eb7004d500ea4be_6ae4670e1f8bf9737476d2b5_sauna-grenoble-cowool.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c82_6af694d86eb7004d500ea48b_6ae4670e2a946dc7e42b7b3f_jardin-grenoble-cowool.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7ca5_6af694d86eb7004d500ea4cc_6ae4670ec17ff98724e6dd0c_lit-grenoble-cowool.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c5a_6af694d86eb7004d500ea47f_6ae4670e9212a0209abffb03_coin-salle-de-reunion-grenoble-cowooljpg.jpeg",
+   "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c86_6af694d86eb7004d500ea48e_6ae4670e53389bcda1a97ef4_salle-de-sport-grenoble-cowool.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "studio",
+    "name": "Studio with its own kitchenette",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c93_6af694d96eb7004d500ea4d2_6ae4670e9cc885b7bee8651d_bureau-chambre-grenoble-cowool.jpeg",
+     "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7c53_6af694d86eb7004d500ea473_6ae4670e9212a0209abffae7_logement-grenoble-cowool.jpeg",
+     "https://cdn.prod.website-files.com/6a8d962546628056f1bb7d3e/6b23fb1377a429baf12e7ca5_6af694d86eb7004d500ea4cc_6ae4670ec17ff98724e6dd0c_lit-grenoble-cowool.jpeg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "t3",
+    "name": "Two-bedroom flat",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "size": 56
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished flats with their own bathroom",
+   "monthly": "Stays of one or several months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.2 from 279",
+   "bills": "Utilities and Wi-Fi included",
+   "shared": "Lounge with a fireplace, cinema room, games room and terrace; every flat has its own kitchen",
+   "work": "Coworking space on site",
+   "prices": "On request",
+   "coliving": "Calls itself a coliving residence",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Events and activities run by the team",
+   "bathrooms": "Every flat has its own",
+   "bathrooms_top": "Every flat has its own"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.2 from 279.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "Bikube Montpellier",
+  "name": "Bikube Montpellier",
+  "city": "Montpellier",
+  "area": "Saint-Roch",
+  "slug": "france-montpellier-bikube-montpellier",
+  "website": "https://www.bikube.co/fr/residence-coliving/coliving-montpellier",
+  "google": {
+   "id": "ChIJnUQoqcKvthIRHOpkR7JxCSA",
+   "lat": 43.60336,
+   "lng": 3.88685,
+   "status": "OPERATIONAL"
+  },
+  "address": "46 Boulevard de Strasbourg, 34000 Montpellier",
+  "source": "bikube.co",
+  "rooms_url": "https://www.bikube.co/fr/residence-coliving/coliving-montpellier",
+  "min_stay": 1,
+  "stay_note": "You can stay from one night to several months.",
+  "bedrooms": null,
+  "about": "A coliving residence in the Saint-Roch area of Montpellier, a 3 minute walk from the tram and 8 minutes from the train station. You have a private furnished flat with a kitchenette and bathroom, and share a kitchen and living room of about 100 m² with the neighbours on your floor. The building also has a coworking space, a fitness room, a rooftop, a garden and a restaurant. A hospitality manager is there to help, and there is a programme of events.",
+  "included": [
+   "All charges",
+   "High-speed Wi-Fi",
+   "Coworking space",
+   "Fitness room",
+   "Rooftop",
+   "Mail and parcel service"
+  ],
+  "shared": [
+   "Kitchen on every floor",
+   "Living room on every floor",
+   "Coworking space",
+   "Fitness room",
+   "Rooftop",
+   "Garden",
+   "Restaurant",
+   "Laundry"
+  ],
+  "price_note": "Prices are the starting price for a month, with charges included. Cleaning, bed linen, laundry and parking are extra.",
+  "photos": [
+   "https://medias.bikube.co/_medias-bikube-prod_/30470cc5-5a82-493a-aa2a-ad8dd18e311d/Bikube-T1-Lit-coffre.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/b936c383-6c85-47a8-bb5c-aa3befad6cd7/BikubeMTP-alextarin-juin2025-264.webp",
+   "https://medias.bikube.co/_medias-bikube-prod_/0656bec7-019e-4438-9978-6306759dec8b/BikubeMTP-alextarin-juin2025-281.webp",
+   "https://medias.bikube.co/_medias-bikube-prod_/023a5e28-7016-4483-914b-e8139d92c9f8/BikubeMTP-alextarin-juin2025-61.webp",
+   "https://medias.bikube.co/_medias-bikube-prod_/9ca91d62-59d0-4026-881d-961c3ac516dd/BikubeMTP-alextarin-juin2025-11.webp",
+   "https://medias.bikube.co/_medias-bikube-prod_/c4137048-f0a8-45c9-b093-11bba5d1855a/BikubeMTP-alextarin-juin2025-131.webp",
+   "https://medias.bikube.co/_medias-bikube-prod_/09286582-c74d-4b3a-8172-8ae7235051bf/BikubeMTP-alextarin-juin2025-104.webp",
+   "https://medias.bikube.co/_medias-bikube-prod_/67fc32e8-b7ce-402a-af3e-6491db11bd0c/Bikube-Montpellier-T2-4.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/26e311d6-7eaf-46de-a15f-a6450d266367/BikubeMTP-alextarin-juin2025-130.webp",
+   "https://medias.bikube.co/_medias-bikube-prod_/c94759d5-8096-4a68-8fe9-cee436f9ba7f/Bikube-Montpellier-T1-Estrade-9.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "t1",
+    "name": "T1 Estrade studio",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://medias.bikube.co/_medias-bikube-prod_/30470cc5-5a82-493a-aa2a-ad8dd18e311d/Bikube-T1-Lit-coffre.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/5aea0a0f-eb37-4161-b939-68b04e182b91/Bikube-Montpellier-T1-Estrade-12.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/c94759d5-8096-4a68-8fe9-cee436f9ba7f/Bikube-Montpellier-T1-Estrade-9.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/c14bb0d3-af9e-4f51-b04a-00af23cefb2f/Bikube-Montpellier-T1-Estrade-5.jpg"
+    ],
+    "price": 850,
+    "per": "month",
+    "cur": "EUR",
+    "size": 18,
+    "sleeps": 2
+   },
+   {
+    "ref": "t1e",
+    "name": "T1 Escamotable studio with a fold-away bed",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://medias.bikube.co/_medias-bikube-prod_/f78fcf74-8bfa-4015-9d16-9e4d3dcc833f/BikubeShoot2-alextarin-2024-19.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/181d96fb-440e-4eb4-bfbd-3734db9386d3/BikubeShoot2-alextarin-2024-25.jpg"
+    ],
+    "price": 850,
+    "per": "month",
+    "cur": "EUR",
+    "size": 18,
+    "sleeps": 2
+   },
+   {
+    "ref": "t2",
+    "name": "T2, one-bedroom flat",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://medias.bikube.co/_medias-bikube-prod_/7807c4ab-5194-4697-a606-702ba7c2f3aa/Bikube-Montpellier-T2-14.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/67fc32e8-b7ce-402a-af3e-6491db11bd0c/Bikube-Montpellier-T2-4.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/ca02edef-091f-4ec1-82cf-c434aa361bba/Bikube-Montpellier-T2-8.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/6bc95663-caa9-4d7e-89f0-3ef0726fc788/Bikube-Montpellier-T2-13.jpg"
+    ],
+    "price": 1345,
+    "per": "month",
+    "cur": "EUR",
+    "size": 35
+   },
+   {
+    "ref": "t3",
+    "name": "T3, two-bedroom flat",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 1555,
+    "per": "month",
+    "cur": "EUR",
+    "size": 55
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished flats with their own bathroom",
+   "monthly": "Monthly prices published",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 204",
+   "bills": "Charges, Wi-Fi and coworking included",
+   "shared": "Shared kitchen and living room on every floor",
+   "work": "Coworking space on site",
+   "prices": "From EUR 850 a month, published",
+   "coliving": "Calls itself a coliving residence",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Events programme and a hospitality manager",
+   "bathrooms": "Every flat has its own",
+   "bathrooms_top": "Every flat has its own",
+   "reviews_top": "4.7 from 204"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.7 from 204.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "Bikube Lyon",
+  "name": "Bikube Lyon",
+  "city": "Lyon",
+  "area": "Sans Souci",
+  "slug": "france-lyon-bikube-lyon",
+  "website": "https://www.bikube.co/fr/residence-coliving/coliving-lyon",
+  "google": {
+   "id": "ChIJy6wfg5br9EcRaob1Lj0L-P4",
+   "lat": 45.74888,
+   "lng": 4.8637,
+   "status": "OPERATIONAL"
+  },
+  "address": "9 Rue Saint-Théodore, 69003 Lyon",
+  "source": "bikube.co",
+  "rooms_url": "https://www.bikube.co/fr/residence-coliving/coliving-lyon",
+  "min_stay": 1,
+  "stay_note": "You can stay from one night to several months.",
+  "bedrooms": null,
+  "about": "A coliving residence with 146 furnished flats in the Sans Souci area of Lyon, two minutes from the metro. You have a private flat with a kitchenette and bathroom, and share a kitchen and living room of about 100 m² with the neighbours on your floor. The building also has a coworking space, a fitness room, a rooftop, a shared vegetable garden and a restaurant. A hospitality manager is there to help, and there is a programme of events.",
+  "included": [
+   "All charges",
+   "High-speed Wi-Fi",
+   "Coworking space",
+   "Fitness room",
+   "Rooftop",
+   "Mail and parcel service"
+  ],
+  "shared": [
+   "Kitchen on every floor",
+   "Living room on every floor",
+   "Coworking space",
+   "Fitness room",
+   "Rooftop",
+   "Garden",
+   "Restaurant",
+   "Laundry"
+  ],
+  "price_note": "Prices are the starting price for a month, with charges included. Cleaning, bed linen, laundry and parking are extra.",
+  "photos": [
+   "https://medias.bikube.co/_medias-bikube-prod_/1220a311-a4d2-4456-9801-aee2336e0020/Bikube-lyon-alextarin-2024-109.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/00ef0c0c-dccc-4f69-b71b-a90dfc7141bb/Bikube-Lyon-T1LS-14.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/e8cc4ef8-32e3-4839-b35c-8854869f046b/Bikube-Lyon-T1CS-14.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/cfb51522-0749-40c7-9a43-4809c424666d/Bikube-Lyon-T1LS-1.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/8ee3a6c2-c89f-4186-83e4-3e10c38c588a/Bikube-Lyon-T1LS-16.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/fa094442-b49c-46b2-8920-01d6a0b4091d/Bikube-Lyon-T1CS-2.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/547d9ee0-fc4e-4d80-8852-afbf1766235d/Bikube-Lyon-T1LS-4.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/a114448a-fe15-42d5-8438-eeb536a9899f/Bikube-Lyon-T1LS-12.jpg",
+   "https://medias.bikube.co/_medias-bikube-prod_/cf357acf-c80b-490a-ac51-bde6fd5054dc/Bikube-Lyon-T1LS-11.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "t1s",
+    "name": "T1 Single studio",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 850,
+    "per": "month",
+    "cur": "EUR",
+    "size": 18,
+    "sleeps": 1
+   },
+   {
+    "ref": "t1",
+    "name": "T1 studio",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://medias.bikube.co/_medias-bikube-prod_/cfb51522-0749-40c7-9a43-4809c424666d/Bikube-Lyon-T1LS-1.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/00ef0c0c-dccc-4f69-b71b-a90dfc7141bb/Bikube-Lyon-T1LS-14.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/8ee3a6c2-c89f-4186-83e4-3e10c38c588a/Bikube-Lyon-T1LS-16.jpg",
+     "https://medias.bikube.co/_medias-bikube-prod_/cf357acf-c80b-490a-ac51-bde6fd5054dc/Bikube-Lyon-T1LS-11.jpg"
+    ],
+    "price": 895,
+    "per": "month",
+    "cur": "EUR",
+    "size": 18,
+    "sleeps": 2
+   },
+   {
+    "ref": "t2",
+    "name": "T2, one-bedroom flat",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 1410,
+    "per": "month",
+    "cur": "EUR",
+    "size": 35
+   },
+   {
+    "ref": "t3",
+    "name": "T3, two-bedroom flat",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 1720,
+    "per": "month",
+    "cur": "EUR",
+    "size": 55
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished flats with their own bathroom",
+   "monthly": "Monthly prices published",
+   "open": "Taking bookings",
+   "reviews": "Google 4.3 from 296",
+   "bills": "Charges, Wi-Fi and coworking included",
+   "shared": "Shared kitchen and living room on every floor",
+   "work": "Coworking space on site",
+   "prices": "From EUR 850 a month, published",
+   "coliving": "Calls itself a coliving residence",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed Wi-Fi",
+   "community": "Events programme and a hospitality manager",
+   "bathrooms": "Every flat has its own",
+   "bathrooms_top": "Every flat has its own"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.3 from 296.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "The Babel Community Grenoble",
+  "name": "The Babel Community Grenoble",
+  "city": "Grenoble",
+  "area": "Bastille",
+  "slug": "france-grenoble-babel-community-grenoble",
+  "website": "https://www.thebabelcommunity.com/grenoble/coliving/",
+  "google": {
+   "id": "ChIJQezPjUX1ikcRN0TVomAGwcY",
+   "lat": 45.1955311,
+   "lng": 5.7258652,
+   "status": "OPERATIONAL"
+  },
+  "address": "15 Rue Maurice Gignoux, 38000 Grenoble",
+  "source": "thebabelcommunity.com",
+  "rooms_url": "https://www.thebabelcommunity.com/grenoble/coliving/",
+  "min_stay": 30,
+  "stay_note": "Stays start at one month. Some flats can also be booked for less than a month at a nightly price.",
+  "bedrooms": null,
+  "about": "A residence on the slope of the Bastille in Grenoble, a short walk from the city centre. You can take a room with its own bathroom in a six-person shared flat, with a large kitchen and living room, or a private studio, suite or loft with its own kitchen. The building has a gym that is open day and night, a rooftop restaurant and terrace, and a coworking space that residents can join at a discount. The team runs regular events for the community.",
+  "included": [
+   "Fibre Wi-Fi",
+   "Gym",
+   "Residents events",
+   "Reception",
+   "Mail and parcel service"
+  ],
+  "shared": [
+   "Kitchen in the shared flats",
+   "Living room in the shared flats",
+   "Gym",
+   "Rooftop restaurant and terrace",
+   "Coworking space",
+   "Laundry"
+  ],
+  "price_note": "Prices are the starting price for a month when you stay seven months or more. A shorter stay costs more. Coworking, bed linen and cleaning are extra.",
+  "photos": [
+   "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/colocation-6-personnes-the-babel-community-grenoble-bastille-Chambre-Standard-Tres-belle-vue-55-1-768x512.webp",
+   "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/colocation-6-personnes-the-babel-community-grenoble-bastille-2-768x512.webp",
+   "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/GR_Coworking-5THE-BABEL-COMMUNITY-Grenoble-Bastille-768x512.jpg.webp",
+   "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/GR_Coworking-20THE-BABEL-COMMUNITY-Grenoble-Bastille-768x512.jpg.webp",
+   "https://www.thebabelcommunity.com/wp-content/uploads/2026/11/Suite-Terrasse-Tres-belle-vue-Coliving-The-Babel-Community-Grenoble-5-hero-1920.webp",
+   "https://www.thebabelcommunity.com/wp-content/uploads/2024/03/web-grenoble-24-2-1030x687.webp",
+   "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/Suite-Standard-Coliving-The-Babel-Community-Grenoble-4-768x512.jpg",
+   "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/colocation-6-personnes-the-babel-community-grenoble-bastille-4-768x512.webp",
+   "https://www.thebabelcommunity.com/wp-content/uploads/2026/03/GRE-47-1030x687.jpg",
+   "https://www.thebabelcommunity.com/wp-content/uploads/2026/03/Web_Grenoble-60-1-2-1030x747.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "coloc",
+    "name": "Room in a six-person shared flat",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/colocation-6-personnes-the-babel-community-grenoble-bastille-Chambre-Standard-Tres-belle-vue-55-1-768x512.webp",
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/chambre-standard-colocation-grenoble-coliving-babel-2-768x512.webp",
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/colocation-6-personnes-the-babel-community-grenoble-bastille-2-768x512.webp",
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/colocation-6-personnes-the-babel-community-grenoble-bastille-4-768x512.webp"
+    ],
+    "price": 590,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 1
+   },
+   {
+    "ref": "studio",
+    "name": "Studio with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.thebabelcommunity.com/wp-content/uploads/2023/06/the-babel-community-grenoble-bastille-studio-coliving-2-768x512.webp",
+     "https://www.thebabelcommunity.com/wp-content/uploads/2023/06/the-babel-community-grenoble-bastille-studio-coliving-1-768x512.webp",
+     "https://www.thebabelcommunity.com/wp-content/uploads/2023/06/Web_Grenoble-6-768x512.jpg"
+    ],
+    "price": 690,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 1
+   },
+   {
+    "ref": "suite",
+    "name": "T1 Suite with a separate sleeping area",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/Suite-Standard-Coliving-The-Babel-Community-Grenoble-4-768x512.jpg",
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/Suite-Standard-Coliving-The-Babel-Community-Grenoble-2-768x512.jpg",
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/Suite-Standard-Coliving-The-Babel-Community-Grenoble-6-768x512.jpg"
+    ],
+    "price": 850,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "loft",
+    "name": "Loft on two floors with a small garden",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/Loft-Premium-Jardin-012-Coliving-The-Babel-Community-Grenoble-7-768x512.jpg",
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/Loft-Premium-Jardin-012-Coliving-The-Babel-Community-Grenoble-6-768x512.jpg",
+     "https://www.thebabelcommunity.com/wp-content/uploads/2022/12/Loft-Premium-Jardin-012-Coliving-The-Babel-Community-Grenoble-2-768x512.jpg"
+    ],
+    "price": 1040,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms and flats",
+   "monthly": "From one month, with one month of notice",
+   "open": "Taking bookings",
+   "reviews": "Google 4.3 from 52",
+   "bills": "Charges and Wi-Fi included",
+   "shared": "Shared-flat kitchen and living room, gym, rooftop terrace",
+   "work": "Desk in shared-flat rooms and a coworking space",
+   "prices": "From EUR 590 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space on site, extra",
+   "wifi": "Fibre",
+   "community": "Regular residents events",
+   "bathrooms": "Own bathroom in every room and flat",
+   "bathrooms_top": "Every room"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.3 from 52.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "A ver o Mar 1",
+  "name": "A Ver o Mar 1",
+  "city": "Madeira",
+  "area": "Funchal",
+  "slug": "portugal-madeira-a-ver-o-mar-1",
+  "website": "https://www.averomar.pt/penthouse-a-ver-o-mar",
+  "google": {
+   "id": "ChIJl2DnNbdhYAwR5OgErtG86Zw",
+   "lat": 32.6532247,
+   "lng": -16.9088954,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua do Pombal 3, 3º Esq, 9050-075 Funchal",
+  "source": "averomar.pt",
+  "rooms_url": "https://www.averomar.pt/penthouse-a-ver-o-mar",
+  "min_stay": null,
+  "stay_note": "The site does not give a shortest stay, so ask with your dates.",
+  "bedrooms": 5,
+  "about": "A two-floor penthouse in the centre of Funchal with five rooms and an old colonial style. Guests share two living rooms with a pool table, a coworking area with desks, a fully equipped kitchen and a large terrace with views of the sea, the city and the mountains. Two rooms have their own bathroom. In one twin room you can book a single bed or the whole room.",
+  "included": [
+   "Wi-Fi"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking area with desks",
+   "Two living rooms",
+   "Pool table",
+   "Terrace",
+   "Washing machine"
+  ],
+  "price_note": "Beds start at €20 a night. Prices change with the season, so ask for a price for your stay.",
+  "photos": [
+   "https://static.wixstatic.com/media/f52553_feb71f52a36b4de692bfb6e02ecc6bf6~mv2.jpeg",
+   "https://static.wixstatic.com/media/f52553_586c22b336e34cd28c5563144dc9cd02~mv2.jpeg",
+   "https://static.wixstatic.com/media/f52553_b981359475034c11b4bb923e6711b824~mv2.jpeg",
+   "https://static.wixstatic.com/media/f52553_8d555c63868348ac8a7d4f3adc34cf9b~mv2.jpeg",
+   "https://static.wixstatic.com/media/f52553_b81b0b8b71e5496e9b2674b016ec0dc9~mv2.jpeg",
+   "https://static.wixstatic.com/media/f52553_0155341a176044c5883feb9e8298e4be~mv2.jpeg",
+   "https://static.wixstatic.com/media/f52553_6724d74e7867453d8cc7b1b6ed7473b6~mv2.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "macaroco",
+    "name": "Maçaroco, double room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/f52553_586c22b336e34cd28c5563144dc9cd02~mv2.jpeg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "anturio",
+    "name": "Antúrio, double room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/f52553_8d555c63868348ac8a7d4f3adc34cf9b~mv2.jpeg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "estrelicia",
+    "name": "Estrelícia, double room with a balcony",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/f52553_b81b0b8b71e5496e9b2674b016ec0dc9~mv2.jpeg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "orquidea",
+    "name": "Orquídea, twin room",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/f52553_0155341a176044c5883feb9e8298e4be~mv2.jpeg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "proteia",
+    "name": "Proteia, twin room, by the bed or the whole room",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/f52553_6724d74e7867453d8cc7b1b6ed7473b6~mv2.jpeg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms",
+   "monthly": "Ask for a month",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 52",
+   "shared": "Kitchen, two living rooms and a terrace",
+   "work": "Coworking area with desks",
+   "prices": "Beds from EUR 20 a night, published",
+   "coliving": "Calls itself a cowork and coliving",
+   "coworking": "Coworking area in the house",
+   "wifi": "Wi-Fi throughout the house",
+   "bathrooms": "Two of the five rooms have their own",
+   "reviews_top": "4.7 from 52"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.7 from 52. Shortest stay not published.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "GEA Retreat Montenegro",
+  "name": "GEA Retreat",
+  "city": "Nikšić",
+  "area": "Presjeka",
+  "slug": "montenegro-niksic-gea-retreat",
+  "website": "https://gearetreat.com/project/coliving-stay-for-digital-nomads/",
+  "google": {
+   "id": "ChIJwUkMf_cBTRMR01cv8A4ukt8",
+   "lat": 42.890171,
+   "lng": 18.8580509,
+   "status": "OPERATIONAL"
+  },
+  "address": "Presjeka, Nikšić",
+  "source": "gearetreat.com",
+  "rooms_url": "https://gearetreat.com/project/coliving-stay-for-digital-nomads/",
+  "min_stay": 30,
+  "stay_note": "Coliving stays are by the month, all year round.",
+  "bedrooms": 2,
+  "about": "A small nature retreat in Presjeka, a mountain village 18 km from Nikšić in central Montenegro. You stay in one of two stone-built apartments with its own bathroom and a laptop desk. A few steps away is the Community House, the shared space for cooking, working, reading and workshops, with a 16 metre terrace over the valley. There are two to six guests at a time and no fixed schedule. The nearest shops are 7 km away, and trips to the city for groceries are included.",
+  "included": [
+   "Wi-Fi, with a backup provider",
+   "Sheets and towels",
+   "Coffee, tea and drinking water",
+   "Laundry",
+   "Transport to the city for groceries",
+   "Garden food in season"
+  ],
+  "shared": [
+   "Kitchen",
+   "Indoor and outdoor workspaces",
+   "Community House",
+   "Terrace over the valley",
+   "Garden"
+  ],
+  "price_note": "A month starts at €800. Vegetarian meals and wellbeing sessions are extra.",
+  "photos": [
+   "https://gearetreat.com/wp-content/uploads/2025/11/IMG_9572-scaled-1.jpg",
+   "https://gearetreat.com/wp-content/uploads/2025/11/IMG_0730.jpg",
+   "https://gearetreat.com/wp-content/uploads/2025/11/IMG_5742-scaled.jpg",
+   "https://gearetreat.com/wp-content/uploads/2025/11/IMG_3263-scaled.jpg",
+   "https://gearetreat.com/wp-content/uploads/2025/11/IMG_9810-scaled.jpg",
+   "https://gearetreat.com/wp-content/uploads/2025/11/IMG_6198-scaled.jpg",
+   "https://gearetreat.com/wp-content/uploads/2025/11/women-who-play-fitcamp-montenegro-5.jpg",
+   "https://gearetreat.com/wp-content/uploads/2025/11/IMG_1525-scaled.jpg",
+   "https://gearetreat.com/wp-content/uploads/2025/11/IMG_2097-scaled.jpg",
+   "https://gearetreat.com/wp-content/uploads/2025/11/njegos-apartment-scaled-1-copy.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "njegos",
+    "name": "Njegos apartment with a balcony",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://gearetreat.com/wp-content/uploads/2025/11/IMG_9572-scaled-1.jpg",
+     "https://gearetreat.com/wp-content/uploads/2025/11/njegos-apartment-scaled-1-copy.jpg",
+     "https://gearetreat.com/wp-content/uploads/2025/11/IMG_6198-scaled.jpg",
+     "https://gearetreat.com/wp-content/uploads/2025/11/IMG_5770-scaled.jpg"
+    ],
+    "price": 800,
+    "per": "month",
+    "cur": "EUR",
+    "size": 25,
+    "sleeps": 3
+   },
+   {
+    "ref": "golija",
+    "name": "Golija apartment under the roof",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://gearetreat.com/wp-content/uploads/2025/11/IMG_9810-scaled.jpg",
+     "https://gearetreat.com/wp-content/uploads/2025/11/IMG_1525-scaled.jpg",
+     "https://gearetreat.com/wp-content/uploads/2025/11/IMG_1527-scaled.jpg"
+    ],
+    "price": 800,
+    "per": "month",
+    "cur": "EUR",
+    "size": 25,
+    "sleeps": 3
+   }
+  ],
+  "yes": {
+   "own_room": "Two private apartments",
+   "monthly": "Monthly stays all year",
+   "open": "Taking bookings",
+   "reviews": "Google 5.0 from 35",
+   "bills": "Wi-Fi, laundry and linen included",
+   "shared": "Community House with a kitchen, workspace and terrace",
+   "work": "Laptop desk in each apartment and a shared workspace",
+   "prices": "From EUR 800 a month, published",
+   "coliving": "Calls itself a coliving for digital nomads",
+   "coworking": "Shared workspace in the Community House",
+   "wifi": "4G Wi-Fi with a backup provider",
+   "community": "Two to six guests, workshops on request",
+   "bathrooms": "Every apartment has its own",
+   "bathrooms_top": "Every apartment has its own",
+   "reviews_top": "5.0 from 35"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 5.0 from 35.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "AmmerWork",
+  "name": "AmmerWork",
+  "city": "Saulgrub",
+  "area": "Wurmansau",
+  "slug": "germany-saulgrub-ammerwork",
+  "website": "https://www.ammerwork.de/unser-angebot/",
+  "google": {
+   "id": "ChIJ7bzq20hTnEcRgDzWitZXMiY",
+   "lat": 47.6443817,
+   "lng": 11.028293,
+   "status": "OPERATIONAL"
+  },
+  "address": "Alte Römerstraße 10, 82442 Saulgrub",
+  "source": "ammerwork.de",
+  "rooms_url": "https://www.ammerwork.de/unser-angebot/",
+  "min_stay": 7,
+  "stay_note": "You can stay from one week to six months.",
+  "bedrooms": null,
+  "about": "A historic inn in the Ammergau Alps in Bavaria that became a coliving house in 2024. There are ten rooms in the main house and three tiny houses outside, each with its own bathroom, a desk and fast internet. Residents share a professional kitchen, a dining room, a lounge in the old vaulted cellar, a covered sun terrace, a beer garden and a climbing hall under the roof.",
+  "included": [
+   "All bills",
+   "Starlink internet",
+   "Shared rooms and kitchen",
+   "Climbing hall"
+  ],
+  "shared": [
+   "Kitchen",
+   "Dining room with darts and TV",
+   "Vaulted lounge",
+   "Workspace",
+   "Covered terrace",
+   "Beer garden",
+   "Climbing hall"
+  ],
+  "price_note": "A month costs €600 to €900, depending on the room, with all bills included.",
+  "photos": [
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/53f88cf5-5559-4bdf-8441-bba53de50c1f/l290,t0,w1421,h947/image-960x640.jpg",
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/a499b4fa-fd34-49a3-a263-0b0acdef0f19/l324,t0,w1351,h900/image-960x640.jpg",
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/0cd3e2d4-fdaa-4a9f-b742-a1bd044c1b14/l290,t0,w1420,h946/image-960x640.jpg",
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/409f4f56-4ddc-4d8d-b7f7-aa2733809e7e/l0,t0,w2000,h1332/image-960x639.jpg",
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/8fee697e-c129-4073-8f52-1940d0dcfc6c/l0,t0,w2000,h1332/image-960x639.jpg",
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/79da1def-97e1-48ca-8ba2-ebb9d8afbbbe/l290,t0,w1420,h946/image-960x640.jpg",
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/a5d44d3e-15c9-4fa5-8aa4-ceaf8c7e740c/l0,t0,w656,h437/image.jpg",
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/9174bb67-1a27-46d5-9327-568c2d43884f/image.jpg",
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/47d849f2-6b84-4d1f-8415-5de6e99d7523/l0,t0,w480,h320/image.jpg",
+   "https://www.ammerwork.de/wp-content/uploads/go-x/u/9c3bfd66-b1b2-408c-a1b8-d42895a943de/l0,t73,w1754,h1168/image-960x639.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "room",
+    "name": "Room with its own bathroom and a desk",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.ammerwork.de/wp-content/uploads/go-x/u/53f88cf5-5559-4bdf-8441-bba53de50c1f/l290,t0,w1421,h947/image-960x640.jpg"
+    ],
+    "price": 600,
+    "per": "month",
+    "cur": "EUR"
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms and tiny houses",
+   "monthly": "One week to six months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.2 from 316",
+   "bills": "All bills included",
+   "shared": "Kitchen, dining room, lounge and terrace",
+   "work": "Desk in every room",
+   "prices": "EUR 600 to 900 a month, published",
+   "coliving": "Calls itself a coliving and workation house",
+   "wifi": "Starlink",
+   "community": "Shared house with common rooms",
+   "bathrooms": "Every room has its own",
+   "bathrooms_top": "Every room has its own"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.2 from 316. Many of the older reviews are from its time as an inn.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "Project Bay",
+  "name": "Project Bay Lietzow",
+  "city": "Rügen",
+  "area": "Lietzow",
+  "slug": "germany-rugen-project-bay-lietzow",
+  "website": "https://project-bay.de/standorte/lietzow-bay",
+  "google": {
+   "id": "ChIJ10LlGS9Hq0cRuEQiaDLALx0",
+   "lat": 54.485552,
+   "lng": 13.5061542,
+   "status": "OPERATIONAL"
+  },
+  "address": "Boddenstraße 64, 18528 Lietzow",
+  "source": "project-bay.de",
+  "rooms_url": "https://project-bay.de/standorte/lietzow-bay",
+  "min_stay": null,
+  "stay_note": "The site does not give a shortest stay, so ask with your dates.",
+  "bedrooms": null,
+  "about": "A place to live and work by the water in Lietzow, on the island of Rügen, a few minutes from the train station. You stay in a simple private room and work in a coworking space that is open day and night, with desks, monitors, phone booths and views of the water. Guests share a large kitchen with a long table, a garden, a barbecue area and beach access. Company groups also come here, so it can be lively.",
+  "included": [
+   "Coworking space with the month offer",
+   "High-speed internet",
+   "Coffee, tea and water"
+  ],
+  "shared": [
+   "Kitchen with a long table",
+   "Living area with table tennis and games",
+   "Coworking space",
+   "Phone booths",
+   "Garden",
+   "Barbecue area",
+   "Beach access"
+  ],
+  "price_note": "A month in a double room costs €600 until 31 March 2027, except on public holidays, with coworking included. For shorter stays the price is per night, and you need a coworking pass as well as the room.",
+  "photos": [
+   "https://project-bay.de/api/media/file/zimmer-dz-2-1920x1280.webp",
+   "https://project-bay.de/api/media/file/space-1-1920x1280.webp",
+   "https://project-bay.de/api/media/file/kuche-1-1920x1280.webp",
+   "https://project-bay.de/api/media/file/aussen-1-1920x1440.webp",
+   "https://project-bay.de/api/media/file/app-1920x1440.webp",
+   "https://project-bay.de/api/media/file/jo-1920x1278.webp",
+   "https://project-bay.de/api/media/file/zimmer-dz-1-1920x1280.webp",
+   "https://project-bay.de/api/media/file/img-2786-1920x1440.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "double",
+    "name": "Double room, winter month offer",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://project-bay.de/api/media/file/zimmer-dz-2-1920x1280.webp",
+     "https://project-bay.de/api/media/file/zimmer-dz-1-1920x1280.webp"
+    ],
+    "price": 600,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "single",
+    "name": "Single room",
+    "bath": "Shared bathroom",
+    "photos": [],
+    "price": 48,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 1
+   },
+   {
+    "ref": "micro",
+    "name": "Micro apartment with its own kitchen",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://project-bay.de/api/media/file/app-1920x1440.webp"
+    ],
+    "price": 100,
+    "per": "night",
+    "cur": "EUR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private single and double rooms",
+   "monthly": "One-month offer published",
+   "open": "Taking bookings",
+   "reviews": "Google 4.4 from 103",
+   "bills": "Internet, coworking, coffee and tea included",
+   "shared": "Kitchen, living area, garden and beach access",
+   "work": "Coworking space open day and night",
+   "prices": "EUR 600 for a month in winter, from EUR 48 a night",
+   "coliving": "Workation house with a one-month stay and community",
+   "coworking": "Coworking space on site",
+   "wifi": "High-speed internet",
+   "community": "Community of coworkers and guests"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.4 from 103.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "Destination Hostels Porto Santo",
+  "name": "Porto Santo Destination",
+  "city": "Porto Santo",
+  "area": null,
+  "slug": "portugal-porto-santo-destination",
+  "website": "https://www.destinationhostels.com/co-living-co-working/coliving-porto-santo",
+  "google": {
+   "id": "ChIJh0718o_dXwwRm0tQfWxfe5E",
+   "lat": 33.0271834,
+   "lng": -16.3792875,
+   "status": "OPERATIONAL"
+  },
+  "address": "Porto Santo, Madeira",
+  "source": "destinationhostels.com",
+  "rooms_url": "https://www.destinationhostels.com/co-living-co-working/coliving-porto-santo",
+  "min_stay": 30,
+  "stay_note": "The shortest coliving stay is one month. Some rooms or seasons can ask for more.",
+  "bedrooms": null,
+  "about": "A hostel and coliving house on the small island of Porto Santo, a four minute walk from its nine kilometre golden beach. Coliving guests stay for a month or more in a private double room or a shared room. The house has a coworking space, a shared kitchen, a common room, terraces and a palm garden with hammocks. The pace is quiet, and evenings often end by the marina.",
+  "included": [
+   "Wi-Fi",
+   "Coworking space",
+   "Bed linen",
+   "Towels in private rooms"
+  ],
+  "shared": [
+   "Kitchen",
+   "Dining and common room",
+   "Coworking space",
+   "Terraces",
+   "Palm garden with hammocks"
+  ],
+  "price_note": "The price depends on the room and the season, so ask for a price for your month.",
+  "photos": [
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus4_galeria/01-double-room-with-ensuite-bathroom-balcony-and-sea-view-double-bed-and-open-balcony-door.jpg",
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus3_galeria/10-porto-santo-destination-outdoor-area.jpg",
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus3_galeria/05-porto-santo-destination-kitchen-and-lounge.jpg",
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus3_galeria/04-porto-santo-destination-terrace-with-sea-view.jpg",
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus3_galeria/06-porto-santo-destination-common-room.jpg",
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus3_galeria/07-porto-santo-destination-hammock-in-the-palm-garden.jpg",
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus4_galeria/01-double-room-with-ensuite-bathroom-and-mountain-view-double-bed-yellow-sofa-and-mirror.jpg",
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus3_galeria/08-porto-santo-destination-veranda-with-sea-view.jpg",
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus3_galeria/09-porto-santo-destination-terrace-with-wooden-table.jpg",
+   "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus4_galeria/01-8-bed-mixed-dorm-with-ensuite-bathroom-bunk-beds-and-yellow-bench.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "sea-balcony",
+    "name": "Double room with a balcony and sea view",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus4_galeria/01-double-room-with-ensuite-bathroom-balcony-and-sea-view-double-bed-and-open-balcony-door.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "sea",
+    "name": "Double room with a sea view",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus4_galeria/01-double-room-with-ensuite-bathroom-and-sea-view-sea-view-through-the-terrace-doors.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "mountain",
+    "name": "Double room with a mountain view",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus4_galeria/01-double-room-with-ensuite-bathroom-and-mountain-view-double-bed-yellow-sofa-and-mirror.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "dorm8",
+    "name": "Bed in an eight-bed shared room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus4_galeria/01-8-bed-mixed-dorm-with-ensuite-bathroom-bunk-beds-and-yellow-bench.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 1,
+    "dorm": true
+   },
+   {
+    "ref": "dorm10",
+    "name": "Bed in a ten-bed shared room",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://www.destinationhostels.com/uploads/bluesky/destination-hostels/menus4_galeria/01-10-bed-mixed-dorm-shared-bathroom-row-of-wooden-bunk-beds.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 1,
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "own_room": "Private double rooms and shared rooms",
+   "monthly": "One month or more",
+   "open": "Taking bookings",
+   "reviews": "Google 4.5 from 156",
+   "shared": "Kitchen, common room, terraces and garden",
+   "work": "Desk in the room and a coworking space",
+   "prices": "On request",
+   "coliving": "Has its own coliving stays",
+   "coworking": "Coworking space on site",
+   "wifi": "Reliable Wi-Fi in rooms and coworking space",
+   "community": "Shared house with coliving guests",
+   "bathrooms": "Every double room has its own",
+   "reviews_top": "4.5 from 156"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.5 from 156.",
+  "by": "jonathan-chat-29dec-a"
+ },
+ {
+  "cand": "Osa Living",
+  "name": "Oporto Co-Living Circunvalação",
+  "city": "Porto",
+  "area": null,
+  "slug": "portugal-porto-oporto-co-living-circunvalacao",
+  "website": "https://www.osaliving.pt/ocl-circunvalacao",
+  "google": {
+   "id": "ChIJhXR6LM5vJA0RPpc_tB9wPdE",
+   "lat": 41.1773025,
+   "lng": -8.6605283,
+   "status": "OPERATIONAL"
+  },
+  "address": "Estrada da Circunvalação 13250, Porto",
+  "source": "osaliving.pt",
+  "rooms_url": "https://www.osaliving.pt/ocl-circunvalacao",
+  "min_stay": 3,
+  "stay_note": "You can stay from 3 nights. Stays of 30 to 90 nights can be renewed for up to a year.",
+  "bedrooms": 23,
+  "about": "Three houses next to each other in the west of Porto, with gardens and 23 rooms, about 12 minutes from the city centre. Every room has a double bed, its own bathroom, air conditioning and a TV. Guests share the living room, dining area, garden, laundry room and a fully fitted kitchen, and each person has a private cupboard with a small fridge, microwave and coffee machine. The team looks after cleaning and maintenance.",
+  "included": [
+   "Wi-Fi",
+   "Bed linen and towels",
+   "Cleaning",
+   "Maintenance"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living room",
+   "Dining area",
+   "Garden",
+   "Laundry room"
+  ],
+  "price_note": "Prices show once you choose dates, so ask for a price for your stay.",
+  "photos": [
+   "https://static.wixstatic.com/media/1e19bc_91296ca414bd450e97d6da00c600e5e2~mv2.jpg",
+   "https://static.wixstatic.com/media/655f76_cc0918462a764c0cbe63cf5765b383d1~mv2.jpeg",
+   "https://static.wixstatic.com/media/655f76_7e7e46cef4eb40799e49b988dcb5bdab~mv2.webp",
+   "https://static.wixstatic.com/media/655f76_0df31e4cbfb04325a8d375c942a35255~mv2.jpeg",
+   "https://static.wixstatic.com/media/655f76_6eb5dd88dac54cd7b20e9543d52e8fb0~mv2.png",
+   "https://static.wixstatic.com/media/655f76_cd055e4120ed41cb8d8bf5e9cbbc4c5b~mv2.png",
+   "https://static.wixstatic.com/media/1e19bc_eba176cc2cdc441d9a61888ffc242777~mv2.jpg",
+   "https://static.wixstatic.com/media/655f76_160469eeaa9641ae91a50b4517995a5f~mv2.jpeg",
+   "https://static.wixstatic.com/media/1e19bc_ca167c1cb5be43c19c970e49f53e4f95~mv2.jpg",
+   "https://static.wixstatic.com/media/655f76_86d6b629143140bc8eac33c3a47161f9~mv2.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "double",
+    "name": "Double room with its own bathroom",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/1e19bc_91296ca414bd450e97d6da00c600e5e2~mv2.jpg",
+     "https://static.wixstatic.com/media/655f76_da300dd289ee46a8b1af164bf5e5e6cd~mv2.png",
+     "https://static.wixstatic.com/media/655f76_86d6b629143140bc8eac33c3a47161f9~mv2.jpeg",
+     "https://static.wixstatic.com/media/655f76_6eb5dd88dac54cd7b20e9543d52e8fb0~mv2.png",
+     "https://static.wixstatic.com/media/1e19bc_38b25fa1546c41d893ecc666731a0937~mv2.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "23 private rooms",
+   "monthly": "30 to 90 nights, renewable",
+   "open": "Taking bookings",
+   "reviews": "Google 4.6 from 13",
+   "bills": "Wi-Fi, linen and cleaning included",
+   "shared": "Kitchen, living room, dining area and garden",
+   "prices": "On request",
+   "coliving": "Calls itself a co-living",
+   "wifi": "Wi-Fi throughout",
+   "bathrooms": "Every room has its own",
+   "bathrooms_top": "Every room has its own",
+   "reviews_top": "4.6 from 13"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.6 from 13.",
+  "by": "jonathan-chat-29dec-a"
+ }
+]
