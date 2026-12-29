@@ -1,0 +1,139 @@
+[
+ {
+  "cand": "Suiters",
+  "name": "Suiters Alicante",
+  "city": "Alicante",
+  "area": null,
+  "slug": "spain-alicante-suiters-alicante",
+  "website": "https://wearesuiters.com/coliving-alicante/",
+  "google": {
+   "id": "ChIJq6KFp-03Yg0RI_soOowKwzU",
+   "lat": 38.3477477,
+   "lng": -0.4855554,
+   "status": "OPERATIONAL"
+  },
+  "address": "Avenida Alfonso El Sabio 7, 03002 Alicante",
+  "source": "wearesuiters.com",
+  "rooms_url": "https://wearesuiters.com/coliving-alicante/",
+  "min_stay": 30,
+  "stay_note": "You can stay from one to eleven months.",
+  "bedrooms": null,
+  "about": "A coliving building by the central market in Alicante, less than ten minutes from the beach. You have a furnished suite with its own kitchen and bathroom. Everyone shares a lounge with a second, larger kitchen, a coworking space, a gym with views, a rooftop and a laundry room. The team organises activities for residents.",
+  "included": [
+   "Power and water",
+   "Private Wi-Fi",
+   "Regular cleaning",
+   "Bed linen and towels",
+   "Coworking space",
+   "Gym"
+  ],
+  "shared": [
+   "Lounge and large kitchen",
+   "Coworking space",
+   "Gym",
+   "Rooftop",
+   "Laundry",
+   "Storage"
+  ],
+  "price_note": "Prices are the starting price for a month, with bills, Wi-Fi and cleaning included.",
+  "photos": [
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Urban.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/04/Frame-16-1-1.webp",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Suiters-Alicante-20.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Suiters-Alicante-17-1.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Suiters-Alicante-13-3.jpg",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Confort.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Vista.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Diseno-sin-titulo-6-1-1.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Sky.png",
+   "https://wearesuiters.com/wp-content/uploads/2024/05/Suiters-Alicante-21.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "comfort",
+    "name": "Comfort suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Confort.png"
+    ],
+    "price": 899,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "comfort-plus",
+    "name": "Comfort+ suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Diseno-sin-titulo-5-1.png"
+    ],
+    "price": 980,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "urban",
+    "name": "Urban suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Urban.png"
+    ],
+    "price": 1030,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "vista",
+    "name": "Vista suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Vista.png"
+    ],
+    "price": 1050,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "premium",
+    "name": "Premium suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Diseno-sin-titulo-6-1-1.png"
+    ],
+    "price": 1150,
+    "per": "month",
+    "cur": "EUR"
+   },
+   {
+    "ref": "sky",
+    "name": "Sky suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wearesuiters.com/wp-content/uploads/2024/05/Sky.png"
+    ],
+    "price": 1200,
+    "per": "month",
+    "cur": "EUR"
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished suites",
+   "monthly": "One to eleven months",
+   "open": "Taking bookings",
+   "reviews": "Google 4.6 from 136",
+   "bills": "Power, water and Wi-Fi included",
+   "shared": "Kitchen, lounge and rooftop",
+   "work": "Coworking space on site",
+   "prices": "From EUR 899 a month, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space on site",
+   "wifi": "Private Wi-Fi",
+   "community": "Activities for residents",
+   "bathrooms": "Every suite has its own",
+   "bathrooms_top": "Every suite has its own",
+   "reviews_top": "4.6 from 136"
+  },
+  "note": "Read on its own website, 29 Dec 2026. Google 4.6 from 136.",
+  "by": "jonathan-chat-29dec-b"
+ }
+]
