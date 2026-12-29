@@ -110,10 +110,13 @@ window.__nwColiving = function (raw, A) {
   // Says what this is before anything else (Jonathan, 22 Dec 2026).
   var fx = q('.nwv2-facts');
   if (fx) {
-    // Buildings of whole apartments, not rooms in a house (Jonathan, 29 Dec 2026). Add a page's address ending here.
-    var FLATS = /\/(spain-madrid-be-casa-valdebebas|spain-madrid-be-casa-rivas)\/?$/;
+    // Buildings of whole apartments, studios or lofts, not rooms in a house (Jonathan, 29 Dec 2026). Add a page's address ending here.
+    var OWNP = { apartment: ['spain-madrid-be-casa-valdebebas', 'spain-madrid-be-casa-rivas', 'costa-rica-jaco-coconut-office', 'france-avignon-cowool-avignon', 'france-grenoble-cowool-grenoble', 'france-toulouse-cowool-toulouse', 'thailand-phuket-homa-phuket-town'],
+      studio: ['costa-rica-samara-locoworking'],
+      loft: ['mexico-guadalajara-mutuo-vive', 'netherlands-amsterdam-zoku-amsterdam', 'denmark-copenhagen-zoku-copenhagen', 'france-paris-zoku-paris', 'austria-vienna-zoku-vienna-coliving'] };
+    var SL = location.pathname.replace(/\/+$/, '').split('/').pop(), OWN = Object.keys(OWNP).filter(function (k) { return OWNP[k].indexOf(SL) >= 0; })[0];
     var kd = D.createElement('div'); kd.className = 'nwc-kind';
-    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>' + (PM ? '<span class="nwc-pm">Premium</span><span class="nwc-vf">' + IC.ok + 'Verified by Nomadwise</span>' : '') + (c.partner ? '<span>' + IC.ok + 'Nomadwise partner</span>' : '') + (!DORM.length ? (FLATS.test(location.pathname) ? 'Your own apartment, with shared spaces' : 'Your own room in a shared home') : OWNR.length ? 'Your own room, or a bed in a shared room' : 'A bed in a shared room');
+    kd.innerHTML = '<span>' + IC.bed + 'Coliving</span>' + (PM ? '<span class="nwc-pm">Premium</span><span class="nwc-vf">' + IC.ok + 'Verified by Nomadwise</span>' : '') + (c.partner ? '<span>' + IC.ok + 'Nomadwise partner</span>' : '') + (!DORM.length ? (OWN ? 'Your own ' + OWN + ', with shared spaces' : 'Your own room in a shared home') : OWNR.length ? 'Your own room, or a bed in a shared room' : 'A bed in a shared room');
     fx.insertBefore(kd, fx.firstChild);
   }
   A.photos(name);
