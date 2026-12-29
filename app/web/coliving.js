@@ -86,6 +86,8 @@ window.__nwColiving = function (raw, A) {
     '.nwc-alf{display:flex;align-items:center;gap:8px;margin:16px 0 0}.nwc-d .nwc-alf .nwv2-go{flex:1 1 auto;width:auto}.nwc-aln{min-height:48px;padding:8px 16px;border:0;border-radius:8px;background:none;color:#2C2C2C;font:500 15px/1.2 Roboto,sans-serif;cursor:pointer}.nwc-aln:hover{color:#FF444F}' +
     '@media (max-width:599px){.nwc-als,.nwc-als.n1,.nwc-als.n2{grid-template-columns:1fr}.nwc-alc{display:flex;align-items:stretch}.nwc-alp{flex:0 0 112px;align-self:stretch;height:auto;min-height:112px}.nwc-alt{min-width:0;flex:1 1 auto}.nwc-alf{position:sticky;bottom:-20px;margin:16px -16px -20px;padding:12px 16px;background:#fff;border-top:1px solid #E3E5E8}}' +
     '.nwc-d .nwc-try{display:flex;align-items:flex-start;gap:10px;cursor:pointer}.nwc-d .nwc-try input{flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:#FF444F}.nwc-try b{display:block;font-weight:500;color:#2C2C2C}.nwc-try small{display:block;margin:2px 0 0}' +
+    '.nwc-mhd{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.nwc-mhd a{flex:none;font:500 15px/1.4 Roboto,sans-serif;color:#2C2C2C;text-decoration:none;white-space:nowrap}.nwc-mhd a:hover,.nwc-mh .nwv2-card:hover b{color:#FF444F;text-decoration:none}' +
+    '.listing-wrapper>.nwc-mh{flex:0 0 100%;width:100%;box-sizing:border-box;margin:28px 0 24px;padding:0 3px}@media (min-width:992px){.listing-wrapper>.nwc-mh .nwv2-near{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:767px){.nwc-mhd i{display:none}}' +
     '.nwc-own [data-cl=photos]>img,.nwc-own [data-cl=site]{display:none!important}';
   D.head.appendChild(st);
   D.body.classList.add('nwc-page', 'nwv2'); if (OWN) D.body.classList.add('nwc-own');
@@ -165,7 +167,50 @@ window.__nwColiving = function (raw, A) {
   bar.innerHTML = '<div><b>' + esc(from) + '</b>' + fromPm.trim() + bills + '</div><button type="button" class="nwv2-go">Ask about a room</button>';
   D.body.appendChild(bar); q('button', bar).addEventListener('click', function () { open('', this); });
 
-  [function () { A.steps(name); }, PM ? function () {} : A.nearby, A.claim, A.mapSoon, A.wide, function () { if (A.twin) A.twin('work', c.work); }].forEach(function (f) { try { f(); } catch (e) {} });
+  [function () { A.steps(name); }, PM ? function () {} : A.nearby, A.claim, A.mapSoon, A.wide, function () { if (A.twin) A.twin('work', c.work); }, moreHomes].forEach(function (f) { try { f(); } catch (e) {} });
+  // More homes at the foot of the page (Jonathan, 29 Dec 2026, option A): up
+  // to four, chosen by coliving_more (migration 472), which also has the off
+  // switch. Never on a Premium page. Above Places to work nearby on a
+  // computer, straight after How a request works on a phone.
+  function moreHomes() {
+    if (PM || !A.api) return;
+    fetch(A.api + '/rest/v1/rpc/coliving_more', { method: 'POST', headers: { apikey: A.key, Authorization: 'Bearer ' + A.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_slug: A.slug }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d || !Array.isArray(d.homes) || d.homes.length < 2 || q('.nwc-mh')) return;
+        // (places English puts 'the' before: the list in coliving-dir.js)
+        var the = function (n) { return /^(Azores|Algarve|Pyrenees|French Alps|United States|United Kingdom|Philippines|Netherlands|Canary Islands|Dominican Republic|Czech Republic|Maldives|Dolomites|Alps|Gothic Quarter)$/.test(n || '') ? 'the ' + n : n; };
+        var title = d.kind === 'in' ? 'More homes in ' + the(d.place) : d.kind === 'near' ? 'More homes in and around ' + the(d.place) : d.kind === 'country' ? 'More homes in ' + the(d.country) : 'More coliving homes', to = d.all;
+        var m = D.createElement('section'); m.className = 'nwv2-sec nwc-mh'; m.setAttribute('aria-label', title);
+        m.innerHTML = '<div class="nwc-mhd"><h2>' + esc(title) + '</h2><a href="/coliving' + (to ? '/' + esc(to.s) : '') + '" data-all="1">See all' + (to ? ' ' + to.x + '<i style="font-style:normal"> in ' + esc(the(to.n)) + '</i>' : '') + '</a></div><div class="nwv2-near">' + d.homes.map(function (h, i) {
+          var pr = { price: h.p, currency: h.c, per: h.u };
+          return '<a class="nwv2-card" href="/coliving/' + esc(h.s) + '" data-s="' + esc(h.s) + '" data-i="' + (i + 1) + '"><div class="nwv2-pic" aria-hidden="true" data-ph="' + esc(pic(String(h.ph).replace(/\/fit\/w_\d+,h_\d+/, '/fit/w_800,h_600'), 640, 480)) + '"></div><div class="nwv2-tx"><b>' + esc(h.n) + '</b>' +
+            '<span class="nwv2-rate"><i aria-hidden="true">\u2605</i> ' + esc(String(h.r)) + (h.v ? ' (' + esc(String(h.v)) + ')' : '') + ' on Google</span><span>' + esc(h.w) + (h.b ? ' \u00b7 ' + h.b + (h.b === 1 ? ' bedroom' : ' bedrooms') : '') + '</span><span class="nwv2-cp">' + (h.p == null ? 'Price on request' : 'From ' + esc(cash(pr)) + pm(pr)) + '</span></div></a>';
+        }).join('') + '</div>';
+        var wrap = q('.listing-wrapper'), mq = window.matchMedia('(min-width:992px)');
+        // The page moves its own parts between the two layouts, so this
+        // looks again whenever something beside it is added or moved.
+        var put = function () {
+          var near = q('.nwv2-nearby'), how = q('.nwv2-how', host);
+          if (mq.matches && wrap && D.body.classList.contains('nwv2-wide')) {
+            if (near && near.parentNode === wrap) { if (m.nextElementSibling !== near) wrap.insertBefore(m, near); }
+            else if (m.parentNode !== wrap || m.nextElementSibling) wrap.appendChild(m);
+          } else if (how) { if (how.nextElementSibling !== m) how.parentNode.insertBefore(m, how.nextSibling); }
+          else if (m.parentNode !== host) host.appendChild(m);
+        };
+        put();
+        if (window.MutationObserver) { var mo = new MutationObserver(put); mo.observe(host, { childList: true }); if (wrap) mo.observe(wrap, { childList: true }); }
+        if (mq.addEventListener) mq.addEventListener('change', function () { setTimeout(put, 0); });
+        m.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a'); if (!a) return;
+          if (a.hasAttribute('data-all')) A.track('coliving_more_all', { slug: A.slug, to: to ? to.s : 'all' });
+          else A.track('coliving_more_click', { slug: A.slug, to: a.getAttribute('data-s'), position: +a.getAttribute('data-i'), kind: d.kind });
+        });
+        var load = function () { [].forEach.call(m.querySelectorAll('[data-ph]'), function (x) { x.style.backgroundImage = 'url("' + x.getAttribute('data-ph').replace(/"/g, '%22') + '")'; x.removeAttribute('data-ph'); }); };
+        if (!window.IntersectionObserver) return load();
+        var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' }); io.observe(m);
+        var seen = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { seen.disconnect(); A.track('coliving_more_seen', { slug: A.slug, kind: d.kind }); } }, { threshold: 0.4 }); seen.observe(m);
+      }).catch(function () {});
+  }
   // The partner banners: the same ones, in the same order, as the nearest
   // cafe or coworking page in the same country, read from that page.
   if (OWN && side && c.near && !PM) fetch('/coworking/' + c.near).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
