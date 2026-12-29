@@ -81,7 +81,7 @@ def parse(page):
     t = words(page)
     price = re.search(r'Before you book\|([\d.,]+)\|', t)
     # 'Ref. Pons1 · 15 m²' until 27 Dec 2026, 'Ref. | Pons1 | 15 m²' since.
-    size = re.search(r'Ref\.[^²]{0,40}?[·|]\s*([\d.,]+)\s*m²', t)
+    size = re.search(r'Ref\.\|?\s*[^|·²]{1,40}[·|]\s*([\d.,]+)\s*m²', t)
     free = re.search(r'Available from\|(\d{1,2}) ([A-Za-z]{3,9}) (\d{4})', t)
     now = re.search(r'Available now', t)
     if not (price and size and (free or now)):
