@@ -53,6 +53,12 @@
   // The part of the map the visitor has moved to. Set only by the visitor's own
   // zoom or drag; the list then shows the homes inside it (Jonathan, 26 Dec 2026).
   var AREA_ = null, moved = 0;
+  // Homes that are not this page's own: listed and pinned only once the
+  // visitor moves the map to them. SEL: the home whose pin was chosen, its
+  // card lit and brought into view (Jonathan, 30 Dec 2026).
+  // A card that is not on screen moves to the top of the list (TOP1).
+  var OUT = [], SEL = null, TOP1 = null, MK = {};
+  function pool() { return AREA_ ? L_.concat(OUT) : L_; }
   var S = { loc: null, chips: {}, cap: null, mv: '', sort: '', q: '' };
   function $(i) { return D.getElementById('nwcd-' + i); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -125,7 +131,7 @@
     return h.a >= AREA_.s && h.a <= AREA_.n && [0, 360, -360].some(function (d) { return h.o + d >= AREA_.w && h.o + d <= AREA_.e; });
   }
   function list(all) {
-    var l = L_.filter(ok), s = S.sort; if (AREA_ && !all) l = l.filter(inside);
+    var l = pool().filter(ok), s = S.sort; if (AREA_ && !all) l = l.filter(inside);
     function by(f, d) { l.sort(function (a, b) { var x = f(a), y = f(b); if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1; return (x < y ? -1 : x > y ? 1 : 0) * d || (lowM(a) || 9e9) - (lowM(b) || 9e9) || (a.n < b.n ? -1 : 1); }); }
     if (s === 'low') by(lowM, 1); else if (s === 'high') by(lowM, -1); else if (s === 'small') by(function (h) { return h.b; }, 1); else if (s === 'az') by(function (h) { return fold(h.n); }, 1);
     else {
@@ -148,7 +154,7 @@
   // ---------------------------------------------------------------- cards
   function pic(h, w) { return h.ph ? '<img src="' + esc(String(h.ph).replace(/\/fit\/w_\d+,h_\d+/, '/fit/w_800,h_600')) + '" alt="' + esc(h.n) + '" loading="lazy" decoding="async">' : ''; }
   function href(h) { return '/coliving/' + h.s; }
-  function kind(h) { var p = place(h).n; return 'Coliving \u00b7 ' + esc(BIG() ? (h.l ? h.l + ', ' + p : p) : h.l || p); }
+  function kind(h) { var p = place(h).n; return 'Coliving \u00b7 ' + esc(BIG() || OUT.indexOf(h) >= 0 ? (h.l && h.l !== p ? h.l + ', ' + p : p) : h.l || p); }
   function tags(h) {
     var t = CH.filter(function (c) { return c.k !== 'big' && c.k !== 'small' && c.k !== 'dorm' && (c.home ? c.home(h) : h.r.some(c.room)); });
     t.sort(function (a, b) { return (S.chips[b.k] ? 1 : 0) - (S.chips[a.k] ? 1 : 0); });
@@ -170,7 +176,7 @@
   function chip(p) { return '<button type="button" class="nwl-ach' + (S.loc === p.k ? ' on' : '') + '" data-a="' + esc(p.k) + '" aria-pressed="' + (S.loc === p.k) + '">' + esc(p.n) + ' <i>' + p.x + '</i></button>'; }
   function row() {
     var l = counts(), y = FRONT && S.loc !== null && PL[S.loc] && PL[S.loc].lv !== 'r' ? PL[S.loc] : null; if (l.length < 2) return '';
-    var x = '<button type="button" class="nwl-ach' + (S.loc === null ? ' on' : '') + '" data-a="" aria-pressed="' + (S.loc === null) + '">' + (BIG() ? 'All places' : 'All areas') + ' <i>' + L_.length + '</i></button>' + (y ? chip({ k: y.s, n: y.n, x: L_.filter(function (h) { return h.y === y.s || h.k === y.s; }).length }) : ''), more = l.length > AM;
+    var x = '<button type="button" class="nwl-ach' + (S.loc === null && !AREA_ ? ' on' : '') + '" data-a="" aria-pressed="' + (S.loc === null && !AREA_) + '">' + (BIG() ? 'All places' : 'All areas') + ' <i>' + L_.length + '</i></button>' + (y ? chip({ k: y.s, n: y.n, x: L_.filter(function (h) { return h.y === y.s || h.k === y.s; }).length }) : ''), more = l.length > AM;
     if (!FRONT && (opened || !wide())) return x + l.map(chip).join('') + (more && wide() ? '<button type="button" class="nwl-ach nwl-amore">Fewer areas</button>' : '');
     var on = l.filter(function (p) { return p.k === S.loc; })[0], top = l.slice(0, AM); if (on && top.indexOf(on) < 0) top[top.length - 1] = on;
     var b = !more ? '' : FRONT ? '<button type="button" class="nwl-ach nwcd-all" aria-haspopup="dialog">' + ico(I.search) + 'Find a place</button>' : '<button type="button" class="nwl-ach nwl-amore">+' + (l.length - AM) + ' more</button>';
@@ -213,38 +219,58 @@
   }
   function openPanel(o) { if ($('pp').hidden === !o) return; $('pp').hidden = !o; H.classList.toggle('nwcd-lock', o && !wide()); if (o) { AREA = null; $('pq').value = ''; panel(); if (wide()) $('pq').focus(); track('coliving_dir_places_open'); } }
 
+  function hash(k) { if (!FRONT) return; try { history.replaceState(null, '', location.pathname + location.search + (k ? '#' + k : '')); } catch (e) {} }
   // ---------------------------------------------------------------- draw
   var AD = null;
   function draw(fit, still) {
+    if (fit) SEL = TOP1 = null;
     if (AREA_) fit = false; // a filter keeps the part of the map on screen
-    var l = list(), nr = l.reduce(function (a, h) { return a + rooms(h).length; }, 0), g = $('grid');
+    var l = first(list()), nr = l.reduce(function (a, h) { return a + rooms(h).length; }, 0), g = $('grid');
     AM = wide() ? 9 : 8; $('areas').innerHTML = row();
     if (wide() && !opened) while (AM > 3 && $('areas').offsetHeight > 40) { AM--; $('areas').innerHTML = row(); }
     $('chips').innerHTML = $('chips2').innerHTML = chips();
-    $('count').innerHTML = '<b>' + l.length + '</b> ' + (l.length === 1 ? 'home' : 'homes') + (filtering() && l.length ? ', <b>' + nr + '</b> ' + (nr === 1 ? 'room fits' : 'rooms fit') : '') + (AREA_ ? ' in this map area <button type="button" class="nwl-clear nwcd-whole">Show all</button>' : '');
+    $('count').innerHTML = '<b>' + l.length + '</b> ' + (l.length === 1 ? 'home' : 'homes') + (filtering() && l.length ? ', <b>' + nr + '</b> ' + (nr === 1 ? 'room fits' : 'rooms fit') : '') + (AREA_ ? ' in this part of the map <button type="button" class="nwl-clear nwcd-whole">' + (HERE ? 'Back to ' + esc(the(HERE.n)) : 'Show all') + '</button>' : '');
     var cap = $('cap'); cap.classList.toggle('on', S.cap !== null); cap.textContent = S.cap === null ? 'Monthly price' : 'Up to ' + cash(S.cap, CUR); $('capv').textContent = S.cap === null ? 'Any price' : cash(S.cap, CUR);
     $('mv').classList.toggle('on', !!S.mv);
     var h = '', ad = AD && l.length >= 4, end = shownN - (ad ? 1 : 0); // the banner takes one card's place, so rows stay whole
     l.slice(0, end).forEach(function (x, i) { h += card(x, i); if (ad && i === 3) h += AD; });
     if (l.length > end) h += '<div class="nwcd-more"><button type="button" class="nwcd-morb">Show more homes</button></div>';
-    g.innerHTML = h || (AREA_ && list(true).length ? '<div class="nwl-none"><div class="nwl-none-h">No homes in this part of the map.</div><p>Zoom out or move the map to find the nearest ones.</p><button type="button" class="nwl-btn nwl-clear nwcd-whole">Show all homes</button></div>' : '') || '<div class="nwl-none"><div class="nwl-none-h">No homes match those filters.</div><p>Try a later move-in date, a higher monthly price or fewer filters.</p><button type="button" class="nwl-btn nwl-clear">Clear filters</button></div>';
+    g.innerHTML = h || (AREA_ && list(true).length ? '<div class="nwl-none"><div class="nwl-none-h">No homes in this part of the map.</div><p>Zoom out or move the map to find the nearest ones.</p><button type="button" class="nwl-btn nwl-clear nwcd-whole">' + (HERE ? 'Back to ' + esc(the(HERE.n)) : 'Show all homes') + '</button></div>' : '') || '<div class="nwl-none"><div class="nwl-none-h">No homes match those filters.</div><p>Try a later move-in date, a higher monthly price or fewer filters.</p><button type="button" class="nwl-btn nwl-clear">Clear filters</button></div>';
     if (window.nwAsk) window.nwAsk(g); // the one question (ask.js)
     $('strip').innerHTML = $('sheet').hidden ? '' : strip(l);
     var sl = S.loc !== null && PL[S.loc] && PL[S.loc].pg ? PL[S.loc] : null, pl = $('plink');
     pl.hidden = !sl; if (sl) { pl.href = '/coliving/' + sl.s; pl.textContent = 'Open the ' + sl.n + ' page'; }
-    top_(); if (!still) pins(AREA_ ? list(true) : l, fit);
+    light(false); top_(); if (!still) pins(AREA_ ? list(true) : l, fit);
   }
-  // The visitor moved the map: the list follows it. Back out far enough to see
-  // every home and it is the whole list again.
+  // The visitor moved the map: the list follows it, homes outside this place
+  // too. While the map holds just the homes already listed nothing changes; a
+  // chosen area or place is let go once it shows others.
   function follow(mp) {
-    var b = mp.getBounds(), was = !!AREA_; AREA_ = { s: b.getSouth(), n: b.getNorth(), w: b.getWest(), e: b.getEast() };
-    if (list(true).filter(function (h) { return typeof h.a === 'number'; }).every(inside)) AREA_ = null;
-    if (!was && !AREA_) return;
+    var b = mp.getBounds(), was = !!AREA_, loc = S.loc, names = function (l) { return l.filter(function (h) { return typeof h.a === 'number'; }).map(function (h) { return h.s; }).sort().join(); };
+    AREA_ = null; var base = names(list());
+    AREA_ = { s: b.getSouth(), n: b.getNorth(), w: b.getWest(), e: b.getEast() }; S.loc = null;
+    var now = names(list()), box1 = AREA_; AREA_ = null;
+    if (now === base) S.loc = loc; else if (now !== names(list())) AREA_ = box1;
+    if (!was && !AREA_ && S.loc === loc) return;
     if (AREA_ && !was) track('coliving_dir_map_area', { homes: list().length });
-    shownN = PAGE; SWIPED = false; draw(false, true); $('strip').scrollLeft = 0; mark(middle(), false);
+    if (S.loc !== loc) hash('');
+    TOP1 = SEL; // the chosen one stays on top
+    shownN = PAGE; SWIPED = false; draw(false, was === !!AREA_ && S.loc === loc); $('strip').scrollLeft = 0; mark(middle(), false);
     var y = $('grid').getBoundingClientRect().top, t = root.querySelector('.nwl-flt').getBoundingClientRect().bottom;
     if (wide() && $('sheet').hidden && y < t - 40) window.scrollTo(0, window.pageYOffset + y - t - 8);
   }
+  function first(l) { for (var i = 1; TOP1 && i < l.length; i++) if (l[i].s === TOP1) { l.unshift(l.splice(i, 1)[0]); break; } return l; }
+  function light(scroll) {
+    [].forEach.call($('grid').querySelectorAll('.nwl-card.sel'), function (x) { x.classList.remove('sel'); });
+    if (!SEL) return;
+    var find = function () { return $('grid').querySelector('.nwl-card[data-h="' + SEL + '"]'); }, el = find(), r = el && el.getBoundingClientRect(), t = root.querySelector('.nwl-mapbox').getBoundingClientRect().top;
+    if (scroll && (!el || r.top < t - 60 || r.top > window.innerHeight - 260)) { TOP1 = SEL; draw(false, true); el = find(); }
+    if (!el) return;
+    el.classList.add('sel'); if (!scroll) return;
+    r = el.getBoundingClientRect(); var near = r.top > -window.innerHeight && r.top < 2 * window.innerHeight;
+    setTimeout(function () { el.scrollIntoView({ block: 'nearest', behavior: near ? 'smooth' : 'auto' }); }, 60);
+  }
+  function pinHot(slug) { Object.keys(MK).forEach(function (k) { var e = MK[k].getElement && MK[k].getElement(); if (e) e.classList.toggle('hot', k === slug); }); }
   function strip(l) { return l.slice(0, 60).map(function (x) { return '<a class="nwl-mini" href="' + esc(href(x)) + '" data-h="' + esc(x.s) + '"><div class="nwl-mph">' + pic(x) + '</div><div class="nwl-mt"><div class="nwl-type">' + kind(x) + '</div><div class="nwl-mn">' + esc(x.n) + '</div><div class="nwcd-mw">' + when(x) + '</div><div class="nwl-price">' + price(x) + '</div></div></a>'; }).join(''); }
   // The phone map (Jonathan, 27 Dec 2026): the home whose card is in the middle
   // is the dark price on the map, and the map moves when it is out of sight.
@@ -257,7 +283,7 @@
     return best && best.getAttribute('data-h');
   }
   function mark(slug, move) {
-    var M = maps.map2, h = M && slug && L_.filter(function (x) { return x.s === slug; })[0];
+    var M = maps.map2, h = M && slug && ALL.filter(function (x) { return x.s === slug; })[0];
     if (!M || $('sheet').hidden) return;
     if (M.hot) { M.m.removeLayer(M.hot); M.hot = null; } HOT = slug;
     if (!h || typeof h.a !== 'number' || typeof h.o !== 'number') return;
@@ -289,6 +315,7 @@
       box_.addEventListener('keydown', function (e) { if (/^(Arrow|[+=-]$)/.test(e.key)) moved = Date.now(); });
       box_.addEventListener('touchmove', function (e) { if (e.touches.length > 1) moved = Date.now(); }, { passive: true });
       [].forEach.call(box_.querySelectorAll('.leaflet-control-zoom a'), function (a) { a.addEventListener('click', mine, true); });
+      if (id === 'map') mp.on('click', function () { SEL = TOP1 = null; pinHot(null); light(false); });
       mp.on('moveend', function () { if (Date.now() - moved > 1500) return; moved = 0; follow(mp); });
       pins(list(), true);
     });
@@ -299,9 +326,9 @@
       var M = maps[id], mp = M.m; if (!$(id).offsetWidth) return;
       var pos = l.filter(function (h) { return typeof h.a === 'number' && typeof h.o === 'number'; });
       if (fit !== false && pos.length) mp.fitBounds(box(pos), { paddingTopLeft: [44, 44], paddingBottomRight: [44, id === 'map2' ? $('strip').offsetHeight + 24 : 44], maxZoom: 14, animate: false });
-      M.g.clearLayers();
+      M.g.clearLayers(); if (id === 'map') MK = {};
       if (id === 'map2') { if (fit !== false) SWIPED = false; mark(middle(), false); }
-      if (BIG() && mp.getZoom() < 10) {
+      if ((BIG() || AREA_) && mp.getZoom() < 10) {
         // Far out: one circle per place, and places that would sit on
         // each other share one that opens up as you zoom in.
         var g = {}; pos.forEach(function (h) { (g[h.g] = g[h.g] || []).push(h); });
@@ -323,14 +350,15 @@
         var p = mp.latLngToLayerPoint([h.a, h.o]), b = low(h), t = b ? cash(b.p, b.c) + (b.u ? per(b.u) : '') : '', w = b && b.u ? 96 : 56;
         var lab = b && !taken.some(function (q) { return Math.abs(q.x - p.x) < w && Math.abs(q.y - p.y) < 27; }); if (lab) taken.push(p);
         var mk = L.marker([h.a, h.o], { keyboard: false, title: h.n, zIndexOffset: h.pm ? 900 : lab ? 500 : 0, icon: lab ? L.divIcon({ className: 'nwl-pin nwl-lab' + (h.pm ? ' pm' : ''), html: '<b>' + esc(t) + '</b>', iconSize: [0, 0] }) : L.divIcon({ className: 'nwl-hpin sm' + (h.pm ? ' pm' : ''), html: ico(BED), iconSize: [20, 20], iconAnchor: [10, 10] }) }).addTo(M.g), says = '<a class="nwl-hpop" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-from="map"><div class="nwl-hph">' + pic(h) + '</div><div class="nwl-type">' + kind(h) + '</div><div class="nwl-hn">' + esc(h.n) + '</div>' + lines(h) + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + '</a>', opt = { closeButton: false, className: 'nwl-pop', maxWidth: 320, minWidth: 100, offset: [0, -8], autoPanPadding: [16, 60] };
-        if (id !== 'map2') mk.bindPopup(says, opt);
+        if (id !== 'map2') { mk.bindPopup(says, opt); MK[h.s] = mk; }
         mk.on('click', function () {
-          track('coliving_dir_pin', { home: h.s }); if (id !== 'map2') return;
+          track('coliving_dir_pin', { home: h.s }); if (id !== 'map2') { SEL = h.s; pinHot(SEL); return light(true); }
           var s = $('strip'), c = s.querySelector('[data-h="' + h.s + '"]');
           if (!c) { if (!mk.getPopup()) mk.bindPopup(says, opt).openPopup(); return; }
           TAPPED = true; mark(h.s, false); s.scrollTo({ left: c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
         });
       });
+      if (id === 'map' && SEL) pinHot(SEL);
     });
   }
   function mode(k, keep) {
@@ -448,7 +476,7 @@
       '<select class="nwl-sort nwl-at" id="nwcd-mv" aria-label="Move in"></select><select class="nwl-sort nwl-by" id="nwcd-by" aria-label="Sort by"><option value="">Sort by</option><option value="soon">Room free soonest</option><option value="low">Price (Lowest)</option><option value="high">Price (Highest)</option><option value="small">Fewest bedrooms</option><option value="az">Name (A/Z)</option></select>' +
       '<div class="nwl-qw">' + find + '<input class="nwl-q" id="nwcd-q" type="search" placeholder="Search..." aria-label="Search homes"></div>' + S_('show', 'nwl-btn nwl-show', 'button', ' type="button"') + '</div></div>' +
       '<div class="nwcd-pp" id="nwcd-pp" role="dialog" aria-label="Find a place" hidden><div class="nwcd-ph"><div class="nwl-qw">' + find + '<input class="nwl-q" id="nwcd-pq" placeholder="Search a place or country" aria-label="Search a place or country"></div>' + S_('px', 'nwl-x', 'button', ' type="button" aria-label="Close"') + '</div>' + S_('pl', 'nwcd-pl', 'div') + '</div>' +
-      '<div class="nwl-body">' + S_('grid', 'nwl-grid', 'div') + '<div class="nwl-mapcol"><div class="nwl-mapbox"><div class="nwl-mbar"><span class="nwcd-mt">Pins show the lowest price</span><span class="nwl-key"><span class="nwl-hkey">' + ico(BED) + '<em>Coliving</em></span></span></div>' + S_('map', 'nwl-map', 'div') + '<div class="nwl-mbtns">' + S_('big', 'nwl-mb', 'button', ' type="button"') + S_('hide', 'nwl-mb', 'button', ' type="button"') + '</div></div></div></div>' +
+      '<div class="nwl-body">' + S_('grid', 'nwl-grid', 'div') + '<div class="nwl-mapcol"><div class="nwl-mapbox"><div class="nwl-mbar"><span class="nwcd-mt">Move the map to see homes in that area</span><span class="nwl-key"><span class="nwl-hkey">' + ico(BED) + '<em>Coliving</em></span></span></div>' + S_('map', 'nwl-map', 'div') + '<div class="nwl-mbtns">' + S_('big', 'nwl-mb', 'button', ' type="button"') + S_('hide', 'nwl-mb', 'button', ' type="button"') + '</div></div></div></div>' +
       CO + S_('extra', 'nwcd-sec', 'section') + '<div class="nwcd-own" id="nwcd-own"><b>Run a coliving home?</b><a href="/contact">Send us a message</a> and we\'ll tell you how to be listed.</div><p class="nwcd-ft">Prices come from each home\'s own website. The home confirms the current price and free dates when you ask.</p>' + S_('fab', 'nwl-btn nwl-fab', 'button', ' type="button"');
     var sh = D.createElement('div'); sh.className = 'nwl-sheet nwcd'; sh.id = 'nwcd-sheet'; sh.hidden = true;
     sh.innerHTML = '<div class="nwl-sh-top">' + S_('sx', 'nwl-x', 'button', ' type="button" aria-label="Close map"') + S_('chips2', 'nwl-chips', 'div') + '</div><div class="nwl-sh-map"><div class="nwl-mapbox"><div class="nwl-mbar"><span class="nwcd-mt">Pins show the lowest price</span></div>' + S_('map2', 'nwl-map', 'div') + '</div>' + S_('strip', 'nwl-strip', 'div') + '</div>';
@@ -493,7 +521,9 @@
       if (b = t.closest('[data-work]')) return track('coliving_dir_work', { space: b.getAttribute('data-work') });
       if (b = t.closest('[data-ad]')) return track('coliving_dir_partner', { partner: b.getAttribute('data-ad') });
     });
-    function hash(k) { if (!FRONT) return; try { history.replaceState(null, '', location.pathname + location.search + (k ? '#' + k : '')); } catch (e) {} }
+    // Hover a card: its pin lights, as on the coworking pages.
+    $('grid').addEventListener('mouseover', function (e) { var c = e.target.closest('.nwl-card'); if (c) pinHot(c.getAttribute('data-h')); });
+    $('grid').addEventListener('mouseleave', function () { pinHot(SEL); });
     function pick(k, force) { S.loc = k && (force || S.loc !== k) ? k : null; AREA_ = null; shownN = PAGE; hash(S.loc || ''); if (S.loc) track('coliving_dir_filter', { filter: BIG() ? 'place' : 'area', value: S.loc }); draw(true); }
     function fromHash() { var k = (location.hash || '').slice(1).toLowerCase(); if (FRONT && PL[k] && S.loc !== k) { S.loc = k; AREA_ = null; draw(true); } }
     window.addEventListener('hashchange', fromHash);
@@ -574,6 +604,7 @@
     "@media (max-width:599px){.nwl-card .nwl-ph{aspect-ratio:16/9}}",
     ".nwl-card{display:flex;flex-direction:column;color:var(--d);text-decoration:none;min-width:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .15s ease,border-color .15s ease;--p:12px;--i:12px}",
     ".nwl-card:hover,.nwl-card.hot{border-color:#C9CED4;box-shadow:0 6px 20px rgba(31,35,40,.1)}",
+    ".nwl-card{scroll-margin:calc(var(--nwl-top,76px) + 14px) 0 16px}.nwcd .nwl-card.sel{border-color:#FF444F;box-shadow:0 0 0 1px #FF444F,0 6px 20px rgba(31,35,40,.12)}",
     ".nwl-card .nwl-ph{margin:var(--i) var(--i) 0;border-radius:8px}",
     ".nwl-card .nwl-type{margin:12px var(--p) 2px}",
     ".nwl-card .nwl-name{margin:0 var(--p) 8px;font-size:17px}",
@@ -747,6 +778,7 @@
         ALL = j.homes.filter(function (h) { h.r = h.r || []; return PL[h.g]; });
         if (!FRONT) { HERE = PL[SLUG]; if (!HERE) return show(); LV = HERE.lv || 'r'; }
         L_ = FRONT ? ALL : ALL.filter(function (h) { return (LV === 'c' ? h.y : LV === 'l' ? h.k : h.g) === SLUG; });
+        OUT = FRONT ? [] : ALL.filter(function (h) { return L_.indexOf(h) < 0; });
         money(); build(); show();
       }).catch(show);
   }

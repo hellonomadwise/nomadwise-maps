@@ -226,6 +226,11 @@
   var TILE = [], placeName = '';
   var map = null, pinLayer = null, PINS = {}, mapWanted = false, mapLoading = false;
   var autoUntil = 0, userMoved = false, hot = null, popup = null;
+  // The list and the map act as one on a computer (Jonathan, 30 Dec 2026):
+  // the visitor's own zoom or drag (mine) makes the list the spaces in
+  // view, and a chosen pin (sel) lights its card. A card that is not on
+  // screen moves to the top of the list (front).
+  var mine = 0, sel = null, front = null;
   // Phones: a small map at the top of the list that opens the full map
   // (design A, Jonathan, 8 Dec 2026, after 0 of 60 phone visits tapped
   // the floating Map button).
@@ -1023,7 +1028,7 @@
       });
       if (!small) m.on('click', function () {
         track('location_coliving_pin', { home: h.k, phone: !wide() });
-        setHot(null);
+        choose(null); setHot(null);
         if (popup) map.closePopup(popup);
         popup = L.popup({ closeButton: false, className: 'nwl-pop', offset: [0, -8], autoPanPadding: [16, 60], minWidth: 100, maxWidth: 320 })
           .setLatLng([h.a, h.o]).setContent('<a class="nwl-hpop" href="' + esc(homeHref(h)) + '"><div class="nwl-hph">' + homePic(h) + '</div>' + homeText(h) + '</a>');
@@ -1107,6 +1112,7 @@
   function render(keepMap) {
     if (!root) return;
     var list = shown(), few = CARDS.length < 2;
+    for (var fi = 1; front && fi < list.length; fi++) if (list[fi].slug === front) { list.unshift(list.splice(fi, 1)[0]); break; }
     var ch = chipsHtml();
     [].forEach.call(document.querySelectorAll('.nwl-chips'), function (el) { el.innerHTML = ch; el.hidden = !ch || few; });
     root.querySelector('.nwl-bar').classList.toggle('nwl-few', few);
@@ -1143,6 +1149,7 @@
     placeHomes();
     if (window.nwAsk) window.nwAsk(grid); // the one question (ask.js)
     wantPhotos(grid);
+    markSel();
     if (strip) {
       strip.innerHTML = list.filter(function (c) { return pos(c); }).map(function (c) { return miniHtml(c); }).join('');
       wantPhotos(strip);
@@ -1229,7 +1236,8 @@
     '.nwl-psw button{border:0;background:#fff;color:var(--d);font:500 12px/1 Roboto,system-ui,sans-serif;padding:8px 10px;margin:0;cursor:pointer}',
     '.nwl-psw button.on{background:var(--d);color:#fff}',
     // A narrow map drops the label first, then shortens the key.
-    '@container (max-width:460px){.nwl-pl{display:none}}',
+    '.nwl-hint{font-size:12px;color:#5E6670;overflow:hidden;text-overflow:ellipsis}.nwl-hint:has(+.nwl-psw:not([hidden])),.nwl-sheet .nwl-hint{display:none}',
+    '@container (max-width:460px){.nwl-pl,.nwl-hint{display:none}}',
     '@container (max-width:400px){.nwl-key em{display:none}}',
     '.nwl-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--r);color:#fff;font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;margin:0}',
     '.nwl-btn:hover{background:#E63B45}',
@@ -1241,6 +1249,7 @@
     // text padded inside (Jonathan picked this, "A", on 2 Dec 2026).
     '.nwl-card{display:flex;flex-direction:column;color:var(--d);text-decoration:none;min-width:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .15s ease,border-color .15s ease;--p:12px;--i:12px}',
     '.nwl-card:hover,.nwl-card.hot{border-color:#C9CED4;box-shadow:0 6px 20px rgba(31,35,40,.1)}',
+    '.nwl-card{scroll-margin:calc(var(--nwl-top,76px) + 14px) 0 16px}.nwl-card.sel{border-color:#FF444F;box-shadow:0 0 0 1px #FF444F,0 6px 20px rgba(31,35,40,.12)}',
     // The photo sits inside the card with the card's border showing all
     // round it (Jonathan, 2 Dec 2026), not flush to the top.
     '.nwl-card .nwl-ph{margin:var(--i) var(--i) 0;border-radius:8px}',
@@ -1296,7 +1305,6 @@
     '.nwl-mbtns{position:absolute;z-index:1000;top:54px;right:10px;display:flex;gap:8px}',
     '.nwl-mb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--d);font:500 13px/1 Roboto,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(31,35,40,.12);margin:0}',
     '.nwl-mb:hover{border-color:#C9CED4;color:var(--r)}',
-    '.nwl-area{position:absolute;z-index:1000;top:100px;left:50%;transform:translateX(-50%);box-shadow:0 2px 8px rgba(31,35,40,.2)}',
     '.nwl-key{display:flex;gap:12px;margin-left:auto;font-size:12px;color:var(--d)}',
     '.nwl-key em{font-style:normal}.nwl-key .nwl-kt{display:inline}',
     '.nwl-key span{display:inline-flex;align-items:center;gap:6px}',
@@ -1640,10 +1648,17 @@
     fit(false);
     map.on('moveend', function () {
       if (Date.now() > autoUntil) userMoved = true;
+      if (wide() && S.map !== 'off' && Date.now() - mine < 1500) { mine = 0; userMoved = true; follow(); return; }
       drawPins(false);
-      showAreaBtn();
     });
-    map.on('click', function () { setHot(null); });
+    var own = function () { mine = Date.now(); };
+    map.on('dragstart drag dragend', own);
+    mapEl.addEventListener('wheel', own, { passive: true });
+    mapEl.addEventListener('dblclick', own);
+    mapEl.addEventListener('keydown', function (e) { if (/^(Arrow|[+=-]$)/.test(e.key)) own(); });
+    mapEl.addEventListener('touchmove', function (e) { if (e.touches.length > 1) own(); }, { passive: true });
+    [].forEach.call(mapEl.querySelectorAll('.leaflet-control-zoom a'), function (a) { a.addEventListener('click', own, true); });
+    map.on('click', function () { choose(null); setHot(null); });
     drawPins(false);
   }
   function fit(anim) {
@@ -1683,10 +1698,46 @@
     var keep = pts.filter(function (p, i) { return d[i] <= lim; });
     return keep.length >= 3 ? keep : pts;
   }
-  function showAreaBtn() {
-    var b = mapBox.querySelector('.nwl-area');
-    b.hidden = !(wide() && S.map === 'big' && userMoved);
+  // The part of the map on screen becomes the list. While it holds just the
+  // spaces already listed, nothing changes; a chosen area chip is let go.
+  function follow() {
+    var b = map.getBounds(), was = S.area, loc = S.loc;
+    function names(l) { return l.map(function (c) { return c.slug; }).sort().join(); }
+    S.area = null;
+    var base = names(shown().filter(pos));
+    S.area = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()]; S.loc = null;
+    var now = names(shown()), box = S.area; S.area = null;
+    if (now === base) S.loc = loc; else if (now !== names(shown().filter(pos))) S.area = box;
+    if (!was && !S.area && S.loc === loc) { drawPins(false); return; }
+    if (S.area && !was) track('location_search_area', { auto: true, spaces: shown().length });
+    front = sel; // the chosen one stays on top
+    render(true);
+    // Far down the old list: back to the top of the new one.
+    var y = grid.getBoundingClientRect().top, t = mapBox.getBoundingClientRect().top;
+    if (y < t - 40) window.scrollTo(0, window.pageYOffset + y - t);
   }
+  function markSel() {
+    [].forEach.call(grid.querySelectorAll('.nwl-card.sel'), function (x) { if (x.getAttribute('data-s') !== sel) x.classList.remove('sel'); });
+    var el = sel && grid.querySelector('.nwl-card[data-s="' + sel + '"]');
+    if (el) el.classList.add('sel');
+    return el;
+  }
+  // A pin was chosen. A space from outside the list (a smaller pin) joins it.
+  function choose(slug) {
+    sel = slug;
+    var el = markSel();
+    if (!slug) { front = null; return; }
+    if (!wide() || S.map === 'off') return;
+    var r = el && el.getBoundingClientRect(), t = mapBox.getBoundingClientRect().top;
+    if (!el) follow();
+    else if (r.top < t - 60 || r.top > window.innerHeight - 260) { front = slug; render(true); }
+    el = markSel();
+    if (!el) return;
+    r = el.getBoundingClientRect();
+    var near = r.top > -window.innerHeight && r.top < 2 * window.innerHeight;
+    setTimeout(function () { el.scrollIntoView({ block: 'nearest', behavior: near ? 'smooth' : 'auto' }); }, 60);
+  }
+  function unpick() { choose(null); setHot(null); if (popup && map) map.closePopup(popup); popup = null; }
   // Pins for the cards on show, and for every other space on this part
   // of the map (smaller). Pins that would overlap become one bubble
   // with a count; a click on it zooms in.
@@ -1810,7 +1861,7 @@
           keyboard: false, zIndexOffset: 800
         });
         cm.on('click', function () {
-          userMoved = true;
+          userMoved = true; mine = Date.now();
           map.fitBounds(g.map(function (x) { return x.p; }), { padding: [60, 60], maxZoom: 18 });
         });
         cm.addTo(pinLayer);
@@ -1851,6 +1902,7 @@
       .setLatLng(p).setContent(miniHtml(c, 'nwl-popc'));
     autoUntil = Date.now() + 900;
     popup.openOn(map);
+    choose(c.slug);
     setTimeout(function () { var e = popup.getElement(); if (e) wantPhotos(e); }, 300);
   }
 
@@ -1862,12 +1914,12 @@
     root.classList.add('nwl-m-' + to);
     var g = mapBox.querySelector('.nwl-grow');
     g.innerHTML = to === 'big' ? ico(I.shrink) + 'Smaller map' : ico(I.grow) + 'Expand map';
-    if (to !== 'big' && S.area) { S.area = null; }
+    if (to === 'off' && S.area) { S.area = null; }
     if (by) track('location_map_size', { to: to });
     render();
     if (to !== 'off') {
       wantMap();
-      if (map) setTimeout(function () { map.invalidateSize(); if (!userMoved) fit(false); showAreaBtn(); }, 60);
+      if (map) setTimeout(function () { map.invalidateSize(); if (!userMoved) fit(false); }, 60);
     }
   }
   var stripQuiet = 0, stripT = 0;
@@ -1981,8 +2033,7 @@
     mapBox.innerHTML = '<div class="nwl-map"></div>' +
       '<div class="nwl-mbtns"><button type="button" class="nwl-mb nwl-grow"></button>' +
       '<button type="button" class="nwl-mb nwl-hide">' + ico(I.x) + 'Hide map</button></div>' +
-      '<button type="button" class="nwl-btn nwl-area" hidden>' + ico(I.search) + 'Search this area</button>' +
-      '<div class="nwl-mbar"><div class="nwl-psw" hidden role="group" aria-label="What the pins show"><span class="nwl-pl">Pins show</span>' +
+      '<div class="nwl-mbar"><span class="nwl-hint">Move the map to see spaces in that area</span><div class="nwl-psw" hidden role="group" aria-label="What the pins show"><span class="nwl-pl">Pins show</span>' +
       '<span class="nwl-seg"><button type="button" data-p="wifi" class="on">WiFi speed</button><button type="button" data-p="cap">Cappuccino</button></span></div>' +
       '<div class="nwl-key"><span><i></i><span class="nwl-kt">Coworking<em> space</em></span></span><span><i class="f"></i>Cafe</span><span class="nwl-hkey" hidden>' + ico(BED) + 'Coliving</span></div></div>';
     mapEl = mapBox.querySelector('.nwl-map');
@@ -2134,7 +2185,7 @@
         }
         var an = ac.getAttribute('data-a');
         S.loc = !an || S.loc === an ? null : an;
-        S.area = null; userMoved = false;
+        unpick(); S.area = null; userMoved = false;
         track('location_area', { area: S.loc || 'all' });
         render();
         openPanel(false);
@@ -2150,7 +2201,7 @@
         at.value = ''; at.classList.remove('on');
         render();
       }
-      if (e.target.closest('.nwl-back')) { S.area = null; userMoved = false; render(); }
+      if (e.target.closest('.nwl-back')) { unpick(); S.area = null; userMoved = false; render(); }
       if (e.target.closest('.nwl-show')) setMapSize('normal', true);
       var card = e.target.closest('.nwl-card');
       var pt = e.target.closest ? e.target.closest('.nwl-pt') : null;
@@ -2175,18 +2226,6 @@
       }
       if (e.target.closest('.nwl-grow')) setMapSize(S.map === 'big' ? 'normal' : 'big', true);
       else if (e.target.closest('.nwl-hide')) setMapSize('off', true);
-      else if (e.target.closest('.nwl-area')) {
-        var b = map.getBounds();
-        S.area = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()];
-        // "Search this area" shows every space in that part of the map,
-        // so a chosen area chip is let go (Jonathan, 7 Dec 2026); the
-        // feature filters stay on.
-        S.loc = null;
-        track('location_search_area', {});
-        render();
-        mapBox.querySelector('.nwl-area').hidden = true;
-        window.scrollTo({ top: Math.max(0, root.getBoundingClientRect().top + window.pageYOffset - 80), behavior: 'smooth' });
-      }
       var pc = e.target.closest('.nwl-popc');
       if (pc) track('location_card_click', { slug: pc.getAttribute('data-s'), from: 'map' });
     });
@@ -2264,7 +2303,7 @@
     });
     // Hover a card: its pin lights.
     grid.addEventListener('mouseover', function (e) { var c = e.target.closest('.nwl-card'); if (c) setHot(c.getAttribute('data-s')); });
-    grid.addEventListener('mouseleave', function () { setHot(null); });
+    grid.addEventListener('mouseleave', function () { setHot(sel); });
     // Swipe the cards on the phone map: the map follows.
     strip.addEventListener('scroll', function () {
       clearTimeout(stripT);
