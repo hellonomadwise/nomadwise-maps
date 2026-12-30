@@ -13,11 +13,13 @@ for (const w of [1300,390]) for (const k of ['listA','listB','home','side']) {
   const c=await b.newContext({viewport:{width:w,height:w<700?844:800},isMobile:w<700,hasTouch:w<700,deviceScaleFactor:1.5}), p=await c.newPage();
   await c.route(/posthog|google-analytics|googletagmanager|page_hit|ahrefs/, r=>r.abort());
   await p.goto('https://www.nomadwise.io/coliving/'+(k==='home'?H[0][0]:'barcelona'),{waitUntil:'load',timeout:60000}); await p.waitForTimeout(6000);
+  if(k!=='home') for(let i=0;i<6;i++){ await p.evaluate(()=>{const m=document.querySelector('.nwcd-morb'); if(m) m.click()}); await p.waitForTimeout(500); }
+  if(k!=='home') await p.evaluate(()=>document.querySelectorAll('.nwl-card img').forEach(i=>{i.loading='eager'}));
   const o=await p.evaluate(({k,H,L,HR,css,w})=>{
     const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st); const D=document;
-    const ph=s=>{const e=D.querySelector('.nwl-card[data-h="'+s+'"] .nwl-ph img, .nwl-card[data-h="'+s+'"] img'); return e?e.currentSrc||e.src:''};
+    const ph=s=>{const e=D.querySelector('.nwl-card[href$="/'+s+'"] img'); return e?e.currentSrc||e.src||e.dataset.src||'':''};
     if(k==='home'){ const a=D.querySelector('.nwc-key .nwv2-go'); const s=D.createElement('div'); s.className='sv-on'; s.style.cssText='display:flex;align-items:center;justify-content:center;gap:8px;height:46px;margin:10px 0 0;border:1px solid #E3E5E8;border-radius:8px;font:500 15px Roboto;color:#2C2C2C'; s.innerHTML=HR+'Saved'; a.after(s); const m=D.createElement('div'); m.style.cssText='margin:10px 0 0;text-align:center;font:500 14.5px Roboto;color:#2C2C2C'; m.textContent='Compare your 3 saved homes'; s.after(m); if(w<700) scrollTo(0,a.getBoundingClientRect().top+scrollY-420); return a.getBoundingClientRect().top; }
-    const cs=[...D.querySelectorAll('.nwl-card[data-h]')], top=H.map(h=>cs.find(c=>c.dataset.h===h[0])).filter(Boolean); const g=cs[0].parentNode; top.slice().reverse().forEach(c=>g.prepend(c));
+    const cs=[...D.querySelectorAll('.nwl-card[data-h]')], top=H.map(h=>cs.find(c=>c.getAttribute('href').endsWith('/'+h[0]))).filter(Boolean); const g=cs[0].parentNode; top.slice().reverse().forEach(c=>g.prepend(c));
     [...D.querySelectorAll('.nwl-card[data-h]')].forEach((e,i)=>{const q=e.querySelector('.nwl-ph'); q.style.position='relative'; const x=D.createElement('span'); x.className='svb'+(i<3?' on':''); x.innerHTML=HR; q.appendChild(x)});
     if(k==='listA'){ const f=D.querySelector('.nwl-flt .nwl-chips'); const t=D.createElement('button'); t.className='nwl-chip'; t.style.cssText='background:#fff;border-color:#2C2C2C'; t.innerHTML='<i style="display:flex" class="sv-on">'+HR.replace(/width="20" height="20"/,'width="16" height="16"')+'</i>Saved homes <b style="font-weight:700">3</b>'; f.prepend(t); }
     if(k==='listB'){ const t=D.createElement('div'); t.className='svtray'; t.innerHTML='<div>'+(w>700?H.map(h=>'<img src="'+ph(h[0])+'">').join(''):'')+'<span>3 saved homes</span><div class="sva">Compare</div></div>'; D.body.appendChild(t); }
