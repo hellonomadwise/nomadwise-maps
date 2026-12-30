@@ -2465,6 +2465,13 @@
       '.nwv2-cmp:hover{color:#FF444F}',
       '.nwv2-cmp i{font-style:normal;background:#FFF1F2;color:#FF444F;border-radius:8px;padding:1px 7px;font-size:12.5px;font-weight:700}',
       '@media (min-width:768px){.nwv2-cowork .nwv2-near{grid-template-columns:repeat(3,minmax(0,1fr))}}',
+      '.nwv2-stay i{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:21px;height:21px;padding:0 4px;flex:none}.nwv2-stay svg{width:13px;height:13px;display:block}.nwv2-stay em{font-style:normal}',
+      '.nwv2-stays{scroll-margin-top:140px;outline:0}.nwv2-stays>p{margin:-8px 0 14px;font-size:15px;line-height:1.45;color:#5E6670}',
+      'a.nwv2-stay-all{display:inline-block;margin-top:14px;font-size:15px;font-weight:500;color:#2C2C2C;text-decoration:none}a.nwv2-stay-all:hover{color:#FF444F}',
+      '@media (max-width:991px){.nwv2-stay em{display:none}.nwv2-stays{scroll-margin-top:88px}}',
+      // One home near: a card with its words beside the photo.
+      '.nwv2-stays.one .nwv2-near{display:block;margin-right:0;padding-right:0;overflow:visible}.nwv2-stays.one .nwv2-card{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:center;max-width:620px;border:1px solid #E3E5E8;border-radius:8px;padding:12px}.nwv2-stays.one .nwv2-tx{padding:0}',
+      '@media (max-width:767px){.nwv2-stays.one .nwv2-card{grid-template-columns:116px minmax(0,1fr);gap:12px;padding:10px}.nwv2-stays.one .nwv2-pic{aspect-ratio:1/1}}',
       '.nwv2-pic{aspect-ratio:4/3;border-radius:8px;background:#E9ECEF center/cover no-repeat}',
       '.nwv2-card:hover .nwv2-pic{opacity:.92}',
       '.nwv2-card:hover b{text-decoration:underline}',
@@ -2777,7 +2784,8 @@
         '.nwv2-wide .gallery-popup__image-wrapper img{width:100%;height:100%;object-fit:cover;border-radius:0}' +
         '.nwv2-wide .gallery-popup__image-wrapper img.nwv2-tall{object-position:center top}' +
         '.nwv2-wide .listing-wrapper>.nwv2-nearby{flex:0 0 100%;width:100%;margin:8px 0 32px;padding:0 3px}' +
-      '.nwv2-wide .listing-wrapper>.nwv2-nearby .nwv2-near{grid-template-columns:repeat(4,minmax(0,1fr))}' +
+      '.nwv2-wide .listing-wrapper>.nwv2-nearby .nwv2-near,.nwv2-wide .listing-wrapper>.nwv2-stays .nwv2-near{grid-template-columns:repeat(4,minmax(0,1fr))}' +
+      '.nwv2-wide .listing-wrapper>.nwv2-stays{flex:0 0 100%;width:100%;margin:8px 0 32px;padding:0 3px}' +
       '}',
       '@media (min-width:1200px){.nwv2-wide .listings-5th-col.directory{flex-basis:370px;width:370px}}',
       // The Nomadwise look (26 Nov 2026). Leonie: the page "looks too much
@@ -3087,7 +3095,7 @@
   }
 
   var CAFE = false, COLIVE = false;
-  var V2 = { map: null, sel: null, need: null, people: 1, go: null, near: null, place: null, fit: null, addr: '', dir: '' };
+  var V2 = { map: null, sel: null, need: null, people: 1, go: null, near: null, stay: null, place: null, fit: null, addr: '', dir: '' };
   // The team size from their last request in this visit.
   (function () { var m = memGet(); if (m && +m.pn > 0) V2.people = Math.max(1, Math.min(50, Math.round(+m.pn))); })();
   function nearbyList() {
@@ -3182,20 +3190,93 @@
   }
   // Coworking page, preview: the one line that leads to the area page.
   function v2Compare() {
-    if (!CMP || CAFE || document.querySelector('.nwv2-cmp')) return;
+    if (!CMP || CAFE || document.querySelector('.nwv2-cmp:not(.nwv2-stay)')) return;
     var facts = document.querySelector('.nwv2-facts');
     if (!facts) return;
     nearbyPlus().then(function (d) {
       var a = d && d.area, n = a ? Number(a.more) : 0;
-      if (!a || !a.slug || !a.name || !(n > 0) || document.querySelector('.nwv2-cmp')) return;
+      if (!a || !a.slug || !a.name || !(n > 0) || document.querySelector('.nwv2-cmp:not(.nwv2-stay)')) return;
       var el = document.createElement('a');
       el.className = 'nwv2-cmp';
       // The area page opens on coworking spaces only (Jonathan, 14 Dec 2026).
       el.href = '/locations/' + encodeURIComponent(a.slug) + '?type=coworking';
       el.innerHTML = '<i aria-hidden="true">' + n + '</i><span>Compare with ' + n + ' more coworking space' + (n === 1 ? '' : 's') + ' in ' + esc(a.name) + '</span>';
-      facts.appendChild(el);
+      facts.insertBefore(el, facts.querySelector('.nwv2-stay'));
       el.addEventListener('click', function () { track('compare_link_click', { slug: SLUG, to: a.slug, more: n }); });
       track('compare_link_shown', { slug: SLUG, more: n });
+    }).catch(function () {});
+  }
+  // Coliving close by (Jonathan, 30 Dec 2026, option A): a line under the
+  // facts that goes down to a row of homes, above the other spaces. Only
+  // with a home within 5 km, never on a Premium page: coliving_near
+  // (migration 474). Off: sync_settings 'coliving_near_off' = true;
+  // ?stay=1 shows it all the same.
+  function stayNear() {
+    if (!V2.stay) {
+      V2.stay = fetch(URL_ + '/rest/v1/rpc/coliving_near', {
+        method: 'POST',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_slug: (/[?&]stay=1(&|$)/.test(location.search) ? 'preview:' : '') + SLUG })
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }
+    return V2.stay;
+  }
+  function v2Stay(name) {
+    stayNear().then(function (d) {
+      var l = d && d.homes, host = document.querySelector('.left-column .div-block-80'), wrap = document.querySelector('.listing-wrapper');
+      if (!Array.isArray(l) || !l.length || !host || document.querySelector('.nwv2-stays')) return;
+      var far = function (h) { return h.m < 1000 ? Math.max(50, Math.round(h.m / 10) * 10) + ' m' : (h.m / 1000).toFixed(1).replace(/\.0$/, '') + ' km'; };
+      var cost = function (h) { return h.p == null ? '' : 'from ' + money(h.p, h.c) + (h.u === '4 weeks' ? ' for 4 weeks' : ' a ' + (h.u || 'month')); };
+      var the = function (n) { return /^(Azores|Algarve|Pyrenees|United States|United Kingdom|Philippines|Netherlands|Canary Islands|United Arab Emirates)$/.test(n || '') ? 'the ' + n : n; };
+      var nm = String(name || '').replace(/\s+/g, ' ').trim(), here = CAFE ? 'this cafe' : 'this space', all = d.all;
+      var sec = document.createElement('section');
+      sec.className = 'nwv2-sec nwv2-stays' + (l.length === 1 ? ' one' : '');
+      sec.tabIndex = -1;
+      sec.innerHTML = '<h2>' + esc(nm && nm.length < 40 ? 'Coliving near ' + nm : 'Coliving nearby') + '</h2><p>Rent a room by the month, close to where you work.</p><div class="nwv2-near">' + l.map(function (h, i) {
+        return '<a class="nwv2-card" href="/coliving/' + esc(h.s) + '" data-s="' + esc(h.s) + '" data-i="' + (i + 1) + '"><div class="nwv2-pic" aria-hidden="true" data-ph="' + esc(String(h.ph).replace(/\/fit\/w_\d+,h_\d+/, '/fit/w_800,h_600')) + '"></div><div class="nwv2-tx"><b>' + esc(h.n) + '</b>' +
+          (h.r ? '<span class="nwv2-rate"><i aria-hidden="true">\u2605</i> ' + esc(String(h.r)) + (h.v ? ' (' + esc(String(h.v)) + ')' : '') + ' on Google</span>'
+            : '<span>' + esc(h.w || '') + (h.b ? (h.w ? ' \u00b7 ' : '') + h.b + (h.b === 1 ? ' bedroom' : ' bedrooms') : '') + '</span>') +
+          '<span>' + far(h) + ' from ' + here + '</span><span class="nwv2-cp">' + (h.p == null ? 'Price on request' : 'Rooms ' + esc(cost(h))) + '</span></div></a>';
+      }).join('') + '</div><a class="nwv2-stay-all" href="/coliving' + (all ? '/' + esc(all.s) : '') + '">See all ' + (all ? all.x + ' coliving homes in ' + esc(the(all.n)) : 'coliving homes') + '</a>';
+      // Beside "More spaces nearby", which the page moves between its
+      // phone and computer layouts, so this looks again when it does.
+      var put = function () {
+        var near = document.querySelector('.nwv2-nearby'), how = host.querySelector('.nwv2-how');
+        if (near) { if (near.previousElementSibling !== sec) near.parentNode.insertBefore(sec, near); }
+        else if (wrap && document.body.classList.contains('nwv2-wide') && window.matchMedia('(min-width:992px)').matches) { if (sec.parentNode !== wrap) wrap.appendChild(sec); }
+        else if (how) { if (how.nextElementSibling !== sec) how.parentNode.insertBefore(sec, how.nextSibling); }
+        else if (sec.parentNode !== host) host.insertBefore(sec, host.querySelector('.nwv2-claim'));
+      };
+      put();
+      if (window.MutationObserver) { var mo = new MutationObserver(put); mo.observe(host, { childList: true }); if (wrap) mo.observe(wrap, { childList: true }); }
+      sec.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (!a) return;
+        if (a.className === 'nwv2-stay-all') track('coliving_near_all', { slug: SLUG, to: all ? all.s : 'all' });
+        else track('coliving_near_click', { slug: SLUG, to: a.getAttribute('data-s'), position: +a.getAttribute('data-i') });
+      });
+      var facts = document.querySelector('.nwv2-facts');
+      if (facts) {
+        var el = document.createElement('a');
+        el.className = 'nwv2-cmp nwv2-stay';
+        el.href = '#coliving-near';
+        el.innerHTML = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7h18v7M3 14.5h18M6 11V7h12v4"></path></svg></i><span><em>Need a room too? </em>Coliving ' + far(l[0]) + ' away' + (l[0].p == null ? '' : ', ' + esc(cost(l[0]))) + '</span>';
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try { sec.focus({ preventScroll: true }); } catch (x) {}
+          track('coliving_near_line', { slug: SLUG });
+        });
+        facts.appendChild(el);
+      }
+      track('coliving_near_shown', { slug: SLUG, n: l.length, metres: l[0].m });
+      var load = function () { [].forEach.call(sec.querySelectorAll('[data-ph]'), function (x) { x.style.backgroundImage = 'url("' + x.getAttribute('data-ph').replace(/"/g, '%22') + '")'; x.removeAttribute('data-ph'); }); };
+      if (!window.IntersectionObserver) { load(); return; }
+      var on = function (es) { return es.some(function (x) { return x.isIntersecting; }); };
+      var io = new IntersectionObserver(function (es) { if (on(es)) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });
+      io.observe(sec);
+      var seen = new IntersectionObserver(function (es) { if (on(es)) { seen.disconnect(); track('coliving_near_seen', { slug: SLUG }); } }, { threshold: 0.4 });
+      seen.observe(sec);
     }).catch(function () {});
   }
   // Cafe page on a phone, preview: one "Good to know" card under the map
@@ -4611,6 +4692,7 @@
       if (!plainCafe) v2Steps(name);
       v2Nearby();
       v2Compare();
+      v2Stay(name);
       v2Cowork(name);
       v2Know();
       v2Claim();
@@ -4684,6 +4766,7 @@
     tidyTags();
     realView();
     if (PREVIEW) wifiLoad();
+    if (PREVIEW && /^\/coworking\//i.test(location.pathname)) stayNear(); // asked early, so the line does not come in late
     v2WorkLine();
     moreLoad();
     early();
