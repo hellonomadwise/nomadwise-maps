@@ -431,9 +431,12 @@ if snap_failed:
 # knowing. The monthly snapshot above records the same thing for
 # every venue when it comes round.
 # ------------------------------------------------------------
-STATUS_MAX_PER_RUN = _a_night(150)
+STATUS_MAX_PER_RUN = _a_night(100)  # 3,000 a month; 5,000 are free
 try:
-    old_cut = (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).isoformat()
+    # Written with a Z: in a web address the + of "+00:00" arrives as a
+    # space, the database refused the date and this check was skipped
+    # every night (found 30 Dec 2026).
+    old_cut = (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).strftime('%Y-%m-%dT%H:%M:%SZ')
     pages = req(
         f'{SUPABASE_URL}/rest/v1/venues'
         '?select=id,name,google_place_id,closed_seen_at'
