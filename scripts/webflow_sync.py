@@ -3692,6 +3692,20 @@ if queued:
             out, n = f'{root}-{n}', n + 1
         return out
 
+    def names_other_city(slug_, prefix, region):
+        """Does this slug start with another Region of the same country,
+        and not with the Region the space is in?"""
+        def start(r):
+            rf = r.get('fieldData') or {}
+            return prefix + slugify(rf.get('name-label') or rf.get('name')) + '-'
+        if not slug_ or slug_.startswith(start(region)):
+            return False
+        here = (region.get('fieldData') or {}).get('country')
+        return any(slug_.startswith(start(r)) for r in regions
+                   if r['id'] != region['id'] and not r.get('isArchived')
+                   and (r.get('fieldData') or {}).get('country') == here
+                   and start(r) != prefix + '-')
+
     def pick_slug(v, region, country, prepared):
         """Always country-region-name (portugal-lisbon-lacs-anjos). The
         slug the founder saw or typed is used exactly, or not at all:
@@ -3701,6 +3715,15 @@ if queued:
         prefix = f"{slugify(country_of(v, country))}-"
         typed = slugify(v.get('website_slug_override') or '')
         seen = (prepared or {}).get('slug')
+        # A slug kept from before the city was changed names the old city:
+        # it is worked out again (DevPlant Cowork, Timisoara, went live as
+        # romania-bucharest-..., 30 Dec 2026).
+        if names_other_city(typed, prefix, region):
+            report.setdefault('warnings', []).append(
+                f"{v.get('name')}: slug {typed} names another city; redone")
+            typed = ''
+        if names_other_city(seen, prefix, region):
+            seen = None
         # A proposal made under an old rule (no country, or the whole
         # Google name and tagline) is redone.
         fixed = typed or (seen if seen and seen.startswith(prefix)
