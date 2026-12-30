@@ -1,5 +1,5 @@
 // Read only: opens coliving pages once each on a phone. ONLY=1/3 takes the
-// first third of all pages linked from /coliving (or a comma list of the
+// first third of all live homes and their places (or a comma list of the
 // words after /coliving/). Says for each what is wrong:
 // wrong status, dead pictures, too wide, script errors, and all its words.
 // Visitor counting and all sending are blocked.
@@ -7,7 +7,8 @@ import { chromium } from 'playwright';
 const b = await chromium.launch(), part = process.env.ONLY.match(/^(\d+)\/(\d+)$/);
 let todo = process.env.ONLY.split(',').filter(Boolean);
 if (part) {
-  const all = [...new Set([...(await (await fetch('https://www.nomadwise.io/coliving')).text()).matchAll(/href="(?:https:\/\/www\.nomadwise\.io)?\/coliving\/([a-z0-9-]+)"/g)].map(m => m[1]))].sort();
+  const homes = (await (await fetch('https://nomadmaps.io/data/spaces.json')).json()).homes;
+  const all = [...new Set(homes.flatMap(h => [h.s, h.pg?.split('/').pop()]).filter(Boolean))].sort();
   console.log('ALL', all.length);
   todo = all.filter((_, i) => i % part[2] === part[1] - 1);
 }
