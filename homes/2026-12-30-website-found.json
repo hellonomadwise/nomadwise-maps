@@ -1,0 +1,393 @@
+[
+ {
+  "cand": "The Fernando Salazar Gonzalez",
+  "name": "Bucio Coliving",
+  "city": "Tenerife",
+  "area": "Las Galletas",
+  "slug": "spain-tenerife-bucio-coliving",
+  "website": "https://bucio-coliving.com/en/",
+  "google": {
+   "id": "ChIJFaDhVByjagwRQFkmjirgOkg",
+   "lat": 28.0080179,
+   "lng": -16.6535762,
+   "status": "OPERATIONAL"
+  },
+  "address": "Avenida Fernando Salazar González, Las Galletas, Tenerife",
+  "source": "bucio-coliving.com",
+  "rooms_url": "https://bucio-coliving.com/en/",
+  "min_stay": 7,
+  "stay_note": "The shortest stay is seven nights, and there is no longest stay.",
+  "bedrooms": null,
+  "about": "A coliving in Las Galletas, a seaside town in the south of Tenerife, 50 metres from the beach. There are seven private rooms, one with its own bathroom, and two shared rooms with six beds each, one of them for women. Everyone shares a fully equipped kitchen, a lounge with a pool table, a terrace, a coworking room, focus booths and a soundproofed meeting room. There are shared dinners and hikes. There is no washing machine, but a laundrette is next door.",
+  "included": [
+   "Wi-Fi",
+   "Bed linen and towels",
+   "Shared areas cleaned Monday to Friday",
+   "Coworking room"
+  ],
+  "shared": [
+   "Kitchen",
+   "Lounge with a pool table",
+   "Terrace",
+   "Coworking room",
+   "Focus booths",
+   "Meeting room"
+  ],
+  "price_note": "The price depends on your dates and room, so ask for a price for your stay. Two months or more is 25% off, and three months or more is 30% off. There is no deposit.",
+  "photos": [
+   "https://bucio-coliving.com/_astro/habitacion-individual-cabecero-mimbre.BmFWQmGR_16A6ne.webp",
+   "https://bucio-coliving.com/_astro/ses18nov-5.B43VsjHJ_25hcRk.webp",
+   "https://bucio-coliving.com/_astro/foto-detalles-11.DNqHonoB_ZjvOnO.webp",
+   "https://bucio-coliving.com/_astro/foto-detalles-47.DicwT6Mu_1ST7SQ.webp",
+   "https://bucio-coliving.com/_astro/foto-detalles-91.Cm6j4wy7_Z1N7keC.webp",
+   "https://bucio-coliving.com/_astro/foto-detalles-87.Bh0Uc6hX_2phEjg.webp",
+   "https://bucio-coliving.com/_astro/habitacion-doble-espejo-sol.CXpVjAs6_1Q29Xk.webp",
+   "https://bucio-coliving.com/_astro/foto-detalles-28.BJloqJK8_ZyHTtQ.webp",
+   "https://bucio-coliving.com/_astro/habitacion-compartida-literas-cabina.Bxzw0jpg_2767F9.webp",
+   "https://bucio-coliving.com/_astro/cabinas-trabajo-concentracion.CVDRNJXf_Z15Tfo0.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "ensuite",
+    "name": "Double room with a private bathroom",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://bucio-coliving.com/_astro/habitacion-doble-espejo-sol.CXpVjAs6_1Q29Xk.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "double",
+    "name": "Double room with a shared bathroom",
+    "bath": "Shared bathroom",
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 2
+   },
+   {
+    "ref": "single",
+    "name": "Single room with a shared bathroom",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://bucio-coliving.com/_astro/habitacion-individual-cabecero-mimbre.BmFWQmGR_16A6ne.webp",
+     "https://bucio-coliving.com/_astro/habitacion-individual-escritorio-perchero.B9QVS9Uv_ZOWYat.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "sleeps": 1
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a room for six",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://bucio-coliving.com/_astro/habitacion-compartida-literas-cabina.Bxzw0jpg_2767F9.webp"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "own_room": "Seven private rooms, and two rooms for six",
+   "monthly": "From seven nights, with no longest stay",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 48",
+   "bills": "The price you see is the final price",
+   "shared": "Kitchen, lounge, dining room and terrace",
+   "work": "Coworking room, focus booths and a meeting room",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking room with office chairs",
+   "wifi": "1,000 Mbps fibre",
+   "community": "Shared dinners and hikes",
+   "reviews_top": "4.7 from 48"
+  },
+  "note": "Read on its own website, 30 Dec 2026. Google 4.7 from 48. One Google review says it needs cleaning more often.",
+  "by": "jonathan-chat-30dec"
+ },
+ {
+  "cand": "Casa Maré",
+  "name": "Casa Maré",
+  "city": "Florianópolis",
+  "area": "Lagoa da Conceição",
+  "slug": "brazil-florianopolis-casa-mare",
+  "website": "https://casamare.fun/",
+  "google": {
+   "id": "ChIJvT50tIw_J5URM9lFZwWmHMs",
+   "lat": -27.6034589,
+   "lng": -48.4636102,
+   "status": "OPERATIONAL"
+  },
+  "address": "Rua Rita Lourenço da Silveira 139, Lagoa da Conceição, Florianópolis",
+  "source": "casamare.fun",
+  "rooms_url": "https://casamare.fun/",
+  "min_stay": null,
+  "stay_note": "You can stay for a few days or for several weeks.",
+  "bedrooms": null,
+  "about": "A fisherman's house turned coliving by the lagoon in Lagoa da Conceição, Florianópolis, for up to 10 people. There are three private rooms, one with its own bathroom, and every room has a desk. Everyone shares a kitchen, a living room, a deck with a hammock and a coworking room that also has a photo and video corner. There is an event for guests and coworkers every two months.",
+  "included": [
+   "Wi-Fi",
+   "Bed linen and towels",
+   "Desk in the room",
+   "Air conditioning"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living room",
+   "Coworking room",
+   "Deck with a hammock"
+  ],
+  "price_note": "The price depends on your dates and room, so ask for a price for your stay.",
+  "photos": [
+   "https://images.channex.io/b164a555-5863-453d-bbbc-2b49df807300/",
+   "https://images.channex.io/e2d759a0-748a-4f9c-9031-f59309b43a00/",
+   "https://images.channex.io/7a66ceef-e073-46c3-cc9d-c8c26cb88900/",
+   "https://images.channex.io/2cfe1c4c-84a6-4021-3627-24337342a600/",
+   "https://images.channex.io/78fbedf3-c9c3-41b5-fc4b-0963a3af5100/",
+   "https://images.channex.io/a2f2b146-2fec-46e2-7d37-cc9853054300/",
+   "https://images.channex.io/bc34e6db-fafb-488a-05e0-7601c5078600/",
+   "https://images.channex.io/908d9815-3e9e-45dc-5dcf-5a255d27e400/",
+   "https://images.channex.io/d51a51cd-469c-4fa9-9f51-0752d84f0d00/",
+   "https://images.channex.io/ce27e102-1431-4089-0d0f-dd10d0f6c200/"
+  ],
+  "rooms": [
+   {
+    "ref": "suite",
+    "name": "Lagoa suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://images.channex.io/78fbedf3-c9c3-41b5-fc4b-0963a3af5100/"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "BRL",
+    "sleeps": 2
+   },
+   {
+    "ref": "mole",
+    "name": "Mole room",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://images.channex.io/908d9815-3e9e-45dc-5dcf-5a255d27e400/"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "BRL",
+    "sleeps": 2
+   },
+   {
+    "ref": "barra",
+    "name": "Barra room",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://images.channex.io/d51a51cd-469c-4fa9-9f51-0752d84f0d00/"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "BRL",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Three private rooms",
+   "monthly": "From a few days to several weeks, rooms set up for long stays",
+   "open": "Taking bookings",
+   "reviews": "Google 5.0 from 22",
+   "shared": "Kitchen, living room and deck",
+   "work": "Coworking room, and a desk in every room",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking room in the house",
+   "wifi": "Wi-Fi included",
+   "community": "An event every two months",
+   "reviews_top": "5.0 from 22"
+  },
+  "note": "Read on its own website, 30 Dec 2026. Google 5.0 from 22. It also has two shared rooms, left out until it has 25 Google reviews. One review on its site says the Mole room is noisy, another to be careful with the Wi-Fi for video calls.",
+  "by": "jonathan-chat-30dec"
+ },
+ {
+  "cand": "SoHome Le Chable",
+  "name": "SoHome Le Châble",
+  "city": "Valais",
+  "area": "Le Châble",
+  "slug": "switzerland-valais-sohome-le-chable",
+  "website": "https://sohomeliving.co/le-chable",
+  "google": {
+   "id": "ChIJu35dTHHPjkcRRdwbhAgcCMU",
+   "lat": 46.0801054,
+   "lng": 7.2115212,
+   "status": "OPERATIONAL"
+  },
+  "address": "La Vieille Rue 1/3, 1934 Le Châble, Valais",
+  "source": "sohomeliving.co",
+  "rooms_url": "https://sohomeliving.co/le-chable",
+  "min_stay": null,
+  "stay_note": "You can book by the night or for a long stay. It is open all year.",
+  "bedrooms": null,
+  "about": "A village house with five rooms in Le Châble, a short walk from the train station and the gondola up to Verbier. Everyone shares a fully equipped kitchen, a living and dining room, a terrace and a coworking room looking over the village. There is no reception and you let yourself in. It suits people who want to ski, hike or ride before or after work.",
+  "included": [
+   "Wi-Fi",
+   "Coworking room",
+   "Coffee and tea",
+   "Something for breakfast in the kitchen",
+   "Weekly room cleaning on long stays",
+   "Laundry on long stays"
+  ],
+  "shared": [
+   "Kitchen",
+   "Living and dining room",
+   "Coworking room",
+   "Terrace",
+   "Storage for skis and bikes"
+  ],
+  "price_note": "This is the starting price for a room for a night. It changes with the room and the length of your stay, so ask for a price for a month.",
+  "photos": [
+   "https://sohomeliving.co/__l5e/assets-v1/c196a21b-3f97-4f4f-9ba0-b4554ae4fb2b/Espace_commun_2.jpg",
+   "https://sohomeliving.co/__l5e/assets-v1/6b025154-629c-4a09-a304-b8dac7b4dd7e/room-103.jpg",
+   "https://sohomeliving.co/__l5e/assets-v1/29ebf86c-b3cc-4344-a719-6a8b018da84a/Coworking_2.jpg",
+   "https://sohomeliving.co/__l5e/assets-v1/a98a206c-1d00-424f-927b-9a238b3acca2/cuisine_2.jpg",
+   "https://sohomeliving.co/__l5e/assets-v1/090a5ba5-707a-4c81-902a-317b42777dbe/espace_commun_6.jpg",
+   "https://sohomeliving.co/__l5e/assets-v1/194e83ff-e893-4ca6-9f34-9c4f0bec5d1f/room-101.jpg",
+   "https://sohomeliving.co/__l5e/assets-v1/7340f791-8d18-4147-a5ce-1613d019cde2/room-105.jpg",
+   "https://sohomeliving.co/__l5e/assets-v1/d36235cb-c6e1-43d2-a4ed-bcb395302cba/room-102.jpg",
+   "https://sohomeliving.co/__l5e/assets-v1/52a65731-2a4d-4621-aca0-8ee5feabcd27/room-104.jpg",
+   "https://sohomeliving.co/__l5e/assets-v1/85baeb2e-1880-442e-9c8a-1d3973fc4425/le-chable-facade.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "room",
+    "name": "Private room",
+    "bath": "Private or shared bathroom",
+    "photos": [
+     "https://sohomeliving.co/__l5e/assets-v1/6b025154-629c-4a09-a304-b8dac7b4dd7e/room-103.jpg",
+     "https://sohomeliving.co/__l5e/assets-v1/52a65731-2a4d-4621-aca0-8ee5feabcd27/room-104.jpg",
+     "https://sohomeliving.co/__l5e/assets-v1/d36235cb-c6e1-43d2-a4ed-bcb395302cba/room-102.jpg",
+     "https://sohomeliving.co/__l5e/assets-v1/194e83ff-e893-4ca6-9f34-9c4f0bec5d1f/room-101.jpg",
+     "https://sohomeliving.co/__l5e/assets-v1/7340f791-8d18-4147-a5ce-1613d019cde2/room-105.jpg"
+    ],
+    "price": 90,
+    "per": "night",
+    "cur": "CHF",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Five private rooms",
+   "monthly": "By the night or for a long stay",
+   "open": "Taking bookings",
+   "reviews": "Google 4.8 from 23",
+   "shared": "Kitchen, living room and terrace",
+   "work": "Coworking room with monitors",
+   "prices": "From CHF 90 a night, published",
+   "coliving": "Named as a coliving and coworking house on Google, with five rooms and a shared kitchen",
+   "coworking": "Coworking room in the house",
+   "wifi": "Fibre Wi-Fi",
+   "bathrooms": "Three rooms share two bathrooms, two have their own",
+   "bathrooms_top": "Three rooms share two bathrooms, two have their own",
+   "reviews_top": "4.8 from 23"
+  },
+  "note": "Read on its own website, 30 Dec 2026. Google 4.8 from 23. One Google review says it is not very social. It calls itself SoHome Hotels.",
+  "by": "jonathan-chat-30dec"
+ },
+ {
+  "cand": "Beachbums Coliving",
+  "name": "Beachbums Coliving",
+  "city": "Madiha",
+  "area": null,
+  "slug": "sri-lanka-madiha-beachbums-coliving",
+  "website": "https://www.beachbumssrilanka.com/",
+  "google": {
+   "id": "ChIJedY6gH1QEUER_hhVAEKlIrY",
+   "lat": 5.9357471,
+   "lng": 80.5204491,
+   "status": "OPERATIONAL"
+  },
+  "address": "137 and 142 Beach Road, Madiha, Matara",
+  "source": "beachbumssrilanka.com",
+  "rooms_url": "https://www.beachbumssrilanka.com/",
+  "min_stay": null,
+  "stay_note": "Its website gives no shortest stay, so ask about your dates.",
+  "bedrooms": null,
+  "about": "A coliving in two houses on the beach road in Madiha, on the south coast of Sri Lanka. The six Beach Side rooms are right on the sand, each with air conditioning, a desk and a balcony. The four Palm Side rooms are across the road and cooled by fans. Every private room has its own bathroom. Guests share a kitchen, a common room, a rooftop for sunsets and a beachfront coworking space, open on weekdays from 10am to 8pm.",
+  "included": [
+   "Wi-Fi",
+   "Coworking space",
+   "Tea, coffee and drinking water"
+  ],
+  "shared": [
+   "Kitchen",
+   "Common room",
+   "Rooftop",
+   "Coworking space",
+   "Private beach area"
+  ],
+  "price_note": "Its website asks you to get in touch for its best rates, so ask for a price for your stay.",
+  "photos": [
+   "https://static.wixstatic.com/media/642a3b_dabef6040019472d9bfd2f0351cceadc~mv2.jpg",
+   "https://static.wixstatic.com/media/642a3b_ef64eb212b394310aa50d200c6db4a6e~mv2.jpg",
+   "https://static.wixstatic.com/media/642a3b_af4c71a0f97f49f094bf6d8933067d79~mv2.jpg",
+   "https://static.wixstatic.com/media/642a3b_d0d28000985041f7a9050d643953b8b4~mv2.png",
+   "https://static.wixstatic.com/media/642a3b_d830b20a411448a79a325816fb81d4ca~mv2.jpg",
+   "https://static.wixstatic.com/media/642a3b_16770bc36395494ea027ed42ddf8a973~mv2.jpg",
+   "https://static.wixstatic.com/media/642a3b_822d713d4fc046fd942ff6b4cb169be6~mv2.jpg",
+   "https://static.wixstatic.com/media/642a3b_5ddef16b85424dedb836c74b9d1580af~mv2.jpg",
+   "https://static.wixstatic.com/media/642a3b_964cc0237d274960b6a947102df97cf6~mv2.jpg",
+   "https://static.wixstatic.com/media/642a3b_fd4177b838ac49f296e6c32e1498611d~mv2.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "beach",
+    "name": "Beach Side room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/642a3b_d830b20a411448a79a325816fb81d4ca~mv2.jpg",
+     "https://static.wixstatic.com/media/642a3b_dabef6040019472d9bfd2f0351cceadc~mv2.jpg",
+     "https://static.wixstatic.com/media/642a3b_5ddef16b85424dedb836c74b9d1580af~mv2.jpg",
+     "https://static.wixstatic.com/media/642a3b_0ad80920fd58439d981f216d5509df8c~mv2.png"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "LKR",
+    "sleeps": 2
+   },
+   {
+    "ref": "palm",
+    "name": "Palm Side room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://static.wixstatic.com/media/642a3b_16770bc36395494ea027ed42ddf8a973~mv2.jpg",
+     "https://static.wixstatic.com/media/642a3b_af4c71a0f97f49f094bf6d8933067d79~mv2.jpg",
+     "https://static.wixstatic.com/media/642a3b_964cc0237d274960b6a947102df97cf6~mv2.jpg",
+     "https://static.wixstatic.com/media/642a3b_fd4177b838ac49f296e6c32e1498611d~mv2.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "LKR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Ten private rooms",
+   "monthly": "Google guests describe stays from a week to six months",
+   "open": "Taking bookings",
+   "reviews": "Google 5.0 from 13",
+   "shared": "Kitchen, common room and rooftop",
+   "work": "Beachfront coworking space, free for guests",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space on the beach",
+   "wifi": "Fibre Wi-Fi",
+   "community": "Hosts on site, shared breakfasts and dinners",
+   "bathrooms": "Every private room has its own",
+   "bathrooms_top": "Every private room has its own",
+   "reviews_top": "5.0 from 13"
+  },
+  "note": "Read on its own website, 30 Dec 2026. Google 5.0 from 13. It also has a room with four beds, left out until it has 25 Google reviews.",
+  "by": "jonathan-chat-30dec"
+ }
+]
