@@ -1,0 +1,5 @@
+-- Applied 30 Dec 2026. The coliving request form asks for a month, not a day ("February 2027",
+-- "May 2027 or later", "Not sure yet"). Edits made in place with replace() on the live functions:
+--  coliving_movein_date: a month counts as its last day
+--  coliving_home_email: "from Not sure yet" is left out of the subject
+--  coliving_visit_step, coliving_visit_story: the steps coliving_ask_next and coliving_ask_left
