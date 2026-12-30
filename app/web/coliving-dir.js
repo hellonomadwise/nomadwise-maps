@@ -167,6 +167,8 @@
       (filtering() ? '<div class="nwcd-fit">' + n + (n === 1 ? ' room fits' : ' rooms fit') + '</div>' : '') + lines(h) +
       (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + (h.pm && h.of ? '<div class="nwcd-of">' + esc(h.of) + '</div>' : '') + '<div class="nwl-tags">' + tags(h) + '</div></a>';
   }
+  // "Saved homes" comes first in the row once something is saved (coliving-save.js).
+  function chipRow() { $('chips').innerHTML = (window.nwSave ? window.nwSave.chip() : '') + chips(); }
   function chips() {
     return CH.filter(live).map(function (c) { var on = !!S.chips[c.k]; return '<button type="button" class="nwl-chip' + (on ? ' on' : '') + '" data-k="' + c.k + '" aria-pressed="' + on + '">' + ico(on ? I.check : c.i) + c.n + '</button>'; }).join('');
   }
@@ -228,7 +230,7 @@
     var l = first(list()), nr = l.reduce(function (a, h) { return a + rooms(h).length; }, 0), g = $('grid');
     AM = wide() ? 9 : 8; $('areas').innerHTML = row();
     if (wide() && !opened) while (AM > 3 && $('areas').offsetHeight > 40) { AM--; $('areas').innerHTML = row(); }
-    $('chips').innerHTML = $('chips2').innerHTML = chips();
+    $('chips2').innerHTML = chips(); chipRow();
     $('count').innerHTML = '<b>' + l.length + '</b> ' + (l.length === 1 ? 'home' : 'homes') + (filtering() && l.length ? ', <b>' + nr + '</b> ' + (nr === 1 ? 'room fits' : 'rooms fit') : '') + (AREA_ ? ' in this part of the map <button type="button" class="nwl-clear nwcd-whole">' + (HERE ? 'Back to ' + esc(the(HERE.n)) : 'Show all') + '</button>' : '');
     var cap = $('cap'); cap.classList.toggle('on', S.cap !== null); cap.textContent = S.cap === null ? 'Monthly price' : 'Up to ' + cash(S.cap, CUR); $('capv').textContent = S.cap === null ? 'Any price' : cash(S.cap, CUR);
     $('mv').classList.toggle('on', !!S.mv);
@@ -549,6 +551,9 @@
     var k0 = 'normal'; try { k0 = localStorage.getItem('nwcd_map') || 'normal'; } catch (e) {}
     var h0 = (location.hash || '').slice(1).toLowerCase(); if (FRONT && PL[h0]) S.loc = h0;
     draw(true); mode(/^(normal|big|off)$/.test(k0) ? k0 : 'normal'); bottom(); banner();
+    // Save a home and compare the saved ones (Jonathan, 30 Dec 2026).
+    var sv = D.createElement('script'); sv.src = 'https://nomadmaps.io/coliving-save.js'; sv.async = true;
+    sv.onload = function () { if (window.nwSave) { window.nwSave.on(function () { chipRow(); top_(); }); chipRow(); top_(); } }; D.head.appendChild(sv);
     if (!FRONT) { var j = D.createElement('script'); j.type = 'application/ld+json'; j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ s: '', n: 'Coliving' }].concat(steps().filter(function (p) { return p.pg || p === HERE; })).map(function (p, i) { return { '@type': 'ListItem', position: i + 1, name: p.n, item: 'https://www.nomadwise.io/coliving' + (p.s ? '/' + p.s : '') }; }) }); D.head.appendChild(j); }
     track('coliving_dir_view', { homes: L_.length });
   }

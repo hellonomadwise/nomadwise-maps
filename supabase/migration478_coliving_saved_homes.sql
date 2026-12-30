@@ -1,0 +1,1 @@
+-- Applied 30 Dec 2026: coliving_saved(slugs), the facts behind "Saved homes" (app/web/coliving-save.js); coliving_visit_step and coliving_visit_story know coliving_save and coliving_saved_open.

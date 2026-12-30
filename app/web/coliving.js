@@ -426,6 +426,15 @@ window.__nwColiving = function (raw, A) {
       (function wait() { if (shown(ok)) return end(true); if (shown(bad) || Date.now() - t1 > 45000) return end(false); setTimeout(wait, 300); })();
     })();
   }
+  // Save this home (Jonathan, 30 Dec 2026, coliving-save.js). A Premium page
+  // keeps the button and never shows the way to other homes.
+  if (OWN) {
+    var sv = D.createElement('script'); sv.src = 'https://nomadmaps.io/coliving-save.js'; sv.async = true;
+    sv.onload = function () { if (window.nwSave) window.nwSave.button(q('.nwv2-go', pick), A.slug, name, PM); }; D.head.appendChild(sv);
+    // "Ask about a room" in the saved homes comes here with #ask.
+    var askNow = function () { if (location.hash !== '#ask') return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (!q('.nwc-ov')) open('', null); };
+    window.addEventListener('hashchange', askNow); askNow();
+  }
   // ?show=sent opens the Request sent screen without sending anything.
   if (SHOW) open('', null);
 };
