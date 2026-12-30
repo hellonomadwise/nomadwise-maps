@@ -1,9 +1,16 @@
-// Read only: opens every coliving page named in ONLY (addresses after
-// /coliving/, comma separated) once on a phone and says what is wrong:
+// Read only: opens coliving pages once each on a phone. ONLY=1/3 takes the
+// first third of all pages linked from /coliving (or a comma list of the
+// words after /coliving/). Says for each what is wrong:
 // wrong status, dead pictures, too wide, script errors, and all its words.
 // Visitor counting and all sending are blocked.
 import { chromium } from 'playwright';
-const b = await chromium.launch(), todo = process.env.ONLY.split(',').filter(Boolean);
+const b = await chromium.launch(), part = process.env.ONLY.match(/^(\d+)\/(\d+)$/);
+let todo = process.env.ONLY.split(',').filter(Boolean);
+if (part) {
+  const all = [...new Set([...(await (await fetch('https://www.nomadwise.io/coliving')).text()).matchAll(/href="(?:https:\/\/www\.nomadwise\.io)?\/coliving\/([a-z0-9-]+)"/g)].map(m => m[1]))].sort();
+  console.log('ALL', all.length);
+  todo = all.filter((_, i) => i % part[2] === part[1] - 1);
+}
 const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 await c.route('**/*', r => (/posthog|ahrefs|google-analytics|googletagmanager/.test(r.request().url())
   || (r.request().method() !== 'GET' && !/supabase/.test(r.request().url()))) ? r.abort() : r.continue());
