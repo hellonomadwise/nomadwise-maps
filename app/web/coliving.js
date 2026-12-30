@@ -85,9 +85,13 @@ window.__nwColiving = function (raw, A) {
     '.nwc-alb{position:absolute;top:10px;left:10px;width:26px;height:26px;border:1.5px solid #9AA1A9;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff}.nwc-alb svg{width:17px;height:17px;opacity:0}.nwc-alc[aria-checked=true] .nwc-alb{background:#FF444F;border-color:#FF444F}.nwc-alc[aria-checked=true] .nwc-alb svg{opacity:1}' +
     '.nwc-alf{display:flex;align-items:center;gap:8px;margin:16px 0 0}.nwc-d .nwc-alf .nwv2-go{flex:1 1 auto;width:auto}.nwc-aln{min-height:48px;padding:8px 16px;border:0;border-radius:8px;background:none;color:#2C2C2C;font:500 15px/1.2 Roboto,sans-serif;cursor:pointer}.nwc-aln:hover{color:#FF444F}' +
     '@media (max-width:599px){.nwc-als,.nwc-als.n1,.nwc-als.n2{grid-template-columns:1fr}.nwc-alc{display:flex;align-items:stretch}.nwc-alp{flex:0 0 112px;align-self:stretch;height:auto;min-height:112px}.nwc-alt{min-width:0;flex:1 1 auto}.nwc-alf{position:sticky;bottom:-20px;margin:16px -16px -20px;padding:12px 16px;background:#fff;border-top:1px solid #E3E5E8}}' +
-    '.nwc-d .nwc-try{display:flex;align-items:flex-start;gap:10px;cursor:pointer}.nwc-d .nwc-try input{flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:#FF444F}.nwc-try b{display:block;font-weight:500;color:#2C2C2C}.nwc-try small{display:block;margin:2px 0 0}' +
     '.nwc-mhd{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.nwc-mhd a{flex:none;font:500 15px/1.4 Roboto,sans-serif;color:#2C2C2C;text-decoration:none;white-space:nowrap}.nwc-mhd a:hover,.nwc-mh .nwv2-card:hover b{color:#FF444F;text-decoration:none}' +
     '.listing-wrapper>.nwc-mh{flex:0 0 100%;width:100%;box-sizing:border-box;margin:28px 0 24px;padding:0 3px}@media (min-width:992px){.listing-wrapper>.nwc-mh .nwv2-near{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:767px){.nwc-mhd i{display:none}}' +
+    '.nwc-st{margin:0 40px 6px 0;font:500 13.5px/1.4 Roboto,sans-serif;color:#5B636E}.nwc-d h2:focus{outline:none}.nwc-s1>h2,.nwc-s2>h2{font-size:21px}.nwc-s1>p,.nwc-s2>p{margin-bottom:20px;font-size:14.5px}.nwc-d.nwc-s2{max-width:560px}.nwc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:0 0 22px}.nwc-d [hidden]{display:none!important}' +
+    '.nwc-two fieldset{min-width:0;margin:0;padding:0;border:0}.nwc-two legend{width:auto;margin:0 0 10px;padding:0;border:0;font:600 15px/1.3 Roboto,sans-serif;color:#2C2C2C}.nwc-two small{display:block;margin:10px 0 0;font-size:13px;line-height:1.45;color:#5B636E}.nwc-ch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nwc-ch label{position:relative;display:block;margin:0;min-width:0;cursor:pointer}.nwc-lg label:last-child:nth-child(odd){grid-column:1/-1}' +
+    '.nwc-ch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.nwc-ch span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 8px;border-radius:8px;box-shadow:inset 0 0 0 1px #D5D8DC;background:#fff;font:500 14.5px/1.25 Roboto,sans-serif;color:#2C2C2C;text-align:center}.nwc-ch label:hover span{box-shadow:inset 0 0 0 1px #FF444F}.nwc-ch input:checked+span{box-shadow:inset 0 0 0 2px #FF444F;background:#FFF1F2}.nwc-ch input:focus-visible+span{outline:2px solid #2C2C2C;outline-offset:2px}' +
+    '.nwc-sum{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 20px;padding:12px 14px;border-radius:8px;background:#F7F8FA;font-size:14.5px;line-height:1.45}.nwc-sum b{display:block;font-weight:500}.nwc-sum i{font-style:normal;color:#5B636E}.nwc-sum button,.nwc-addm{min-height:44px;padding:0;border:0;background:none;font:500 14.5px/1.3 Roboto,sans-serif;color:#2C2C2C;cursor:pointer}.nwc-sum button:hover,.nwc-addm:hover{color:#FF444F}.nwc-addm{display:block;margin:-6px 0 10px}.nwc-s2 .nwc-f{grid-template-columns:1fr;gap:16px}.nwc-s2 .nwc-f label{font-size:15px}.nwc-d .nwc-ft{margin:12px 0 0;text-align:center}' +
+    '@media (max-width:640px){.nwc-two{grid-template-columns:1fr;gap:20px}.nwc-two fieldset:first-child .nwc-ch{grid-template-columns:repeat(3,1fr)}}' +
     '.nwc-own [data-cl=photos]>img,.nwc-own [data-cl=site]{display:none!important}';
   D.head.appendChild(st);
   D.body.classList.add('nwc-page', 'nwv2'); if (OWN) D.body.classList.add('nwc-own');
@@ -278,39 +282,61 @@ window.__nwColiving = function (raw, A) {
   function open(i, btn) {
     if (q('.nwc-ov')) return;
     var o = D.createElement('div'), busy = false; o.className = 'nwc-ov';
-    var opt = function (t) { return '<option>' + t + '</option>'; };
-    o.innerHTML = '<div class="nwc-d" role="dialog" aria-modal="true" aria-label="Ask about a room"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><h2>Ask about a room</h2><p>We pass it on to ' + esc(name) + ', and they reply to you by email.</p>' +
-      '<form novalidate><div class="nwc-f"><label class="w">Room<select name="r"><option value="">Any room</option>' + R.map(function (r, n) { return '<option value="' + n + '">' + esc(r.name + (r.price == null ? '' : ', ' + cash(r) + pm(r))) + '</option>'; }).join('') + '</select></label>' +
-      '<label>Move-in date<input name="d" type="date" min="' + iso + '"></label><label>How long<select name="l">' + '<option value="">Choose</option>' + (c.week || (c.min_stay && c.min_stay <= 7) ? opt('A week, to try it first') : '') + (c.min_stay && c.min_stay >= 28 ? '' : opt('Less than a month')) + opt('1 to 3 months') + opt('3 to 6 months') + opt('More than 6 months') + opt('Not sure yet') + '</select>' + (stay ? '<small>' + esc(stay) + '</small>' : '') + '</label>' +
-      '<label>Your name<input name="n" autocomplete="name"></label><label>Your email<input name="e" type="email" autocomplete="email"></label><label class="w">Anything else (optional)<textarea name="m"></textarea></label>' + (c.min_stay && c.min_stay >= 28 ? '<label class="w nwc-try"><input type="checkbox" name="t"><span><b>I\u2019d like to try a shorter stay first</b><small>The home decides whether that is possible.</small></span></label>' : '') + '</div>' +
-      '<button type="submit" class="nwv2-go">Send request</button><p class="nwc-e" role="alert" hidden></p><p style="margin:10px 0 0">Free, with no obligation. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.</p></form></div>';
+    // Two short screens (Jonathan, 30 Dec 2026): when and how long with taps only, then a name and an email.
+    var step = 1, sentIt = false, t00 = Date.now(), m0 = new Date(now.getFullYear(), now.getMonth() + (now.getDate() > 20 ? 1 : 0), 1);
+    var FM = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var mon = function (k) { var x = new Date(m0.getFullYear(), m0.getMonth() + k, 1); return { t: FM[x.getMonth()], v: FM[x.getMonth()] + ' ' + x.getFullYear() }; };
+    var NS = 'Not sure yet', SH = 'A shorter stay first, if possible';
+    var WHEN = [0, 1, 2, 3].map(mon).concat([{ t: 'Later', v: mon(4).v + ' or later' }, { t: NS, v: NS }]);
+    var LONG = [].concat(c.week || (c.min_stay && c.min_stay <= 7) ? ['A week, to try it first'] : [], c.min_stay && c.min_stay >= 28 ? [] : ['Less than a month'], ['1 to 3 months', '3 to 6 months', 'More than 6 months', NS], c.min_stay && c.min_stay >= 28 ? [SH] : []).map(function (t) { return { t: t, v: t }; });
+    var chips = function (n, l) { return '<div class="nwc-ch">' + l.map(function (x) { return '<label><input type="radio" name="' + n + '" value="' + esc(x.v) + '"><span>' + esc(x.t) + '</span></label>'; }).join('') + '</div>'; };
+    var room = i === '' || i == null ? null : R[i];
+    o.innerHTML = '<div class="nwc-d nwc-s1" role="dialog" aria-modal="true" aria-label="Ask about a room"><button type="button" class="nwc-c" aria-label="Close">\u00d7</button><div class="nwc-st">1 of 2</div><h2 tabindex="-1">When would you like to stay?</h2><p>A rough idea is fine. ' + esc(name) + ' will reply to you by email.</p>' +
+      '<form novalidate><div class="nwc-a"><div class="nwc-two"><fieldset><legend>Moving in</legend>' + chips('d', WHEN) + '</fieldset><fieldset class="nwc-lg"><legend>Staying for</legend>' + chips('l', LONG) + (stay ? '<small>' + esc(stay) + '</small>' : '') + '</fieldset></div></div>' +
+      '<div class="nwc-b2" hidden><div class="nwc-sum"><span><b></b><i>' + esc(room ? room.name + (room.price == null ? '' : ', ' + cash(room) + pm(room)) : 'Any room') + '</i></span><button type="button">Change</button></div><div class="nwc-f"><label>Your name<input name="n" autocomplete="name"></label><label>Your email<input name="e" type="email" autocomplete="email"></label><label class="w" hidden>Your message<textarea name="m"></textarea></label></div><button type="button" class="nwc-addm">Add a message (optional)</button></div>' +
+      '<button type="submit" class="nwv2-go">Next</button><p class="nwc-e" role="alert" hidden></p><p class="nwc-ft">Free, with no obligation</p></form></div>';
     D.body.appendChild(o);
-    var f = q('form', o), err = q('.nwc-e', o), el = f.elements;
-    el.r.value = i; el.n.value = S.name || ''; el.e.value = S.email || ''; el.r.focus();
-    A.track('coliving_ask_open', { slug: A.slug, room: i === '' ? 'any' : R[i].name });
-    var shut = function () { if (busy) return; D.removeEventListener('keydown', key); o.remove(); if (btn && btn.focus) btn.focus(); };
+    var f = q('form', o), err = q('.nwc-e', o), el = f.elements, dl = q('.nwc-d', o);
+    el.n.value = S.name || ''; el.e.value = S.email || ''; q('h2', o).focus();
+    var go = function (n) {
+      step = n; say(''); dl.className = 'nwc-d nwc-s' + n; dl.scrollTop = 0;
+      q('.nwc-a', o).hidden = n === 2; q('.nwc-b2', o).hidden = n === 1;
+      q('.nwc-st', o).textContent = n + ' of 2'; q('h2', o).textContent = n === 1 ? 'When would you like to stay?' : 'Where should they reply?';
+      q('.nwc-d>p', o).textContent = n === 1 ? 'A rough idea is fine. ' + name + ' will reply to you by email.' : name + ' will reply to you by email.';
+      q('.nwv2-go', f).textContent = n === 1 ? 'Next' : 'Send request';
+      q('.nwc-ft', o).innerHTML = 'Free, with no obligation' + (n === 1 ? '' : '. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.');
+      if (n === 2) { var w = el.d.value, z = el.l.value; q('.nwc-sum b', o).textContent = w === NS && z === NS ? 'Dates not sure yet' : (w === NS ? 'Date not sure yet' : w) + ', ' + (z === NS ? 'length not sure yet' : z.charAt(0).toLowerCase() + z.slice(1)); }
+      if (n === 2 && window.matchMedia && window.matchMedia('(hover: hover)').matches) el.n.focus(); else q('h2', o).focus();
+    };
+    q('.nwc-sum button', o).addEventListener('click', function () { if (!busy) go(1); });
+    q('.nwc-addm', o).addEventListener('click', function () { this.hidden = true; el.m.parentNode.hidden = false; el.m.focus(); });
+    A.track('coliving_ask_open', { slug: A.slug, room: room ? room.name : 'any' });
+    var shut = function () { if (busy) return; if (!sentIt) A.track('coliving_ask_left', { slug: A.slug, step: step, secs: Math.round((Date.now() - t00) / 1000), picked: !!(el.d.value || el.l.value) }); D.removeEventListener('keydown', key); o.remove(); if (btn && btn.focus) btn.focus(); };
     var key = function (e) {
       if (e.key === 'Escape') shut();
-      if (e.key === 'Tab') { var t = [].slice.call(o.querySelectorAll('button,input,select,textarea,a')), a = D.activeElement; if (e.shiftKey && a === t[0]) { e.preventDefault(); t[t.length - 1].focus(); } else if (!e.shiftKey && a === t[t.length - 1]) { e.preventDefault(); t[0].focus(); } }
+      if (e.key === 'Tab') { var t = [].slice.call(o.querySelectorAll('button,input,select,textarea,a')).filter(function (x) { return x.offsetParent; }), a = D.activeElement; if (e.shiftKey && a === t[0]) { e.preventDefault(); t[t.length - 1].focus(); } else if (!e.shiftKey && a === t[t.length - 1]) { e.preventDefault(); t[0].focus(); } }
     };
     D.addEventListener('keydown', key);
     o.addEventListener('mousedown', function (e) { if (e.target === o) shut(); }); q('.nwc-c', o).addEventListener('click', shut);
     var say = function (t, x) { err.textContent = t; err.hidden = !t; if (x) x.focus(); };
-    var done = function (t, p) { busy = false; q('h2', o).textContent = t; q('.nwc-d>p', o).textContent = p; f.remove(); q('.nwc-c', o).focus(); };
-    if (SHOW) { SHOW = false; S.name = 'Test'; S.email = 'you@example.com'; done('Request sent', 'This is a preview. Nothing is sent from this screen.'); also(o, shut, null, new Date(Date.now() + 45 * 864e5).toISOString().slice(0, 10), '1 to 3 months', '', true); return; }
+    var done = function (t, p) { busy = false; sentIt = true; dl.className = 'nwc-d'; q('.nwc-st', o).remove(); q('h2', o).textContent = t; q('.nwc-d>p', o).textContent = p; f.remove(); q('.nwc-c', o).focus(); };
+    if (SHOW) { SHOW = false; S.name = 'Test'; S.email = 'you@example.com'; done('Request sent', 'This is a preview. Nothing is sent from this screen.'); also(o, shut, null, mon(1).v, '1 to 3 months', '', true); return; }
     f.addEventListener('submit', function (e) {
       e.preventDefault(); if (busy) return; say('');
+      if (step === 1) {
+        if (!el.d.value) return say('Please choose a month, or \u201cNot sure yet\u201d.', el.d[0]);
+        if (!el.l.value) return say('Please choose how long, or \u201cNot sure yet\u201d.', el.l[0]);
+        A.track('coliving_ask_next', { slug: A.slug, when: el.d.value, stay: el.l.value }); return go(2);
+      }
       S.name = el.n.value.trim(); S.email = el.e.value.trim(); S.news = false;
-      if (!el.d.value || el.d.value < iso) return say('Please pick your move-in date.', el.d);
-      if (!el.l.value) return say('Please choose how long you would like to stay.', el.l);
       if (!S.name) return say('Please add your name.', el.n);
       if (!A.emailOk(S.email)) return say("That email doesn't look quite right.", el.e);
       if (A.preview) return done('This is where the request would send', 'This is a preview, so nothing was sent to ' + name + ' or saved.');
-      var r = R[el.r.value], form = D.getElementById('wf-form-Research-Form'), box = form && form.closest('.w-form'), sorry = 'Sorry, that did not send. Please email spaces@nomadwise.io.';
+      var r = room, form = D.getElementById('wf-form-Research-Form'), box = form && form.closest('.w-form'), sorry = 'Sorry, that did not send. Please email spaces@nomadwise.io.';
       if (!box) return say(sorry);
       var lf = OWN && form.querySelector('[name="Listing"]'); if (lf) lf.value = name;
-      asked(A.slug); var want = { r: r, d: el.d.value, l: el.l.value, m: [el.t && el.t.checked ? 'I would like to try a shorter stay first, if that is possible.' : '', el.m.value.trim()].filter(Boolean).join(' ') };
-      A.fillForm(form, window, ['Asking about: ' + (r ? r.name + (r.price == null ? '' : ' (' + cash(r) + pm(r) + ')') : 'Any room'), 'Starting: ' + day(el.d.value), 'Staying: ' + el.l.value].concat(want.m ? ['', want.m] : [], ['', '(Sent from the room list on the page.)']).join('\n'));
+      asked(A.slug); var want = { r: r, d: el.d.value, l: el.l.value, m: el.m.value.trim() };
+      A.fillForm(form, window, ['Asking about: ' + (r ? r.name + (r.price == null ? '' : ' (' + cash(r) + pm(r) + ')') : 'Any room'), 'Starting: ' + el.d.value, 'Staying: ' + el.l.value].concat(want.m ? ['', want.m] : [], ['', '(Sent from the room list on the page.)']).join('\n'));
       var ef = OWN && form.querySelector('input[type="email"]'); if (ef) ef.value = S.email;
       if (form.checkValidity && !form.checkValidity()) return say('Please check your name and email address.', el.e);
       var ok = q('.w-form-done', box), bad = q('.w-form-fail', box), t0 = Date.now(), on = function (x) { return x && getComputedStyle(x).display !== 'none'; };
@@ -318,7 +344,7 @@ window.__nwColiving = function (raw, A) {
       busy = true; q('.nwv2-go', f).textContent = 'Sending';
       try { form.requestSubmit(form.querySelector('[type="submit"]') || undefined); } catch (x) { busy = false; return say(sorry); }
       (function wait() {
-        if (on(ok)) { A.track('coliving_request_sent', { slug: A.slug, room: r ? r.name : 'any', stay: el.l.value, shorter_first: !!(el.t && el.t.checked) }); return done('Request sent', 'Thank you. We pass it on to ' + name + ', and they reply to you at ' + S.email + '. You will have a confirmation from us by email in a few minutes, and we check later that they have replied.'), also(o, shut, want.r, want.d, want.l, want.m, false); }
+        if (on(ok)) { A.track('coliving_request_sent', { slug: A.slug, room: r ? r.name : 'any', stay: el.l.value, when: el.d.value, shorter_first: el.l.value === SH }); return done('Request sent', 'Thank you. We pass it on to ' + name + ', and they reply to you at ' + S.email + '. You will have a confirmation from us by email in a few minutes, and we check later that they have replied.'), also(o, shut, want.r, want.d, want.l, want.m, false); }
         if (on(bad) || Date.now() - t0 > 60000) { busy = false; q('.nwv2-go', f).textContent = 'Send request'; return say(sorry); }
         setTimeout(wait, 300);
       })();
@@ -339,21 +365,23 @@ window.__nwColiving = function (raw, A) {
   function also(o, shut, r, start, stayFor, words, demo) {
     if (PM || !A.api) return;
     var room = r || (priced.length ? priced[0] : null), dorm = r ? !!r.dorm : !OWNR.length;
-    var max = { 'A week, to try it first': 7, 'Less than a month': 31, '1 to 3 months': 92, '3 to 6 months': 183 }[stayFor] || null;
+    var max = { 'A week, to try it first': 7, 'Less than a month': 31, '1 to 3 months': 92, '3 to 6 months': 183, 'A shorter stay first, if possible': 31 }[stayFor] || null;
+    // the last day of the month they chose: a room that comes free during it still counts
+    var pm2 = /^([A-Z][a-z]+) (\d{4})/.exec(start || ''), mi = pm2 ? 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(pm2[1].slice(0, 3)) / 3 : -1, by = mi >= 0 ? new Date(Date.UTC(+pm2[2], mi + 1, 0)).toISOString().slice(0, 10) : null;
     fetch(A.api + '/rest/v1/rpc/coliving_similar', { method: 'POST', headers: { apikey: A.key, Authorization: 'Bearer ' + A.key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_slug: A.slug, p_start: start || null, p_max_days: max, p_price: room && room.price != null ? room.price : null, p_currency: room ? room.currency : null, p_per: room ? room.per : null, p_dorm: dorm }) })
+      body: JSON.stringify({ p_slug: A.slug, p_start: by, p_max_days: max, p_price: room && room.price != null ? room.price : null, p_currency: room ? room.currency : null, p_per: room ? room.per : null, p_dorm: dorm }) })
       .then(function (x) { return x.ok ? x.json() : []; }).then(function (l) {
         var been = asked(), L = (Array.isArray(l) ? l : []).filter(function (h) { return h && h.s && h.n && been.indexOf(h.s) < 0; }).slice(0, 3);
         if (!L.length || !D.body.contains(o)) return;
         var on = {}, st = {}, did = 0, busy = false, box = D.createElement('div'); box.className = 'nwc-al'; q('.nwc-d', o).appendChild(box);
-        var text = ['Asking about: ' + (dorm ? 'A bed in a shared room' : r ? 'A private room' : 'Any room'), 'Starting: ' + day(start), 'Staying: ' + stayFor].concat(words ? ['', words] : [], ['', '(Sent from the room list on the page.)']).join('\n');
+        var text = ['Asking about: ' + (dorm ? 'A bed in a shared room' : r ? 'A private room' : 'Any room'), 'Starting: ' + start, 'Staying: ' + stayFor].concat(words ? ['', words] : [], ['', '(Sent from the room list on the page.)']).join('\n');
         var draw = function (key) {
           var n = L.filter(function (h) { return on[h.s]; }).length;
           box.innerHTML = '<h3 id="nwc-alh" role="status">' + (did && !busy ? 'Sent to ' + did + ' more ' + (did === 1 ? 'home' : 'homes') + '. Each one replies to you by email.' : 'Want to also send your request to these homes?') + '</h3><div class="nwc-als n' + L.length + '" role="group" aria-labelledby="nwc-alh">' + L.map(function (h) {
             var s = st[h.s], R1 = { price: h.p, currency: h.c, per: h.u };
             return '<button type="button" class="nwc-alc" role="checkbox" data-s="' + esc(h.s) + '" aria-checked="' + !!(on[h.s] || s === 'sent') + '"' + (s || busy ? ' disabled' : '') + '><span class="nwc-alp"' + (h.ph ? ' style="background-image:url(&quot;' + esc(h.ph) + '&quot;)"' : '') + '></span><span class="nwc-alb" aria-hidden="true">' + IC.ok + '</span><span class="nwc-alt"><b>' + esc(h.n) + '</b>' +
               '<span>' + esc([h.l && h.l !== c.city ? h.l : c.city, h.b ? h.b + ' bedrooms' : ''].filter(Boolean).join(', ')) + '</span>' + (h.r ? '<span>\u2605 ' + esc(String(h.r)) + (h.v ? ' (' + esc(String(h.v)) + ')' : '') + ' on Google</span>' : '') +
-              (h.f ? '<span>Free on your date</span>' : '') + '<span class="pr">' + (h.p == null ? 'Price on request' : (dorm ? 'Bed at ' : 'Room at ') + esc(cash(R1)) + pm(R1)) + '</span>' +
+              (h.f ? '<span>Free from ' + esc(day(h.f)) + '</span>' : '') + '<span class="pr">' + (h.p == null ? 'Price on request' : (dorm ? 'Bed at ' : 'Room at ') + esc(cash(R1)) + pm(R1)) + '</span>' +
               (s ? '<span class="st' + (s === 'fail' ? ' bad' : '') + '">' + (s === 'sent' ? 'Sent' : s === 'fail' ? 'Not sent. Open their page to ask them.' : 'Sending') + '</span>' : '') + '</span></button>';
           }).join('') + '</div><div class="nwc-alf">' + (busy ? '<button type="button" class="nwv2-go" disabled>Sending</button>' : n ? '<button type="button" class="nwv2-go" data-go="1">Send to ' + n + (n === 1 ? ' home' : ' homes') + '</button><button type="button" class="nwc-aln">No thanks</button>' : '<button type="button" class="nwv2-go" data-done="1">Done</button>') + '</div>';
           var k = key && q(key, box); if (k) k.focus();
