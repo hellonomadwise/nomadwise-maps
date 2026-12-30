@@ -1,0 +1,425 @@
+[
+ {
+  "cand": "The Void Dharamkot",
+  "name": "The Void Dharamkot",
+  "city": "Dharamshala",
+  "area": "Dharamkot",
+  "slug": "india-dharamshala-the-void-dharamkot",
+  "website": "https://thevoidlife.com/dharamshala",
+  "google": {
+   "id": "ChIJeWDt57ZXGzkRmkwV2MeOZl0",
+   "lat": 32.2451148,
+   "lng": 76.3316825,
+   "status": "OPERATIONAL"
+  },
+  "address": "Manisha Road, Bhagsu Nag, Dharamshala, Himachal Pradesh 176216",
+  "source": "thevoidlife.com",
+  "rooms_url": "https://thevoidlife.com/dharamshala",
+  "min_stay": null,
+  "stay_note": "You can stay from one night to many months.",
+  "bedrooms": null,
+  "about": "A coliving and coworking space in the hills above McLeod Ganj, close to the Bhagsu waterfall and the Triund trail. Every room is private with its own bathroom, and some have a balcony with a forest or mountain view. The coworking space is attached to the house and has power backup. There is a cafe on site, a common hangout area and a rooftop, with regular barbecues, treks and events. Its website does not mention a kitchen for guests, so plan to eat at the cafe or in the village.",
+  "included": [
+   "Private bathroom",
+   "Coworking space",
+   "Wi-Fi",
+   "Electricity and water",
+   "Cleaning",
+   "Bed linen",
+   "Hot water"
+  ],
+  "shared": [
+   "Coworking space",
+   "Common hangout area",
+   "Rooftop",
+   "Cafe",
+   "Balcony"
+  ],
+  "price_note": "This is the starting price for 28 nights, before 12% tax. Breakfast and laundry cost extra.",
+  "photos": [
+   "https://www.thevoidlife.com/_next/static/media/Void-1.bd3eabca.jpg",
+   "https://www.thevoidlife.com/_next/static/media/desk.2e7a90f8.jpeg",
+   "https://djz0e6k7pkpbv.cloudfront.net/the-void-life-IMG_3422.jpeg",
+   "https://djz0e6k7pkpbv.cloudfront.net/the-void-life-IMG_3586.jpeg",
+   "https://www.thevoidlife.com/_next/static/media/workdesk.36b21cc4.jpeg",
+   "https://www.thevoidlife.com/_next/static/media/meditation.71f068a1.jpeg",
+   "https://djz0e6k7pkpbv.cloudfront.net/the-void-life-IMG_3508.jpeg",
+   "https://www.thevoidlife.com/_next/static/media/party.db102373.jpeg",
+   "https://djz0e6k7pkpbv.cloudfront.net/the-void-life-IMG_32662.jpeg",
+   "https://djz0e6k7pkpbv.cloudfront.net/the-void-life-IMG_3782.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://www.thevoidlife.com/_next/static/media/Void-1.bd3eabca.jpg"
+    ],
+    "price": 40000,
+    "per": "4 weeks",
+    "cur": "INR",
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms with their own bathroom",
+   "monthly": "28 nights and longer, with one monthly price",
+   "open": "Taking bookings",
+   "reviews": "Google 4.9 from 453",
+   "bills": "Utilities, Wi-Fi and cleaning in one bill",
+   "shared": "Coworking space, common area, rooftop and cafe. No kitchen for guests is mentioned.",
+   "work": "Coworking space attached to the house",
+   "prices": "From INR 40,000 for 28 nights, published",
+   "coliving": "Calls itself a coliving",
+   "coworking": "Coworking space with office chairs",
+   "wifi": "Wi-Fi with power backup",
+   "community": "Hosts on site, treks, barbecues and events",
+   "bathrooms": "Every room has its own",
+   "bathrooms_top": "Every room has its own",
+   "reviews_top": "4.9 from 453"
+  },
+  "note": "Read on its own website, 30 Dec 2026. Google 4.9 from 453. Jonathan said yes on 30 Dec 2026 although its website shows no shared kitchen.",
+  "by": "jonathan-chat-30dec"
+ },
+ {
+  "cand": "Casa Losodeli & Coworking",
+  "name": "Casa Losodeli",
+  "city": "Puerto Escondido",
+  "area": "Centro",
+  "slug": "mexico-puerto-escondido-casa-losodeli",
+  "website": "https://www.losodeli.com/",
+  "google": {
+   "id": "ChIJE4rfCcH3uIURQYMEtwenaTg",
+   "lat": 15.8633744,
+   "lng": -97.0724779,
+   "status": "OPERATIONAL"
+  },
+  "address": "Prolongación de 2da. Norte s/n, 71980 Puerto Escondido, Oaxaca",
+  "source": "losodeli.com",
+  "rooms_url": "https://www.losodeli.com/",
+  "min_stay": null,
+  "stay_note": "Nomad rooms are rented by the week, the other rooms by the night. Ask about longer stays.",
+  "bedrooms": null,
+  "about": "A family-run place for adults in the centre of Puerto Escondido, run by four sisters and hosting remote workers since 2018. It is a hotel, hostel and coliving in one, with a coworking room, private call cabins, a pool, a garden and an ocean view rooftop. There is at least one activity a day. The nomad rooms have air conditioning and a private toilet, with the shower by the pool. Its website does not mention a shared kitchen, so plan to eat at the cafe, open from 7am to 2:30pm, or nearby.",
+  "included": [
+   "Fibre and Starlink Wi-Fi",
+   "Air conditioning",
+   "Pool and rooftop",
+   "Two hours of bicycle rental"
+  ],
+  "shared": [
+   "Coworking room",
+   "Call cabins",
+   "Pool",
+   "Garden",
+   "Ocean view rooftop",
+   "Cafe",
+   "Bar"
+  ],
+  "price_note": "This is the weekly price of a nomad room. For the other rooms, ask for a price for your dates.",
+  "photos": [
+   "https://static.wixstatic.com/media/f60b07_1939456f9b0a48a8be342c809d0250d5~mv2.jpg",
+   "https://static.wixstatic.com/media/f60b07_c09ef51239a94908807b1dea71ddae36~mv2.jpeg",
+   "https://static.wixstatic.com/media/f60b07_6197fb95a74640bb920dcc88abca7d63~mv2.png",
+   "https://static.wixstatic.com/media/f60b07_1031c3f37b864dc898f29602a443c76a~mv2.jpeg",
+   "https://static.wixstatic.com/media/f60b07_8787a70168d2405facc53e034d4e4365~mv2.jpg",
+   "https://static.wixstatic.com/media/f60b07_28acfa9c969a491abfbfed2be914c8ee~mv2.png",
+   "https://static.wixstatic.com/media/f60b07_de1810fd65994bfd91e4f58c9d641a78~mv2.jpeg",
+   "https://static.wixstatic.com/media/3260df_77b6c8bb08c94b808be2566f5a589115~mv2.jpg",
+   "https://static.wixstatic.com/media/f60b07_369ddfabd3af4b7f9cce456126a25de4~mv2.jpg",
+   "https://static.wixstatic.com/media/3260df_7525739797b64dada4938a6c7ee2aca8~mv2.png"
+  ],
+  "rooms": [
+   {
+    "ref": "nomad",
+    "name": "Nomad room",
+    "bath": "Private toilet, shower by the pool",
+    "photos": [],
+    "price": 5000,
+    "per": "week",
+    "cur": "MXN"
+   },
+   {
+    "ref": "private",
+    "name": "Private bedroom",
+    "bath": null,
+    "photos": [
+     "https://static.wixstatic.com/media/3260df_259d09dabd59494a9e315dc5d5771ec6~mv2.jpg",
+     "https://static.wixstatic.com/media/f60b07_490b87f6cb1842f68f3209d96c3253e6~mv2.png",
+     "https://static.wixstatic.com/media/f60b07_6197fb95a74640bb920dcc88abca7d63~mv2.png"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "MXN",
+    "sleeps": 2
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a room for three or four",
+    "bath": null,
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "MXN",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, studios and small dorms",
+   "monthly": "Nomad rooms by the week, booked direct",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 1,177",
+   "shared": "Pool, garden, rooftop and coworking. No shared kitchen is mentioned.",
+   "work": "Coworking room and call cabins, 7am to 10pm",
+   "prices": "MXN 5,000 a week for a nomad room, published",
+   "coliving": "Hotel, hostel, coworking and coliving, with rooms for nomads by the week",
+   "coworking": "Coworking room, meeting room and call cabins",
+   "wifi": "Fibre with Starlink backup",
+   "community": "At least one activity a day",
+   "reviews_top": "4.7 from 1,177"
+  },
+  "note": "Read on its own website, 30 Dec 2026. Google 4.7 from 1,177. Jonathan said yes on 30 Dec 2026 although its website shows no shared kitchen. It calls itself a hotel and hostel too.",
+  "by": "jonathan-chat-30dec"
+ },
+ {
+  "cand": "Aralea Coliving",
+  "name": "Aralea Coliving",
+  "city": "Bali",
+  "area": "Denpasar",
+  "slug": "indonesia-bali-aralea-coliving",
+  "website": "https://araleacoliving.com/",
+  "google": {
+   "id": "ChIJ1Zp1kiFB0i0RtT6VZoLSUFA",
+   "lat": -8.6772515,
+   "lng": 115.1958191,
+   "status": "OPERATIONAL"
+  },
+  "address": "Jalan Marlboro XXI, Pemecutan Kelod, Denpasar, Bali 80119",
+  "source": "araleacoliving.com",
+  "rooms_url": "https://araleacoliving.com/",
+  "min_stay": null,
+  "stay_note": "Rooms are priced by the night. Its website gives no shortest stay, so ask about a month.",
+  "bedrooms": null,
+  "about": "A coliving in Denpasar, the working city of Bali rather than one of the beach areas, opened in 2023. Rooms are private with their own bathroom, and most have a desk. Everyone shares a 12 metre pool, an air-conditioned coworking space, a lounge and a rooftop with a garden, and there is a meeting room to book. Its website does not mention a kitchen for guests, so plan to eat at the cafe in the lobby or nearby.",
+  "included": [
+   "Private bathroom",
+   "Coworking space",
+   "Wi-Fi",
+   "Air conditioning",
+   "Swimming pool",
+   "Security day and night"
+  ],
+  "shared": [
+   "Coworking space",
+   "Swimming pool",
+   "Lounge",
+   "Rooftop garden",
+   "Cafe"
+  ],
+  "price_note": "These are prices for a night without breakfast. Ask for a price for a month.",
+  "photos": [
+   "https://araleacoliving.com/wp-content/uploads/2023/05/aralea-coliving-coworking-space-bali-coliving-bali-stay-living-27.jpg",
+   "https://araleacoliving.com/wp-content/uploads/2023/05/aralea-coliving-coworking-space-bali-coliving-bali-stay-living-11.jpg",
+   "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-Superior1-Large-1024x683-1920x1280.jpg",
+   "https://araleacoliving.com/wp-content/uploads/2023/05/aralea-coliving-coworking-space-bali-coliving-bali-stay-living-10.jpg",
+   "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-Deluxe01-Large-1024x683-1920x1280.jpg",
+   "https://araleacoliving.com/wp-content/uploads/2023/05/aralea-coliving-coworking-space-bali-coliving-bali-stay-living-3.jpg",
+   "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-Superior2-Large-1024x683-1920x1280.jpg",
+   "https://araleacoliving.com/wp-content/uploads/2023/05/aralea-coliving-coworking-space-bali-coliving-bali-stay-living-23.jpg",
+   "https://araleacoliving.com/wp-content/uploads/2023/05/aralea-coliving-coworking-space-bali-coliving-bali-stay-living-26.jpg",
+   "https://araleacoliving.com/wp-content/uploads/2025/05/single-room-1-1024x683-1920x1280.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "single",
+    "name": "Single room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://araleacoliving.com/wp-content/uploads/2025/05/single-room-1-1024x683-1920x1280.jpg",
+     "https://araleacoliving.com/wp-content/uploads/2025/05/single-room-2-1024x683-1920x1280.jpg",
+     "https://araleacoliving.com/wp-content/uploads/2025/05/single-room-6-1024x683-1920x1280.jpg",
+     "https://araleacoliving.com/wp-content/uploads/2025/05/single-room-4-1024x683-1920x1280.jpg"
+    ],
+    "price": 200000,
+    "per": "night",
+    "cur": "IDR",
+    "size": 8,
+    "sleeps": 1
+   },
+   {
+    "ref": "pool",
+    "name": "Superior room by the pool",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-Superior1-Large-1024x683-1920x1280.jpg",
+     "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-Superior2-Large-1024x683-1920x1280.jpg",
+     "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-superior3-Large-1024x683-1920x1280.jpg"
+    ],
+    "price": 300000,
+    "per": "night",
+    "cur": "IDR",
+    "size": 13,
+    "sleeps": 2
+   },
+   {
+    "ref": "balcony",
+    "name": "Superior room with a balcony",
+    "bath": "Private bathroom",
+    "photos": [],
+    "price": 350000,
+    "per": "night",
+    "cur": "IDR",
+    "size": 13,
+    "sleeps": 2
+   },
+   {
+    "ref": "deluxe",
+    "name": "Deluxe room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-Deluxe01-Large-1024x683-1920x1280.jpg",
+     "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-Deluxe3-Large-1024x683-1920x1280.jpg",
+     "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-Deluxe2-Large-1024x683-1920x1280.jpg",
+     "https://araleacoliving.com/wp-content/uploads/2023/05/080523-AraleyaCoLiving-Deluxe5-Large-1024x683-1920x1280.jpg"
+    ],
+    "price": 500000,
+    "per": "night",
+    "cur": "IDR",
+    "size": 16,
+    "sleeps": 2
+   },
+   {
+    "ref": "suite",
+    "name": "Suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://araleacoliving.com/wp-content/uploads/2025/10/ADI_7238-HDR-1024x683-1920x1280.webp",
+     "https://araleacoliving.com/wp-content/uploads/2025/10/ADI_7266-HDR-1024x683-1920x1280.webp"
+    ],
+    "price": 750000,
+    "per": "night",
+    "cur": "IDR",
+    "size": 32,
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms with their own bathroom",
+   "monthly": "By the night, set up for long stays too",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 494",
+   "shared": "Pool, lounge, rooftop and cafe. No kitchen for guests is mentioned.",
+   "work": "Coworking space, and a desk in most rooms",
+   "prices": "From IDR 200,000 a night, published",
+   "coliving": "Calls itself a coliving for remote workers",
+   "coworking": "Air-conditioned coworking space",
+   "wifi": "Wi-Fi in the whole building",
+   "size": "Rooms from 8 to 32 square metres",
+   "bathrooms": "Every room has its own",
+   "bathrooms_top": "Every room has its own",
+   "reviews_top": "4.7 from 494"
+  },
+  "note": "Read on its own website, 30 Dec 2026. Google 4.7 from 494. Jonathan said yes on 30 Dec 2026 although its website shows no shared kitchen. In Denpasar, not a usual nomad area.",
+  "by": "jonathan-chat-30dec"
+ },
+ {
+  "cand": "Draper Startup House Bangalore",
+  "name": "Founder Startup House",
+  "city": "Bangalore",
+  "area": "Koramangala",
+  "slug": "india-bangalore-founder-startup-house",
+  "website": "https://founderstartuphouse.com/",
+  "google": {
+   "id": "ChIJy-P676kWrjsRewnM2ZwxJCw",
+   "lat": 12.9354607,
+   "lng": 77.6133946,
+   "status": "OPERATIONAL"
+  },
+  "address": "Startup Lane 384, 1st A Main Road, 7th Block, Koramangala, Bengaluru 560095",
+  "source": "founderstartuphouse.com",
+  "rooms_url": "https://founderstartuphouse.com/",
+  "min_stay": 7,
+  "stay_note": "The shortest stay is one week or one month, depending on what is free.",
+  "bedrooms": null,
+  "about": "A coliving for startup founders, freelancers and remote workers in Koramangala, the startup district of Bangalore. You can take a private room, a room for two or a bed in a shared room with privacy curtains. Everyone shares a coworking space, a lounge and meeting areas, and there are founder meetups, workshops and demo days. Its website does not mention a kitchen for guests, so ask about cooking before you book.",
+  "included": [
+   "High-speed Wi-Fi",
+   "Coworking space",
+   "Electricity and water",
+   "Cleaning of shared areas",
+   "Community events"
+  ],
+  "shared": [
+   "Coworking space",
+   "Lounge",
+   "Meeting areas"
+  ],
+  "price_note": "Its website gives no prices, so ask for a price for your stay. What is included can change with the room.",
+  "photos": [
+   "https://framerusercontent.com/images/nisxjCqWi1m6D6O0v54lLM8dCE.jpeg",
+   "https://framerusercontent.com/images/kZc3Efz9mTf6cbphZWYtczWBVs.jpg",
+   "https://framerusercontent.com/images/uuIw3nl9qpepCTPuFVdaVlRZqk.jpeg",
+   "https://framerusercontent.com/images/15AuN2O2FQISVpqAhCzjVJLI.jpg",
+   "https://framerusercontent.com/images/4we61qVDXmOlax1RG6IAup35xiI.jpeg",
+   "https://framerusercontent.com/images/agqsVQ67Mo0ay14OL2yZVfwtqA.jpeg",
+   "https://framerusercontent.com/images/cz1UBYm6LvK4JbTYh6jvIuUEk4.jpg",
+   "https://framerusercontent.com/images/vohGZqJ4ZUPBW9p7nF6NJyusiU.jpeg",
+   "https://framerusercontent.com/images/wymTI4RkHBFaz8BwRX7n1brZzM.jpeg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room",
+    "bath": null,
+    "photos": [],
+    "price": null,
+    "per": "month",
+    "cur": "INR"
+   },
+   {
+    "ref": "twin",
+    "name": "Room for two",
+    "bath": null,
+    "photos": [
+     "https://framerusercontent.com/images/kZc3Efz9mTf6cbphZWYtczWBVs.jpg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "INR",
+    "sleeps": 2
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a shared room",
+    "bath": null,
+    "photos": [
+     "https://framerusercontent.com/images/uuIw3nl9qpepCTPuFVdaVlRZqk.jpeg",
+     "https://framerusercontent.com/images/15AuN2O2FQISVpqAhCzjVJLI.jpg",
+     "https://framerusercontent.com/images/cz1UBYm6LvK4JbTYh6jvIuUEk4.jpg",
+     "https://framerusercontent.com/images/vohGZqJ4ZUPBW9p7nF6NJyusiU.jpeg"
+    ],
+    "price": null,
+    "per": "month",
+    "cur": "INR",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, rooms for two and shared rooms",
+   "monthly": "From a week or a month, longer for founders",
+   "open": "Taking bookings",
+   "reviews": "Google 4.6 from 860",
+   "bills": "Wi-Fi, utilities and cleaning can be included",
+   "shared": "Coworking, lounge and meeting areas. No kitchen for guests is mentioned.",
+   "work": "Coworking space in the house",
+   "coliving": "Live, work and learn house for founders",
+   "coworking": "Coworking space in the house",
+   "wifi": "High-speed Wi-Fi included",
+   "community": "Founder meetups, workshops and demo days",
+   "reviews_top": "4.6 from 860"
+  },
+  "note": "Read on its own website, 30 Dec 2026. Google 4.6 from 860. Jonathan said yes on 30 Dec 2026 although its website shows no shared kitchen. Formerly Draper Startup House. One Google review mentions cooking facilities.",
+  "by": "jonathan-chat-30dec"
+ }
+]
