@@ -216,9 +216,12 @@ def main():
     # its coworking page, so say which: without it the answer is error 300)
     homes = sb('coliving_homes?source_name=eq.haaus.eu&select=venue_id,venues!venue_id(name)')
     name = {h['venue_id']: (h.get('venues') or {}).get('name') or 'Home' for h in homes}
+    # (only Haaus's own rooms: the database gives at most 1,000 rows, and all
+    # homes together have passed that)
     every = [r for r in sb('coliving_rooms?select=id,venue_id,ref,name,price,size_m2,free_from,'
-                           'status,source_url,checked_at,owner_set_at&order=checked_at,ref&limit=1000')
-             if r['venue_id'] in name and r['source_url']]
+                           'status,source_url,checked_at,owner_set_at'
+                           f"&venue_id=in.({','.join(name)})&order=checked_at,ref&limit=1000")
+             if r['source_url']]
     if not every:
         sys.exit('no rooms found')
     # A room its owner has set in the Owner account is theirs (migration 444).

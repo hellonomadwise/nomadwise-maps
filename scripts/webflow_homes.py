@@ -68,6 +68,19 @@ def sb(path, method='GET', body=None):
                  'Prefer': 'return=minimal' if method == 'PATCH' else 'return=representation'}, method, body)
 
 
+def sb_all(path):
+    """Every row. The database gives at most 1,000 at a time whatever limit
+    is asked for: the rooms passed that on 29 Dec 2026, so 84 pages lost rooms
+    from their words and 16 homes' room photos were never copied. The path
+    needs an order that ends in a unique column."""
+    out = []
+    while True:
+        page = sb(f'{path}&limit=1000&offset={len(out)}') or []
+        out += page
+        if len(page) < 1000:
+            return out
+
+
 # One at a time (25 Dec 2026). Website push and Website publish each have
 # their own queue on GitHub, so both ran this at once on 24 Dec and made 31
 # homes twice, the second copy at an address like ...-19f64. The lock is a
@@ -501,13 +514,12 @@ def keep_photos(shots, limit=150):
     is redone. WebP under 90 KB, as everywhere else; where each came from
     and how big it was is kept in photos_from. Haaus is left as it is: its
     rooms are read again every week and compared with its own links."""
-    homes = sb('coliving_homes?source_name=neq.haaus.eu&select=venue_id,photos_from') or []
+    homes = sb_all('coliving_homes?source_name=neq.haaus.eu&select=venue_id,photos_from&order=venue_id')
     if not homes:
         return
-    ids = ','.join(h['venue_id'] for h in homes)
     was = {h['venue_id']: h.get('photos_from') or {} for h in homes}
-    venues = sb(f'venues?id=in.({ids})&select=id,name,website_photos') or []
-    rooms = sb(f'coliving_rooms?venue_id=in.({ids})&select=id,venue_id,ref,photos') or []
+    venues = [v for v in sb_all('venues?type=eq.coliving&select=id,name,website_photos&order=id') if v['id'] in was]
+    rooms = sb_all('coliving_rooms?select=id,venue_id,ref,photos&order=id')
     left = [limit]
 
     def ours(urls, hint, notes):
@@ -582,7 +594,7 @@ def write_pages(live):
     places = {}
     try:
         sb('rpc/coliving_places_fill', 'POST', {})
-        places = {p['id']: p for p in sb('coliving_places_shown?select=*&limit=2000') or []}
+        places = {p['id']: p for p in sb_all('coliving_places_shown?select=*&order=id')}
     except RuntimeError as x:
         report['errors'].append(f'places: {str(x)[:200]}')
     shots = web_photos.WebPhotos(SUPABASE_URL, SERVICE_KEY)
@@ -602,14 +614,14 @@ def write_pages(live):
         except Exception as x:  # noqa: BLE001
             report['errors'].append(f'flags: {str(x)[:200]}')
         place_pages(shots)
-    venues = sb('venues?type=eq.coliving&website_status=in.(released,published_hidden)&webflow_slug=not.is.null'
+    venues = sb_all('venues?type=eq.coliving&website_status=in.(released,published_hidden)&webflow_slug=not.is.null'
                 '&website_retired_at=is.null&select=id,name,website,website_photos,website_status,website_prepared,'
                 'webflow_slug,webflow_cms_id,webflow_region_id,webflow_location_id,google_rating_snapshot,'
-                'google_reviews_snapshot,website_publish_requested_at&order=name') or []
-    homes = {h['venue_id']: h for h in sb('coliving_homes?select=*') or []}
+                'google_reviews_snapshot,website_publish_requested_at&order=name,id')
+    homes = {h['venue_id']: h for h in sb_all('coliving_homes?select=*&order=venue_id')}
     rooms = {}
-    for r in sb('coliving_rooms?status=eq.live&select=venue_id,name,size_m2,sleeps,price_for,shared,beds,mix,price,per,currency,bathroom,free_from,ref'
-                '&order=price.asc.nullslast,ref.asc&limit=5000') or []:
+    for r in sb_all('coliving_rooms?status=eq.live&select=venue_id,name,size_m2,sleeps,price_for,shared,beds,mix,price,per,currency,bathroom,free_from,ref'
+                '&order=price.asc.nullslast,ref.asc,id'):
         rooms.setdefault(r['venue_id'], []).append(r)
     now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()  # noqa: E731
     for v in venues:
