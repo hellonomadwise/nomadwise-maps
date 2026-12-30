@@ -858,8 +858,9 @@ class _HomeViewState extends State<HomeView> {
                         : [
                             ('Coworking', _num(d['coworking']), met),
                             ('Cafes',
-                                math.max(0.0, _num(d['n']) - _num(d['coworking'])),
+                                math.max(0.0, _num(d['n']) - _num(d['coworking']) - _num(d['coliving'])),
                                 Brand.gold),
+                            ('Coliving', _num(d['coliving']), Brand.accent),
                           ]),
             ],
             height: phone ? 90 : 110,
@@ -1970,7 +1971,7 @@ class _Dashes extends CustomPainter {
 // ------------------------------------------------- one day's new pages
 
 /// The pages behind one bar of "New pages live each day": coworking
-/// first, then cafes, each with its city. A box in the middle on a
+/// spaces, cafes, then coliving homes, each with its city. A box in the middle on a
 /// computer, a sheet from the bottom on a phone; tapping a space opens
 /// its overview (Jonathan, 1 Dec 2026: "can these charts be
 /// clickable").
@@ -1998,7 +1999,10 @@ Future<void> showPagesDay(
           }
           final rows = snap.data ?? const [];
           final cowork = rows.where((r) => r['type'] == 'coworking').toList();
-          final cafes = rows.where((r) => r['type'] != 'coworking').toList();
+          final homes = rows.where((r) => r['type'] == 'coliving').toList();
+          final cafes = rows
+              .where((r) => r['type'] != 'coworking' && r['type'] != 'coliving')
+              .toList();
           Widget group(String name, List<Map<String, dynamic>> list) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -2044,8 +2048,9 @@ Future<void> showPagesDay(
             ),
             Flexible(
               child: ListView(shrinkWrap: true, padding: const EdgeInsets.only(bottom: 16), children: [
-                if (cowork.isNotEmpty) group('COWORKING', cowork),
+                if (cowork.isNotEmpty) group('COWORKING SPACES', cowork),
                 if (cafes.isNotEmpty) group('CAFES', cafes),
+                if (homes.isNotEmpty) group('COLIVING', homes),
               ]),
             ),
           ]);
