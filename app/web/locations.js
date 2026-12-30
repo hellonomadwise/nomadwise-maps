@@ -534,8 +534,8 @@
     var h = hours(c);
     if (!h) return '';
     var t = h.k === 'a' ? 'Open 24 hours' : h.k === 'c' ? 'Closed today' : h.k === 't' ? 'Temporarily closed'
-      : h.r.map(function (x) { return clock(x[0]) + ' - ' + clock(x[1]); }).join(', ') + ' <i>today</i>';
-    return '<span class="nwl-f">' + ico(I.clock) + t + '</span>';
+      : h.r.map(function (x, i) { return '<u>' + clock(x[0]) + ' - ' + clock(x[1]) + (i < h.r.length - 1 ? ',' : ' <i>today</i>') + '</u>'; }).join(' ');
+    return '<span class="nwl-f">' + ico(I.clock) + '<span>' + t + '</span></span>';
   }
   // The opening times picker. "Open from 7am": its doors are open at
   // 7am (it opened at 7 or earlier). "Open until 9pm": it is open in
@@ -1264,7 +1264,9 @@
     '.nwl-f{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}',
     '.nwl-f b{font-weight:500}.nwl-f i{font-style:normal;color:var(--g)}',
     '.nwl-f .nwl-i{color:var(--g);width:15px;height:15px}.nwl-f .nwl-star{color:#F5B400;stroke-width:0}',
-    '.nwl-hrs{margin-top:5px}',
+    // Two sets of hours in a day ("9am - 2pm, 3pm - 6pm") go on to a second
+    // line when there is no room (Jonathan, 30 Dec 2026: "text clipping outside").
+    '.nwl-hrs{margin-top:5px}.nwl-hrs .nwl-f{align-items:flex-start;white-space:normal}.nwl-hrs .nwl-i{margin-top:2px}.nwl-hrs u{text-decoration:none;white-space:nowrap}',
     '.nwl-at.on{border-color:var(--r);background-color:#FFF1F2}',
     '.nwl-price{font-size:13px;color:var(--g);margin:6px 0 0;min-height:18px}',
     '.nwl-price b{color:var(--d);font-weight:500}',
@@ -1359,7 +1361,7 @@
     '.nwl-mini .nwl-type{margin:0 0 2px;font-size:12px;color:#5B6470}',
     '.nwl-mini .nwl-mn{font:500 15px/1.25 Roboto,system-ui,sans-serif;margin:0 0 4px;color:#2C2C2C;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}',
     '.nwl-mini .nwl-price{margin:3px 0 0}',
-    '.nwl-pop a.nwl-mini{color:#2C2C2C}',
+    '.nwl-pop a.nwl-mini{color:#2C2C2C}.nwl-pop a.nwl-mini:has(.nwl-hrs u+u){width:312px}',
     '.nwl-about{margin:40px 0 0;max-width:820px}',
     '.nwl-fab{position:fixed;z-index:900;left:50%;bottom:20px;transform:translateX(-50%);height:44px;padding:0 18px;box-shadow:0 4px 14px rgba(31,35,40,.3);font-size:15px;background:#FF444F;color:#fff}',
     '.nwl-fab:hover{background:#E63B45}',
