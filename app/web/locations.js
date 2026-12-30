@@ -1239,6 +1239,9 @@
     '.nwl-hint{font-size:12px;color:#5E6670;overflow:hidden;text-overflow:ellipsis}.nwl-hint:has(+.nwl-psw:not([hidden])),.nwl-sheet .nwl-hint{display:none}',
     '@container (max-width:460px){.nwl-pl,.nwl-hint{display:none}}',
     '@container (max-width:400px){.nwl-key em{display:none}}',
+    // With "Coliving" in the key too (Bali) the words go sooner.
+    '.nwl-psw em{font-style:normal}@container (max-width:512px){.nwl-mbar:has(.nwl-hkey:not([hidden])) .nwl-pl{display:none}}@container (max-width:436px){.nwl-mbar:has(.nwl-hkey:not([hidden])) .nwl-key em{display:none}}',
+    '@container (max-width:402px){.nwl-mbar:has(.nwl-hkey:not([hidden])) .nwl-psw em{display:none}.nwl-mbar:has(.nwl-hkey:not([hidden])) .nwl-psw button{padding:8px 6px}.nwl-mbar:has(.nwl-hkey:not([hidden])) .nwl-key{gap:8px}}',
     '.nwl-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--r);color:#fff;font:500 14px/1 Roboto,system-ui,sans-serif;cursor:pointer;margin:0}',
     '.nwl-btn:hover{background:#E63B45}',
     '.nwl-show{display:none}',
@@ -2034,7 +2037,7 @@
       '<div class="nwl-mbtns"><button type="button" class="nwl-mb nwl-grow"></button>' +
       '<button type="button" class="nwl-mb nwl-hide">' + ico(I.x) + 'Hide map</button></div>' +
       '<div class="nwl-mbar"><span class="nwl-hint">Move the map to see spaces in that area</span><div class="nwl-psw" hidden role="group" aria-label="What the pins show"><span class="nwl-pl">Pins show</span>' +
-      '<span class="nwl-seg"><button type="button" data-p="wifi" class="on">WiFi speed</button><button type="button" data-p="cap">Cappuccino</button></span></div>' +
+      '<span class="nwl-seg"><button type="button" data-p="wifi" class="on">WiFi<em> speed</em></button><button type="button" data-p="cap">Cappuccino</button></span></div>' +
       '<div class="nwl-key"><span><i></i><span class="nwl-kt">Coworking<em> space</em></span></span><span><i class="f"></i>Cafe</span><span class="nwl-hkey" hidden>' + ico(BED) + 'Coliving</span></div></div>';
     mapEl = mapBox.querySelector('.nwl-map');
     root.querySelector('.nwl-mapcol').appendChild(mapBox);
