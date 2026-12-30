@@ -41,13 +41,17 @@
  * time somebody moves the mouse, taps, turns the wheel or presses a key, one
  * coliving_human goes to PostHog. Robots that only load the page never send
  * it. The phone alert, the Visitors list and the daily email go by it.
+ * Two signs at least two seconds apart since 30 Dec 2026: a robot moved the
+ * mouse as the page opened, was gone in two seconds and set off two alerts.
  */
 (function () {
   try {
     if (window.top !== window.self || navigator.webdriver || !/^\/coliving(\/[a-z0-9-]+)?\/?$/i.test(location.pathname)) return;
-    var E = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'], moves = 0, t0 = Date.now(), O = { capture: true, passive: true };
+    var E = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'], moves = 0, t0 = Date.now(), first = 0, O = { capture: true, passive: true };
     function on(e) {
       if (!e.isTrusted || (e.type === 'pointermove' && ++moves < 3)) return;
+      if (!first) first = Date.now();
+      if (Date.now() - first < 2000) return;
       E.forEach(function (k) { window.removeEventListener(k, on, O); });
       var tries = 0, p = { how: e.type, after: Math.round((Date.now() - t0) / 1000) };
       (function send() {
