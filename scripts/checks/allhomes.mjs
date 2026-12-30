@@ -1,7 +1,8 @@
 // Read only: opens coliving pages once each on a phone. ONLY=1/3 takes the
 // first third of all live homes and their places (or a comma list of the
 // words after /coliving/). Says for each what is wrong:
-// wrong status, dead pictures, too wide, script errors, and all its words.
+// wrong status, dead pictures, too wide, script errors, how many rooms the
+// page names before any script runs (what Google reads first), and its words.
 // Visitor counting and all sending are blocked.
 import { chromium } from 'playwright';
 const b = await chromium.launch(), part = process.env.ONLY.match(/^(\d+)\/(\d+)$/);
@@ -27,7 +28,9 @@ async function one(s) {
       bad: [...document.images].filter(i => i.complete && !i.naturalWidth && i.src && i.getClientRects().length).map(i => i.src).slice(0, 5),
       n: new Set([...document.images].filter(i => i.naturalWidth > 200).map(i => i.src)).size, wide: document.documentElement.scrollWidth - innerWidth,
       ld: document.querySelectorAll('script[type="application/ld+json"]').length, x: document.body.innerText.replace(/\s*\n\s*/g, ' | ').slice(0, 4500) }));
-    console.log('ROW ' + JSON.stringify({ s, st: r.status(), u: new URL(p.url()).pathname, err: [...new Set(err)].slice(0, 2), ...o }));
+    const raw = await (await fetch('https://www.nomadwise.io/coliving/' + s)).text();
+    const list = raw.split('<h2>Rooms and prices</h2>')[1]?.split('</ul>')[0] || '';
+    console.log('ROW ' + JSON.stringify({ s, rooms: (list.match(/<li/g) || []).length, st: r.status(), u: new URL(p.url()).pathname, err: [...new Set(err)].slice(0, 2), ...o }));
   } catch (x) { console.log('ROW ' + JSON.stringify({ s, fail: String(x).slice(0, 150) })); }
   await p.close();
 }
