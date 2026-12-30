@@ -7598,3 +7598,7 @@ read 110 to 200 a day against a normal 40 to 90. page_hit now refuses a
 hit from any network in the table page_hit_skip_networks (data-centre
 ranges only). To leave out another network, add a row to that table.
 The counts already stored for 19 to 24 Dec are not changed.
+
+## 30 Dec 2026: "Opening soon" for a space that is not open yet (migration 475)
+
+Nomads Padel Village (Canggu) was claimed before it opened and its page took requests. Mock-up approved by Jonathan ("yes, build it"). venues.opening_soon, with opens_on when the day is known; read through opening_now(). Switch: Pages, search, "Open or closed?". The page shows a notice, a box with the website and the other spaces in the area, and no request box, hours, directions or WiFi test (prices.js v2Opening; ?opening=1 shows it on any page). Cards say "Opening soon" after the next build. It ends by itself on the opening day, when the owner says "We are open now" (owner account, where "Closing for a while?" is), or when Google goes from temporarily closed to open and no day was given.

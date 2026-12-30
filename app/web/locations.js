@@ -510,6 +510,7 @@
   // ------------------------------------------------------------ opening hours
   // Today's hours for a space, from spaces.json (packed by the build):
   // {k:'a'} open all day, {k:'c'} closed, {k:'t'} temporarily closed,
+  // {k:'n'} not open yet (migration 475),
   // {r:[[open, close], ...]} in minutes after midnight, or null.
   function hours(c) {
     if (c.slug in HRS) return HRS[c.slug];
@@ -517,7 +518,7 @@
     if (!DATA) return null;
     if (h) {
       var days = String(h).split('|'), d = days.length === 1 ? days[0] : (days[DAY] || '');
-      if (d === 'a' || d === 'c' || d === 't') out = { k: d };
+      if (d === 'a' || d === 'c' || d === 't' || d === 'n') out = { k: d };
       else if (d) {
         var rs = [];
         d.split(',').forEach(function (x) {
@@ -538,7 +539,7 @@
   function hoursLine(c) {
     var h = hours(c);
     if (!h) return '';
-    var t = h.k === 'a' ? 'Open 24 hours' : h.k === 'c' ? 'Closed today' : h.k === 't' ? 'Temporarily closed'
+    var t = h.k === 'a' ? 'Open 24 hours' : h.k === 'c' ? 'Closed today' : h.k === 't' ? 'Temporarily closed' : h.k === 'n' ? '<b class="nwl-soon">Opening soon</b>'
       : h.r.map(function (x, i) { return '<u>' + clock(x[0]) + ' - ' + clock(x[1]) + (i < h.r.length - 1 ? ',' : ' <i>today</i>') + '</u>'; }).join(' ');
     return '<span class="nwl-f">' + ico(I.clock) + '<span>' + t + '</span></span>';
   }
@@ -734,6 +735,7 @@
   // ------------------------------------------------------------------ cards
   function priceLine(c) {
     var r = DATA && DATA[c.slug];
+    if (r && r.h === 'n') return ''; // not open yet: nothing to ask or pay for
     if (c.cafe) {
       var pass = (r ? r.q === 0 : !c.feat['pass required']) ? 'No pass needed'
         : (r ? r.q === 1 : c.feat['pass required']) ? 'Pass required' : '';
@@ -1278,7 +1280,7 @@
     '.nwl-f .nwl-i{color:var(--g);width:15px;height:15px}.nwl-f .nwl-star{color:#F5B400;stroke-width:0}',
     // Two sets of hours in a day ("9am - 2pm, 3pm - 6pm") go on to a second
     // line when there is no room (Jonathan, 30 Dec 2026: "text clipping outside").
-    '.nwl-hrs{margin-top:5px}.nwl-hrs .nwl-f{align-items:flex-start;white-space:normal}.nwl-hrs .nwl-i{margin-top:2px}.nwl-hrs u{text-decoration:none;white-space:nowrap}',
+    '.nwl-soon{font-weight:500;color:#8A5200}.nwl-hrs{margin-top:5px}.nwl-hrs .nwl-f{align-items:flex-start;white-space:normal}.nwl-hrs .nwl-i{margin-top:2px}.nwl-hrs u{text-decoration:none;white-space:nowrap}',
     '.nwl-at.on{border-color:var(--r);background-color:#FFF1F2}',
     '.nwl-price{font-size:13px;color:var(--g);margin:6px 0 0;min-height:18px}',
     '.nwl-price b{color:var(--d);font-weight:500}',

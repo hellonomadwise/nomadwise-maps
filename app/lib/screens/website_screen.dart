@@ -4541,7 +4541,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
                             onPressed: () => go(() => _markClosed(v)),
                             style: TextButton.styleFrom(
                                 foregroundColor: Brand.red),
-                            child: const Text('Closed?')),
+                            child: const Text('Open or closed?')),
                       TextButton(
                           onPressed: () => go(() => _editPlan(v)),
                           child: const Text('Listing plan')),
@@ -9355,7 +9355,8 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         'Retiring. The card updates once the page is off the site.');
   }
 
-  /// "Closed?" on a space in search: temporarily closed until a day
+  /// "Open or closed?" on a space in search: not open yet (migration
+  /// 475), temporarily closed until a day
   /// (the owner's own setting, migration 250: on the page at once),
   /// open again, or closed for good (the page is retired, as from
   /// Quality > Closed, and the space leaves the map).
@@ -9366,11 +9367,42 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
     if (!mounted) return;
     final reopens = DateTime.tryParse('${full?['owner_reopens_on'] ?? ''}');
     final tempNow = reopens != null && reopens.isAfter(DateTime.now());
+    // Not open yet (migration 475). Coliving homes have no such notice.
+    final opensOn = DateTime.tryParse('${full?['opens_on'] ?? ''}');
+    final soonNow = full?['opening_soon'] == true &&
+        (opensOn == null || opensOn.isAfter(DateTime.now()));
+    final canSoon = v['type'] != 'coliving' && full?['type'] != 'coliving';
     final choice = await showDialog<String>(
         context: context,
         builder: (_) => SimpleDialog(
-              title: Text('Has $name closed?'),
+              title: Text('Is $name open?'),
               children: [
+                if (soonNow)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                    child: Text(
+                        opensOn == null
+                            ? 'Marked as opening soon, with no opening day yet.'
+                            : 'Marked as opening soon. Opens on '
+                                '${DateFormat('d MMM y').format(opensOn)}.',
+                        style: const TextStyle(
+                            fontSize: 13, color: Brand.inkSecondary)),
+                  ),
+                if (soonNow)
+                  SimpleDialogOption(
+                      onPressed: () => Navigator.pop(context, 'opened'),
+                      child: const Text('It is open now')),
+                if (canSoon)
+                  SimpleDialogOption(
+                      onPressed: () => Navigator.pop(context, 'soonday'),
+                      child: Text(soonNow
+                          ? 'Set or change the opening day'
+                          : 'Not open yet: pick the opening day')),
+                if (canSoon && !(soonNow && opensOn == null))
+                  SimpleDialogOption(
+                      onPressed: () => Navigator.pop(context, 'soon'),
+                      child:
+                          const Text('Not open yet: opening day not known')),
                 if (tempNow)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
@@ -9400,6 +9432,42 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               ],
             ));
     if (!mounted || choice == null) return;
+    if (choice == 'opened' || choice == 'soon' || choice == 'soonday') {
+      DateTime? day;
+      if (choice == 'soonday') {
+        final now = DateTime.now();
+        day = await showDatePicker(
+            context: context,
+            helpText: 'Opens on',
+            initialDate: soonNow && opensOn != null
+                ? opensOn
+                : now.add(const Duration(days: 14)),
+            firstDate: now.add(const Duration(days: 1)),
+            lastDate: now.add(const Duration(days: 730)));
+        if (day == null || !mounted) return;
+      }
+      try {
+        await _supabase.ownerSetOpening(id,
+            on: choice != 'opened', opensOn: day);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(choice == 'opened'
+                ? '$name is shown as open.'
+                : day == null
+                    ? '$name shows as opening soon until one of us, the '
+                        'owner or Google says it is open.'
+                    : '$name shows as opening soon until '
+                        '${DateFormat('d MMM').format(day)}, then goes to '
+                        'normal by itself.')));
+        await _load();
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('That did not save: $e'),
+            backgroundColor: Brand.red));
+      }
+      return;
+    }
     if (choice == 'temp' || choice == 'open') {
       DateTime? day;
       if (choice == 'temp') {

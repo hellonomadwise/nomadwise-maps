@@ -150,7 +150,8 @@ def _minutes(hour, minute, half):
 
 def pack_day(text):
     """One day's opening hours as the location page reads them:
-    'a' open all day, 'c' closed, 't' temporarily closed, or the times
+    'a' open all day, 'c' closed, 't' temporarily closed, 'n' not open
+    yet ("Opening soon", migration 475), or the times
     in minutes after midnight ('420-1320', two ranges joined by a
     comma; a closing time after midnight runs past 1440). '' when the
     text cannot be read, so the page shows nothing rather than a guess."""
@@ -160,6 +161,8 @@ def pack_day(text):
         return ''
     if 'temporarily' in low:
         return 't'
+    if low == 'opening soon':
+        return 'n'
     if '24 hours' in low or '24 hrs' in low or low == '24/7':
         return 'a'
     if low == 'closed':

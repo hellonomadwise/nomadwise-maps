@@ -2863,6 +2863,7 @@
       var ll = top.querySelector('a.location-link');
       if (ll && MAPS.test(ll.getAttribute('href') || '')) dir = ll.getAttribute('href');
     }
+    if (OPENING) dir = ''; // nobody is sent to a door that is still shut
     // Hours from the page's own week, as in foldHours.
     var hours = '';
     try {
@@ -2921,6 +2922,7 @@
     if (cofPart) l1.push(cofPart);
     if (addr) l1.push({ k: 'addr', g: 'a', h: esc(addr) });
     if (dir) l1.push({ k: 'dir', g: 'a', h: '<a href="' + esc(dir) + '" target="_blank" rel="noopener" data-nwv2="dir">Get directions</a>' });
+    if (OPENING) hours = '';
     if (hours) l2.push({ k: 'hours', g: 'h', h: esc(hours) });
     if (hours && allDay) l2.push({ k: 'members', g: 'h', h: 'members 24/7' });
     if (hours) l2.push({ k: 'all', g: 'h', h: '<a href="#nwp-week" data-nwv2="hours">See all hours</a>' });
@@ -3094,7 +3096,7 @@
     return '';
   }
 
-  var CAFE = false, COLIVE = false;
+  var CAFE = false, COLIVE = false, OPENING = null;
   var V2 = { map: null, sel: null, need: null, people: 1, go: null, near: null, stay: null, place: null, fit: null, addr: '', dir: '' };
   // The team size from their last request in this visit.
   (function () { var m = memGet(); if (m && +m.pn > 0) V2.people = Math.max(1, Math.min(50, Math.round(+m.pn))); })();
@@ -4602,6 +4604,53 @@
     });
   }
 
+  // A space that is not open yet (Jonathan, 30 Dec 2026; migration 475):
+  // a notice under its name like "Temporarily closed", and in place of the
+  // request box its website and the other spaces in the area. No request,
+  // WiFi test, hours or directions until it opens. ...?opening=1 shows it
+  // on any page.
+  function v2Opening(space) {
+    var top = document.querySelector('.div-block-136'), host = document.querySelector('.left-column .div-block-80');
+    if (!top || !host || document.querySelector('.nwv2-pick')) return;
+    document.body.classList.add('nwv2-haspick', 'nwv2-opening');
+    var who = OPENING.space || space || 'This space', day = longDay(OPENING.on);
+    var css = document.createElement('style');
+    css.textContent = '.nwv2-soon{display:flex;align-items:flex-start;gap:10px;width:fit-content;max-width:100%;margin:10px 0 12px;padding:12px 14px;box-sizing:border-box;border:1px solid #F3D28B;border-radius:8px;background:#FFF6E5;color:#4A3200;font:400 15px/1.45 Roboto,sans-serif}' +
+      '.nwv2-soon svg{flex:none;margin-top:1px}.nwv2-soon b{display:block;font-weight:700;color:#3A2700}' +
+      '.nwv2-openbox a{display:flex;align-items:center;justify-content:center;margin:0;text-align:center;text-decoration:none}' +
+      '.nwv2-opening .nwv2-work,.nwv2-opening .nwp-closed,.nwv2-opening .nwv2-hrs,.nwv2-opening .left-column .div-block-77{display:none !important}';
+    document.head.appendChild(css);
+    var el = document.createElement('div');
+    el.className = 'nwv2-soon';
+    el.setAttribute('role', 'status');
+    el.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B26B00" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Opening soon</b>' +
+      esc(who) + (day ? ' opens on ' + day + '.' : ' is not open yet.') + '</div>';
+    var fx = top.querySelector('.nwv2-facts'), h1box = top.querySelector('.div-block-138');
+    top.insertBefore(el, fx || (h1box ? h1box.nextSibling : null));
+    var site = document.querySelector('.modal-link-circles-container-5th a[href], .modal-link-circles-container a[href]');
+    var sh = site ? String(site.getAttribute('href') || '') : '';
+    if (!/^https?:\/\//i.test(sh) || MAPS.test(sh)) sh = '';
+    var box = document.createElement('section');
+    box.className = 'nwv2-pick nwv2-cafebox nwv2-openbox';
+    box.id = 'nwv2-pick';
+    box.setAttribute('aria-label', 'Opening soon');
+    box.innerHTML = '<h2>' + (CAFE ? 'Not open yet' : 'Not taking requests yet') + '</h2><p class="nwv2-none">' + esc(who) + (day ? ' opens on ' + day : ' opens soon') + '.' + (sh ? ' See its website for news.' : '') + '</p>' +
+      (sh ? '<a class="nwv2-go" href="' + esc(sh) + '" target="_blank" rel="' + esc(site.getAttribute('rel') || 'noopener') + '">Visit website</a>' : '');
+    host.insertBefore(box, host.firstChild);
+    boxWatch(box, 'opening');
+    if (sh) box.querySelector('.nwv2-go').addEventListener('click', function () { track('website_tap', { slug: SLUG, from: 'openbox' }); });
+    nearbyPlus().then(function (d) {
+      var a = d && d.area, n = a ? Number(a.more) : 0;
+      if (!a || !a.slug || !a.name || !(n > 0)) return;
+      var m = document.createElement('a');
+      m.className = 'nwv2-btn2';
+      m.href = '/locations/' + encodeURIComponent(a.slug) + '?type=' + (CAFE ? 'cafe' : 'coworking');
+      m.textContent = 'See ' + n + ' more ' + (CAFE ? 'cafe' : 'space') + (n === 1 ? '' : 's') + ' in ' + a.name;
+      m.addEventListener('click', function () { track('compare_link_click', { slug: SLUG, to: a.slug, more: n, from: 'openbox' }); });
+      box.appendChild(m);
+    });
+  }
+
   // The cafe box (design B, Jonathan, 26 Nov 2026): where a coworking
   // space has its request box, a cafe has "Visit <name>" with what it
   // is, its rating and hours, a red "Get directions" and "Visit
@@ -4681,15 +4730,15 @@
       } catch (e) {}
       v2Facts(raw);
       v2Photos(name);
-      v2Picker();
+      if (OPENING) v2Opening(name); else v2Picker();
       var plainCafe = CAFE && !document.querySelector('.nwv2-pick');
       if (plainCafe) {
         document.body.classList.add('nwv2-cafe');
         v2Cafe(name);
       } else if (!document.querySelector('.nwv2-pick')) v2Ask(name);
       v2Amen();
-      v2Wifi(name);
-      if (!plainCafe) v2Steps(name);
+      if (!OPENING) v2Wifi(name);
+      if (!plainCafe && !OPENING) v2Steps(name);
       v2Nearby();
       v2Compare();
       v2Stay(name);
@@ -4774,6 +4823,8 @@
     (ASK || askPrices()).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (raw) {
         if (raw && raw.coliving) { coliving(raw); return; }
+        if (raw && !raw.opening && /[?&]opening=1(&|$)/.test(location.search)) raw.opening = {};
+        if (PREVIEW && raw && raw.opening && /^\/coworking\//i.test(location.pathname)) { OPENING = raw.opening; raw.show = false; }
         if (raw && raw.closed) showClosed(raw.closed);
         if (raw && raw.space) SPACE = String(raw.space);
         if (raw && raw.show) {

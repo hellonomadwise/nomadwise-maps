@@ -5778,8 +5778,111 @@ class _OwnerScreenState extends State<OwnerScreen> {
     }
   }
 
+  // Not open yet (migration 475): one of us marks the page "Opening
+  // soon"; the owner gives the opening day, or says it is open.
+  Future<void> _setOpening({required bool on, DateTime? day}) async {
+    final v = _venue;
+    if (v == null) return;
+    if (_isPreview && !widget.team) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Preview: nothing is saved.')));
+      return;
+    }
+    setState(() => _closedBusy = true);
+    try {
+      await _supabase.ownerSetOpening('${v['id']}', on: on, opensOn: day);
+      if (!mounted) return;
+      String two(int n) => n.toString().padLeft(2, '0');
+      setState(() {
+        _venues[_current.clamp(0, _venues.length - 1)] = {
+          ...v,
+          'opening_soon': on,
+          'opens_on': day == null
+              ? null
+              : '${day.year}-${two(day.month)}-${two(day.day)}',
+        };
+      });
+      _cap(on ? 'owner_opening_day' : 'owner_opened', {'space': v['name']});
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(on
+              ? 'Done. Your page now says you open on ${_longDay(day!)}.'
+              : 'Done. Your page now shows you as open and takes requests.')));
+    } catch (e) {
+      if (!mounted) return;
+      final msg = '$e'.replaceFirst(RegExp(r'^.*?message: '), '');
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('That did not save: $msg')));
+    } finally {
+      if (mounted) setState(() => _closedBusy = false);
+    }
+  }
+
+  Future<void> _pickOpeningDay() async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final first = today.add(const Duration(days: 1));
+    final last = today.add(const Duration(days: 730));
+    var initial = DateTime.tryParse('${_venue?['opens_on'] ?? ''}') ??
+        today.add(const Duration(days: 14));
+    if (initial.isBefore(first)) initial = first;
+    if (initial.isAfter(last)) initial = last;
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: first,
+      lastDate: last,
+      helpText: 'WHEN DO YOU OPEN?',
+      confirmText: 'Save',
+    );
+    if (picked == null || !mounted) return;
+    await _setOpening(on: true, day: picked);
+  }
+
+  Widget _openingPart() {
+    final day = DateTime.tryParse('${_venue?['opens_on'] ?? ''}');
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      decoration: BoxDecoration(
+          color: const Color(0xFFFFF6E5),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: const Color(0xFFF3D28B))),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Row(children: [
+          Icon(Icons.schedule, size: 18, color: Color(0xFFB26B00)),
+          SizedBox(width: 8),
+          Text('Opening soon',
+              style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                  color: Color(0xFF3A2700))),
+        ]),
+        const SizedBox(height: 6),
+        Text(
+            day == null
+                ? 'Your page says you are not open yet, so it takes no '
+                    'requests. Tell us your opening day and the page changes '
+                    'by itself on that day.'
+                : 'Your page says you open on ${_longDay(day)}. It starts '
+                    'taking requests by itself on that day.',
+            style: const TextStyle(
+                fontSize: 13.5, height: 1.45, color: Color(0xFF4A3200))),
+        const SizedBox(height: 10),
+        Wrap(spacing: 8, runSpacing: 6, children: [
+          OutlinedButton(
+              onPressed: _closedBusy ? null : _pickOpeningDay,
+              child: Text(day == null ? 'Set the opening day' : 'Change the day')),
+          TextButton(
+              onPressed: _closedBusy ? null : () => _setOpening(on: false),
+              style: TextButton.styleFrom(foregroundColor: Brand.red),
+              child: const Text('We are open now')),
+        ]),
+      ]),
+    );
+  }
+
   Widget _closedPart() {
     if (_venue == null) return const SizedBox.shrink();
+    if (_venue?['opening_soon'] == true) return _openingPart();
     final until = _reopensOn;
     if (until == null) {
       return Align(

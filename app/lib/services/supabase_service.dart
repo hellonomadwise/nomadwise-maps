@@ -310,6 +310,20 @@ class SupabaseService {
     });
   }
 
+  /// A space that is not open yet (migration 475): its page says
+  /// "Opening soon" and takes no requests, until [opensOn] when given.
+  Future<void> ownerSetOpening(String venueId,
+      {required bool on, DateTime? opensOn}) async {
+    String two(int n) => n.toString().padLeft(2, '0');
+    await _db.rpc('owner_set_opening', params: {
+      'p_venue': venueId,
+      'p_on': on,
+      'p_day': opensOn == null
+          ? null
+          : '${opensOn.year}-${two(opensOn.month)}-${two(opensOn.day)}',
+    });
+  }
+
   /// Owner: which emails they get (migration 251), e.g.
   /// {monthly: true, chat_replies: true}.
   Future<Map<String, bool>> ownerEmailPrefs() async {
