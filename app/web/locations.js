@@ -735,7 +735,7 @@
   // ------------------------------------------------------------------ cards
   function priceLine(c) {
     var r = DATA && DATA[c.slug];
-    if (r && r.h === 'n') return ''; // not open yet: nothing to ask or pay for
+    if (r && (r.h === 'n' || r.h === 't')) return ''; // not open yet, or closed for now: nothing to ask or pay for
     if (c.cafe) {
       var pass = (r ? r.q === 0 : !c.feat['pass required']) ? 'No pass needed'
         : (r ? r.q === 1 : c.feat['pass required']) ? 'Pass required' : '';

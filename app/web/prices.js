@@ -4608,12 +4608,13 @@
   // a notice under its name like "Temporarily closed", and in place of the
   // request box its website and the other spaces in the area. No request,
   // WiFi test, hours or directions until it opens. ...?opening=1 shows it
-  // on any page.
+  // on any page. The same for a place Google has as temporarily closed
+  // (migration 476), until Google shows it open; ...?shut=1.
   function v2Opening(space) {
     var top = document.querySelector('.div-block-136'), host = document.querySelector('.left-column .div-block-80');
     if (!top || !host || document.querySelector('.nwv2-pick')) return;
     document.body.classList.add('nwv2-haspick', 'nwv2-opening');
-    var who = OPENING.space || space || 'This space', day = longDay(OPENING.on);
+    var who = OPENING.space || space || 'This space', day = longDay(OPENING.on), shut = !!OPENING.shut;
     var css = document.createElement('style');
     css.textContent = '.nwv2-soon{display:flex;align-items:flex-start;gap:10px;width:fit-content;max-width:100%;margin:10px 0 12px;padding:12px 14px;box-sizing:border-box;border:1px solid #F3D28B;border-radius:8px;background:#FFF6E5;color:#4A3200;font:400 15px/1.45 Roboto,sans-serif}' +
       '.nwv2-soon svg{flex:none;margin-top:1px}.nwv2-soon b{display:block;font-weight:700;color:#3A2700}' +
@@ -4623,8 +4624,8 @@
     var el = document.createElement('div');
     el.className = 'nwv2-soon';
     el.setAttribute('role', 'status');
-    el.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B26B00" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Opening soon</b>' +
-      esc(who) + (day ? ' opens on ' + day + '.' : ' is not open yet.') + '</div>';
+    el.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B26B00" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>' + (shut ? 'Temporarily closed' : 'Opening soon') + '</b>' +
+      (shut ? 'Google shows ' + esc(who) + ' as closed for now.' : esc(who) + (day ? ' opens on ' + day + '.' : ' is not open yet.')) + '</div>';
     var fx = top.querySelector('.nwv2-facts'), h1box = top.querySelector('.div-block-138');
     top.insertBefore(el, fx || (h1box ? h1box.nextSibling : null));
     var site = document.querySelector('.modal-link-circles-container-5th a[href], .modal-link-circles-container a[href]');
@@ -4633,11 +4634,12 @@
     var box = document.createElement('section');
     box.className = 'nwv2-pick nwv2-cafebox nwv2-openbox';
     box.id = 'nwv2-pick';
-    box.setAttribute('aria-label', 'Opening soon');
-    box.innerHTML = '<h2>' + (CAFE ? 'Not open yet' : 'Not taking requests yet') + '</h2><p class="nwv2-none">' + esc(who) + (day ? ' opens on ' + day : ' opens soon') + '.' + (sh ? ' See its website for news.' : '') + '</p>' +
+    box.setAttribute('aria-label', shut ? 'Temporarily closed' : 'Opening soon');
+    box.innerHTML = '<h2>' + (shut ? (CAFE ? 'Closed for now' : 'Not taking requests for now') : CAFE ? 'Not open yet' : 'Not taking requests yet') + '</h2><p class="nwv2-none">' +
+      (shut ? 'Check that ' + esc(who) + ' is open again before you go.' : esc(who) + (day ? ' opens on ' + day : ' opens soon') + '.' + (sh ? ' See its website for news.' : '')) + '</p>' +
       (sh ? '<a class="nwv2-go" href="' + esc(sh) + '" target="_blank" rel="' + esc(site.getAttribute('rel') || 'noopener') + '">Visit website</a>' : '');
     host.insertBefore(box, host.firstChild);
-    boxWatch(box, 'opening');
+    boxWatch(box, shut ? 'shut' : 'opening');
     if (sh) box.querySelector('.nwv2-go').addEventListener('click', function () { track('website_tap', { slug: SLUG, from: 'openbox' }); });
     nearbyPlus().then(function (d) {
       var a = d && d.area, n = a ? Number(a.more) : 0;
@@ -4824,6 +4826,7 @@
       .then(function (raw) {
         if (raw && raw.coliving) { coliving(raw); return; }
         if (raw && !raw.opening && /[?&]opening=1(&|$)/.test(location.search)) raw.opening = {};
+        if (raw && !raw.opening && !raw.closed && (raw.shut || /[?&]shut=1(&|$)/.test(location.search))) raw.opening = { space: raw.space, shut: true };
         if (PREVIEW && raw && raw.opening && /^\/coworking\//i.test(location.pathname)) { OPENING = raw.opening; raw.show = false; }
         if (raw && raw.closed) showClosed(raw.closed);
         if (raw && raw.space) SPACE = String(raw.space);
