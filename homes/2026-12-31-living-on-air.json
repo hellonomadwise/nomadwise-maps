@@ -1,0 +1,125 @@
+[
+ {
+  "cand": "Living On Air",
+  "name": "Living On Air",
+  "city": "Sumbawa",
+  "area": "Kertasari",
+  "slug": "indonesia-sumbawa-living-on-air",
+  "website": "https://colivingonair.com/",
+  "google": {
+   "id": "ChIJo3Rsgb5dzC0Rj1xE__iGA1k",
+   "lat": -8.7060584,
+   "lng": 116.7806275,
+   "status": "OPERATIONAL"
+  },
+  "address": "Labuan Kertasari, Taliwang, West Sumbawa Regency, West Nusa Tenggara 84452",
+  "source": "colivingonair.com",
+  "rooms_url": "https://colivingonair.com/booking",
+  "min_stay": null,
+  "stay_note": "You can stay from one night to a month or more. Longer stays cost less.",
+  "bedrooms": null,
+  "about": "A small coliving and coworking space in a palm grove on the beach at Kertasari, a quiet surf village in West Sumbawa. You stay in a wooden bungalow with a balcony and a desk, and work in an open-air coworking space that looks over the sea. There is a pool, a cafe and bar in a beach hut, and regular pizza nights and bonfires. Its website does not mention a shared kitchen, and only Bungalow Cofán has a kitchenette, so ask about meals before a long stay.",
+  "included": [
+   "Coworking space",
+   "Fibre Wi-Fi"
+  ],
+  "shared": [
+   "Open-air coworking space",
+   "Pool",
+   "Oceanside terraces",
+   "Cafe and bar",
+   "Palm garden"
+  ],
+  "price_note": "This is the lowest price per night for a whole bungalow. In high season it goes up to Rp 1,560,000. You pay 15% less from 7 nights, 20% less from 14 nights and 25% less from 28 nights.",
+  "photos": [
+   "https://colivingonair.com/images/living/14.webp",
+   "https://colivingonair.com/images/living/1.webp",
+   "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/saraswati/6.webp",
+   "https://colivingonair.com/images/living/carousel/1.webp",
+   "https://colivingonair.com/images/living/4.webp",
+   "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/nusantara/7.webp",
+   "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/bochica/4.webp",
+   "https://colivingonair.com/images/living/carousel/5.webp",
+   "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/saraswati/2.webp",
+   "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/bochica/1.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "cofan",
+    "name": "Bungalow Cofán with a desk and kitchenette",
+    "photos": [
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/cofan/2.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/cofan/3.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/cofan/1.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/cofan/4.webp"
+    ],
+    "price": 960000,
+    "per": "night",
+    "cur": "IDR",
+    "sleeps": 4,
+    "for": 2
+   },
+   {
+    "ref": "nusantara",
+    "name": "Bungalow Nusantara with a desk",
+    "photos": [
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/nusantara/7.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/nusantara/6.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/nusantara/5.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/nusantara/1.webp"
+    ],
+    "price": 960000,
+    "per": "night",
+    "cur": "IDR",
+    "sleeps": 3,
+    "for": 2
+   },
+   {
+    "ref": "bochica",
+    "name": "Bungalow Bochica with a desk",
+    "photos": [
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/bochica/4.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/bochica/5.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/bochica/1.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/bochica/2.webp"
+    ],
+    "price": 960000,
+    "per": "night",
+    "cur": "IDR",
+    "sleeps": 2,
+    "bath": "Private bathroom"
+   },
+   {
+    "ref": "saraswati",
+    "name": "Bungalow Saraswati with a desk",
+    "photos": [
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/saraswati/2.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/saraswati/6.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/saraswati/5.webp",
+     "https://hhxfkziqnzpgcslwoxrw.supabase.co/storage/v1/object/public/open/bungalows/saraswati/1.webp"
+    ],
+    "price": 960000,
+    "per": "night",
+    "cur": "IDR",
+    "sleeps": 2,
+    "bath": "Private bathroom"
+   }
+  ],
+  "yes": {
+   "own_room": "Private bungalows",
+   "monthly": "From one night to a month or more, with 25% off from 28 nights",
+   "open": "Taking bookings",
+   "reviews": "Google 4.9 from 93",
+   "bills": "Workspace and internet are in the nightly price",
+   "shared": "Coworking space, pool, terraces, cafe and bar. No shared kitchen is mentioned.",
+   "work": "A desk in every bungalow and an open-air coworking space",
+   "prices": "From Rp 960,000 a night, published",
+   "coliving": "Calls itself a coliving and coworking space",
+   "coworking": "Coworking space over the sea",
+   "community": "Pizza nights, bonfires and workshops",
+   "reviews_top": "4.9 from 93"
+  },
+  "note": "Read on its own website, 31 Dec 2026. Google 4.9 from 93. Live under the kitchen rule Jonathan opened on 30 Dec 2026: its website mentions no shared kitchen and the page says so.",
+  "by": "drive-31dec"
+ }
+]
