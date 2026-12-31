@@ -5,6 +5,8 @@
 // "18 January 2027>15 February 2027". Without it no date is chosen.
 const D = (process.env.WIDTHS || '').split('>').map(x => x.trim()).filter(Boolean);
 import { chromium } from 'playwright';
+// Of each picture only the full size address is kept.
+const short = d => { try { return JSON.stringify(JSON.parse(d), (k, v) => v && typeof v === 'object' && v.original && v.tiny ? v.original : v === null || v === '' || v === false ? undefined : v); } catch { return d; } };
 const b = await chromium.launch();
 for (const u of process.env.ONLY.split(',')) {
   const p = await b.newPage({ viewport: { width: 1300, height: 1400 } }), got = [];
@@ -19,13 +21,14 @@ for (const u of process.env.ONLY.split(',')) {
       await p.waitForTimeout(1500);
       for (const d of D) {
         for (let i = 0; i < 14; i++) {
+          if (!i) console.log('RES STEP open days', (await p.evaluate(() => [...document.querySelectorAll('[aria-label*="s available"]')].map(e => e.ariaLabel.replace(/^Choose \w+, | as your.*/g, '')))).slice(0, 8).join(', '));
           const x = p.locator(`[aria-label*=", ${d}"]:visible`).first();
           if (await x.count()) { console.log('RES STEP', d, await x.getAttribute('aria-label')); await x.click({ timeout: 5000 }).catch(e => console.log('RES STEP no click', String(e).slice(0, 200))); break; }
           await p.locator('[aria-label*="Move forward"], [aria-label*="ext month"], [class*=rightButton], [class*=NavigationButton_button]').last().click({ timeout: 4000 }).catch(() => {});
           await p.waitForTimeout(900);
           if (i === 13) console.log('RES STEP not found', d, (await p.evaluate(() => [...document.querySelectorAll('button,[aria-label]')].map(e => e.className + '~' + (e.ariaLabel || e.innerText)).join(' ; '))).slice(0, 3000));
         }
-        await p.waitForTimeout(1500);
+        await p.waitForTimeout(3500);
       }
       await p.waitForTimeout(8000);
     }
@@ -34,7 +37,7 @@ for (const u of process.env.ONLY.split(',')) {
     for (const [m, x, s, d] of got) {
       console.log('RES J', m, x.slice(0, 300), s, d.length);
       if (!/room|image|photo|accommodation/i.test(d)) continue;
-      for (let i = 0; i < Math.min(d.length, 90000); i += 3000) console.log('RES D ' + d.slice(i, i + 3000));
+      const c = short(d); for (let i = 0; i < Math.min(c.length, 120000); i += 3000) console.log('RES D ' + c.slice(i, i + 3000));
     }
   } catch (e) { console.log('RES STOP', u, String(e).slice(0, 150)); }
   await p.close();
