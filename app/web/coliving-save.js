@@ -60,6 +60,7 @@
     ['Room size', function (h) { return h.m1 ? Number(h.m1) + (h.m2 > h.m1 ? ' to ' + Number(h.m2) : '') + ' m\u00b2' : ASK; }],
     ['Next room free', function (h) { return h.f ? day(h.f) : ASK; }],
     ['Minimum stay', function (h) { return h.md ? h.md + (h.md === 1 ? ' day' : ' days') : ASK; }],
+    ['Kitchen', function (h) { return h.ki === 'shared' ? 'Shared' : h.ki === 'own' ? 'Your own' : h.ki === 'none' ? '<i>Not mentioned</i>' : ASK; }],
     ['Bedrooms', function (h) { return h.b || ASK; }],
     ['Bathrooms', function (h) { return h.ba || ASK; }],
     ['Google rating', function (h) { return h.r ? Number(h.r).toFixed(1) + (h.v ? ' (' + Number(h.v).toLocaleString('en-GB') + (h.v === 1 ? ' review)' : ' reviews)') : '') : '<i>No rating yet</i>'; }]];

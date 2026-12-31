@@ -48,6 +48,7 @@
   var LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
   var TUB = 'M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM6 12V5a2 2 0 0 1 2-2h3v2.25M4 21l1-1.5M20 21l-1-1.5';
   var SUN = 'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7.7M18.4 5.6l-.7.7M17.7 17.7l.7.7M6.3 17.7l-.7.7';
+  var FORK = 'M5 3v6a2.500 2.500 0 0 0 5 0V3M7.500 11.500V21M18 3c-2.200 1.200-3.500 4-3.500 7.500H18M18 3v18', DASH = 'M6 12h12';
   var HOUSE = 'M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7', PAGE = 24, BUNK = 'M4 4v16M20 4v16M4 9h16M4 17h16M7 9V6.5h5V9M7 17v-2.5h5V17';
   var ALL = [], L_ = [], PL = {}, HERE = null, root, maps = {}, opened = false, AM = 9, shownN = PAGE, busyT = 0;
   // The part of the map the visitor has moved to. Set only by the visitor's own
@@ -79,6 +80,8 @@
   var CH = [
     // A week to see how it is, before a month (Leonie, 28 Dec 2026).
     { k: 'week', n: 'Try It for a Week', i: I.clock, home: function (h) { return h.wk || (h.md && h.md <= 7); } },
+    // Shared, or your own in each apartment (Jonathan, 31 Dec 2026). Shows only where it narrows the list.
+    { k: 'kitchen', n: 'Kitchen', i: FORK, home: function (h) { return h.ki === 1; } },
     { k: 'bath', n: 'Private Bathroom', i: TUB, room: function (r) { return r.b === 1; }, on: function () { var a = 0, b = 0; L_.forEach(function (h) { h.r.forEach(function (r) { a++; if (r.b != null) b++; }); }); return a && b / a >= 0.6; } },
     { k: 'out', n: 'Balcony or Terrace', i: SUN, home: function (h) { return h.x; } },
     { k: 'big', n: 'Over 15 m\u00b2', i: I.grow, room: function (r) { return +r.m > 15; } },
@@ -156,7 +159,7 @@
   function href(h) { return '/coliving/' + h.s; }
   function kind(h) { var p = place(h).n; return 'Coliving \u00b7 ' + esc(BIG() || OUT.indexOf(h) >= 0 ? (h.l && h.l !== p ? h.l + ', ' + p : p) : h.l || p); }
   function tags(h) {
-    var t = CH.filter(function (c) { return c.k !== 'big' && c.k !== 'small' && c.k !== 'dorm' && (c.home ? c.home(h) : h.r.some(c.room)); });
+    var t = CH.filter(function (c) { return c.k !== 'big' && c.k !== 'small' && c.k !== 'dorm' && (c.k !== 'kitchen' || S.chips.kitchen) && (c.home ? c.home(h) : h.r.some(c.room)); });
     t.sort(function (a, b) { return (S.chips[b.k] ? 1 : 0) - (S.chips[a.k] ? 1 : 0); });
     return t.slice(0, 2).map(function (c) { return '<span class="nwl-tag">' + ico(c.i) + c.n + '</span>'; }).join('');
   }
@@ -165,7 +168,7 @@
     var n = rooms(h).length;
     return '<a class="nwl-card' + (h.pm ? ' nwcd-pm' : '') + '" href="' + esc(href(h)) + '" data-h="' + esc(h.s) + '" data-n="' + i + '"' + (h.np > 1 ? ' data-np="' + h.np + '"' : '') + '><div class="nwl-ph">' + pic(h) + (h.pm ? '<span class="nwcd-pmt">Premium</span>' : '') + '</div><div class="nwl-type">' + kind(h) + '</div><h3 class="nwl-name">' + esc(h.n) + '</h3>' +
       (filtering() ? '<div class="nwcd-fit">' + n + (n === 1 ? ' room fits' : ' rooms fit') + '</div>' : '') + lines(h) +
-      (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + (h.pm && h.of ? '<div class="nwcd-of">' + esc(h.of) + '</div>' : '') + '<div class="nwl-tags">' + tags(h) + '</div></a>';
+      (h.md ? '<div class="nwl-hf">' + ico(I.clock) + 'Minimum stay ' + h.md + (h.md === 1 ? ' day' : ' days') + '</div>' : '') + (h.ki === 0 ? '<div class="nwl-hf nwcd-no">' + ico(DASH) + 'No shared kitchen mentioned</div>' : '') + '<div class="nwl-hp">' + price(h) + '</div>' + beds(h) + (h.pm && h.of ? '<div class="nwcd-of">' + esc(h.of) + '</div>' : '') + '<div class="nwl-tags">' + tags(h) + '</div></a>';
   }
   // "Saved homes" comes first in the row once something is saved (coliving-save.js).
   function chipRow() { $('chips').innerHTML = (window.nwSave ? window.nwSave.chip() : '') + chips(); }
@@ -743,6 +746,7 @@
     ".nwcd-hero .nwcd-h1{margin:0;padding:0;font:900 32px/1.2 Roboto,system-ui,sans-serif;color:#101010;text-align:left;max-width:none}",
     ".nwcd-hero .nwcd-sub{margin:4px 0 0;padding:0;font:300 16px/1.45 Roboto,system-ui,sans-serif;color:#5D5D5D;text-align:left;max-width:none}",
     ".nwcd-fit{margin:-2px 12px 8px;font:500 13px/1.3 Roboto,system-ui,sans-serif;color:#D92F3A}",
+    ".nwcd .nwcd-no,.nwcd .nwcd-no .nwl-i{color:#5B636E}",
     ".nwcd .nwl-card .nwl-hf{margin:0 12px 6px}.nwcd .nwl-card .nwl-hp{margin:4px 12px 0}.nwcd .nwl-card .nwl-tags:empty{margin:0 0 14px}.nwcd .nwl-card .nwl-type{margin-top:12px}.nwcd .nwl-card .nwcd-last{margin-bottom:14px}",
     ".nwcd-bed{margin:2px 12px 0;font-size:14px;line-height:1.4;color:#5B6470}.nwl-hpop .nwcd-bed{margin:2px 0 0}.nwcd-bed b{font-weight:500;color:#2C2C2C}.nwcd-bed+.nwl-tags{margin-top:10px}.nwcd-mt{font-size:12px;color:#5E6670}.nwcd-mw{font-size:12px;line-height:1.35;color:#444B53}",
     ".nwcd-sec{margin:48px 0 0;border-top:1px solid #E3E5E8;padding-top:32px}.nwcd-sec h2{margin:0 0 4px;font:700 22px/1.3 Roboto,system-ui,sans-serif;color:#2C2C2C}.nwcd-s{margin:0 0 18px;font-size:15px;line-height:1.5;color:#5B6470}",

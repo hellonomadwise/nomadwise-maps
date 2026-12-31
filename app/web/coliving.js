@@ -53,6 +53,7 @@ window.__nwColiving = function (raw, A) {
     '.nwc svg{flex:0 0 16px;width:16px;height:16px;color:#FF444F}.nwc ul,.nwc-key ul{list-style:none;margin:0;padding:0}.nwc li,.nwc-key li{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;line-height:1.45}' +
     '.nwc-key svg{flex:0 0 16px;width:16px;height:16px;color:#FF444F}.nwc-key .nwv2-pr b{font-size:26px}.nwc-key li{margin:0 0 8px}' +
     '.nwc-tags{display:flex;flex-wrap:wrap;gap:8px}.nwc-tags span{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#FFF1F2;font-size:14px;font-weight:500}' +
+    '.nwc-tags span.nwc-no{background:#F1F2F4;color:#5B636E}.nwc-tags .nwc-no svg{color:#8A9099}' +
     '.nwc ul.nwc-in{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;border:1px solid #E3E5E8;border-radius:8px;padding:16px 18px 10px}' +
     '.nwc-t{border:1px solid #E3E5E8;border-radius:8px;overflow:hidden}.nwc-r{display:grid;grid-template-columns:minmax(0,1fr) 116px 100px;border-top:1px solid #EEF0F2}.nwc-r:first-child{border-top:0}' +
     '.nwc-r>div{padding:14px 16px}.nwc-r>div+div{border-left:1px solid #EEF0F2}.nwc-hd>div{padding:10px 16px;background:#F7F8FA;font-size:12.5px;font-weight:700;color:#5B636E}' +
@@ -159,7 +160,9 @@ window.__nwColiving = function (raw, A) {
     return head(r, i) + '<div class="nwc-r' + (i > 4 && !r.dorm ? ' nwc-x' : '') + '"><div class="nwc-in1">' + (shots(r).length ? '<button type="button" class="nwc-ph" data-i="' + i + '" aria-label="See photos of ' + esc(r.name) + '"><img src="' + esc(pic(shots(r)[0], 688, 516)) + '" alt="' + esc(r.name) + ' at ' + esc(name) + '" loading="lazy" decoding="async"><i>' + shots(r).length + (shots(r).length === 1 ? ' photo' : ' photos') + '</i></button>' : '') + '<div class="nwc-tx"><h3>' + esc(r.name) + '</h3><ul>' + facts(r) + li('size', r.size ? Number(r.size) + ' m\u00b2' : '') + li('bath', r.bathroom) + li('cal', free(r)) +
       '</ul></div></div><div class="nwc-pr"><b>' + esc(cash(r)) + '</b> <small>' + pm(r).trim() + (who(r) ? '<span class="nwc-who">' + who(r) + '</span>' : '') + '</small></div><div class="nwc-bt"><button type="button" class="nwc-b" data-i="' + i + '" aria-label="Ask about ' + esc(r.name) + '">Ask</button></div></div>';
   }).join('');
-  sec.innerHTML = (c.shared.length ? '<section class="nwc"><h2>Shared spaces</h2><div class="nwc-tags">' + c.shared.map(function (t) { return '<span>' + IC.ok + esc(t) + '</span>'; }).join('') + '</div></section>' : '') +
+  sec.innerHTML = (c.shared.length ? '<section class="nwc"><h2>Shared spaces</h2><div class="nwc-tags">' + c.shared.map(function (t) { return '<span>' + IC.ok + esc(t) + '</span>'; }).join('') +
+    // What a guest would expect and not find (Jonathan, 31 Dec 2026, option B).
+    (c.kitchen === 'none' || c.kitchen === 'own' ? '<span class="nwc-no">' + I('<path d="M6 12h12"/>') + (c.kitchen === 'own' ? 'No shared kitchen, you have your own' : 'No shared kitchen mentioned') + '</span>' : '') + '</div></section>' : '') +
     (OF && !PM ? '<section class="nwc"><h2>' + esc(OF.title) + '</h2>' + (OF.text ? '<p>' + esc(OF.text) + '</p>' : '') + '</section>' : '') +
     (c.about ? '<section class="nwc"><h2>About ' + esc(name) + '</h2><p>' + esc(c.about) + '</p>' + (c.stay_note ? '<p>' + esc(c.stay_note) + '</p>' : '') + '</section>' : '') +
     (c.included.length ? '<section class="nwc"><h2>Included in the rent</h2><ul class="nwc-in">' + c.included.map(function (t) { return li('ok', t); }).join('') + '</ul></section>' : '') +
