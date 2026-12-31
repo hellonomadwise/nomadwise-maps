@@ -23,7 +23,16 @@ for (const u of process.env.ONLY.split(',')) {
         for (let i = 0; i < 14; i++) {
           if (!i) console.log('RES STEP open days', (await p.evaluate(() => [...document.querySelectorAll('[aria-label*="s available"]')].map(e => e.ariaLabel.replace(/^Choose \w+, | as your.*/g, '')))).slice(0, 8).join(', '));
           const x = p.locator(`[aria-label*=", ${d}"]:visible`).first();
-          if (await x.count()) { console.log('RES STEP', d, await x.getAttribute('aria-label')); await x.click({ timeout: 5000 }).catch(e => console.log('RES STEP no click', String(e).slice(0, 200))); break; }
+          if (await x.count()) {
+            // The calendar redraws while it loads, and can swallow the click.
+            await p.waitForTimeout(3000); console.log('RES STEP', d, await x.getAttribute('aria-label'));
+            for (let n = 0; n < 4; n++) {
+              await x.click({ timeout: 5000 }).catch(e => console.log('RES STEP no click', String(e).slice(0, 80)));
+              await p.waitForTimeout(3000);
+              if (d === D[0] ? await p.locator('[aria-label*="check-out date"]').count() : got.some(g => /transfer_options|\/accommodations/.test(g[1]))) break;
+            }
+            break;
+          }
           await p.locator('[aria-label*="Move forward"], [aria-label*="ext month"], [class*=rightButton], [class*=NavigationButton_button]').last().click({ timeout: 4000 }).catch(() => {});
           await p.waitForTimeout(900);
           if (i === 13) console.log('RES STEP not found', d, (await p.evaluate(() => [...document.querySelectorAll('button,[aria-label]')].map(e => e.className + '~' + (e.ariaLabel || e.innerText)).join(' ; '))).slice(0, 3000));
