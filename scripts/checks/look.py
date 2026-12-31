@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
 us = os.environ['URLS'].split()
 # First word CORNER: only the bottom right corner of each picture, enlarged. A
-# small four-point star there means an AI picture, which we do not use.
+# small four-point star there means an AI tool was used: fine on a real room, not on an invented one.
 CORNER = us[0] == 'CORNER'
 # First word BIG: up to six pictures, three times as large, to look at closely.
 BIG = us[0] == 'BIG'
