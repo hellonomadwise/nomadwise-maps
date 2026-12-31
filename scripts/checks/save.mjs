@@ -18,7 +18,7 @@ for (const [w,h] of [[1300,700],[375,667]]) {
   await p.locator('.nwl-chip').first().click(); await p.waitForTimeout(300); say('after a filter',JSON.stringify(await st())); await p.locator('.nwl-chip').first().click();
   const slug=JSON.parse((await st()).kept)[0];
   await p.locator('.nwl-flt .nws-open').click(); await p.waitForTimeout(3000); await shot('2side');
-  say('side',await p.evaluate(()=>{const d=document.querySelector('.nws-d'),r=d.getBoundingClientRect(),i=d.querySelector('.nws-in');return JSON.stringify({size:Math.round(r.width)+'x'+Math.round(r.height),scroll:i.scrollWidth+'/'+i.clientWidth+' '+i.scrollHeight+'/'+i.clientHeight,text:i.innerText.replace(/\s+/g,' ').slice(0,420)})}));
+  say('side',await p.evaluate(()=>{const d=document.querySelector('.nws-d'),r=d.getBoundingClientRect(),i=d.querySelector('.nws-in');return JSON.stringify({top:Math.round(r.top)+' header '+Math.round((document.elementFromPoint(r.left+30,r.top+20)||d).closest('.nws-ov')?0:1),size:Math.round(r.width)+'x'+Math.round(r.height),scroll:i.scrollWidth+'/'+i.clientWidth+' '+i.scrollHeight+'/'+i.clientHeight,text:i.innerText.replace(/\s+/g,' ').slice(0,420)})}));
   await p.locator('.nws-rm').nth(2).click(); await p.waitForTimeout(200); say('one removed',await p.evaluate(()=>document.querySelector('.nws-d h2').textContent),JSON.stringify(await st()));
   await p.keyboard.press('Escape'); say('closed',await p.evaluate(()=>!document.querySelector('.nws-ov')));
   await p.goto('https://www.nomadwise.io/coliving/'+slug,{waitUntil:'load',timeout:60000}); await p.waitForTimeout(6500);
