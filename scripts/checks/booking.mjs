@@ -1,6 +1,9 @@
 // Read only: what a home's own booking page says about each room. ONLY =
 // addresses, comma separated. It opens the page and prints the data answers the
 // page itself loads (rooms, prices, photo addresses). Nothing is sent or booked.
+// WIDTHS = dates to look at in the page's calendar, first and last day, such as
+// "January 18, 2027>February 15, 2027". Without it no date is chosen.
+const D = (process.env.WIDTHS || '').split('>').map(x => x.trim()).filter(Boolean);
 import { chromium } from 'playwright';
 const b = await chromium.launch();
 for (const u of process.env.ONLY.split(',')) {
@@ -9,6 +12,23 @@ for (const u of process.env.ONLY.split(',')) {
   try {
     const r = await p.goto(u, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(9000);
     for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, 1300); await p.waitForTimeout(600); }
+    if (D.length === 2) {
+      got.length = 0;
+      await p.getByText('Choose dates').first().click({ timeout: 8000 }).catch(() => {});
+      await p.locator('input[placeholder], [class*=DateInput], [class*=DateRange]').first().click({ timeout: 8000 }).catch(() => {});
+      await p.waitForTimeout(1500);
+      for (const d of D) {
+        for (let i = 0; i < 14; i++) {
+          const x = p.locator(`[aria-label*="${d}"]:visible`).first();
+          if (await x.count()) { console.log('RES STEP', d, await x.getAttribute('aria-label')); await x.click({ timeout: 5000 }).catch(e => console.log('RES STEP no click', String(e).slice(0, 200))); break; }
+          await p.locator('[aria-label*="Move forward"], [aria-label*="ext month"], [class*=rightButton], [class*=NavigationButton_button]').last().click({ timeout: 4000 }).catch(() => {});
+          await p.waitForTimeout(900);
+          if (i === 13) console.log('RES STEP not found', d, (await p.evaluate(() => [...document.querySelectorAll('button,[aria-label]')].map(e => e.className + '~' + (e.ariaLabel || e.innerText)).join(' ; '))).slice(0, 3000));
+        }
+        await p.waitForTimeout(1500);
+      }
+      await p.waitForTimeout(8000);
+    }
     const t = await p.evaluate(() => document.body.innerText.replace(/\s*\n\s*/g, ' | '));
     console.log('RES READ', u, r.status(), t.length); console.log('RES T ' + t.slice(0, 3000));
     for (const [m, x, s, d] of got) {
