@@ -2,7 +2,7 @@
 // addresses, comma separated. It opens the page and prints the data answers the
 // page itself loads (rooms, prices, photo addresses). Nothing is sent or booked.
 // WIDTHS = dates to look at in the page's calendar, first and last day, such as
-// "January 18, 2027>February 15, 2027". Without it no date is chosen.
+// "18 January 2027>15 February 2027". Without it no date is chosen.
 const D = (process.env.WIDTHS || '').split('>').map(x => x.trim()).filter(Boolean);
 import { chromium } from 'playwright';
 const b = await chromium.launch();
@@ -19,7 +19,7 @@ for (const u of process.env.ONLY.split(',')) {
       await p.waitForTimeout(1500);
       for (const d of D) {
         for (let i = 0; i < 14; i++) {
-          const x = p.locator(`[aria-label*="${d}"]:visible`).first();
+          const x = p.locator(`[aria-label*=", ${d}"]:visible`).first();
           if (await x.count()) { console.log('RES STEP', d, await x.getAttribute('aria-label')); await x.click({ timeout: 5000 }).catch(e => console.log('RES STEP no click', String(e).slice(0, 200))); break; }
           await p.locator('[aria-label*="Move forward"], [aria-label*="ext month"], [class*=rightButton], [class*=NavigationButton_button]').last().click({ timeout: 4000 }).catch(() => {});
           await p.waitForTimeout(900);
