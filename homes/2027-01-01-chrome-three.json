@@ -1,0 +1,302 @@
+[
+ {
+  "cand": "J Startup House",
+  "name": "J Startup House",
+  "city": "Jaipur",
+  "area": "C-Scheme",
+  "slug": "india-jaipur-j-startup-house",
+  "website": "https://www.jstartuphouse.com/",
+  "google": {
+   "id": "ChIJedhzg0i1bTkRFpfzMek3d14",
+   "lat": 26.900558500000002,
+   "lng": 75.79488429999999,
+   "status": "OPERATIONAL"
+  },
+  "address": "5 97 A, Bhawani Singh Lane, C-Scheme, Jaipur, Rajasthan 302001",
+  "source": "jstartuphouse.com",
+  "rooms_url": "https://www.jstartuphouse.com/co-living",
+  "min_stay": null,
+  "stay_note": "You can stay by the night, the week or the month. Monthly stays need 15 days' notice.",
+  "bedrooms": null,
+  "about": "A coliving, hostel and coworking space in one building in C-Scheme, in the centre of Jaipur, used by founders, freelancers and remote workers. You can take a private room with its own bathroom and desk, or a bed in a room for six or eight. Monthly stays come with a coworking desk, and the space is open day and night. The rooftop has a cafe, with film nights, live music and startup events. Its website does not mention a kitchen for guests, so plan to eat at the cafe or nearby.",
+  "included": [
+   "Coworking desk on monthly stays",
+   "High-speed Wi-Fi",
+   "Housekeeping",
+   "10% off at the cafe on monthly stays",
+   "Community events"
+  ],
+  "shared": [
+   "Coworking space",
+   "Rooftop cafe",
+   "Meeting space and phone booths",
+   "Event space"
+  ],
+  "price_note": "These are the prices for a month. By the night, a private room starts at ₹1,500 and a shared room bed at ₹400.",
+  "photos": [
+   "https://wixgwzudtifeigvjpibz.supabase.co/storage/v1/object/sign/site-media/1781276959360-b3cxeg.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82YTk1NmRjZC0wMjBkLTRjNTYtODBjYy0xN2UwNzA5ZmIxZGUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaXRlLW1lZGlhLzE3ODEyNzY5NTkzNjAtYjNjeGVnLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODEyNzY5NjAsImV4cCI6MTgxMjgxMjk2MH0.SwCavq9gkFVu32G4Sn7-WwdbHOtf2SmzYs1577yX4Hk",
+   "https://www.jstartuphouse.com/assets/rooftop-2-DXkAZX5K.webp",
+   "https://wixgwzudtifeigvjpibz.supabase.co/storage/v1/object/sign/site-media/1781277912285-8ac0ej.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82YTk1NmRjZC0wMjBkLTRjNTYtODBjYy0xN2UwNzA5ZmIxZGUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaXRlLW1lZGlhLzE3ODEyNzc5MTIyODUtOGFjMGVqLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODEyNzc5MTMsImV4cCI6MTgxMjgxMzkxM30.geUWDicZrvhfQW1snud36LcS69AKaK_nK8oLanoBsPI",
+   "https://www.jstartuphouse.com/assets/rooftop-1-DnykynBs.webp",
+   "https://www.jstartuphouse.com/assets/rooftop-4-BtPW8Vn6.webp",
+   "https://wixgwzudtifeigvjpibz.supabase.co/storage/v1/object/sign/site-media/1781281068921-i97kqm.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82YTk1NmRjZC0wMjBkLTRjNTYtODBjYy0xN2UwNzA5ZmIxZGUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaXRlLW1lZGlhLzE3ODEyODEwNjg5MjEtaTk3a3FtLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODEyODEwNzIsImV4cCI6MTgxMjgxNzA3Mn0.BuR3GnByp_l1mdRbNbkajxWG_RH5m1KQoa2oufIqlww",
+   "https://wixgwzudtifeigvjpibz.supabase.co/storage/v1/object/sign/site-media/1781278569979-3h705o.JPG?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82YTk1NmRjZC0wMjBkLTRjNTYtODBjYy0xN2UwNzA5ZmIxZGUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaXRlLW1lZGlhLzE3ODEyNzg1Njk5NzktM2g3MDVvLkpQRyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODEyNzg1NzEsImV4cCI6MTgxMjgxNDU3MX0.C5tSk5Iy3tbAjaRnBDJdE-mLQ5ljfUGBvMDHMBh8cVM",
+   "https://wixgwzudtifeigvjpibz.supabase.co/storage/v1/object/sign/site-media/1781276924183-uvsxvy.JPG?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82YTk1NmRjZC0wMjBkLTRjNTYtODBjYy0xN2UwNzA5ZmIxZGUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaXRlLW1lZGlhLzE3ODEyNzY5MjQxODMtdXZzeHZ5LkpQRyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODEyNzY5MjcsImV4cCI6MTgxMjgxMjkyN30.vp3iR--HJW5iXyAL4W1PGb-L4WRFSCHWLYuvILdiM5c"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://wixgwzudtifeigvjpibz.supabase.co/storage/v1/object/sign/site-media/1781276959360-b3cxeg.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82YTk1NmRjZC0wMjBkLTRjNTYtODBjYy0xN2UwNzA5ZmIxZGUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaXRlLW1lZGlhLzE3ODEyNzY5NTkzNjAtYjNjeGVnLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODEyNzY5NjAsImV4cCI6MTgxMjgxMjk2MH0.SwCavq9gkFVu32G4Sn7-WwdbHOtf2SmzYs1577yX4Hk",
+     "https://wixgwzudtifeigvjpibz.supabase.co/storage/v1/object/sign/site-media/1781281068921-i97kqm.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82YTk1NmRjZC0wMjBkLTRjNTYtODBjYy0xN2UwNzA5ZmIxZGUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaXRlLW1lZGlhLzE3ODEyODEwNjg5MjEtaTk3a3FtLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODEyODEwNzIsImV4cCI6MTgxMjgxNzA3Mn0.BuR3GnByp_l1mdRbNbkajxWG_RH5m1KQoa2oufIqlww"
+    ],
+    "price": 30000,
+    "per": "month",
+    "cur": "INR"
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a room for six or eight",
+    "bath": null,
+    "photos": [
+     "https://wixgwzudtifeigvjpibz.supabase.co/storage/v1/object/sign/site-media/1781276924183-uvsxvy.JPG?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82YTk1NmRjZC0wMjBkLTRjNTYtODBjYy0xN2UwNzA5ZmIxZGUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaXRlLW1lZGlhLzE3ODEyNzY5MjQxODMtdXZzeHZ5LkpQRyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODEyNzY5MjcsImV4cCI6MTgxMjgxMjkyN30.vp3iR--HJW5iXyAL4W1PGb-L4WRFSCHWLYuvILdiM5c"
+    ],
+    "price": 8000,
+    "per": "month",
+    "cur": "INR",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms with their own bathroom, and shared rooms",
+   "monthly": "By the month, with its own monthly price",
+   "open": "Taking bookings",
+   "reviews": "Google 4.7 from 352",
+   "bills": "Wi-Fi and housekeeping in the price, no extras listed",
+   "shared": "Coworking space and rooftop cafe. No kitchen for guests is mentioned.",
+   "work": "Coworking space, and a desk in the private rooms",
+   "prices": "₹30,000 a month for a private room, published",
+   "coliving": "Hostel, coliving and coworking for founders and remote workers, with monthly stays",
+   "coworking": "Coworking space open day and night",
+   "community": "Film nights, live music and startup events",
+   "bathrooms": "Private rooms have their own",
+   "reviews_top": "4.7 from 352"
+  },
+  "note": "Read on its own website in Chrome, 1 Jan 2027. Google 4.7 from 352. No shared kitchen mentioned. Left out as made up by AI: the dark bedroom, the dorm with orange curtains, the black coworking room, the campfire and the front page picture.",
+  "by": "jonathan-chat-1jan"
+ },
+ {
+  "cand": "Coliving Chingon",
+  "name": "Coliving Chingón",
+  "city": "Guadalajara",
+  "area": "Colonia Americana",
+  "slug": "mexico-guadalajara-coliving-chingon",
+  "website": "https://colivingchingon.com/coliving-chingon/",
+  "google": {
+   "id": "ChIJBcmLnzmxKIQR4IIRaZTIMdY",
+   "lat": 20.6741588,
+   "lng": -103.35695679999999,
+   "status": "OPERATIONAL"
+  },
+  "address": "C. Manuel López Cotilla 802, Col Americana, 44160 Guadalajara, Jalisco",
+  "source": "colivingchingon.com",
+  "rooms_url": "https://colivingchingon.com/coliving-chingon/",
+  "min_stay": null,
+  "stay_note": "It has set prices for 7 and for 30 nights.",
+  "bedrooms": null,
+  "about": "A coliving in a historic house with tiled floors and a patio in Colonia Americana, a walkable part of Guadalajara full of cafes, bars and galleries. You sleep in a private suite with its own bathroom or in a capsule bed in a shared room, and one shared room is for women only. There is a coworking room, a shared kitchen, a terrace and a WhatsApp group for everyone staying. Juárez station and the Expiatorio temple are close by.",
+  "included": [
+   "Fast Wi-Fi",
+   "Coworking room",
+   "Community WhatsApp group"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking room",
+   "Lounge",
+   "Patio",
+   "Terrace"
+  ],
+  "price_note": "These are the prices for 30 nights. Seven nights cost MX$3,000 in a private suite and MX$1,300 in a capsule.",
+  "photos": [
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/chingon-gdl-coworking.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/chingon-gdl-private-suite.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/chingon-gdl-stairs.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/chingon-gdl-patio.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/chingon-gdl-capsule-room.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/chingon-gdl-capsule.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "suite",
+    "name": "Private suite",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/chingon-gdl-private-suite.jpg"
+    ],
+    "price": 12500,
+    "per": "month",
+    "cur": "MXN",
+    "sleeps": 2
+   },
+   {
+    "ref": "capsule",
+    "name": "Capsule bed in a shared room",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/chingon-gdl-capsule-room.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/chingon-gdl-capsule.jpg"
+    ],
+    "price": 4800,
+    "per": "month",
+    "cur": "MXN",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "own_room": "Private suites, and capsules in shared rooms",
+   "monthly": "30 nights with one price, booked direct",
+   "open": "Taking bookings",
+   "reviews": "Google 4.6 from 160",
+   "bills": "Wi-Fi included, no extras listed",
+   "shared": "Kitchen, lounge, patio and terrace",
+   "work": "Coworking room",
+   "prices": "MX$12,500 for 30 nights in a private suite, published",
+   "coliving": "Calls itself a coliving, guests stay for weeks and work there",
+   "coworking": "Coworking room with office chairs",
+   "community": "Community group and shared meals",
+   "bathrooms": "Private suites have their own",
+   "reviews_top": "4.6 from 160"
+  },
+  "note": "Read on its own website in Chrome, 1 Jan 2027. Google 4.6 from 160, Booking.com 8.8 from 189. Photos carry the AI star; compared with its Booking.com photos the rooms are the same (floor, windows, capsules). The kitchen, lounge and terrace are on its Booking.com listing. Sister house of Coliving Chingón Suites. Do not open its site by script.",
+  "by": "jonathan-chat-1jan"
+ },
+ {
+  "cand": "Colive & Cowork Gumbrini",
+  "name": "Gumbrini",
+  "city": "Tskaltubo",
+  "area": "Khomuli",
+  "slug": "georgia-tskaltubo-gumbrini",
+  "website": "https://www.gumbrini.ge/coliving",
+  "google": {
+   "id": "ChIJeUqAwR6LXEARp2s-aGIFZd8",
+   "lat": 42.3114183,
+   "lng": 42.6361883,
+   "status": "OPERATIONAL"
+  },
+  "address": "Building 1, 1st dead end, 9th Street, Khomuli, 5400 Tskaltubo",
+  "source": "gumbrini.ge",
+  "rooms_url": "https://www.gumbrini.ge/accomm",
+  "min_stay": 7,
+  "stay_note": "The shortest stay is one week. It is open all year.",
+  "bedrooms": 4,
+  "about": "A small coliving and coworking space with a large garden at the edge of a village, next to the Sataplia nature reserve. Kutaisi is about 20 minutes away by bus and Tskaltubo about 10. There are three private rooms and a room for four, eight workstations with office chairs, a call room, and desks on the balcony and in the garden. Guests cannot cook here: there is no kitchen for guests, and the hosts make breakfast every day and lunch on weekdays, which you can order if you like.",
+  "included": [
+   "Coworking space, day and night",
+   "Fibre and Wi-Fi",
+   "Electricity and water",
+   "Weekly room cleaning",
+   "Bed linen",
+   "Coffee and tea",
+   "Community events"
+  ],
+  "shared": [
+   "Coworking space",
+   "Call room",
+   "Lounge area",
+   "Balcony",
+   "Garden"
+  ],
+  "price_note": "These are the prices for 30 days for one person. For two, First rays costs US$539 and Nest US$505. Breakfast and weekday lunch cost 29 GEL a day, and laundry from 2 GEL.",
+  "photos": [
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-coworking.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-first-rays-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-garden.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-nest-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-balcony-desk.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-nook-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-garden-table.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-dorm.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-nest-2.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-first-rays-bathroom.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "first-rays",
+    "name": "First rays, private room",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-first-rays-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-first-rays-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-first-rays-bathroom.jpg"
+    ],
+    "price": 429,
+    "per": "month",
+    "cur": "USD",
+    "size": 15,
+    "sleeps": 2,
+    "for": 1
+   },
+   {
+    "ref": "nest",
+    "name": "Nest, private room",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-nest-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-nest-2.jpg"
+    ],
+    "price": 395,
+    "per": "month",
+    "cur": "USD",
+    "size": 11,
+    "sleeps": 2,
+    "for": 1
+   },
+   {
+    "ref": "nook",
+    "name": "Nook, private single room",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-nook-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-nook-2.jpg"
+    ],
+    "price": 395,
+    "per": "month",
+    "cur": "USD",
+    "size": 10,
+    "sleeps": 1
+   },
+   {
+    "ref": "dorm",
+    "name": "Bed in a room for four",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/gumbrini-dorm.jpg"
+    ],
+    "price": 219,
+    "per": "month",
+    "cur": "USD",
+    "dorm": true
+   }
+  ],
+  "yes": {
+   "own_room": "Three private rooms, and a room for four",
+   "monthly": "From one week to two months or more",
+   "open": "Open all year",
+   "reviews": "Google 4.9 from 53",
+   "bills": "Utilities, internet and weekly cleaning in the price",
+   "shared": "Coworking, lounge area, balcony and garden. No kitchen for guests, meals are sold on site.",
+   "work": "Eight workstations, a call room and outdoor desks",
+   "prices": "From US$395 for 30 days in a private room, published",
+   "coliving": "Calls itself a coliving for remote workers",
+   "coworking": "Coworking space open day and night",
+   "community": "Shared meals and events",
+   "size": "Rooms from 10 to 15 square metres",
+   "reviews_top": "4.9 from 53"
+  },
+  "note": "Read on its own website in Chrome, 1 Jan 2027. Google 4.9 from 53. No kitchen for guests. It also rents tents, left out. Its photos refuse scripts.",
+  "by": "jonathan-chat-1jan"
+ }
+]
