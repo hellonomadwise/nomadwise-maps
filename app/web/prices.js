@@ -3632,7 +3632,9 @@
   function v2Claim() {
     if (document.querySelector('.nwv2-claim')) return;
     var host = document.querySelector('.left-column .div-block-80');
-    var link = document.querySelector('.claim-banner a[href], .claim-line a[href], .claim-line-sidebar a[href]');
+    // On a page with an owner Webflow hides all three, so the link must be
+    // one it shows: claimed pages asked to be claimed (found 1 Jan 2027).
+    var link = [].slice.call(document.querySelectorAll('.claim-banner a[href], .claim-line a[href], .claim-line-sidebar a[href]')).filter(function (a) { return !a.closest('.w-condition-invisible'); })[0];
     if (!host || !link) return;
     var p = document.createElement('p');
     p.className = 'nwv2-claim';
