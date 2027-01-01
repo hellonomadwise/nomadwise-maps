@@ -34,6 +34,8 @@ window.__nwColiving = function (raw, A) {
       m.innerHTML = '<div><iframe title="Map of ' + esc(name) + '" loading="lazy" width="100%" style="border:0;display:block;width:100%" src="' + esc(mapAt) + '"></iframe></div>';
       host.appendChild(m);
     });
+    // A home with an owner is not asked to be claimed (migration 481).
+    if (c.owned) [].forEach.call(D.querySelectorAll('.claim-banner,.claim-line,.claim-line-sidebar'), function (x) { x.classList.add('w-condition-invisible'); });
     var cl = q('.claim-line-sidebar a'); if (cl) cl.href = 'https://nomadmaps.io/?claim=' + encodeURIComponent(A.slug) + '&from=' + encodeURIComponent(location.pathname);
     // Every website link carries our tracking (c.site, migration 464).
     var web = q('[data-cl=site]'), wh = c.site || (web ? web.getAttribute('href') || '' : '');
