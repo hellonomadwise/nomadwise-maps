@@ -1,0 +1,455 @@
+[
+ {
+  "cand": "Nomadico Cape Town Kenilworth",
+  "name": "Nomadico Kenilworth",
+  "city": "Cape Town",
+  "area": "Kenilworth",
+  "slug": "south-africa-cape-town-nomadico-kenilworth",
+  "website": "https://www.nomadico.io/cape-town-kenilworth",
+  "address": "10 Silverhill Crescent, Kenilworth, Cape Town 7708",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/kenilworth-cape-town",
+  "min_stay": 7,
+  "stay_note": "Open all year.",
+  "bedrooms": 12,
+  "bathrooms": null,
+  "about": "A family home with a garden in Kenilworth, a leafy and quiet suburb on the lower slopes of Table Mountain. It was built as stables and turned into a house in the 1950s. You work in a bright sun room, a large room with high ceilings or a call room, and there is solar power in case of power cuts. Shared spaces include the kitchen, a pool, a gym and a roof terrace. The train to the city centre and to Muizenberg beach is five minutes away on foot, and a community manager plans dinners, hikes and surf trips. The house is new to Nomadico and has no Google reviews yet.",
+  "included": [
+   "Workspaces and a call room",
+   "Fibre Wi-Fi with solar backup power",
+   "A desk in every room",
+   "Bed linen and towels",
+   "Weekly cleaning",
+   "Community events"
+  ],
+  "shared": [
+   "Kitchen",
+   "Sun room and workspace",
+   "Lounge with a fireplace",
+   "Garden and patio",
+   "Pool",
+   "Gym",
+   "Roof terrace",
+   "Laundry"
+  ],
+  "price_note": "These are the lowest prices we found for four weeks, for one person. The double room with its own bathroom costs €811 from 29 March to 26 April. From November the other rooms cost €850 to €1,190. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_895ec7c642dc411c9f17dd8980fef1fb~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_334aa2160e454d3d8ec673162d525471~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_5b3ab2e647a04688bac9eac40fa8b852~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_9cc854c29b584d13ab8b73813f2bd345~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_5a838cd561b5427eb9c757609d3ebb3e~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_5fa407a907d94b799bc7314704ef2023~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_47891dd0048b43a8b3cc02aaedc43a85~mv2.jpeg",
+   "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/1f3-1781176977.jpg",
+   "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/254-1781177184.jpg",
+   "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/f0a-1781177785.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "single",
+    "name": "Private single room with a desk",
+    "price": 680,
+    "cur": "EUR",
+    "per": "4 weeks",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/bcd-1781176835.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/78e-1781176835.jpg"
+    ],
+    "sleeps": 1
+   },
+   {
+    "ref": "double",
+    "name": "Private double room with a desk",
+    "price": 680,
+    "cur": "EUR",
+    "per": "4 weeks",
+    "bath": "Shared bathroom",
+    "photos": [
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/1f3-1781176977.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/42f-1781176978.jpg"
+    ],
+    "sleeps": 2
+   },
+   {
+    "ref": "ensuite",
+    "name": "Private double room with its own bathroom and a desk",
+    "price": null,
+    "cur": "EUR",
+    "per": "4 weeks",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/58a-1796736188.png",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/eb5-1796736190.png"
+    ],
+    "sleeps": 2
+   },
+   {
+    "ref": "plus",
+    "name": "Large private double room with its own bathroom and a desk",
+    "price": 890,
+    "cur": "EUR",
+    "per": "4 weeks",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/254-1781177184.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/6ff-1781177185.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/8fd-1781177185.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/326-1781177183.jpg"
+    ],
+    "sleeps": 2
+   },
+   {
+    "ref": "studio",
+    "name": "Studio with its own bathroom, outdoor kitchen and a desk",
+    "price": 990,
+    "cur": "EUR",
+    "per": "4 weeks",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/de0-1781177787.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/926-1781177786.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/571-1781177784.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/790-1781177788.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/f25-1781177788.jpg"
+    ],
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "12 private rooms",
+   "monthly": "Prices for four weeks on its own booking page",
+   "open": "All year round",
+   "reviews": "New house of Nomadico, an operator we already list",
+   "shared": "Kitchen, lounge, garden, pool",
+   "work": "Sun room, workspace, call room and a desk in every room",
+   "prices": "From €680 for four weeks",
+   "coliving": "Calls itself coliving",
+   "coworking": "Workspaces and a call room in the house",
+   "community": "Community manager, 3 or more events a week"
+  },
+  "note": "Read on its own website and booking page, 1 Jan 2027. New house of an operator we list (rule of 30 Dec 2026). No Google reviews yet.",
+  "by": "drive-1jan"
+ },
+ {
+  "cand": "Nomadico Anglet",
+  "name": "Nomadico Anglet",
+  "city": "Anglet",
+  "area": "Blancpignon",
+  "slug": "france-anglet-nomadico",
+  "website": "https://www.nomadico.io/anglet-coliving",
+  "google": {
+   "id": "ChIJ2ZoOLQBBUQ0Rk-5bJqVVITE",
+   "lat": 43.5108112,
+   "lng": -1.5001951999999998,
+   "status": "OPERATIONAL"
+  },
+  "address": "89 Avenue de l'Adour, 64600 Anglet",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/anglet-coliving",
+  "min_stay": 7,
+  "stay_note": "Open from 1 March to 15 June and from 15 September to 15 December. The basic double room is for two weeks or more.",
+  "bedrooms": 10,
+  "bathrooms": null,
+  "about": "A traditional Basque house in Blancpignon, a quiet part of Anglet next to Biarritz, with a market and bakeries close by. La Barre beach is ten minutes away by bike and the Chiberta forest five minutes on foot. There is a workspace, a call room and a desk in every private room. Downstairs is a coffee bar that serves breakfast, and a yoga room with one free class a week. The house has six private rooms and four shared rooms, and a community manager plans dinners and hikes.",
+  "included": [
+   "Coworking space and a call room",
+   "Fibre Wi-Fi",
+   "A desk in every private room",
+   "Bed linen and towels",
+   "Weekly cleaning",
+   "One yoga class a week",
+   "Community events"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking space",
+   "Coffee bar",
+   "Lounge and TV room",
+   "Yoga room",
+   "Covered outdoor space",
+   "Laundry"
+  ],
+  "price_note": "These are the lowest prices for four weeks, for one person, as in March and November. In April the same rooms cost more. Beds in a room for four start at €590 on its website. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_edfb626575d144c099ddb4a9ca26a86e~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_3d46bea5f1344b6f9e76d9232db0eafe~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_d4fc7e7f864c474ab1fd111470816234~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_3fdd1e68c8314798ab1f77adc8e56fdc~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_31b6440005774437aed87875f3eecdec~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_91e8a65c66e84d468fda241471e9bd03~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_8f311aaf21a2473ca03f35248861a511~mv2.jpeg",
+   "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/d72-1797348493.jpg",
+   "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/e17-1797346553.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "basic",
+    "name": "Private basic double room with its own shower and a desk",
+    "price": 930,
+    "cur": "EUR",
+    "per": "4 weeks",
+    "bath": "Private shower, shared toilet",
+    "photos": [
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/d72-1797348493.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/47b-1797348453.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/c0d-1797348416.jpg"
+    ],
+    "sleeps": 2
+   },
+   {
+    "ref": "standard",
+    "name": "Private standard double room with its own shower and a desk",
+    "price": 990,
+    "cur": "EUR",
+    "per": "4 weeks",
+    "bath": "Private shower, shared toilet",
+    "photos": [
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/e17-1797346553.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/ea6-1797346473.png",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/f32-1797346485.png"
+    ],
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "6 private rooms",
+   "monthly": "Prices for four weeks on its own booking page",
+   "open": "1 March to 15 June and 15 September to 15 December",
+   "reviews": "Google 5.0 from 9",
+   "shared": "Common kitchen, lounge, TV room",
+   "work": "Workspace, call room, desk in room",
+   "prices": "From €930 for four weeks",
+   "coliving": "Calls itself coliving",
+   "coworking": "Dedicated workspace",
+   "community": "Community manager, weekly yoga"
+  },
+  "note": "Read on its own website and booking page, 1 Jan 2027. Google 5.0 from 9 (rule of 30 Dec 2026: 4.5 or more from 5 to 9). Shared rooms left out as rooms: they need 25 reviews.",
+  "by": "drive-1jan"
+ },
+ {
+  "cand": "Nomadico Lima",
+  "name": "Nomadico Lima",
+  "city": "Lima",
+  "area": "Barranco",
+  "slug": "peru-lima-nomadico",
+  "website": "https://www.nomadico.io/lima-coliving",
+  "address": "Jirón Tumbes, Barranco, Lima 15063",
+  "source": "nomadico.io",
+  "rooms_url": "https://nomadico.bookinglayer.com/en/product/lima-peru",
+  "min_stay": 7,
+  "stay_note": "Opened on 1 January 2027. Open until 31 March 2027.",
+  "bedrooms": 7,
+  "bathrooms": null,
+  "about": "A house from the 1950s in Barranco, the old artists' quarter of Lima, with a courtyard, colourful rooms and a roof terrace. You work in a room with ergonomic chairs or in the call room, and every private room has its own desk. Cafes, gyms and markets are a few minutes away on foot, and the sea about half an hour. A community manager plans dinners, sunset walks and trips out of the city. It opened in January 2027, so it has hardly any Google reviews yet.",
+  "included": [
+   "Coworking space and a call room",
+   "Fibre Wi-Fi",
+   "A desk in every private room",
+   "Weekly cleaning",
+   "Community events"
+  ],
+  "shared": [
+   "Two kitchens",
+   "Coworking space",
+   "Lounge",
+   "Courtyard",
+   "Roof terrace",
+   "Laundry service"
+  ],
+  "price_note": "The prices are for four weeks, for one person, in US dollars. The two rooms with their own bathroom are as shown for March 2027. Its website gives $820 as the lowest price for a private room, without saying which room. If you cancel at least a month before you arrive, you get a full refund.",
+  "photos": [
+   "https://static.wixstatic.com/media/d04e79_1c4c677317914ab0b3409c38a23f4cb4~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_a91f8688acbf490cb52701735752ce6f~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_0e666135eeb64e1592599e8850d72b6d~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_e6681bdd96da4975a47fc6bcfb8b98e8~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_3d40fb3b4f3d485ba642ac12611a5ac5~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_ac5341e35c29475d92bec44f2e170582~mv2.jpeg",
+   "https://static.wixstatic.com/media/d04e79_970eccbda049482e97c2f5fd67d0ffe3~mv2.jpg",
+   "https://static.wixstatic.com/media/d04e79_8c47d88a30554771a082b38aeb0ed6fe~mv2.jpg",
+   "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/b2f-1788344044.png",
+   "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/8c1-1798054906.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "lowest",
+    "name": "Private room with a desk, lowest price",
+    "price": 820,
+    "cur": "USD",
+    "per": "4 weeks",
+    "bath": null,
+    "photos": []
+   },
+   {
+    "ref": "ensuite",
+    "name": "Private double room with its own bathroom and a desk",
+    "price": 995,
+    "cur": "USD",
+    "per": "4 weeks",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/b2f-1788344044.png",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/abf-1788344046.png"
+    ],
+    "sleeps": 2
+   },
+   {
+    "ref": "twin",
+    "name": "Private double or twin room with its own bathroom and a desk",
+    "price": 995,
+    "cur": "USD",
+    "per": "4 weeks",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/d14-1798054897.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/5a7-1798054895.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/f23-1798054901.jpg",
+     "https://bookinglayer-cdn.ams3.cdn.digitaloceanspaces.com/uploads/businesses/2188/images/original/8c1-1798054906.jpg"
+    ],
+    "sleeps": 2
+   }
+  ],
+  "yes": {
+   "own_room": "6 private rooms",
+   "monthly": "Prices for four weeks on its own booking page",
+   "open": "1 January to 31 March 2027",
+   "reviews": "New house of Nomadico, an operator we already list",
+   "shared": "Two common kitchens, lounge, roof terrace",
+   "work": "Workspace, call room, desk in room",
+   "prices": "From $820 for four weeks",
+   "coliving": "Calls itself coliving",
+   "coworking": "Dedicated workspace",
+   "community": "Community manager, 3 or more events a week"
+  },
+  "note": "Read on its own website and booking page, 1 Jan 2027. New house of an operator we list (rule of 30 Dec 2026). Open until 31 March 2027: read its dates again in March.",
+  "by": "drive-1jan"
+ },
+ {
+  "cand": "UKO Dee Why",
+  "name": "UKO Dee Why",
+  "city": "Sydney",
+  "area": "Dee Why",
+  "slug": "australia-sydney-uko-dee-why",
+  "website": "https://www.uko.com.au/uko-dee-why",
+  "address": "691 Pittwater Road, Dee Why NSW 2099",
+  "source": "uko.com.au",
+  "rooms_url": "https://www.uko.com.au/uko-dee-why/floorplans",
+  "min_stay": null,
+  "stay_note": "UKO offers flexible contracts for months or longer. It does not publish the shortest stay, so ask.",
+  "bedrooms": null,
+  "bathrooms": null,
+  "about": "A co-living building in Dee Why, on Sydney's Northern Beaches, close to the beach and the coastal walk to Curl Curl. You have a furnished studio with its own kitchenette and bathroom. Everyone shares a full kitchen, dining and lounge areas, a coworking space, a rooftop and a barbecue area. A community manager looks after the building and there are regular events. It is a newer UKO building and has no Google reviews yet.",
+  "included": [
+   "Water, gas and electricity",
+   "Wi-Fi",
+   "Furniture",
+   "Cleaning supplies"
+  ],
+  "shared": [
+   "Kitchen and dining area",
+   "Lounge",
+   "Coworking space",
+   "Rooftop",
+   "Barbecue area",
+   "Laundry"
+  ],
+  "price_note": "Prices are the starting price for a week in Australian dollars, with bills and Wi-Fi included.",
+  "photos": [
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20deluxe%20(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20balcony%20(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20compact%20(5).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20deluxe%20(5).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20balcony%20(5).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20compact%20(1).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20balcony%20(3).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20deluxe%20(2).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20compact%20(2).jpg",
+   "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20drone%20(3).jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "compact",
+    "name": "Studio compact",
+    "price": 650,
+    "cur": "AUD",
+    "per": "week",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20compact%20(5).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20compact%20(4).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20compact%20(1).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20compact%20(2).jpg"
+    ],
+    "size": 16
+   },
+   {
+    "ref": "balcony",
+    "name": "Studio with a balcony",
+    "price": 670,
+    "cur": "AUD",
+    "per": "week",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20balcony%20(1).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20balcony%20(5).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20balcony%20(3).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20balcony%20(4).jpg"
+    ],
+    "size": 20
+   },
+   {
+    "ref": "deluxe",
+    "name": "Studio deluxe",
+    "price": 680,
+    "cur": "AUD",
+    "per": "week",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20deluxe%20(1).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20deluxe%20(2).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20deluxe%20(5).jpg",
+     "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_1440/s3au/2/82412/dee%20why%20studio%20deluxe%20(4).jpg"
+    ],
+    "size": 21
+   },
+   {
+    "ref": "plus-balcony",
+    "name": "Studio plus with a balcony",
+    "price": 690,
+    "cur": "AUD",
+    "per": "week",
+    "bath": "Private bathroom",
+    "photos": [],
+    "size": 16
+   },
+   {
+    "ref": "deluxe-balcony",
+    "name": "Studio deluxe with a balcony",
+    "price": 790,
+    "cur": "AUD",
+    "per": "week",
+    "bath": "Private bathroom",
+    "photos": [],
+    "size": 20
+   }
+  ],
+  "yes": {
+   "own_room": "Private furnished studios",
+   "monthly": "Stay for months or years with a flexible contract",
+   "open": "Taking bookings",
+   "reviews": "New house of UKO, an operator we already list",
+   "bills": "All bills included",
+   "shared": "Full kitchen, dining and lounge areas, rooftop",
+   "work": "Coworking space on site",
+   "prices": "From AUD 650 a week, published",
+   "coliving": "Calls itself co-living",
+   "coworking": "Coworking space on site",
+   "community": "Community manager and events",
+   "bathrooms": "Every studio has its own",
+   "bathrooms_top": "Every studio has its own"
+  },
+  "note": "Read on its own website, 1 Jan 2027. New house of an operator we list (rule of 30 Dec 2026). No Google reviews yet.",
+  "by": "drive-1jan"
+ }
+]
