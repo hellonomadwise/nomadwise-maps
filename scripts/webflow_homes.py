@@ -31,6 +31,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import coliving_costs  # noqa: E402
 import web_photos  # noqa: E402
 
 SUPABASE_URL = os.environ.get('SUPABASE_URL', '').rstrip('/')
@@ -478,6 +479,53 @@ def place_pages(shots):
             report['errors'].append(f"place {p.get('name')}: {str(x)[:250]}")
 
 
+def costs_page():
+    """/coliving/costs (scripts/coliving_costs.py), written again when a price
+    or a home changes. Off: sync_settings coliving_costs "live": false takes
+    the page off the site, and the links to it go with it (coliving_dir)."""
+    row = sb('sync_settings?key=eq.coliving_costs&select=value') or []
+    if not row or not DIRECTORY['live']:
+        return
+    st, all_ = dict(row[0]['value'] or {}), DIRECTORY['all']
+
+    def keep(**k):
+        st.update(k)
+        sb('sync_settings?key=eq.coliving_costs', 'PATCH', {'value': st})
+    try:
+        if st.get('live') is not True:
+            if st.get('item') and st.get('live_at'):
+                wf(f"/collections/{HOMES}/items/{st['item']}/live", 'DELETE')
+                keep(live_at=None, hash=None)
+            return
+        v = {x['id']: x for x in sb_all('venues?type=eq.coliving&website_status=eq.released&webflow_slug=not.is.null'
+                                        '&website_retired_at=is.null&select=id,name&order=id')}
+        rooms = {}
+        for r in sb_all('coliving_rooms?status=eq.live&select=id,venue_id,price,currency,per,shared,bathroom,checked_at&order=id'):
+            rooms.setdefault(r['venue_id'], []).append(dict(r, checked=r['checked_at']))
+        homes = []
+        for h in sb_all('coliving_homes?select=venue_id,place_id,included,min_stay_days&order=venue_id'):
+            place = all_.get(h['place_id'])
+            if h['venue_id'] in v and place:
+                homes.append({'n': v[h['venue_id']]['name'], 'place': place, 'country': all_.get(place.get('parent_id')),
+                              'included': h['included'], 'stay': h['min_stay_days'], 'rooms': rooms.get(h['venue_id'], [])})
+
+        def link(p):
+            to = ('/coliving/' if p['id'] in DIRECTORY['pages'] else '/coliving#') + p['slug']
+            return f'<a href="{e(to)}">{e(p["name"])}</a>'
+        f = coliving_costs.page(homes, datetime.date.today().year, cost, link)
+        if not f:
+            return
+        h = hashlib.sha256(json.dumps(f, sort_keys=True).encode()).hexdigest()[:24]
+        if h == st.get('hash') and st.get('live_at'):
+            return
+        item = make(f, False)
+        wf(f'/collections/{HOMES}/items/publish', 'POST', {'itemIds': [item]})
+        keep(item=item, hash=h, live_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+        report['places'].append('the costs page')
+    except Exception as x:  # noqa: BLE001
+        report['errors'].append(f'costs page: {str(x)[:250]}')
+
+
 def build_own_place(v, h, rooms, place, spot=None):
     """A home somewhere coworking has no Region for: the words come from
     its own place (migration 433). The country is set when the site has it."""
@@ -614,6 +662,7 @@ def write_pages(live):
         except Exception as x:  # noqa: BLE001
             report['errors'].append(f'flags: {str(x)[:200]}')
         place_pages(shots)
+        costs_page()
     venues = sb_all('venues?type=eq.coliving&website_status=in.(released,published_hidden)&webflow_slug=not.is.null'
                 '&website_retired_at=is.null&select=id,name,website,website_photos,website_status,website_prepared,'
                 'webflow_slug,webflow_cms_id,webflow_region_id,webflow_location_id,google_rating_snapshot,'
