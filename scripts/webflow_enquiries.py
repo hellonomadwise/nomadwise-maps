@@ -499,4 +499,11 @@ for v in venues[:10]:
         except Exception as e:  # noqa: BLE001
             report['warnings'].append(f"whatsapp {v.get('name')}: {str(e)[:200]}")
 
+# One-off, 1 Jan 2027: 2026 to 2027 in the blog titles (staged only).
+try:
+    import blog_year_2027
+    blog_year_2027.run()
+except Exception as e:  # noqa: BLE001
+    report['warnings'].append('blog year: ' + str(e)[:200])
+
 finish(0)
