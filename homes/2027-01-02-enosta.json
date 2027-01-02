@@ -1,0 +1,65 @@
+[
+ {
+  "cand": "Enosta Space",
+  "name": "Enosta Space",
+  "city": "Da Nang",
+  "area": "Son Tra",
+  "slug": "vietnam-da-nang-enosta-space",
+  "website": "https://enostaspace.com/co-living/",
+  "google": {"id": "ChIJsTIQVPwZQjERisX0ymdzD2E", "lat": 16.0692673, "lng": 108.2339135, "status": "OPERATIONAL"},
+  "address": "16-18 An Nhon 3, Son Tra, Da Nang",
+  "source": "enostaspace.com",
+  "rooms_url": "https://enostaspace.com/co-living/",
+  "min_stay": null,
+  "stay_note": "You can stay by the day, the week or the month.",
+  "bedrooms": null,
+  "about": "Private apartments in the same building as a coworking space in Son Tra, about three minutes' drive from the beach and ten minutes' walk from the Vincom shopping centre. Each apartment is 35 square metres, for one or two people, with a king bed, a sofa, its own bathroom, a kitchenette, a washing machine and a table to work at. The gym, coffee bar and rooftop are shared, and there are events for residents and coworkers to meet. The coworking space is charged separately.",
+  "included": ["Wi-Fi", "Regular cleaning", "Washing machine in the apartment", "Towels", "Gym and rooftop", "Parking"],
+  "shared": ["Rooftop", "Coffee bar", "Gym", "Coworking space (membership fee)"],
+  "price_note": "From $323 a month, $88 a week or $17 a day on its website. Electricity and water are paid separately, and so is the coworking space, with a special price for residents.",
+  "photos": [
+   "https://enostaspace.com/wp-content/uploads/2021/07/live-2.jpg",
+   "https://enostaspace.com/wp-content/uploads/2026/03/coworking-da-nang-1.jpeg",
+   "https://enostaspace.com/wp-content/uploads/2021/07/live-1.jpg",
+   "https://enostaspace.com/wp-content/uploads/2021/07/live-7.jpg",
+   "https://enostaspace.com/wp-content/uploads/2021/07/live-3.jpg",
+   "https://enostaspace.com/wp-content/uploads/2022/05/coworking-space.png",
+   "https://enostaspace.com/wp-content/uploads/2021/07/live-6.jpg",
+   "https://enostaspace.com/wp-content/uploads/2021/07/live-4.jpg",
+   "https://enostaspace.com/wp-content/uploads/2021/07/live-8.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "apartment", "name": "Private apartment with a desk", "size": 35, "sleeps": 2,
+    "price": 323, "per": "month", "cur": "USD", "bath": "Private bathroom",
+    "photos": [
+     "https://enostaspace.com/wp-content/uploads/2021/07/live-2.jpg",
+     "https://enostaspace.com/wp-content/uploads/2021/07/live-1.jpg",
+     "https://enostaspace.com/wp-content/uploads/2021/07/live-7.jpg",
+     "https://enostaspace.com/wp-content/uploads/2021/07/live-3.jpg",
+     "https://enostaspace.com/wp-content/uploads/2021/07/live-5.jpg",
+     "https://enostaspace.com/wp-content/uploads/2021/07/live-6.jpg",
+     "https://enostaspace.com/wp-content/uploads/2021/07/live-4.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "own_room": "Private apartments with their own bathroom and key",
+   "monthly": "From $323 a month, booked direct",
+   "open": "Taking bookings",
+   "reviews": "Google 4.8 from 137, for the whole building",
+   "bills": "Wi-Fi and cleaning included. Electricity and water paid on top, its website says so",
+   "shared": "Rooftop, coffee bar, gym and coworking in the building. Each apartment has its own kitchenette (rule of 26 Dec 2026)",
+   "work": "A table and chair in every apartment, coworking in the building for a fee",
+   "size": "35 square metres",
+   "prices": "From $323 a month, published",
+   "coliving": "Calls itself coworking and coliving, with monthly get-togethers",
+   "coworking": "Coworking space in the same building",
+   "community": "Get-togethers and events every month",
+   "reviews_top": "4.8 from 137",
+   "bathrooms": "Private", "bathrooms_top": "Private"
+  },
+  "note": "Read on its own website, 2 Jan 2027 (co-living, location, booking and apartment pages). Google 4.8 from 137, shared with its coworking page. One type of apartment; coworking and electricity cost extra and the page says so. Location page also mentions dorms, no price or photo, so left out.",
+  "by": "drive-2jan"
+ }
+]
