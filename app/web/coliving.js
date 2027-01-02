@@ -309,7 +309,7 @@ window.__nwColiving = function (raw, A) {
       q('.nwc-st', o).textContent = n + ' of 2'; q('h2', o).textContent = n === 1 ? 'When would you like to stay?' : 'Where should they reply?';
       q('.nwc-d>p', o).textContent = n === 1 ? 'A rough idea is fine. ' + name + ' will reply to you by email.' : name + ' will reply to you by email.';
       q('.nwv2-go', f).textContent = n === 1 ? 'Next' : 'Send request';
-      q('.nwc-ft', o).innerHTML = 'Free, with no obligation' + (n === 1 ? '' : '. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.');
+      q('.nwc-ft', o).innerHTML = 'Free, with no obligation' + (n === 1 ? '' : '. Nomadwise receives a copy of replies, so we can help if you don\'t hear back. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.');
       if (n === 2) { var w = el.d.value, z = el.l.value; q('.nwc-sum b', o).textContent = w === NS && z === NS ? 'Dates not sure yet' : (w === NS ? 'Date not sure yet' : w) + ', ' + (z === NS ? 'length not sure yet' : z.charAt(0).toLowerCase() + z.slice(1)); }
       if (n === 2 && window.matchMedia && window.matchMedia('(hover: hover)').matches) el.n.focus(); else q('h2', o).focus();
     };

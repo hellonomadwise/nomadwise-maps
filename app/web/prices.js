@@ -1387,7 +1387,7 @@
       (S.error && S.bad !== 'email' && S.bad !== 'when' ? '<p class="nwp-err" role="alert">' + esc(S.error) + '</p>' : '') +
       '<button type="button" class="nwp-send" data-a="send" data-k="send"' + (S.sending ? ' disabled aria-busy="true"' : '') + '>' +
       (S.sending ? '<span class="nwp-spin" aria-hidden="true"></span>Sending' : 'Send request') + '</button>' +
-      '<p class="nwp-trust">Free, with no obligation. ' + esc(data.space) + ' replies by email. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.</p></div>';
+      '<p class="nwp-trust">Free, with no obligation. ' + esc(data.space) + ' replies by email. Nomadwise receives a copy of replies, so we can help if you don\'t hear back. By sending you agree to our <a href="/legal-information" target="_blank" rel="noopener">terms</a>.</p></div>';
     return h;
   }
 

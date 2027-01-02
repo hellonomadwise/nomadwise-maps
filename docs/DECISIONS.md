@@ -7606,3 +7606,7 @@ Nomads Padel Village (Canggu) was claimed before it opened and its page took req
 ## 30 Dec 2026: "Temporarily closed" on a page when Google says so (migration 476)
 
 After the 20 pages Google had as temporarily closed were checked by hand (8 retired, 2 open again, 10 left), Jonathan said ok to a notice on the 10 with no request box, coming off when Google shows them open. It follows venues.business_status by itself (shut_now()), so a page the nightly check newly finds closed gets it too. Not on a page with an owner, nor where one of us answered "still open" in Quality > Closed. Same layout as "Opening soon" (v2Opening in prices.js; ?shut=1 shows it).
+
+## 2 Jan 2027: a copy of replies to requests (migrations 484 and 485)
+
+Jonathan: "If we're able to see the conversation it gives us a much stronger case that we've brought the customer to the coliving provider". The reply to a request is addressed to the guest and to spaces@nomadwise.io, for coliving, cafes and coworking. Both emails, the request forms and the Privacy Policy say so. Mail to spaces@ already reaches chat_inbound; enquiry_reply_in files it on its request (enquiry_replies), pings the phones and shows it under "Replies to requests". The same email through two inboxes counts once. A coliving guest whose home has answered is not asked "Have you heard back?". Kept 24 months. Off: `update sync_settings set value = '{"coliving": false, "coworking": false}' where key = 'reply_copies'` (then take the line off the forms too).

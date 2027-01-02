@@ -235,6 +235,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
   int _all90 = 0;
   bool _followupOn = false;
   List<Map<String, dynamic>> _answers = const [];
+  List<Map<String, dynamic>> _replies = const [];
   Map<String, dynamic>? _importNote;
   List<Map<String, dynamic>> _held = [];
   List<Map<String, dynamic>> _started = [];
@@ -544,6 +545,10 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
         _followupOn = passOn['followup_on'] == true;
         _answers = [
           for (final r in (passOn['answers'] as List? ?? const []))
+            if (r is Map) Map<String, dynamic>.from(r),
+        ];
+        _replies = [
+          for (final r in (passOn['replies'] as List? ?? const []))
             if (r is Map) Map<String, dynamic>.from(r),
         ];
         _importNote = passOn['import'] is Map
@@ -7431,6 +7436,7 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
               ),
           if (_heldEnq.isNotEmpty) _heldEnquiriesCard(),
           if (_freeUsed.isNotEmpty) _freeUsedCard(),
+          if (_replies.isNotEmpty) _repliesCard(),
           if (_answers.isNotEmpty) _answersCard(),
         ],
       'ready' => [
@@ -8144,6 +8150,83 @@ class _WebsiteScreenState extends State<WebsiteScreen> {
           SnackBar(content: Text('That did not go through: $err')));
     }
   }
+
+  /// Copies of what spaces, homes and guests wrote to each other about a
+  /// request, newest first (migration 485). Tap one to read it in full.
+  Widget _repliesCard() => Card(
+        margin: const EdgeInsets.only(top: 4, bottom: 12),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Replies to requests (${_replies.length})',
+                style:
+                    const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+            const SizedBox(height: 4),
+            const Text('We receive a copy, and both sides are told so.',
+                style: TextStyle(
+                    fontSize: 12.5, height: 1.45, color: Brand.inkSecondary)),
+            const SizedBox(height: 8),
+            for (final r in _replies)
+              InkWell(
+                onTap: () => _openReply(r),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(_replyTitle(r),
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 13.5)),
+                        Text('${r['body'] ?? ''}',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontSize: 12.5,
+                                height: 1.4,
+                                color: Brand.inkSecondary)),
+                      ]),
+                ),
+              ),
+          ]),
+        ),
+      );
+
+  String _replyTitle(Map<String, dynamic> r) {
+    final at = DateTime.tryParse('${r['at']}')?.toLocal();
+    final guest = '${r['guest'] ?? 'the guest'}';
+    final space = '${r['space'] ?? 'a space'}';
+    return [
+      r['side'] == 'guest'
+          ? '$guest wrote about $space'
+          : '$space replied to $guest',
+      if ((r['ref'] ?? '').toString().isNotEmpty) '${r['ref']}',
+      if (at != null) DateFormat('d MMM, HH:mm').format(at),
+    ].join('  ·  ');
+  }
+
+  Future<void> _openReply(Map<String, dynamic> r) => showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(_replyTitle(r), style: const TextStyle(fontSize: 16)),
+          content: DialogBody(
+            child: SelectableText([
+              'From ${r['from_email'] ?? ''}',
+              if (r['sure'] != true)
+                'We do not know this address, so check who wrote it.',
+              '',
+              '${r['body'] ?? ''}',
+              if (((r['files'] as num?)?.toInt() ?? 0) > 0)
+                '\n${r['files']} attached. Open the email in spaces@ to see.',
+            ].join('\n')),
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Close')),
+          ],
+        ),
+      );
 
   /// What customers told us, newest first (migration 193).
   Widget _answersCard() => Container(

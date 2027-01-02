@@ -17,3 +17,5 @@ For coliving homes only. Cafes and coworking spaces are as before.
 - Words: `coliving_home_email`, `coliving_guest_email`, `coliving_checkins_run`.
 - Off: `update sync_settings set value = '{"on": false}' where key = 'coliving_requests'`.
 - What came of each request: `coliving_requests` (guest_answer, home_answer).
+- A copy of the home's answer comes to us too (migrations 484 and 485, 2 Jan
+  2027): table `enquiry_replies`, switch `reply_copies` in sync_settings.
