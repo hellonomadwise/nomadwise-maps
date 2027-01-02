@@ -1,0 +1,567 @@
+[
+ {
+  "cand": "SOMOS Coliving",
+  "name": "SOMOS Coliving",
+  "city": "Mallorca",
+  "area": "Palma",
+  "slug": "spain-mallorca-somos-coliving",
+  "website": "https://www.somoscoliving.com/en/",
+  "google": {
+   "id": "ChIJr3T42RqTlxIRohE3Hhu-6ZY",
+   "lat": 39.5842301,
+   "lng": 2.659955,
+   "status": "OPERATIONAL"
+  },
+  "address": "Carrer de Jaume Ferran 51, 07004 Palma",
+  "source": "somoscoliving.com",
+  "rooms_url": "https://www.somoscoliving.com/en/building-jaume-ferran-coliving-palma/",
+  "min_stay": 30,
+  "stay_note": "The shortest stay is one month, and there is no longest stay.",
+  "bedrooms": 23,
+  "about": "A newly built coliving in Palma, near the Plaza de Toros, with 23 private rooms over four floors. Every room has its own bathroom, a desk and an ergonomic chair, and some have a private terrace. You share a kitchen and living room with the other rooms on your floor, and the whole house shares a coworking space, a garden with a solarium and a swimming pool. The same team runs a second building near Plaza España.",
+  "included": [
+   "Private bathroom",
+   "Desk and ergonomic chair",
+   "Internet",
+   "Water and electricity",
+   "Heating and cooling",
+   "Cleaning of shared areas",
+   "Towels and bed linen"
+  ],
+  "shared": [
+   "Kitchen and living room on each floor",
+   "Coworking space",
+   "Swimming pool",
+   "Garden and solarium",
+   "Terrace"
+  ],
+  "price_note": "Its website gives no prices, so ask for a price for your dates. There is a refundable deposit of one month's stay, and cleaning of your room costs extra.",
+  "photos": [
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-room-double.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-coworking.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-terrace.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-living-room.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-garden.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-room-single.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-entrance.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-bathroom.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-room-ground.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "ground",
+    "name": "Single room with a private terrace",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-room-ground.jpg"
+    ],
+    "size": 15,
+    "sleeps": 1
+   },
+   {
+    "ref": "single",
+    "name": "Single room",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-room-single.jpg"
+    ],
+    "size": 15,
+    "sleeps": 1
+   },
+   {
+    "ref": "double",
+    "name": "Double room",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/somos-room-double.jpg"
+    ],
+    "size": 19,
+    "sleeps": 2
+   },
+   {
+    "ref": "attic",
+    "name": "Attic room with a private terrace",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [],
+    "size": 15,
+    "sleeps": 1
+   }
+  ],
+  "yes": {
+   "own_room": "23 private rooms with their own bathroom",
+   "monthly": "From one month, with no longest stay",
+   "open": "Taking bookings",
+   "reviews": "Google 5.0 from 25",
+   "bills": "Utilities, internet and cleaning of shared areas included",
+   "shared": "Kitchen and living room on each floor, garden, pool and terrace",
+   "work": "A desk in every room and a coworking space",
+   "prices": "Price on request",
+   "coliving": "Calls itself a coliving for digital nomads and professionals",
+   "coworking": "Coworking space in the building",
+   "community": "Events and activities",
+   "size": "Rooms of 15 and 19 square metres",
+   "bathrooms": "Every room has its own",
+   "bathrooms_top": "Every room has its own",
+   "reviews_top": "5.0 from 25"
+  },
+  "note": "Read on its own website in Chrome, 2 Jan 2027. Google 5.0 from 25. Its site refuses scripts. Second building: Bisbe Maura, 17 rooms, not listed.",
+  "by": "jonathan-chat-2jan"
+ },
+ {
+  "cand": "Acougo de Pitasana",
+  "name": "Acougo de Pitasana",
+  "city": "Asturias",
+  "area": "Boal",
+  "slug": "spain-asturias-acougo-de-pitasana",
+  "website": "https://acougopitasana.com/",
+  "google": {
+   "id": "ChIJZ5UAZg9pMQ0Rr7kVLPZr-ek",
+   "lat": 43.4293281,
+   "lng": -6.8176730999999995,
+   "status": "OPERATIONAL"
+  },
+  "address": "Calle Everardo Villamil 15, 33720 Boal, Asturias",
+  "source": "acougopitasana.com",
+  "rooms_url": "https://acougopitasana.com/alojamiento/",
+  "min_stay": 15,
+  "stay_note": "Stays are for 15 days, a month or longer.",
+  "bedrooms": null,
+  "about": "A rural coliving in Boal, a village among rivers, woods and hills in the west of Asturias. There are three single rooms, three studios and an apartment, all with their own bathroom. Everyone shares a large, fully equipped kitchen, a dining room with a wood stove, two coworking spaces looking over the village square, and a cafe with a library and terrace on the ground floor. The team also runs a small organic farm nearby, where you can buy local food, and holds workshops and events.",
+  "included": [
+   "Private bathroom",
+   "Bed linen, blankets and towels",
+   "Laundry with soap",
+   "Your own shelf and fridge space"
+  ],
+  "shared": [
+   "Kitchen",
+   "Dining room with a wood stove",
+   "Two coworking spaces",
+   "Cafe and library",
+   "Terrace",
+   "Laundry"
+  ],
+  "price_note": "Its website gives no prices, and says they depend on the size of the room. Ask for a price for your dates.",
+  "photos": [
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-prado-2.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-kitchen.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-house.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-dining.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-pueblo-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-cafe.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-buhardilla-2.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-terrace.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-buhardilla-1.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-prado-1.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "penouta",
+    "name": "Penouta, single room",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-penouta.jpg"
+    ],
+    "sleeps": 1
+   },
+   {
+    "ref": "penacaros",
+    "name": "Penacaros, single room",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-penacaros.jpg"
+    ],
+    "sleeps": 1
+   },
+   {
+    "ref": "pueblo",
+    "name": "Pueblo, single room",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-pueblo-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-pueblo-2.jpg"
+    ],
+    "sleeps": 1
+   },
+   {
+    "ref": "prado",
+    "name": "Prado, double room with a studio",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-prado-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-prado-2.jpg"
+    ],
+    "sleeps": 2
+   },
+   {
+    "ref": "buhardilla",
+    "name": "Buhardilla, attic studio with a desk",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-buhardilla-1.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-buhardilla-2.jpg"
+    ]
+   },
+   {
+    "ref": "indiano",
+    "name": "Indiano, studio with a balcony",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-indiano-2.jpg",
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-indiano-1.jpg"
+    ]
+   },
+   {
+    "ref": "arbol",
+    "name": "Árbol, apartment with two bedrooms",
+    "price": null,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/acougo-arbol.jpg"
+    ],
+    "size": 50
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, studios and an apartment",
+   "monthly": "15 days, a month or longer",
+   "open": "Taking bookings",
+   "reviews": "Google 4.8 from 64",
+   "bills": "Bed linen, towels and laundry soap included, other extras to ask",
+   "shared": "Kitchen, dining room, cafe, library and terrace",
+   "work": "Two coworking spaces, and desks in the rooms",
+   "prices": "Price on request",
+   "coliving": "Calls itself a rural coliving and coworking",
+   "coworking": "Two coworking spaces",
+   "community": "Workshops, farm activities and events",
+   "bathrooms": "Every room has its own",
+   "bathrooms_top": "Every room has its own",
+   "reviews_top": "4.8 from 64"
+  },
+  "note": "Read on its own website in Chrome, 2 Jan 2027. Google 4.8 from 64. Its photos refuse scripts (403).",
+  "by": "jonathan-chat-2jan"
+ },
+ {
+  "cand": "Coliving Vibrant Buenos Aires",
+  "name": "Vibrant",
+  "city": "Buenos Aires",
+  "area": null,
+  "slug": "argentina-buenos-aires-vibrant",
+  "website": "https://coliving.com.ar/",
+  "google": {
+   "id": "ChIJb8tyQufLvJURXhNXupNU4k0",
+   "lat": -34.6137432,
+   "lng": -58.3740752,
+   "status": "OPERATIONAL"
+  },
+  "address": "Perú 500, C1068AAB Buenos Aires",
+  "source": "coliving.com.ar",
+  "rooms_url": "https://coliving.com.ar/",
+  "min_stay": null,
+  "stay_note": "It takes both short and long stays. Its website gives no shortest stay.",
+  "bedrooms": null,
+  "about": "A coliving in the historic centre of Buenos Aires, in an old building with tall doors, wooden floors and iron balconies. You have a furnished private room, and share common rooms with a TV, a patio, and a terrace with a solarium and a barbecue. Laundry is open day and night, and all services, Wi-Fi and the cleaning of shared areas are in the price. The people living here cook, work and go out together.",
+  "included": [
+   "Wi-Fi",
+   "All services",
+   "Furniture and bed linen",
+   "Heating",
+   "Laundry day and night",
+   "Cleaning of shared areas"
+  ],
+  "shared": [
+   "Kitchen",
+   "Common rooms",
+   "Patio",
+   "Terrace and solarium",
+   "Barbecue",
+   "Laundry"
+  ],
+  "price_note": "Its website gives no prices, so ask for a price for your dates.",
+  "photos": [
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/vibrant-room.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/vibrant-patio.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/vibrant-rooftop.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/vibrant-desk.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/vibrant-kitchen.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/vibrant-balcony.jpg",
+   "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/vibrant-bathroom.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "private",
+    "name": "Private room",
+    "price": null,
+    "per": "month",
+    "cur": "USD",
+    "bath": null,
+    "photos": [
+     "https://raw.githubusercontent.com/hellonomadwise/nomadwise-maps/main/homes/photos/vibrant-room.jpg"
+    ]
+   }
+  ],
+  "yes": {
+   "own_room": "Furnished private rooms",
+   "monthly": "Short and long stays, booked direct",
+   "open": "Taking bookings for 2027",
+   "reviews": "Google 4.7 from 49",
+   "bills": "All services, Wi-Fi and cleaning of shared areas included",
+   "shared": "Kitchen, common rooms, patio and terrace",
+   "work": "A desk in the room pictured, and tables in the shared rooms",
+   "prices": "Price on request",
+   "coliving": "Calls itself a co-living space",
+   "community": "Shared meals and evenings",
+   "reviews_top": "4.7 from 49"
+  },
+  "note": "Read on its own website in Chrome, 2 Jan 2027. Google 4.7 from 49 (Google Maps, 2 Jan 2027). Kitchen and desk are in its photos.",
+  "by": "jonathan-chat-2jan"
+ },
+ {
+  "cand": "Bela Vista Coliving and Retreat",
+  "name": "Bela Vista Coliving",
+  "city": "Algarve",
+  "area": "Olhão",
+  "slug": "portugal-algarve-bela-vista-coliving",
+  "website": "https://www.belavistacoliving.com",
+  "google": {
+   "id": "ChIJqxGJje6rGg0RSS6qCCv8kxU",
+   "lat": 37.048942499999995,
+   "lng": -7.7971200000000005,
+   "status": "OPERATIONAL"
+  },
+  "address": "Monte do Vicentinho, 8700-127 Olhão",
+  "source": "belavistacoliving.com",
+  "rooms_url": "https://www.belavistacoliving.com/book-now",
+  "min_stay": 7,
+  "stay_note": "The shortest stay is 7 nights. From 28 nights you pay half the nightly price.",
+  "bedrooms": null,
+  "about": "A family-run coliving in the countryside between Olhão and Fuseta, with sea views, a pool and fruit trees. You can take a room in a house with two or four bedrooms, or a flat of your own. There is a coworking room with monitors and office chairs, a full gym, and plenty of tables outside. Sara, the host, takes guests to the kitesurfing spots from April to October. Its website does not mention a shared kitchen, so ask about cooking before you book. Jasmin House has its own.",
+  "included": [
+   "Coworking room",
+   "Fast Wi-Fi",
+   "Swimming pool",
+   "Gym",
+   "Fruit from the garden",
+   "Storage for bikes, kites and surf gear"
+  ],
+  "shared": [
+   "Coworking room",
+   "Swimming pool",
+   "Gym",
+   "Outdoor dining area",
+   "Garden"
+  ],
+  "price_note": "These are the prices for 28 nights in February and March 2027, for one person, with the half-price discount already taken off. Other dates can cost more.",
+  "photos": [
+   "https://static.wixstatic.com/media/d3e95f_a30080921d784dab9290e16a37968eaa~mv2.jpg",
+   "https://static.wixstatic.com/media/d3e95f_9dafdb1ba86c4c3b83fa77e3dd2030e9~mv2.jpg",
+   "https://static.wixstatic.com/media/d3e95f_7b4d1c693d0d4b72919e9cf5988f59c2~mv2.jpg",
+   "https://static.wixstatic.com/media/d3e95f_31fc418a72c8498a985d68d0cdc19fb8~mv2.jpg",
+   "https://static.wixstatic.com/media/d3e95f_5c351990e79141daa593a1f5393b9959~mv2.jpg",
+   "https://static.wixstatic.com/media/d3e95f_5f531a3cc0974edaa196d002a3465020~mv2.jpeg",
+   "https://static.wixstatic.com/media/d3e95f_c062558a0c0040f89b4871a0976bc3d6~mv2.jpg",
+   "https://static.wixstatic.com/media/d3e95f_662d06359141408ab5764afef4faa162~mv2.jpg",
+   "https://static.wixstatic.com/media/d3e95f_00affd20605e4692b20eeb9d9e3cd41b~mv2.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "cavacos",
+    "name": "Cavacos, private room with a desk",
+    "price": 700,
+    "per": "4 weeks",
+    "cur": "EUR",
+    "bath": "Bathroom shared with one other room",
+    "photos": [],
+    "sleeps": 1
+   },
+   {
+    "ref": "sao-miguel",
+    "name": "São Miguel, room in a house with two bedrooms",
+    "price": 700,
+    "per": "4 weeks",
+    "cur": "EUR",
+    "bath": "Shared bathroom",
+    "photos": [],
+    "sleeps": 1
+   },
+   {
+    "ref": "jasmin",
+    "name": "Jasmin House, flat with one bedroom and its own kitchen",
+    "price": 770,
+    "per": "4 weeks",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [],
+    "sleeps": 4,
+    "for": 1
+   },
+   {
+    "ref": "armona",
+    "name": "Armona, room with a balcony and sea views",
+    "price": 910,
+    "per": "4 weeks",
+    "cur": "EUR",
+    "bath": "Bathroom shared with one other room",
+    "photos": [
+     "https://static.wixstatic.com/media/d3e95f_31fc418a72c8498a985d68d0cdc19fb8~mv2.jpg"
+    ],
+    "sleeps": 2,
+    "for": 1
+   },
+   {
+    "ref": "farol",
+    "name": "Farol, room with a balcony and sea views",
+    "price": 910,
+    "per": "4 weeks",
+    "cur": "EUR",
+    "bath": null,
+    "photos": [],
+    "sleeps": 2,
+    "for": 1
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms, and a flat",
+   "monthly": "From 7 nights, half price from 28",
+   "open": "Taking bookings",
+   "reviews": "Google 4.8 from 56",
+   "bills": "Wi-Fi, pool and gym in the price, no extras listed",
+   "shared": "Pool, gym, garden and outdoor dining. No shared kitchen is mentioned.",
+   "work": "Coworking room with monitors and office chairs, and desks in the rooms",
+   "prices": "From €700 for 28 nights, on its booking page",
+   "coliving": "Calls itself a coliving for remote workers",
+   "coworking": "Coworking room with monitors",
+   "community": "A host on site, shared dinners and trips",
+   "reviews_top": "4.8 from 56"
+  },
+  "note": "Read on its own website in Chrome, 2 Jan 2027. Google 4.8 from 56. Prices read on its booking page for 1 Feb to 1 Mar and 1 to 29 Mar 2027. No shared kitchen mentioned. Two more rooms, Culatra and Fuseta, had no free 28 nights.",
+  "by": "jonathan-chat-2jan"
+ },
+ {
+  "cand": "Beet Botanical Garden",
+  "name": "BeetCommunity Botanical Garden",
+  "city": "Palermo",
+  "area": null,
+  "slug": "italy-palermo-beetcommunity-botanical-garden",
+  "website": "https://www.beetcommunity.com/en/structure/1_beetcommunity-botanical-garden",
+  "google": {
+   "id": "ChIJQZ-4q5TlGRMRbsIdl_-d9Do",
+   "lat": 38.113731,
+   "lng": 13.3728193,
+   "status": "OPERATIONAL"
+  },
+  "address": "Via Lincoln 35/A, 90133 Palermo",
+  "source": "beetcommunity.com",
+  "rooms_url": "https://www.beetcommunity.com/en/coliving-palermo-sicily",
+  "min_stay": null,
+  "stay_note": "It has prices by the week and by the month.",
+  "bedrooms": 8,
+  "bathrooms": 7,
+  "about": "A coliving and coworking space in a historic villa in the centre of Palermo, across the road from the Botanical Garden. It has apartments with their own entrance from the garden, rooms with a private bathroom and rooms that share one. Outside is a large, quiet garden with palms and fruit trees. The community holds potluck dinners, game nights, outdoor workouts and trips around Sicily. The same team runs a second, smaller house in Via Agrigento.",
+  "included": [
+   "Utilities",
+   "Wi-Fi",
+   "Cleaning once a week",
+   "Bed linen and towels"
+  ],
+  "shared": [
+   "Kitchen",
+   "Coworking space",
+   "Garden"
+  ],
+  "price_note": "These are the average monthly prices on its website. A week costs €281 on average, and the price changes with the room and dates.",
+  "photos": [
+   "https://www.beetcommunity.com/storage/structures/17459_a7904.jpg",
+   "https://www.beetcommunity.com/storage/listings/17462_0ed66.jpg",
+   "https://www.beetcommunity.com/storage/structures/17459_df955.jpg",
+   "https://www.beetcommunity.com/storage/listings/17462_e3a90.jpg",
+   "https://www.beetcommunity.com/storage/listings/17462_d2738.jpg",
+   "https://www.beetcommunity.com/storage/listings/17468_e4fd8.jpg",
+   "https://www.beetcommunity.com/storage/listings/17462_b5e3f.jpg",
+   "https://www.beetcommunity.com/storage/listings/17468_3cb04.jpg",
+   "https://www.beetcommunity.com/storage/structures/17459_123bd.jpg",
+   "https://www.beetcommunity.com/storage/listings/17462_0e239.jpg"
+  ],
+  "rooms": [
+   {
+    "ref": "dependance",
+    "name": "Dependance Suite",
+    "price": 1400,
+    "per": "month",
+    "cur": "EUR",
+    "bath": null,
+    "photos": [],
+    "size": 34
+   },
+   {
+    "ref": "main-house",
+    "name": "Main House Suite",
+    "price": 1500,
+    "per": "month",
+    "cur": "EUR",
+    "bath": null,
+    "photos": [],
+    "size": 30
+   },
+   {
+    "ref": "gardenia",
+    "name": "Gardenia Private Apartment",
+    "price": 1600,
+    "per": "month",
+    "cur": "EUR",
+    "bath": "Private bathroom",
+    "photos": [],
+    "size": 35
+   }
+  ],
+  "yes": {
+   "own_room": "Private apartments, suites and rooms",
+   "monthly": "By the week or the month",
+   "open": "Taking bookings",
+   "reviews": "Google 5.0 from 28",
+   "bills": "Utilities, Wi-Fi and weekly cleaning included",
+   "shared": "Kitchen, garden and coworking space",
+   "work": "Coworking space in the house",
+   "prices": "From €1,400 a month on average, published",
+   "coliving": "Calls itself the first coliving in Palermo",
+   "coworking": "Coworking space in the house",
+   "community": "Potluck dinners, game nights and trips",
+   "size": "Suites from 30 to 35 square metres",
+   "reviews_top": "5.0 from 28"
+  },
+  "note": "Read on its own website in Chrome, 2 Jan 2027. Google 5.0 from 28 (Google Maps, 2 Jan 2027). Second house: Via Agrigento, 4 beds, not listed.",
+  "by": "jonathan-chat-2jan"
+ }
+]
