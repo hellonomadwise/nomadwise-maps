@@ -1,0 +1,193 @@
+[
+ {
+  "cand": "Unity Coliving",
+  "name": "Unity Coliving",
+  "city": "San José",
+  "area": "San Pedro",
+  "slug": "costa-rica-san-jose-unity-coliving",
+  "website": "https://www.unitycoliving.com/",
+  "google": {
+   "id": "ChIJN_LPcIXjoI8RHu210S978mg",
+   "lat": 9.92973,
+   "lng": -84.04924,
+   "status": "OPERATIONAL"
+  },
+  "address": "Av. 10, San Pedro, San José",
+  "source": "unitycoliving.com",
+  "rooms_url": "https://www.unitycoliving.com/stay-with-us",
+  "min_stay": null,
+  "stay_note": "Prices are by the month. Its website gives no shortest stay.",
+  "bedrooms": null,
+  "about": "A community house with a tropical garden in San Pedro, in the east of San José. You can take a studio of 18 to 25 square metres with its own bathroom and kitchen or kitchenette, or a private room of 12 to 18 square metres with a desk and a shared kitchen. The studios facing the garden are the quieter ones. People here share dinners, workshops and movement classes such as yoga and qigong, and can pick fruit, vegetables and herbs from the garden.",
+  "included": [
+   "High-speed internet",
+   "Water and electricity",
+   "Washing machines and dryer",
+   "Cleaning of shared areas",
+   "Fruit, vegetables and herbs from the garden"
+  ],
+  "shared": [
+   "Kitchen",
+   "Garden",
+   "Patio",
+   "Hall for classes",
+   "Laundry"
+  ],
+  "price_note": "These are the lowest monthly prices on its website, with utilities included. Parking is separate. Ask what is free for your dates.",
+  "photos": [
+   "https://www.unitycoliving.com/images/gallery/gardening.webp",
+   "https://www.unitycoliving.com/images/gallery/cooking-together.webp",
+   "https://www.unitycoliving.com/images/gallery/garden-conversation.webp",
+   "https://www.unitycoliving.com/images/gallery/common-space.webp",
+   "https://www.unitycoliving.com/images/gallery/game-night.webp",
+   "https://www.unitycoliving.com/images/gallery/qi-qong.webp",
+   "https://www.unitycoliving.com/images/stay/garden-hero.webp",
+   "https://www.unitycoliving.com/images/gallery/garden-kitchen.webp",
+   "https://www.unitycoliving.com/images/gallery/sunset.webp"
+  ],
+  "rooms": [
+   {
+    "ref": "room",
+    "name": "Private room with a desk",
+    "price": 165000,
+    "per": "month",
+    "cur": "CRC",
+    "bath": "Private or shared bathroom",
+    "photos": []
+   },
+   {
+    "ref": "studio",
+    "name": "Studio with a kitchen or kitchenette",
+    "price": 250000,
+    "per": "month",
+    "cur": "CRC",
+    "bath": "Private bathroom",
+    "photos": []
+   }
+  ],
+  "yes": {
+   "own_room": "Private rooms and studios",
+   "monthly": "Priced by the month",
+   "open": "Taking requests",
+   "reviews": "Google 4.6 from 72",
+   "bills": "Water, electricity, internet and laundry included",
+   "shared": "Kitchen, garden, patio and hall",
+   "work": "A desk in every private room, a table in the studios",
+   "prices": "From CRC 165,000 a month, published",
+   "coliving": "Calls itself a conscious coliving",
+   "community": "Shared dinners, workshops, yoga and qigong",
+   "size": "Rooms 12 to 18 and studios 18 to 25 square metres",
+   "reviews_top": "4.6 from 72"
+  },
+  "note": "Read on its own website, 2 Jan 2027. Google 4.6 from 72. Live without bedroom photos on Jonathan's yes, 2 Jan 2027: the ones on its site look too heavily changed by AI.",
+  "by": "jonathan-chat-2jan"
+ },
+ {
+  "cand": "NODE Bali",
+  "name": "NODE Bali",
+  "city": "Bali",
+  "area": "Kuta",
+  "slug": "indonesia-bali-node-bali",
+  "website": "https://www.nodebali.com",
+  "google": {
+   "id": "ChIJXTzghU5F0i0Rv7u3S2w7ZzA",
+   "lat": -8.7360636,
+   "lng": 115.1676151,
+   "status": "OPERATIONAL"
+  },
+  "address": "Jl. Kartika Plaza Gg. Melati No.1, Kuta, Badung, Bali 80361",
+  "source": "nodebali.com",
+  "rooms_url": "https://www.nodebali.com/stay",
+  "min_stay": null,
+  "stay_note": "Its website speaks of stays of a week or a month, and gives no shortest stay.",
+  "bedrooms": null,
+  "about": "Private suites above a coworking space in Kuta, about ten minutes from the airport and within walking distance of the beach. Each suite works as a small apartment, with a living room, mini-kitchen, dining space, workspace and its own bathroom. The family suite has two bedrooms. Downstairs are coworking offices, a cafe, a pool and a garden. The suites are on the second and third floors, up a staircase.",
+  "included": [
+   "Private bathroom",
+   "Mini-kitchen",
+   "Workspace in the suite",
+   "Wi-Fi",
+   "Housekeeping once a week",
+   "Furniture"
+  ],
+  "shared": [
+   "Coworking space",
+   "Swimming pool",
+   "Garden",
+   "Cafe",
+   "Lounge"
+  ],
+  "price_note": "Its website gives no prices for the suites, so ask for a price for your dates.",
+  "photos": [
+   "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/feaf1b8d-abbc-4792-a546-f0c17c0f633c/node.stay+-+Queen+Suite+Bedroom.png",
+   "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/76bce0f0-da81-49db-a01c-988708dd014f/node+bali+-+pool+area.png",
+   "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/da453179-1e61-4183-a7e1-96fe2c7c73d9/node-bali---lobby-space.png",
+   "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/990e2d49-51f9-4971-836b-fb6a26cab557/node.stay+-+Queen+Suite+living+room.png",
+   "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/238530cb-a98c-45d5-9dea-84223e3e41a4/node.stay---Studio-Queen-Suite.png",
+   "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/24c63f85-c08e-42a8-808f-8893030432b0/node.stay+-+Studio+Queen+Suite+living+room.png",
+   "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/fe47bdf2-849f-427d-b813-5a17cc2b52ed/node+bali+-+lobby+space.png",
+   "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/fac49b02-1c2d-4eea-887f-26d3fe773ba9/node.stay+-+Studio+Queen+Suite+Kitchen.png",
+   "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/9fa7c912-15be-427f-8033-1f04ec92731f/node.work---coworking-2-pax.png"
+  ],
+  "rooms": [
+   {
+    "ref": "queen",
+    "name": "Queen Suite",
+    "price": null,
+    "per": "month",
+    "cur": "IDR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/feaf1b8d-abbc-4792-a546-f0c17c0f633c/node.stay+-+Queen+Suite+Bedroom.png",
+     "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/990e2d49-51f9-4971-836b-fb6a26cab557/node.stay+-+Queen+Suite+living+room.png"
+    ]
+   },
+   {
+    "ref": "studio-balcony",
+    "name": "Studio Queen Suite with a balcony",
+    "price": null,
+    "per": "month",
+    "cur": "IDR",
+    "bath": "Private bathroom",
+    "photos": [
+     "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/238530cb-a98c-45d5-9dea-84223e3e41a4/node.stay---Studio-Queen-Suite.png",
+     "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/24c63f85-c08e-42a8-808f-8893030432b0/node.stay+-+Studio+Queen+Suite+living+room.png",
+     "https://images.squarespace-cdn.com/content/v1/699a71453926ce548bc8c155/fac49b02-1c2d-4eea-887f-26d3fe773ba9/node.stay+-+Studio+Queen+Suite+Kitchen.png"
+    ]
+   },
+   {
+    "ref": "garden",
+    "name": "Queen Suite with a garden view",
+    "price": null,
+    "per": "month",
+    "cur": "IDR",
+    "bath": "Private bathroom",
+    "photos": []
+   },
+   {
+    "ref": "family",
+    "name": "Family Suite with two bedrooms and a balcony",
+    "price": null,
+    "per": "month",
+    "cur": "IDR",
+    "bath": "Private bathroom",
+    "photos": []
+   }
+  ],
+  "yes": {
+   "own_room": "Private suites with their own bathroom",
+   "monthly": "By the week or the month, asked for direct",
+   "open": "Taking bookings",
+   "reviews": "Google 4.9 from 24",
+   "bills": "Wi-Fi and weekly housekeeping included, other extras to ask",
+   "shared": "Coworking space, pool, garden, lounge and cafe. Each suite has its own mini-kitchen.",
+   "work": "A workspace in every suite and a coworking space",
+   "prices": "Price on request",
+   "coliving": "Calls its suites coliving",
+   "coworking": "Coworking space in the same place",
+   "reviews_top": "4.9 from 24"
+  },
+  "note": "Read on its own website, 2 Jan 2027. Google 4.9 from 24. Same business as its coworking page, which is Premium. Linked after going live so that no email went to the owner. Two photos with an AI maker's mark left out.",
+  "by": "jonathan-chat-2jan"
+ }
+]
