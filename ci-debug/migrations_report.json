@@ -1,0 +1,19 @@
+{
+  "newly_applied": [],
+  "failed": [
+    {
+      "file": "migration475_opening_soon.sql",
+      "status": "FAILED",
+      "error": "{\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"page_prices not as expected\"}"
+    }
+  ],
+  "error": "migration475_opening_soon.sql failed",
+  "share_pages": {
+    "venues": 2129,
+    "found": 11088,
+    "with_picture": 13182,
+    "skipped": 1045,
+    "live_picture": true,
+    "seconds": 9.9
+  }
+}
