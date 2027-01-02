@@ -284,7 +284,10 @@
     var n = fold(c.n), l = anywhere(function (h) { return [h.l, place(h).n, place(h).c].some(function (x) { return x && fold(x) === n; }); });
     if (l.length) return { t: 'Homes in ' + the(c.n), p: '', l: l.slice(0, 6) };
     l = anywhere(function (h) { return typeof h.a === 'number' && typeof h.o === 'number' && away(h, c) <= (c.k ? 1500 : 500); }).sort(function (x, y) { return away(x, c) - away(y, c); }).slice(0, 3);
-    if (!l.length) return { t: 'No homes in ' + the(c.n) + ' yet.', p: 'There are none close by either.', l: [] };
+    if (!l.length) { // none within reach: the rest of the country
+      var y = fold(c.c); l = c.k ? [] : anywhere(function (h) { return fold(place(h).c) === y; });
+      return { t: 'No homes in ' + the(c.n) + ' yet.', p: l.length ? 'We have ' + (l.length === 1 ? 'one' : 'these') + ' elsewhere in ' + the(c.c) + '.' : 'There are none close by either.', l: l.slice(0, 6) };
+    }
     var m = Math.max(1, Math.round(away(l[0], c))); if (m > 100) m = Math.round(m / 10) * 10;
     return { t: 'No homes in ' + the(c.n) + ' yet.', p: 'The nearest is ' + l[0].n + (c.k ? '' : ', about ' + m + ' km away') + '.', l: l };
   }
