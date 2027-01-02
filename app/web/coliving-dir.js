@@ -240,12 +240,14 @@
     var h = '', ad = AD && l.length >= 4, end = shownN - (ad ? 1 : 0); // the banner takes one card's place, so rows stay whole
     l.slice(0, end).forEach(function (x, i) { h += card(x, i); if (ad && i === 3) h += AD; });
     if (l.length > end) h += '<div class="nwcd-more"><button type="button" class="nwcd-morb">Show more homes</button></div>';
+    var nr_ = l.length ? null : nearby();
+    if (nr_) h = '<div class="nwl-none"><div class="nwl-none-h">' + esc(nr_.t) + '</div>' + (nr_.p ? '<p>' + esc(nr_.p) + '</p>' : '') + '<button type="button" class="nwl-btn nwl-clear">Show all homes</button></div>' + nr_.l.map(card).join('');
     g.innerHTML = h || (AREA_ && list(true).length ? '<div class="nwl-none"><div class="nwl-none-h">No homes in this part of the map.</div><p>Zoom out or move the map to find the nearest ones.</p><button type="button" class="nwl-btn nwl-clear nwcd-whole">' + (HERE ? 'Back to ' + esc(the(HERE.n)) : 'Show all homes') + '</button></div>' : '') || '<div class="nwl-none"><div class="nwl-none-h">No homes match those filters.</div><p>Try a later move-in date, a higher monthly price or fewer filters.</p><button type="button" class="nwl-btn nwl-clear">Clear filters</button></div>';
     if (window.nwAsk) window.nwAsk(g); // the one question (ask.js)
-    $('strip').innerHTML = $('sheet').hidden ? '' : strip(l);
+    $('strip').innerHTML = $('sheet').hidden ? '' : strip(onMap());
     var sl = S.loc !== null && PL[S.loc] && PL[S.loc].pg ? PL[S.loc] : null, pl = $('plink');
     pl.hidden = !sl; if (sl) { pl.href = '/coliving/' + sl.s; pl.textContent = 'Open the ' + sl.n + ' page'; }
-    light(false); top_(); if (!still) pins(AREA_ ? list(true) : l, fit);
+    light(false); top_(); if (!still) pins(AREA_ ? list(true) : onMap(), fit);
   }
   // The visitor moved the map: the list follows it, homes outside this place
   // too. While the map holds just the homes already listed nothing changes; a
@@ -264,6 +266,40 @@
     var y = $('grid').getBoundingClientRect().top, t = root.querySelector('.nwl-flt').getBoundingClientRect().bottom;
     if (wide() && $('sheet').hidden && y < t - 40) window.scrollTo(0, window.pageYOffset + y - t - 8);
   }
+  // A search for a place without homes names it and shows the nearest ones, in place of
+  // "No homes match" (from the daily email, 2 Jan 2027). NEAR keeps what the database
+  // answered for each search: a place with its position, or null when it knows none.
+  var NEAR = {}, nearT = 0;
+  function hit(h, q) { return fold([h.n, h.l, place(h).n, place(h).c].join(' ')).indexOf(q) >= 0; }
+  // Homes anywhere that fit the filters, whatever was searched or chosen
+  function anywhere(f) { var q = S.q, k = S.loc, l; S.q = ''; S.loc = null; l = ALL.filter(ok).filter(f); S.q = q; S.loc = k; return l; }
+  function away(h, c) { var d = Math.PI / 180, x = Math.sin((h.a - c.a) * d / 2), y = Math.sin((h.o - c.o) * d / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(h.a * d) * Math.cos(c.a * d) * y * y)); }
+  function nearby() {
+    var q = S.q, c = NEAR[q]; if (!q || AREA_) return null;
+    if (ALL.some(function (h) { return hit(h, q); })) {
+      var e = FRONT && S.loc === null ? [] : anywhere(function (h) { return hit(h, q); });
+      return e.length ? { t: 'No homes here for \u201c' + $('q').value.trim() + '\u201d.', p: 'We found ' + (e.length === 1 ? 'one' : 'some') + ' elsewhere.', l: e.slice(0, 6) } : null;
+    }
+    if (!c) return { t: 'No homes found for \u201c' + $('q').value.trim() + '\u201d.', p: c === null ? 'Try a town, an island or a country.' : '', l: [] };
+    var n = fold(c.n), l = anywhere(function (h) { return [h.l, place(h).n, place(h).c].some(function (x) { return x && fold(x) === n; }); });
+    if (l.length) return { t: 'Homes in ' + the(c.n), p: '', l: l.slice(0, 6) };
+    l = anywhere(function (h) { return typeof h.a === 'number' && typeof h.o === 'number' && away(h, c) <= (c.k ? 1500 : 500); }).sort(function (x, y) { return away(x, c) - away(y, c); }).slice(0, 3);
+    if (!l.length) return { t: 'No homes in ' + the(c.n) + ' yet.', p: 'There are none close by either.', l: [] };
+    var m = Math.max(1, Math.round(away(l[0], c))); if (m > 100) m = Math.round(m / 10) * 10;
+    return { t: 'No homes in ' + the(c.n) + ' yet.', p: 'The nearest is ' + l[0].n + (c.k ? '' : ', about ' + m + ' km away') + '.', l: l };
+  }
+  function askNear() {
+    clearTimeout(nearT); var q = S.q; if (q.length < 3 || NEAR[q] !== undefined || ALL.some(function (h) { return hit(h, q); })) return;
+    nearT = setTimeout(function () {
+      fetch(SB + '/rest/v1/rpc/coliving_near_place', { method: 'POST', headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q }) })
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (c) {
+          NEAR[q] = c && c.n ? c : null; if (S.q !== q) return; draw(true);
+          var n = nearby(); track('coliving_dir_near', { q: q, place: c && c.n, homes: n ? n.l.length : 0 });
+        });
+    }, 450);
+  }
+  // What the map and the phone cards show: the list, or the nearest homes in its place
+  function onMap(all) { var l = list(all), n = l.length ? null : nearby(); return n && n.l.length ? n.l : l; }
   function first(l) { for (var i = 1; TOP1 && i < l.length; i++) if (l[i].s === TOP1) { l.unshift(l.splice(i, 1)[0]); break; } return l; }
   function light(scroll) {
     [].forEach.call($('grid').querySelectorAll('.nwl-card.sel'), function (x) { x.classList.remove('sel'); });
@@ -308,13 +344,13 @@
     var s = D.createElement('script'); s.src = LEAFLET + '.js'; s.onload = function () { var q = LQ; LQ = null; q.forEach(function (f) { f(); }); }; s.onerror = function () { root.classList.add('nwl-nomap'); $('fab').hidden = true; }; D.head.appendChild(s);
   }
   function map(id) {
-    if (maps[id]) { moved = 0; maps[id].m.invalidateSize({ animate: false }); if (!AREA_) return pins(list(), true); follow(maps[id].m); return pins(list(true), false); }
+    if (maps[id]) { moved = 0; maps[id].m.invalidateSize({ animate: false }); if (!AREA_) return pins(onMap(), true); follow(maps[id].m); return pins(list(true), false); }
     withL(function () {
       if (maps[id]) return;
       var mp = L.map($(id), { scrollWheelZoom: true, minZoom: 2, worldCopyJump: true }); mp.attributionControl.setPrefix(false);
       L.tileLayer(TILES, { maxZoom: 19, attribution: TILES_BY }).addTo(mp);
       maps[id] = { m: mp, g: L.layerGroup().addTo(mp) }; mp.setView([41.39, 2.16], 5);
-      mp.on('zoomend', function () { pins(list(true), false); });
+      mp.on('zoomend', function () { pins(onMap(true), false); });
       var mine = function () { moved = Date.now(); }, box_ = $(id);
       mp.on('dragstart drag dragend', mine); box_.addEventListener('wheel', mine, { passive: true }); box_.addEventListener('dblclick', mine);
       box_.addEventListener('keydown', function (e) { if (/^(Arrow|[+=-]$)/.test(e.key)) moved = Date.now(); });
@@ -322,7 +358,7 @@
       [].forEach.call(box_.querySelectorAll('.leaflet-control-zoom a'), function (a) { a.addEventListener('click', mine, true); });
       if (id === 'map') mp.on('click', function () { SEL = TOP1 = null; pinHot(null); light(false); });
       mp.on('moveend', function () { if (Date.now() - moved > 1500) return; moved = 0; follow(mp); });
-      pins(list(), true);
+      pins(onMap(), true);
     });
   }
   function box(a) { return a.map(function (h) { return [h.a, h.o]; }); }
@@ -539,10 +575,10 @@
     r.onchange = function () { clearTimeout(busyT); draw(true); track('coliving_dir_filter', { filter: 'price', value: S.cap }); };
     $('mv').onchange = function () { S.mv = this.value; shownN = PAGE; draw(true); track('coliving_dir_filter', { filter: 'move in', value: S.mv }); };
     $('by').onchange = function () { S.sort = this.value; draw(false); track('coliving_dir_sort', { sort: S.sort }); };
-    var qt = 0; $('q').oninput = function () { S.q = fold(this.value.trim()); AREA_ = null; shownN = PAGE; draw(true); clearTimeout(qt); if (S.q) qt = setTimeout(function () { track('coliving_dir_search', { q: S.q, found: list().length }); }, 1200); };
+    var qt = 0; $('q').oninput = function () { S.q = fold(this.value.trim()); AREA_ = null; shownN = PAGE; draw(true); askNear(); clearTimeout(qt); if (S.q) qt = setTimeout(function () { track('coliving_dir_search', { q: S.q, found: list().length }); }, 1200); };
     $('big').onclick = function () { mode(root.classList.contains('nwl-m-big') ? 'normal' : 'big', true); }; $('hide').onclick = function () { mode('off', true); }; $('show').onclick = function () { mode('normal', true); };
     function shut() { $('sheet').hidden = true; H.classList.remove('nwcd-lock'); }
-    $('fab').onclick = function () { $('sheet').hidden = false; H.classList.add('nwcd-lock'); $('strip').innerHTML = strip(list()); $('strip').scrollLeft = 0; map('map2'); track('coliving_dir_phone_map'); };
+    $('fab').onclick = function () { $('sheet').hidden = false; H.classList.add('nwcd-lock'); $('strip').innerHTML = strip(onMap()); $('strip').scrollLeft = 0; map('map2'); track('coliving_dir_phone_map'); };
     $('sx').onclick = shut;
     var sp = $('strip'); ['touchstart', 'wheel', 'mousedown'].forEach(function (e) { sp.addEventListener(e, function () { SWIPED = true; TAPPED = false; }, { passive: true }); });
     sp.addEventListener('scroll', function () {
